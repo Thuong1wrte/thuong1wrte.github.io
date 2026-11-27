@@ -4,289 +4,195 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang chủ - Bảo tàng Nhóm Tin 12A4</title>
-    <meta name="description" content="Trang chủ giới thiệu nhóm 3 thành viên lớp 12A4 theo phong cách Bảo tàng - Bài kiểm tra TX3 Tin học." />
+    <meta name="description" content="Trang chủ giới thiệu nhóm 3 thành viên lớp 12A4 theo phong cách Bảo tàng." />
     <style>
-        /* Không gian bảo tàng tĩnh, trầm ấm */
+        /* Nền bảo tàng chuyển động ánh sáng nhẹ */
         body {
             margin: 0;
             padding: 24px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #2c241b;
-            background:
-                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(120, 92, 56, 0.14) 0%, transparent 45%),
-                linear-gradient(160deg, #1b1712 0%, #2a231b 55%, #191511 100%);
+            background: linear-gradient(-45deg, #17130e, #2b2218, #1f1912, #36291b);
+            background-size: 400% 400%;
+            animation: museumGlow 14s ease infinite;
             min-height: 100vh;
             line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes museumGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hạt bụi vàng lơ lửng */
+        .dust-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .dust {
+            position: absolute;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255, 223, 128, 0.9) 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            20% { opacity: 0.85; }
+            80% { opacity: 0.6; }
+            100% {
+                transform: translateY(-105vh) translateX(35px);
+                opacity: 0;
+            }
         }
 
         /* Sảnh trưng bày chính */
         .museum-hall {
-            max-width: 920px;
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
             margin: 0 auto;
-            background: #f7f3eb;
+            background: rgba(247, 243, 235, 0.96);
             border: 2px solid #c5a059;
             border-radius: 12px;
-            padding: 34px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 0 0 6px rgba(197, 160, 89, 0.18);
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(197, 160, 89, 0.18);
         }
 
         h1 {
-            font-size: 2.05em;
+            font-size: 1.9em;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #3b2a18;
-            margin-bottom: 8px;
+            margin: 0 0 6px;
         }
 
         .subtitle {
             color: #6e583b;
-            font-size: 0.98em;
-            margin-top: 0;
+            font-size: 0.95em;
+            margin: 0 0 18px;
+        }
+
+        .intro-box {
+            background: #fdfaf2;
+            border-top: 1px solid #d4b982;
+            border-bottom: 1px solid #d4b982;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            color: #4a3a28;
+            font-size: 0.96em;
         }
 
         h2 {
             color: #4a351f;
-            border-left: 5px solid #b88b3a;
-            padding-left: 12px;
-            margin-top: 32px;
-            font-size: 1.35em;
+            margin: 0 0 6px;
+            font-size: 1.15em;
         }
 
-        h3 {
-            color: #5c3d1e;
-            margin-top: 0;
-            margin-bottom: 8px;
-        }
-
-        /* Thanh điều hướng kiểu bảng chỉ dẫn bảo tàng */
-        .nav-bar {
-            background: #2b2219;
-            padding: 12px 16px;
-            border-radius: 8px;
-            border: 1px solid #c5a059;
-            margin: 18px 0 8px;
-        }
-
-        .nav-bar a {
-            color: #f3dfb2;
-            margin: 0 6px;
-        }
-
-        .nav-bar a:hover {
-            color: #ffd778;
-        }
-
-        a {
-            color: #8b5a2b;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.25s;
-        }
-
-        a:hover {
-            color: #b86b19;
-            text-decoration: underline;
-        }
-
-        /* Nút mở khu vực riêng */
-        .btn-zone {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 16px;
-            background: #3b2a18;
-            color: #f7e6c4;
-            border: 1px solid #c5a059;
-            border-radius: 6px;
-            font-size: 0.92em;
-            text-decoration: none;
-        }
-
-        .btn-zone:hover {
-            background: #5a3f22;
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        hr {
-            border: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #b88b3a, transparent);
-            margin: 26px 0;
+        p {
+            margin: 0 0 10px;
         }
 
         mark {
             background: #f3d58d;
             color: #2b1d0e;
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 4px;
             font-weight: bold;
         }
 
-        /* Bảng hồ sơ kiểu danh mục hiện vật */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 14px;
-            background: #fffdf9;
-            border: 1px solid #cbb07a;
-        }
-
-        th {
-            background: #3b2a18;
-            color: #f7e6c4;
-            padding: 11px;
-            text-transform: uppercase;
-            font-size: 0.86em;
-            letter-spacing: 0.8px;
-            border: 1px solid #5c4328;
-        }
-
-        td {
-            padding: 11px;
-            border: 1px solid #dfd0b1;
-        }
-
-        tr:nth-child(even) td {
-            background: #faf5ea;
-        }
-
-        tr:hover td {
-            background: #f3ead6;
-        }
-
-        /* Khung trưng bày từng thành viên */
-        .zone-frame {
+        .zone-card {
             background: #fffdf9;
             border: 1px solid #d4b982;
             border-left: 5px solid #9c6f2c;
             border-radius: 8px;
-            padding: 18px 22px;
-            margin-bottom: 16px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
             box-shadow: 0 4px 12px rgba(59, 42, 24, 0.08);
         }
 
-        .plaque-note {
+        .btn-zone {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 8px 16px;
+            background: #3b2a18;
+            color: #f7e6c4;
+            border: 1px solid #c5a059;
+            border-radius: 6px;
             font-size: 0.9em;
-            color: #5c4b38;
-            background: #f6efe0;
-            padding: 8px 12px;
-            border-radius: 5px;
-            margin: 8px 0;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.25s;
         }
 
-        ul, ol {
-            padding-left: 24px;
-        }
-
-        li {
-            margin-bottom: 6px;
+        .btn-zone:hover {
+            background: #5a3f22;
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
 
+<div class="dust-container" id="dust-box"></div>
+
 <div class="museum-hall">
-    <!-- 1. TIÊU ĐỀ & BẢNG CHỈ DẪN LIÊN KẾT GIỮA CÁC FILE HTML -->
-    <div id="dau-trang" align="center">
+    <div align="center">
         <h1>🏛️ BẢO TÀNG NHÓM TIN - 12A4 🏛️</h1>
-        <p class="subtitle"><b>Tập thể:</b> Lớp 12A4 &nbsp;•&nbsp; <b>Triển lãm thực hành:</b> Kiểm tra TX3</p>
-
-        <div class="nav-bar">
-            <a href="index.html">🏛️ Sảnh chính</a> |
-            <a href="thuong.html">Khu vực của Hoài Thương</a> |
-            <a href="dung.html">Khu vực của Hoàng Dung</a> |
-            <a href="kien.html">Khu vực của Vệ Kiện</a>
-        </div>
+        <p class="subtitle"><b>Lớp 12A4</b> • Triển lãm thực hành Kiểm tra TX3</p>
     </div>
 
-    <!-- 2. LỜI MỞ ĐẦU TRIỂN LÃM -->
-    <h2>I. Giới thiệu sảnh trưng bày</h2>
-    <p align="justify">
-        Chào mừng thầy/cô và các bạn đã bước vào <b>Sảnh chính</b> của bảo tàng mini do nhóm chúng mình thực hiện!
-        Không gian trưng bày gồm <b>3 khu vực hồ sơ cá nhân</b> của các thành viên <i>lớp 12A4</i>. Mỗi bạn mang
-        đến một góc nhìn <u>chân thực và sáng tạo</u>, kết nối qua hệ thống liên kết để cùng hướng tới dấu mốc
-        <mark>Kỳ thi Tốt nghiệp THPT 2027</mark>.
-    </p>
-
-    <!-- 3. DANH MỤC TRƯNG BÀY (BẢNG) -->
-    <h2>II. Danh mục 3 khu vực trưng bày</h2>
-    <table border="1">
-        <tr>
-            <th>Mã số</th>
-            <th>Họ và tên</th>
-            <th>Chú thích hiện vật / Vai trò</th>
-            <th>Tổ hợp môn</th>
-            <th>Khu vực riêng</th>
-        </tr>
-        <tr>
-            <td align="center">01</td>
-            <td><b>Nguyễn Hoài Thương</b></td>
-            <td>Kiến trúc sư khung web, mê Vật lý và hay bật nhạc chill lúc chỉnh code.</td>
-            <td align="center">Toán - Lý - Tin</td>
-            <td align="center"><a href="thuong.html">Khu vực của Hoài Thương ➔</a></td>
-        </tr>
-        <tr>
-            <td align="center">02</td>
-            <td><b>Nguyễn Hoàng Dung</b></td>
-            <td>Người giữ nhịp ý tưởng cho nhóm, trao đổi nhanh nhẹn và rất có tâm.</td>
-            <td align="center">Điền tổ hợp môn</td>
-            <td align="center"><a href="dung.html">Khu vực của Hoàng Dung ➔</a></td>
-        </tr>
-        <tr>
-            <td align="center">03</td>
-            <td><b>Trương Vệ Kiện</b></td>
-            <td>Thành viên thứ ba hoàn thiện đội hình, luôn sẵn sàng góp sức cho bài làm.</td>
-            <td align="center">Điền tổ hợp môn</td>
-            <td align="center"><a href="kien.html">Khu vực của Vệ Kiện ➔</a></td>
-        </tr>
-    </table>
-
-    <!-- 4. CÁC KHU VỰC TRƯNG BÀY CÁ NHÂN -->
-    <h2>III. Tham quan từng khu vực trưng bày</h2>
-    <p>Chọn từng khung trưng bày bên dưới để xem chi tiết thông tin, sở thích và mục tiêu của từng thành viên:</p>
-
-    <div class="zone-frame">
-        <h3>🖼️ Khu vực của Nguyễn Hoài Thương</h3>
-        <p><i>"Không có áp lực, không có kim cương."</i> — Góc lưu giữ niềm yêu thích Vật lý, Tin học và hành trình chuẩn bị cho năm học cuối cấp.</p>
-        <p class="plaque-note"><b>Chú thích:</b> Hay soi kỹ từng thẻ HTML và căn chỉnh bố cục để trang chạy mượt trên trình duyệt.</p>
-        <a href="thuong.html" class="btn-zone">🗝️ Mở khu vực của Hoài Thương</a>
+    <div class="intro-box">
+        <p align="justify" style="margin: 0;">
+            Chào mừng thầy/cô và các bạn đến với <b>Sảnh chính</b> của bảo tàng mini do nhóm thực hiện. 
+            Không gian trưng bày gồm <b>3 khu trưng bày</b> lưu giữ dấu ấn cá nhân của các thành viên <i>lớp 12A4</i>, 
+            cùng kết nối để hướng tới <mark>Kỳ thi Tốt nghiệp THPT 2027</mark>.
+        </p>
     </div>
 
-    <div class="zone-frame">
-        <h3>🖼️ Khu vực của Nguyễn Hoàng Dung</h3>
-        <p><i>"Mỗi ngày cố gắng thêm một chút."</i> — Không gian giới thiệu cá tính, sở thích và định hướng học tập của Hoàng Dung.</p>
-        <p class="plaque-note"><b>Chú thích:</b> Dung có thể tự cập nhật thêm dòng chú thích hoặc câu nói yêu thích vào file dung.html.</p>
-        <a href="dung.html" class="btn-zone">🗝️ Mở khu vực của Hoàng Dung</a>
+    <div class="zone-card">
+        <h2>🖼️ Khu trưng bày: Nguyễn Hoài Thương</h2>
+        <p><i>"Không có áp lực, không có kim cương."</i> — Góc lưu giữ niềm yêu thích Vật lý, Tin học và định hướng tương lai.</p>
+        <a href="thuong.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
     </div>
 
-    <div class="zone-frame">
-        <h3>🖼️ Khu vực của Trương Vệ Kiện</h3>
-        <p><i>"Chủ động, sáng tạo và hết mình vì tập thể."</i> — Khu vực trưng bày riêng của Vệ Kiện trong dự án nhóm lớp 12A4.</p>
-        <p class="plaque-note"><b>Chú thích:</b> Kiện có thể sửa lại phần chú thích này cho đúng chất riêng trong file kien.html.</p>
-        <a href="kien.html" class="btn-zone">🗝️ Mở khu vực của Vệ Kiện</a>
+    <div class="zone-card">
+        <h2>🖼️ Khu trưng bày: Nguyễn Hoàng Dung</h2>
+        <p><i>"Mỗi ngày cố gắng thêm một chút."</i> — Không gian lưu giữ cá tính, sở thích và mục tiêu học tập của Hoàng Dung.</p>
+        <a href="dung.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
     </div>
 
-    <!-- 5. TIÊU CHÍ TRIỂN LÃM (DANH SÁCH) & LIÊN KẾT NGOÀI -->
-    <h2>IV. Tiêu chí triển lãm &amp; Liên kết tham khảo</h2>
-    <ol>
-        <li>Trình bày đầy đủ các định dạng HTML cơ bản theo yêu cầu bài kiểm tra <strong>TX3</strong>.</li>
-        <li>Liên kết chặt chẽ giữa trang chủ và các trang thành viên để người xem dễ dàng di chuyển.</li>
-        <li>Ghi dấu tinh thần hợp tác của nhóm học sinh <b>12A4</b>.</li>
-    </ol>
-
-    <p><b>Tài liệu &amp; liên kết ngoài:</b></p>
-    <ul>
-        <li>Tra cứu kiến thức học tập: <a href="https://www.google.com" target="_blank">Google Tìm kiếm</a></li>
-        <li>Ôn tập cú pháp HTML chuẩn: <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a></li>
-        <li>Liên hệ ban tổ chức nhóm: <a href="mailto:nhomtin12a4@gmail.com">nhomtin12a4@gmail.com</a></li>
-    </ul>
-
-    <hr>
-    <p align="center">
-        <a href="#dau-trang">⬆ Trở về lối vào sảnh chính</a>
-    </p>
+    <div class="zone-card">
+        <h2>🖼️ Khu trưng bày: Trương Vệ Kiện</h2>
+        <p><i>"Chủ động, sáng tạo và hết mình vì tập thể."</i> — Khu trưng bày cá nhân của Vệ Kiện trong dự án nhóm 12A4.</p>
+        <a href="kien.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
+    </div>
 </div>
+
+<script>
+    const dustBox = document.getElementById('dust-box');
+    for (let i = 0; i < 35; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dust';
+        const size = Math.random() * 6 + 3;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        dot.style.animationDelay = (Math.random() * 8) + 's';
+        dustBox.appendChild(dot);
+    }
+</script>
 
 </body>
 </html>
