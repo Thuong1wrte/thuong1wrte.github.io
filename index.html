@@ -2,117 +2,269 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Giới thiệu nhóm - Lớp 12A4</title>
-</head>
-<body bgcolor="#f4f7f6" text="#222222">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Team 12A4 - Giới thiệu nhóm</title>
+    <style>
+        /* Nền vũ trụ Galaxy + hiệu ứng sao */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e2e8f0;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #a855f7, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #38bdf8, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
+                linear-gradient(135deg, #050510 0%, #0f0c29 50%, #1a103c 100%);
+            background-size: 200px 200px, 250px 250px, 300px 300px, 350px 350px, 100% 100%, 100% 100%, 100% 100%;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
 
-    <!-- 1. TẠO TIÊU ĐỀ & LIÊN KẾT NEO (MỤC LỤC NHANH) -->
+        /* Khung chứa chính kiểu kính mờ (Glassmorphism) */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), inset 0 0 15px rgba(56, 189, 248, 0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Tiêu đề chính hiệu ứng dải màu Galaxy */
+        h1 {
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(192, 132, 252, 0.4);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            border-left: 4px solid #a855f7;
+            padding-left: 12px;
+            margin-top: 30px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        h3 {
+            color: #e879f9;
+            margin-top: 20px;
+        }
+
+        /* Thanh điều hướng liên kết nhanh */
+        .nav-bar {
+            background: rgba(30, 27, 75, 0.8);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin: 15px 0;
+        }
+
+        a {
+            color: #7dd3fc;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #f472b6;
+            text-shadow: 0 0 8px #f472b6;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #a855f7, #38bdf8, transparent);
+            margin: 20px 0;
+        }
+
+        /* Định dạng thẻ mark nổi bật */
+        mark {
+            background: linear-gradient(90deg, #7e22ce, #0284c7);
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Trang trí Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        th {
+            background: linear-gradient(90deg, #4c1d95, #1e3a8a);
+            color: #ffffff;
+            padding: 12px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        tr:hover {
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        /* Thẻ thành viên */
+        .member-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(192, 132, 252, 0.25);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.25);
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. TẠO TIÊU ĐỀ & LIÊN KẾT NEO -->
     <div id="dau-trang" align="center">
-        <h1>TRANG WEB GIỚI THIỆU THÀNH VIÊN NHÓM</h1>
-        <p><b>Lớp:</b> 12A4 &nbsp;|&nbsp; <b>Môn:</b> Tin học (Kiểm tra TX3)</p>
-        <hr width="80%">
-        <p>
-            <b>Đi nhanh tới:</b> 
-            <a href="#bang-thong-tin">Bảng thông tin</a> | 
-            <a href="#thanh-vien-1">Thành viên 1</a> | 
-            <a href="#thanh-vien-2">Thành viên 2</a> | 
-            <a href="#thanh-vien-3">Thành viên 3</a> | 
-            <a href="#lien-ket-ngoai">Liên kết hữu ích</a>
-        </p>
-        <hr width="80%">
+        <h1>✨ GALAXY TEAM - LỚP 12A4 ✨</h1>
+        <p><b>Tập thể:</b> Lớp 12A4 &nbsp;✦&nbsp; <b>Môn:</b> Tin học (Kiểm tra TX3)[cite: 4]</p>
+        
+        <div class="nav-bar">
+            <a href="#bang-thong-tin">🌌 Bảng thành viên</a> &nbsp;|&nbsp; 
+            <a href="#thanh-vien-1">🪐 Thành viên 1</a> &nbsp;|&nbsp; 
+            <a href="#thanh-vien-2">☄️ Thành viên 2</a> &nbsp;|&nbsp; 
+            <a href="#thanh-vien-3">🌟 Thành viên 3</a> &nbsp;|&nbsp; 
+            <a href="#lien-ket-ngoai">🚀 Liên kết</a>
+        </div>
     </div>
 
     <!-- 2. ĐỊNH DẠNG ĐOẠN & ĐỊNH DẠNG VĂN BẢN -->
     <h2>I. Lời mở đầu</h2>
     <p align="justify">
-        Chào mừng thầy/cô và các bạn đã ghé thăm trang web giới thiệu của nhóm chúng mình! 
-        Nhóm gồm <b>3 thành viên</b> đến từ tập thể <i>lớp 12A4</i>. Dù mỗi bạn có một cá tính riêng, 
-        nhưng tất cả đều có chung tinh thần <u>học hỏi, đoàn kết</u> và quyết tâm chinh phục kỳ thi 
-        <mark>Tốt nghiệp THPT 2027</mark> sắp tới.
+        Chào mừng thầy/cô và các bạn đã du hành đến trạm không gian của nhóm chúng mình! 
+        Nhóm gồm <b>3 phi hành gia</b> đến từ <i>lớp 12A4</i>[cite: 4]. Tuy mỗi người mang một màu sắc riêng biệt 
+        giữa dải ngân hà, nhưng tất cả đều chung tinh thần <u>ham học hỏi, sáng tạo</u> và quyết tâm 
+        chinh phục mục tiêu <mark>Kỳ thi Tốt nghiệp THPT 2027</mark>.
     </p>
 
     <!-- 3. TẠO BẢNG -->
-    <h2 id="bang-thong-tin">II. Bảng tóm tắt thông tin 3 thành viên</h2>
-    <table border="1" cellpadding="8" cellspacing="0" width="100%" bgcolor="#ffffff">
-        <tr bgcolor="#2c7be5" align="center">
-            <th><font color="white">STT</font></th>
-            <th><font color="white">Họ và tên</font></th>
-            <th><font color="white">Vai trò</font></th>
-            <th><font color="white">Tổ hợp môn</font></th>
-            <th><font color="white">Sở thích nổi bật</font></th>
+    <h2 id="bang-thong-tin">II. Bảng hồ sơ phi hành đoàn (3 thành viên)</h2>
+    <table border="1">
+        <tr>
+            <th>STT</th>
+            <th>Họ và tên</th>
+            <th>Chức vụ</th>
+            <th>Tổ hợp môn</th>
+            <th>Sở thích vũ trụ</th>
         </tr>
         <tr>
             <td align="center">1</td>
-            <td><b>Nguyễn Hoài Thương</b></td>
-            <td align="center">Nhóm trưởng</td>
+            <td><b>Nguyễn Hoài Thương</b>[cite: 4]</td>
+            <td align="center">Cơ trưởng (Nhóm trưởng)</td>
             <td align="center">Toán - Lý - Tin</td>
             <td>Giải Vật lý, lập trình web, chơi game</td>
         </tr>
         <tr>
             <td align="center">2</td>
             <td><b>Thành viên thứ 2</b></td>
-            <td align="center">Nội dung</td>
+            <td align="center">Hoa tiêu (Nội dung)</td>
             <td align="center">Toán - Lý - Hóa</td>
-            <td>Đọc sách, nghe nhạc, cầu lông</td>
+            <td>Đọc sách, nghe nhạc lo-fi, cầu lông</td>
         </tr>
         <tr>
             <td align="center">3</td>
             <td><b>Thành viên thứ 3</b></td>
-            <td align="center">Thiết kế</td>
+            <td align="center">Kỹ sư (Thiết kế)</td>
             <td align="center">Toán - Văn - Anh</td>
-            <td>Vẽ tranh, chụp ảnh, thiết kế slide</td>
+            <td>Vẽ tranh, chụp ảnh bầu trời, thiết kế</td>
         </tr>
     </table>
 
-    <br>
+    <!-- 4. TẠO DANH SÁCH + ĐỊNH DẠNG VĂN BẢN -->
+    <h2>III. Khám phá từng thành viên</h2>
 
-    <!-- 4. TẠO DANH SÁCH (CÓ THỨ TỰ & KHÔNG THỨ TỰ) + ĐỊNH DẠNG VĂN BẢN -->
-    <h2>III. Giới thiệu chi tiết từng thành viên</h2>
+    <div class="member-card" id="thanh-vien-1">
+        <h3>1. Nguyễn Hoài Thương 🪐[cite: 4]</h3>
+        <p>
+            <i>"Không có áp lực, không có kim cương."</i> — Mình là <b>Hoài Thương</b>[cite: 4], người phụ trách 
+            xây dựng khung code và hiệu ứng Galaxy cho trang web này.
+        </p>
+        <ul>
+            <li><b>Mục tiêu:</b> Đạt điểm cao môn <strong>Tin học</strong> và chinh phục ngành Kỹ thuật Điện.</li>
+            <li><b>Thế mạnh:</b> Tư duy logic, giải bài tập Vật lý và tin học ứng dụng.</li>
+            <li><b>Hoạt động yêu thích:</b> Chơi cờ, vọc phần cứng máy tính và giải đề thi thử.</li>
+        </ul>
+    </div>
 
-    <h3 id="thanh-vien-1">1. Nguyễn Hoài Thương</h3>
-    <p>
-        <i>"Không có áp lực, không có kim cương."</i> — Mình là <b>Hoài Thương</b>, người phụ trách 
-        lên khung và tổng hợp code cho trang web này.
-    </p>
+    <div class="member-card" id="thanh-vien-2">
+        <h3>2. Thành viên thứ 2 (Điền tên bạn vào đây) ☄️</h3>
+        <p>
+            Xin chào mọi người! Mình là người phụ trách biên tập nội dung và kiểm duyệt thông tin cho cả nhóm.
+        </p>
+        <ul>
+            <li><b>Mục tiêu:</b> Hoàn thành xuất sắc các bài thực hành trên lớp và rèn kỹ năng làm việc nhóm.</li>
+            <li><b>Thế mạnh:</b> Cẩn thận, tỉ mỉ, luôn hết mình hỗ trợ đồng đội.</li>
+            <li><b>Sở thích:</b> Thưởng thức trà sữa, nghe nhạc chill vào buổi tối.</li>
+        </ul>
+    </div>
+
+    <div class="member-card" id="thanh-vien-3">
+        <h3>3. Thành viên thứ 3 (Điền tên bạn vào đây) 🌟</h3>
+        <p>
+            Chào cả lớp 12A4! Mình là người lên ý tưởng giao diện và phối màu dải ngân hà cho trang web.
+        </p>
+        <ol>
+            <li><b>Sở trường:</b> Sáng tạo nội dung, thẩm mỹ tốt và kết nối mọi người.</li>
+            <li><b>Dự định tương lai:</b> Theo đuổi các ngành sáng tạo, Truyền thông hoặc Kinh tế.</li>
+            <li><b>Châm ngôn sống:</b> <em>"Hãy hướng về phía mặt trời, bóng tối sẽ ngả về sau bạn."</em></li>
+        </ol>
+    </div>
+
+    <!-- 5. TẠO LIÊN KẾT -->
+    <h2 id="lien-ket-ngoai">IV. Trạm liên kết &amp; Tín hiệu liên hệ</h2>
+    <p>Các tọa độ học tập hữu ích mà nhóm mình thường ghé thăm:</p>
     <ul>
-        <li><b>Mục tiêu:</b> Đạt điểm cao môn <strong>Tin học</strong> và đỗ nguyện vọng 1 ngành Kỹ thuật Điện.</li>
-        <li><b>Thế mạnh:</b> Tư duy logic, giải bài tập Vật lý và tin học ứng dụng.</li>
-        <li><b>Hoạt động yêu thích:</b> Chơi cờ, tìm hiểu phần cứng máy tính và giải đề thi thử.</li>
-    </ul>
-
-    <h3 id="thanh-vien-2">2. Thành viên thứ 2 (Điền tên bạn vào đây)</h3>
-    <p>
-        Xin chào mọi người! Mình là thành viên phụ trách biên tập nội dung và kiểm tra lỗi chính tả cho nhóm.
-    </p>
-    <ul>
-        <li><b>Mục tiêu:</b> Hoàn thành tốt các bài kiểm tra trên lớp và rèn luyện kỹ năng thuyết trình.</li>
-        <li><b>Thế mạnh:</b> Cẩn thận, chăm chỉ, luôn hỗ trợ bạn bè trong học tập.</li>
-        <li><b>Món ăn yêu thích:</b> Trà sữa, bánh tráng trộn và các món ăn vặt.</li>
-    </ul>
-
-    <h3 id="thanh-vien-3">3. Thành viên thứ 3 (Điền tên bạn vào đây)</h3>
-    <p>
-        Chào cả lớp 12A4! Mình là người lên ý tưởng bố cục và màu sắc để trang web trông sinh động hơn.
-    </p>
-    <ol>
-        <li><b>Sở trường:</b> Sáng tạo nội dung, thẩm mỹ tốt và giao tiếp hòa đồng.</li>
-        <li><b>Dự định tương lai:</b> Theo đuổi các ngành liên quan đến Truyền thông hoặc Kinh tế.</li>
-        <li><b>Châm ngôn sống:</b> <em>"Hôm nay phải tốt hơn hôm qua."</em></li>
-    </ol>
-
-    <!-- 5. TẠO LIÊN KẾT (LIÊN KẾT NGOÀI, EMAIL, QUAY VỀ ĐẦU TRANG) -->
-    <h2 id="lien-ket-ngoai">IV. Các liên kết học tập &amp; Liên hệ</h2>
-    <p>Dưới đây là một số trang web học tập mà nhóm mình thường xuyên sử dụng:</p>
-    <ul>
-        <li>Tra cứu tài liệu học tập trên <a href="https://www.google.com" target="_blank">Google Tìm kiếm</a></li>
-        <li>Học lập trình HTML cơ bản tại <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a></li>
-        <li>Gửi email góp ý cho nhóm: <a href="mailto:nhom12a4@gmail.com">nhom12a4@gmail.com</a></li>
+        <li>Tra cứu kiến thức vũ trụ &amp; học tập tại <a href="https://www.google.com" target="_blank">Google Tìm kiếm</a></li>
+        <li>Luyện code HTML/CSS tại <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a></li>
+        <li>Gửi tín hiệu liên hệ cho nhóm qua Email: <a href="mailto:nhom12a4@gmail.com">nhom12a4@gmail.com</a></li>
     </ul>
 
     <hr>
     <p align="center">
-        <a href="#dau-trang">⬆ Quay lại đầu trang</a>
+        <a href="#dau-trang">🚀 Bay về đầu trang</a>
     </p>
+</div>
 
 </body>
 </html>
