@@ -1,140 +1,118 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ThươngBlog — Trang chủ</title>
-  <meta name="description" content="ThươngBlog — Trang chủ. Liên hệ: Facebook, YouTube, TikTok, Email." />
-  <style>
-    :root{
-      --bg:#041018;
-      --panel:#071826;
-      --accent:#0ea5d6;
-      --accent-2:#0b8fb0;
-      --muted:#9fbfcf;
-      --text:#e6f6ff;
-      --glass: rgba(255,255,255,0.03);
-      --radius:12px;
-      --max-width:980px;
-    }
-    *{box-sizing:border-box}
-    html, body {
-      margin:0;
-      padding:0;
-      min-height:100%;
-      height:auto;
-      background: linear-gradient(180deg, var(--bg), #000);
-      color:var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      line-height:1.5;
-      overflow-y:auto; /* cho phép cuộn */
-    }
-    .wrap{
-      width:100%;
-      max-width:var(--max-width);
-      margin:28px auto;
-      background: linear-gradient(180deg, rgba(7,24,36,0.6), rgba(3,8,15,0.6));
-      border-radius:14px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-      overflow:visible;
-      border:1px solid rgba(255,255,255,0.03);
-    }
-    header{
-      display:flex;align-items:center;justify-content:space-between;
-      padding:20px 24px;gap:12px;
-      background:linear-gradient(90deg, rgba(2,8,14,0.5), rgba(6,12,20,0.3));
-      border-bottom:1px solid rgba(255,255,255,0.02);
-    }
-    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text)}
-    .logo{width:52px;height:52px;border-radius:10px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      display:flex;align-items:center;justify-content:center;font-weight:800;color:#02121a;}
-    .brand h1{margin:0;font-size:18px}
-    .brand p{margin:0;font-size:12px;color:var(--muted)}
-    nav{display:flex;gap:10px;flex-wrap:wrap}
-    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
-    nav a:hover{background:var(--glass)}
-    main{padding:24px}
-    .hero{display:grid;grid-template-columns:1fr 320px;gap:24px;padding:18px}
-    .panel{background:rgba(255,255,255,0.02);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.02)}
-    .intro h2{margin:8px 0 12px 0;font-size:26px}
-    .intro p{margin:0;color:var(--muted);font-size:15px}
-    .actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
-      text-decoration:none;color:var(--bg);background:var(--accent);font-weight:700}
-    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)}
-    .social-list{display:flex;flex-direction:column;gap:12px}
-    .social-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;
-      background:rgba(255,255,255,0.01);text-decoration:none;color:var(--text);border:1px solid rgba(255,255,255,0.02)}
-    .social-item .meta{display:flex;flex-direction:column}
-    .social-item .meta .name{font-weight:800}
-    .social-item .meta .desc{font-size:13px;color:var(--muted)}
-    footer{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;
-      gap:12px;border-top:1px solid rgba(255,255,255,0.02)}
-    .copyright{color:var(--muted);font-size:13px}
-    @media (max-width:880px){.hero{grid-template-columns:1fr; padding:12px}}
-  </style>
+    <meta charset="UTF-8">
+    <title>Giới thiệu nhóm - Lớp 12A4</title>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <!-- Logo reload -->
-      <a class="brand" href="https://thuong1wrte.github.io" aria-label="Reload trang">
-        <div class="logo">T</div>
-        <div>
-          <h1>ThươngBlog</h1>
-          <p>thuong1wrte.github.io</p>
-        </div>
-      </a>
-      <nav>
-        <a href="#home">Trang chủ</a>
-        <a href="#contact">Liên hệ</a>
-        <a href="https://www.facebook.com/thuong1wrte" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.youtube.com/@thuong1wrte298" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.tiktok.com/@thuongnguyen4645" target="_blank" rel="noopener">TikTok</a>
-      </nav>
-    </header>
+<body bgcolor="#f4f7f6" text="#222222">
 
-    <main>
-      <section class="hero" id="home">
-        <div class="panel intro">
-          <h2>Chào mừng đến với ThươngBlog</h2>
-          <p>Đây là nơi mình chia sẻ suy nghĩ, liên kết đến các kênh xã hội và cách liên hệ nhanh. Blog được thiết kế đơn giản, dễ dùng và gọn gàng.</p>
-          <div class="actions">
-            <a class="btn" href="#contact">Liên hệ</a>
-            <a class="btn secondary" href="https://www.facebook.com/thuong1wrte" target="_blank">Facebook</a>
-            <a class="btn secondary" href="https://www.youtube.com/@thuong1wrte298" target="_blank">YouTube</a>
-            <a class="btn secondary" href="https://www.tiktok.com/@thuongnguyen4645" target="_blank">TikTok</a>
-          </div>
-        </div>
+    <!-- 1. TẠO TIÊU ĐỀ & LIÊN KẾT NEO (MỤC LỤC NHANH) -->
+    <div id="dau-trang" align="center">
+        <h1>TRANG WEB GIỚI THIỆU THÀNH VIÊN NHÓM</h1>
+        <p><b>Lớp:</b> 12A4 &nbsp;|&nbsp; <b>Môn:</b> Tin học (Kiểm tra TX3)</p>
+        <hr width="80%">
+        <p>
+            <b>Đi nhanh tới:</b> 
+            <a href="#bang-thong-tin">Bảng thông tin</a> | 
+            <a href="#thanh-vien-1">Thành viên 1</a> | 
+            <a href="#thanh-vien-2">Thành viên 2</a> | 
+            <a href="#thanh-vien-3">Thành viên 3</a> | 
+            <a href="#lien-ket-ngoai">Liên kết hữu ích</a>
+        </p>
+        <hr width="80%">
+    </div>
 
-        <aside class="panel">
-          <h3>Kết nối nhanh</h3>
-          <div class="social-list">
-            <a class="social-item" href="https://www.facebook.com/thuong1wrte" target="_blank">
-              <div class="meta"><span class="name">Facebook</span><span class="desc">facebook.com/thuong1wrte</span></div>
-            </a>
-            <a class="social-item" href="https://www.youtube.com/@thuong1wrte298" target="_blank">
-              <div class="meta"><span class="name">YouTube</span><span class="desc">youtube.com/@thuong1wrte298</span></div>
-            </a>
-            <a class="social-item" href="https://www.tiktok.com/@thuongnguyen4645" target="_blank">
-              <div class="meta"><span class="name">TikTok</span><span class="desc">tiktok.com/@thuongnguyen4645</span></div>
-            </a>
-          </div>
-          <div style="margin-top:14px;font-size:13px;color:var(--muted)">
-            <strong>Email:</strong>
-            <div style="margin-top:8px">
-              <a href="mailto:thuong2072009@gmail.com" style="color:var(--accent)">thuong2072009@gmail.com</a>
-            </div>
-          </div>
-        </aside>
-      </section>
-    </main>
+    <!-- 2. ĐỊNH DẠNG ĐOẠN & ĐỊNH DẠNG VĂN BẢN -->
+    <h2>I. Lời mở đầu</h2>
+    <p align="justify">
+        Chào mừng thầy/cô và các bạn đã ghé thăm trang web giới thiệu của nhóm chúng mình! 
+        Nhóm gồm <b>3 thành viên</b> đến từ tập thể <i>lớp 12A4</i>. Dù mỗi bạn có một cá tính riêng, 
+        nhưng tất cả đều có chung tinh thần <u>học hỏi, đoàn kết</u> và quyết tâm chinh phục kỳ thi 
+        <mark>Tốt nghiệp THPT 2027</mark> sắp tới.
+    </p>
 
-    <footer id="contact">
-      <div>
-        <a href="https://thuong1wrte.github.io" style="font-weight:800;color:var(--text);text-decoration:none">ThươngBlog</a>
-        <div style="color:var(--muted);font-size:13px">Nguyễn Hoài Thương</div>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <div class="copyright">&copy; <span id="year"></span> Thương
+    <!-- 3. TẠO BẢNG -->
+    <h2 id="bang-thong-tin">II. Bảng tóm tắt thông tin 3 thành viên</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%" bgcolor="#ffffff">
+        <tr bgcolor="#2c7be5" align="center">
+            <th><font color="white">STT</font></th>
+            <th><font color="white">Họ và tên</font></th>
+            <th><font color="white">Vai trò</font></th>
+            <th><font color="white">Tổ hợp môn</font></th>
+            <th><font color="white">Sở thích nổi bật</font></th>
+        </tr>
+        <tr>
+            <td align="center">1</td>
+            <td><b>Nguyễn Hoài Thương</b></td>
+            <td align="center">Nhóm trưởng</td>
+            <td align="center">Toán - Lý - Tin</td>
+            <td>Giải Vật lý, lập trình web, chơi game</td>
+        </tr>
+        <tr>
+            <td align="center">2</td>
+            <td><b>Thành viên thứ 2</b></td>
+            <td align="center">Nội dung</td>
+            <td align="center">Toán - Lý - Hóa</td>
+            <td>Đọc sách, nghe nhạc, cầu lông</td>
+        </tr>
+        <tr>
+            <td align="center">3</td>
+            <td><b>Thành viên thứ 3</b></td>
+            <td align="center">Thiết kế</td>
+            <td align="center">Toán - Văn - Anh</td>
+            <td>Vẽ tranh, chụp ảnh, thiết kế slide</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- 4. TẠO DANH SÁCH (CÓ THỨ TỰ & KHÔNG THỨ TỰ) + ĐỊNH DẠNG VĂN BẢN -->
+    <h2>III. Giới thiệu chi tiết từng thành viên</h2>
+
+    <h3 id="thanh-vien-1">1. Nguyễn Hoài Thương</h3>
+    <p>
+        <i>"Không có áp lực, không có kim cương."</i> — Mình là <b>Hoài Thương</b>, người phụ trách 
+        lên khung và tổng hợp code cho trang web này.
+    </p>
+    <ul>
+        <li><b>Mục tiêu:</b> Đạt điểm cao môn <strong>Tin học</strong> và đỗ nguyện vọng 1 ngành Kỹ thuật Điện.</li>
+        <li><b>Thế mạnh:</b> Tư duy logic, giải bài tập Vật lý và tin học ứng dụng.</li>
+        <li><b>Hoạt động yêu thích:</b> Chơi cờ, tìm hiểu phần cứng máy tính và giải đề thi thử.</li>
+    </ul>
+
+    <h3 id="thanh-vien-2">2. Thành viên thứ 2 (Điền tên bạn vào đây)</h3>
+    <p>
+        Xin chào mọi người! Mình là thành viên phụ trách biên tập nội dung và kiểm tra lỗi chính tả cho nhóm.
+    </p>
+    <ul>
+        <li><b>Mục tiêu:</b> Hoàn thành tốt các bài kiểm tra trên lớp và rèn luyện kỹ năng thuyết trình.</li>
+        <li><b>Thế mạnh:</b> Cẩn thận, chăm chỉ, luôn hỗ trợ bạn bè trong học tập.</li>
+        <li><b>Món ăn yêu thích:</b> Trà sữa, bánh tráng trộn và các món ăn vặt.</li>
+    </ul>
+
+    <h3 id="thanh-vien-3">3. Thành viên thứ 3 (Điền tên bạn vào đây)</h3>
+    <p>
+        Chào cả lớp 12A4! Mình là người lên ý tưởng bố cục và màu sắc để trang web trông sinh động hơn.
+    </p>
+    <ol>
+        <li><b>Sở trường:</b> Sáng tạo nội dung, thẩm mỹ tốt và giao tiếp hòa đồng.</li>
+        <li><b>Dự định tương lai:</b> Theo đuổi các ngành liên quan đến Truyền thông hoặc Kinh tế.</li>
+        <li><b>Châm ngôn sống:</b> <em>"Hôm nay phải tốt hơn hôm qua."</em></li>
+    </ol>
+
+    <!-- 5. TẠO LIÊN KẾT (LIÊN KẾT NGOÀI, EMAIL, QUAY VỀ ĐẦU TRANG) -->
+    <h2 id="lien-ket-ngoai">IV. Các liên kết học tập &amp; Liên hệ</h2>
+    <p>Dưới đây là một số trang web học tập mà nhóm mình thường xuyên sử dụng:</p>
+    <ul>
+        <li>Tra cứu tài liệu học tập trên <a href="https://www.google.com" target="_blank">Google Tìm kiếm</a></li>
+        <li>Học lập trình HTML cơ bản tại <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a></li>
+        <li>Gửi email góp ý cho nhóm: <a href="mailto:nhom12a4@gmail.com">nhom12a4@gmail.com</a></li>
+    </ul>
+
+    <hr>
+    <p align="center">
+        <a href="#dau-trang">⬆ Quay lại đầu trang</a>
+    </p>
+
+</body>
+</html>
