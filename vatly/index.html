@@ -237,6 +237,7 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
 .tour-close:hover{background:rgba(239,68,68,.35)}
 .tour-tooltip h3{color:#fff;font-size:.85rem;margin-bottom:4px;line-height:1.3}
 .tour-tooltip p{color:var(--text);font-size:.76rem;line-height:1.5;margin-bottom:10px}
+.tour-tooltip .warn-text { color: var(--warn); font-weight: 600; margin-top: 5px; display: none; }
 .tour-buttons{display:flex;gap:6px;justify-content:flex-end}
 .tour-btn{padding:5px 12px;border-radius:5px;border:1px solid transparent;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
 .tour-btn.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#001}
@@ -403,6 +404,7 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
     </div>
     <h3 id="tourTitle">...</h3>
     <p id="tourMsg">...</p>
+    <div class="warn-text" id="tourWarn">⚠ Hãy đóng nút cao su và đảm bảo V > 0 để ghi.</div>
     <div class="tour-buttons">
       <button class="tour-btn secondary" id="tourPrev">Quay lại</button>
       <button class="tour-btn primary" id="tourNext">Tiếp tục</button>
@@ -521,7 +523,7 @@ function getGasRange() {
 function initMolecules() {
   molecules = [];
   const range = getGasRange();
-  if (range.bottom - range.top <= 2) return; // Không có khí
+  if (range.bottom - range.top <= 2) return;
   for (let i = 0; i < 40; i++) {
     const angle = Math.random() * Math.PI * 2;
     molecules.push({
@@ -1072,21 +1074,18 @@ document.getElementById('btnStopper').addEventListener('click', () => {
     if (state.charles.stopperOpen) state.charles.hadOpened = true;
   }
   updateStopperBtn(); updateButtons();
-  checkTourAutoNext();
 });
 
 document.getElementById('volumeSlider').addEventListener('input', e => {
   if (state.mode === 'boyle') {
     state.boyle.volume = parseFloat(e.target.value);
     updateReadouts(); drawGauge(); updateButtons(); initMolecules();
-    checkTourAutoNext();
   }
 });
 
 document.getElementById('tempSlider').addEventListener('input', e => {
   state.charles.waterTemp = parseInt(e.target.value);
   initMolecules(); updateReadouts(); drawGauge();
-  checkTourAutoNext();
 });
 
 let dragging = false;
@@ -1104,7 +1103,6 @@ function tryDrag(coord) {
   state.boyle.volume = Math.round(V * 2) / 2;
   document.getElementById('volumeSlider').value = state.boyle.volume;
   updateReadouts(); drawGauge(); updateButtons(); initMolecules();
-  checkTourAutoNext();
 }
 simCanvas.addEventListener('mousedown', e => { dragging = true; tryDrag(getCanvasCoord(e)); e.preventDefault(); });
 document.addEventListener('mousemove', e => { if (dragging) tryDrag(getCanvasCoord(e)); });
@@ -1124,7 +1122,6 @@ document.getElementById('btnRecord').addEventListener('click', () => {
     saveRecords();
   }
   renderTable(); drawCharts(); updateAnalysis(); updateSteps();
-  checkTourAutoNext();
 });
 
 document.getElementById('btnReset').addEventListener('click', () => {
@@ -1489,15 +1486,6 @@ function resetTourTimer() {
   }, 1500); // Ẩn sau 1.5 giây không tương tác
 }
 
-function checkTourAutoNext() {
-  if (!tour.active) return;
-  const steps = getTourSteps();
-  const step = steps[tour.currentStep];
-  if (step && step.canAdvance && step.canAdvance()) {
-    // Nếu có thể tự động chuyển bước, nhưng người dùng dặn là không chặn nút, nên ta bỏ qua auto-next.
-  }
-}
-
 function restoreEls() {
   tour.targetEls.forEach((el, i) => {
     const orig = tour.origStyles[i];
@@ -1548,6 +1536,15 @@ function showTourStep(idx) {
     document.getElementById('tourCounter').textContent = `Bước ${idx + 1}/${steps.length}`;
     document.getElementById('tourPrev').disabled = idx === 0;
     document.getElementById('tourNext').textContent = idx === steps.length - 1 ? 'Hoàn thành' : 'Tiếp tục';
+
+    // Hiển thị cảnh báo nếu đang ở bước Ghi kết quả nhưng nút bị khóa
+    const warnEl = document.getElementById('tourWarn');
+    if (idx === 3 || idx === 5 || idx === 7 || idx === 9 || idx === 11 || (state.mode === 'charles' && idx === 2)) {
+      const isBtnDisabled = document.getElementById('btnRecord').disabled;
+      warnEl.style.display = isBtnDisabled ? 'block' : 'none';
+    } else {
+      warnEl.style.display = 'none';
+    }
 
     positionTooltip({ left: minX, right: maxX, top: minY, bottom: maxY, width: maxX - minX, height: maxY - minY });
   });
