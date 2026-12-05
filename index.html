@@ -1,198 +1,675 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ - Bảo tàng Nhóm Tin 12A4</title>
-    <meta name="description" content="Trang chủ giới thiệu nhóm 3 thành viên lớp 12A4 theo phong cách Bảo tàng." />
+    <title>[YOUR NAME] - My Little Universe</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Tiêu đề) & Inter (Nội dung) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* Nền bảo tàng chuyển động ánh sáng nhẹ */
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --bg-dark: #050508;
+            --text-main: #e0e0e8;
+            --text-muted: #88889c;
+            --accent-cyan: #8ab4f8;
+            --accent-violet: #c58af9;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        
         body {
-            margin: 0;
-            padding: 24px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #2c241b;
-            background: linear-gradient(-45deg, #17130e, #2b2218, #1f1912, #36291b);
-            background-size: 400% 400%;
-            animation: museumGlow 14s ease infinite;
-            min-height: 100vh;
-            line-height: 1.65;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.8;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: rgba(138, 180, 248, 0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(138, 180, 248, 0.5); }
+
+        /* Background Canvas & Tinh vân (CSS) */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: 
+                radial-gradient(ellipse at 15% 25%, rgba(20, 30, 70, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 75%, rgba(60, 20, 80, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at center, #0a0a14 0%, var(--bg-dark) 100%);
+            background-size: cover;
+        }
+
+        /* ================= GLOBAL STYLES ================= */
+        section { 
+            padding: 140px 10%; 
+            position: relative; 
+            z-index: 1; 
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { transition: none; opacity: 1; transform: none; }
+        }
+
+        /* ================= NAVIGATION ================= */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(5, 5, 8, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 10%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-cyan); }
+        
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--text-main); }
+
+        /* ================= HERO SECTION ================= */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            max-width: 1200px;
+            margin: 0 auto;
             position: relative;
         }
 
-        @keyframes museumGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Hạt bụi vàng lơ lửng */
-        .dust-container {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .dust {
+        .planet-container {
             position: absolute;
-            bottom: -10px;
-            background: radial-gradient(circle, rgba(255, 223, 128, 0.9) 0%, rgba(212, 175, 55, 0) 70%);
+            top: 25%;
+            right: 15%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .planet {
+            width: 120px; height: 120px;
             border-radius: 50%;
-            animation: floatUp linear infinite;
+            background: 
+                radial-gradient(circle at 75% 75%, rgba(138, 180, 248, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 30% 30%, #2a1b38, #080410);
+            box-shadow: 
+                inset -15px -15px 30px rgba(0,0,0,0.9),
+                inset 5px 5px 15px rgba(197, 138, 249, 0.1),
+                0 0 40px rgba(138, 180, 248, 0.05);
+            position: relative;
+        }
+        .ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 180px; height: 40px;
+            border: 1px solid rgba(138, 180, 248, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
         }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) translateX(0);
-                opacity: 0;
-            }
-            20% { opacity: 0.85; }
-            80% { opacity: 0.6; }
-            100% {
-                transform: translateY(-105vh) translateX(35px);
-                opacity: 0;
-            }
+        .hero-content {
+            z-index: 1;
+            max-width: 700px;
+        }
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 500px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--accent-cyan);
+            background: transparent;
+            border: 1px solid rgba(138, 180, 248, 0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: rgba(138, 180, 248, 0.1);
+            border-color: var(--accent-cyan);
         }
 
-        /* Sảnh trưng bày chính */
-        .museum-hall {
+        /* ================= ABOUT SECTION ================= */
+        #about .content {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        #about .content p { margin-bottom: 20px; }
+
+        /* ================= INTERESTS SECTION ================= */
+        .interests-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .interests-list li {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .interests-list li::before {
+            content: '';
+            display: inline-block;
+            width: 4px; height: 4px;
+            background: var(--accent-violet);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-violet);
+        }
+
+        /* ================= JOURNEY TIMELINE ================= */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-left: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.1), transparent);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 40px;
+            padding-left: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px; top: 6px;
+            width: 6px; height: 6px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .timeline-title {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* ================= FUTURE SECTION ================= */
+        #future .content {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* ================= FOOTER / CONTACT ================= */
+        footer {
+            padding: 80px 10% 40px 10%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
             position: relative;
             z-index: 1;
-            max-width: 820px;
-            margin: 0 auto;
-            background: rgba(247, 243, 235, 0.96);
-            border: 2px solid #c5a059;
-            border-radius: 12px;
-            padding: 32px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(197, 160, 89, 0.18);
         }
-
-        h1 {
-            font-size: 1.9em;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #3b2a18;
-            margin: 0 0 6px;
+        .contact-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
         }
-
-        .subtitle {
-            color: #6e583b;
-            font-size: 0.95em;
-            margin: 0 0 18px;
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
         }
-
-        .intro-box {
-            background: #fdfaf2;
-            border-top: 1px solid #d4b982;
-            border-bottom: 1px solid #d4b982;
-            padding: 14px 18px;
-            margin-bottom: 22px;
-            color: #4a3a28;
-            font-size: 0.96em;
-        }
-
-        h2 {
-            color: #4a351f;
-            margin: 0 0 6px;
-            font-size: 1.15em;
-        }
-
-        p {
-            margin: 0 0 10px;
-        }
-
-        mark {
-            background: #f3d58d;
-            color: #2b1d0e;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-
-        .zone-card {
-            background: #fffdf9;
-            border: 1px solid #d4b982;
-            border-left: 5px solid #9c6f2c;
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 12px rgba(59, 42, 24, 0.08);
-        }
-
-        .btn-zone {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 8px 16px;
-            background: #3b2a18;
-            color: #f7e6c4;
-            border: 1px solid #c5a059;
-            border-radius: 6px;
-            font-size: 0.9em;
-            font-weight: bold;
+        .social-links a {
+            color: var(--text-muted);
             text-decoration: none;
-            transition: 0.25s;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover { color: var(--accent-violet); }
+        .footer-text {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .btn-zone:hover {
-            background: #5a3f22;
-            color: #ffffff;
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 70%; height: 100vh;
+                background: rgba(5, 5, 8, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s ease;
+            }
+            .nav-links.active { right: 0; }
+            
+            .planet-container {
+                top: 15%;
+                right: -5%;
+                opacity: 0.5;
+            }
+            .planet { width: 80px; height: 80px; }
+            .ring { width: 120px; height: 30px; }
+
+            section { padding: 100px 8%; }
+            .hero-title { font-size: 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="dust-container" id="dust-box"></div>
+    <!-- Background Canvas -->
+    <canvas id="starfield"></canvas>
 
-<div class="museum-hall">
-    <div align="center">
-        <h1>🏛️ BẢO TÀNG NHÓM TIN - 12A4 🏛️</h1>
-        <p class="subtitle"><b>Lớp 12A4</b> • Triển lãm thực hành Kiểm tra TX3</p>
-    </div>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#hero" class="logo">My Universe</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#future">Future</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">☰</div>
+    </nav>
 
-    <div class="intro-box">
-        <p align="justify" style="margin: 0;">
-            Chào mừng thầy/cô và các bạn đến với <b>Sảnh chính</b> của bảo tàng mini do nhóm thực hiện. 
-            Không gian trưng bày gồm <b>3 khu trưng bày</b> lưu giữ dấu ấn cá nhân của các thành viên <i>lớp 12A4</i>, 
-            cùng kết nối để hướng tới <mark>Kỳ thi Tốt nghiệp THPT 2027</mark>.
-        </p>
-    </div>
+    <!-- 01. HOME -->
+    <section id="hero">
+        <div class="planet-container">
+            <div class="planet"></div>
+            <div class="ring"></div>
+        </div>
+        <div class="hero-content reveal">
+            <h1 class="hero-title">A LITTLE UNIVERSE<br>OF MY OWN</h1>
+            <p class="hero-desc">[A FEW WORDS ABOUT ME - A short, gentle sentence introducing yourself and this space.]</p>
+            <a href="#about" class="btn">Explore</a>
+        </div>
+    </section>
 
-    <div class="zone-card">
-        <h2>🖼️ Khu trưng bày: Nguyễn Hoài Thương</h2>
-        <p><i>"Không có áp lực, không có kim cương."</i> — Góc lưu giữ niềm yêu thích Vật lý, Tin học và định hướng tương lai.</p>
-        <a href="thuong.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
-    </div>
+    <!-- 02. ABOUT -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">A little about me</h2>
+        <div class="content">
+            <p>[YOUR INTRODUCTION - Write a few natural sentences about yourself. It doesn't need to be impressive, just honest.]</p>
+            <p>[MORE THOUGHTS - Maybe what you are currently doing or how you feel about this stage of your life.]</p>
+        </div>
+    </section>
 
-    <div class="zone-card">
-        <h2>🖼️ Khu trưng bày: Nguyễn Hoàng Dung</h2>
-        <p><i>"Mỗi ngày cố gắng thêm một chút."</i> — Không gian lưu giữ cá tính, sở thích và mục tiêu học tập của Hoàng Dung.</p>
-        <a href="dung.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
-    </div>
+    <!-- 03. INTERESTS -->
+    <section id="interests" class="reveal">
+        <h2 class="section-title">Things I like</h2>
+        <ul class="interests-list">
+            <li>[YOUR INTEREST 1]</li>
+            <li>[YOUR INTEREST 2]</li>
+            <li>[YOUR INTEREST 3]</li>
+            <li>[YOUR INTEREST 4]</li>
+        </ul>
+    </section>
 
-    <div class="zone-card">
-        <h2>🖼️ Khu trưng bày: Trương Vệ Kiện</h2>
-        <p><i>"Chủ động, sáng tạo và hết mình vì tập thể."</i> — Khu trưng bày cá nhân của Vệ Kiện trong dự án nhóm 12A4.</p>
-        <a href="kien.html" class="btn-zone">Ghé thăm khu trưng bày →</a>
-    </div>
-</div>
+    <!-- 04. JOURNEY -->
+    <section id="journey" class="reveal">
+        <h2 class="section-title">My little journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">[YEAR]</span>
+                <div class="timeline-title">[MILESTONE TITLE]</div>
+                <div class="timeline-desc">[A short description of a moment or memory.]</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">[YEAR]</span>
+                <div class="timeline-title">[MILESTONE TITLE]</div>
+                <div class="timeline-desc">[A short description of a moment or memory.]</div>
+            </div>
+        </div>
+    </section>
 
-<script>
-    const dustBox = document.getElementById('dust-box');
-    for (let i = 0; i < 35; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dust';
-        const size = Math.random() * 6 + 3;
-        dot.style.width = size + 'px';
-        dot.style.height = size + 'px';
-        dot.style.left = Math.random() * 100 + '%';
-        dot.style.animationDuration = (Math.random() * 10 + 8) + 's';
-        dot.style.animationDelay = (Math.random() * 8) + 's';
-        dustBox.appendChild(dot);
-    }
-</script>
+    <!-- 05. FUTURE -->
+    <section id="future" class="reveal">
+        <h2 class="section-title">Beyond the horizon</h2>
+        <div class="content">
+            <p>"[YOUR FUTURE THOUGHTS - A few lines about what you want to explore, learn, or dream about. Keep it gentle and open-ended.]"</p>
+        </div>
+    </section>
 
+    <!-- 06. CONTACT (Footer) -->
+    <footer class="reveal">
+        <div class="contact-title">Find me</div>
+        <div class="social-links">
+            <a href="mailto:[YOUR EMAIL]">Email</a>
+            <a href="[YOUR GITHUB]">GitHub</a>
+            <a href="[YOUR FACEBOOK]">Facebook</a>
+        </div>
+        <div class="footer-text">MADE WITH CURIOSITY & PASSION</div>
+    </footer>
+
+    <script>
+        // ================= CANVAS OPTIMIZATION & LOGIC =================
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height, dpr;
+        let stars = [];
+        let shootingStars = [];
+        let isTabVisible = true;
+        
+        // === QUẢN LÝ VÒNG LẶP ANIMATION ===
+        let animationFrameId = null;   // ID của frame đang chờ
+        let lastTime = 0;              // Timestamp của frame trước
+        
+        // Quản lý thời gian sao băng
+        let nextShootingStarTime = 0;
+        
+        // Tôn trọng cài đặt giảm chuyển động
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // === HÀM KHỞI TẠO SAO ===
+        function initStars() {
+            stars = [];
+            const starCount = prefersReducedMotion ? 80 : 300; 
+            
+            for (let i = 0; i < starCount; i++) {
+                const isBright = Math.random() > 0.9;
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: isBright ? Math.random() * 1.5 + 1 : Math.random() * 0.8 + 0.2,
+                    baseOpacity: isBright ? Math.random() * 0.3 + 0.7 : Math.random() * 0.4 + 0.1,
+                    opacity: 0,
+                    speed: Math.random() * 0.015 + 0.005,
+                    twinkleSpeed: Math.random() * 0.0008 + 0.0002,
+                    twinkleDir: Math.random() > 0.5 ? 1 : -1
+                });
+                stars[i].opacity = stars[i].baseOpacity; 
+            }
+        }
+
+        // === HÀM XỬ LÝ RESIZE ===
+        function resize() {
+            dpr = window.devicePixelRatio || 1;
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(dpr, dpr);
+
+            initStars();
+            
+            if (!prefersReducedMotion) {
+                nextShootingStarTime = performance.now() + Math.random() * 1000 + 4000;
+            }
+        }
+
+        window.addEventListener('resize', resize);
+
+        // === HÀM TẠO SAO BĂNG ===
+        function spawnShootingStar() {
+            if (shootingStars.length > 0) return;
+
+            const startX = Math.random() * width;
+            const startY = Math.random() * (height / 2);
+            
+            shootingStars.push({
+                x: startX,
+                y: startY,
+                length: Math.random() * 60 + 80, 
+                speed: 0.8,
+                angle: Math.PI / 4 + (Math.random() * 0.15 - 0.075),
+                opacity: 1
+            });
+        }
+
+        // === HÀM START ANIMATION (có guard chống trùng lặp) ===
+        function startAnimation() {
+            // Nếu đã có frame đang chờ, không tạo thêm
+            if (animationFrameId !== null) return;
+            
+            // Reset lastTime để frame đầu tiên có deltaTime = 0
+            // (tránh nhảy vọt khi quay lại tab hoặc khi mới khởi động)
+            lastTime = 0;
+            
+            // LƯU ID NGAY TỪ FRAME ĐẦU TIÊN
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        // === HÀM STOP ANIMATION ===
+        function stopAnimation() {
+            if (animationFrameId !== null) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+        }
+
+        // === HÀM VẼ CHÍNH ===
+        function animate(timestamp) {
+            // Nếu tab ẩn, dừng vòng lặp và giải phóng ID
+            if (!isTabVisible) {
+                animationFrameId = null;
+                return;
+            }
+            
+            // Khởi tạo lastTime cho frame đầu tiên
+            if (lastTime === 0) lastTime = timestamp;
+            
+            // Tính deltaTime an toàn (giới hạn 50ms để chống lag spike)
+            let deltaTime = Math.min(timestamp - lastTime, 50); 
+            lastTime = timestamp;
+
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Vẽ các ngôi sao
+            stars.forEach(star => {
+                if (!prefersReducedMotion) {
+                    star.y -= star.speed * deltaTime;
+                    if (star.y < 0) {
+                        star.y = height;
+                        star.x = Math.random() * width;
+                    }
+
+                    star.opacity += star.twinkleSpeed * star.twinkleDir * deltaTime;
+                    if (star.opacity > star.baseOpacity + 0.15 || star.opacity < star.baseOpacity - 0.15) {
+                        star.twinkleDir *= -1;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, star.opacity)})`;
+                ctx.fill();
+            });
+
+            // 2. Vẽ sao băng
+            if (!prefersReducedMotion) {
+                if (timestamp > nextShootingStarTime) {
+                    spawnShootingStar();
+                    nextShootingStarTime = timestamp + Math.random() * 1000 + 4000;
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    
+                    ss.x += Math.cos(ss.angle) * ss.speed * deltaTime;
+                    ss.y += Math.sin(ss.angle) * ss.speed * deltaTime;
+                    ss.opacity -= 0.0015 * deltaTime;
+
+                    const tailX = ss.x - Math.cos(ss.angle) * ss.length;
+                    const tailY = ss.y - Math.sin(ss.angle) * ss.length;
+                    
+                    const gradient = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+                    gradient.addColorStop(0, `rgba(200, 230, 255, ${Math.max(0, ss.opacity)})`);
+                    gradient.addColorStop(1, 'rgba(200, 230, 255, 0)');
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 1.2;
+                    ctx.lineCap = 'round';
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+
+                    if (ss.opacity <= 0 || ss.x > width + 100 || ss.y > height + 100) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+            }
+
+            // LƯU ID CỦA FRAME TIẾP THEO
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        // === XỬ LÝ VISIBILITY (Ẩn/hiện tab) ===
+        document.addEventListener("visibilitychange", () => {
+            isTabVisible = document.visibilityState === 'visible';
+            
+            if (isTabVisible) {
+                // Quay lại tab: khởi động lại (hàm tự reset lastTime)
+                startAnimation();
+            } else {
+                // Rời tab: dừng và hủy frame
+                stopAnimation();
+            }
+        });
+
+        // === KHỞI CHẠY ===
+        resize();
+        startAnimation();
+
+        // ================= UI LOGIC (SCROLL & NAV) =================
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '☰';
+            });
+        });
+    </script>
 </body>
 </html>
