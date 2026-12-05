@@ -105,6 +105,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,var(--cyan),var(--blue));cursor:pointer}
 input[type=range]:disabled{opacity:.35;cursor:not-allowed}
 
+/* Unit selector */
+.unit-row{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);margin-bottom:4px}
+.unit-row select{
+  flex:1;background:rgba(10,20,40,.8);color:var(--cyan);border:1px solid var(--panel-border);
+  border-radius:4px;padding:4px;font-family:inherit;font-size:.7rem;outline:none;cursor:pointer;
+}
+
 .status-bar{display:flex;align-items:center;gap:6px;font-size:.7rem}
 .status{padding:4px 10px;border-radius:20px;font-weight:600;letter-spacing:.3px;flex:1;text-align:center}
 .status.idle{background:rgba(122,139,165,.15);color:var(--muted)}
@@ -123,8 +130,6 @@ input[type=range]:disabled{opacity:.35;cursor:not-allowed}
 .btn-stopper:hover:not(:disabled){box-shadow:0 0 12px rgba(34,211,238,.4)}
 .btn-record{background:linear-gradient(135deg,var(--purple),#7c3aed);color:#fff;grid-column:1/-1}
 .btn-record:not(:disabled):hover{box-shadow:0 0 15px rgba(168,85,247,.5)}
-.btn-reset{background:rgba(239,68,68,.12);color:var(--danger);border-color:rgba(239,68,68,.3);grid-column:1/-1}
-.btn-reset:hover{background:rgba(239,68,68,.28)}
 
 .error-section{
   padding:8px;border:1px dashed rgba(245,158,11,.3);border-radius:6px;
@@ -175,7 +180,6 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
 .chart-title{font-size:.72rem;color:var(--cyan);margin-bottom:4px;font-weight:600}
 .chart-canvas-wrap{flex:1;min-height:0;position:relative}
 .chart-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.charts-single{display:flex;flex-direction:column;height:100%}
 
 /* ANALYSIS */
 .analysis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
@@ -210,12 +214,14 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
 .step-content p{font-size:.7rem;color:var(--muted)}
 
 /* TOUR OVERLAY */
-.tour-overlay{position:fixed;inset:0;z-index:9990;pointer-events:auto;display:none;background:transparent}
+.tour-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;background:transparent;opacity:1;transition:opacity 0.3s ease}
 .tour-overlay.active{display:block}
+.tour-overlay.tour-hidden{opacity:0;pointer-events:none}
+.tour-overlay.tour-hidden .tour-spotlight{opacity:0;transition:opacity 0.3s ease}
 .tour-spotlight{
-  position:fixed;border-radius:8px;pointer-events:none;z-index:9991;
+  position:fixed;border-radius:8px;pointer-events:none;z-index:9991;opacity:1;
   box-shadow:0 0 0 9999px rgba(2,6,20,.82),0 0 0 2px #22d3ee,0 0 30px rgba(34,211,238,.5);
-  transition:all .35s cubic-bezier(.4,0,.2,1);
+  transition:all .35s cubic-bezier(.4,0,.2,1), opacity .3s;
 }
 .tour-tooltip{
   position:fixed;z-index:9993;pointer-events:auto;
@@ -223,6 +229,7 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
   backdrop-filter:blur(16px);border:1px solid var(--cyan);
   border-radius:10px;padding:12px;max-width:320px;min-width:240px;
   box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 30px rgba(34,211,238,.3);
+  transition:opacity 0.3s ease;
 }
 .tour-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(100,150,220,.2)}
 .tour-header span{font-size:.68rem;color:var(--cyan);font-weight:600;text-transform:uppercase;letter-spacing:.8px}
@@ -234,17 +241,8 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
 .tour-btn{padding:5px 12px;border-radius:5px;border:1px solid transparent;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
 .tour-btn.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#001}
 .tour-btn.primary:hover{box-shadow:0 0 12px rgba(34,211,238,.5)}
-.tour-btn.primary:disabled{opacity:.5;cursor:not-allowed}
 .tour-btn.secondary{background:rgba(100,150,220,.15);color:var(--text);border-color:rgba(100,150,220,.3)}
 .tour-btn.secondary:hover{background:rgba(100,150,220,.3)}
-.tour-btn.secondary:disabled{opacity:.4;cursor:not-allowed}
-.tour-hint{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:rgba(245,158,11,.95);color:#000;padding:8px 16px;border-radius:8px;
-  font-size:.78rem;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:all .3s;
-  max-width:90vw;text-align:center;
-}
-.tour-hint.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -294,24 +292,32 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
   </section>
 
   <aside class="panel control-panel">
-    <div class="gauge-wrap" data-tour="gauge">
+    <div class="gauge-wrap" id="tourGauge">
       <canvas id="gaugeCanvas"></canvas>
     </div>
     <div class="readouts">
-      <div class="readout"><div class="label">V</div><div class="value" id="readV">20 mL</div></div>
-      <div class="readout"><div class="label">p</div><div class="value" id="readP">101.3 kPa</div></div>
+      <div class="readout"><div class="label">V</div><div class="value" id="readV">0.000</div></div>
+      <div class="readout"><div class="label">p</div><div class="value" id="readP">--</div></div>
       <div class="readout purple"><div class="label" id="lblT">T (°C)</div><div class="value" id="readT">20</div></div>
-      <div class="readout orange"><div class="label" id="lblPV">pV</div><div class="value" id="readPV">2026.5</div></div>
+      <div class="readout orange"><div class="label" id="lblPV">pV</div><div class="value" id="readPV">0.020</div></div>
     </div>
 
-    <button class="btn btn-stopper open" id="btnStopper" data-tour="stopper">● Mở nút cao su</button>
-
-    <div class="control-group" data-tour="volume">
-      <label>Thể tích V <span class="val" id="volLabel">20 mL</span></label>
-      <input type="range" id="volumeSlider" min="10" max="40" step="0.5" value="20">
+    <div class="unit-row">
+      <span>Hệ đơn vị:</span>
+      <select id="unitSel">
+        <option value="L_atm">Lít & atm</option>
+        <option value="m3_Pa">m³ & Pa</option>
+      </select>
     </div>
 
-    <div class="control-group" data-tour="temp" id="tempGroup" style="display:none">
+    <button class="btn btn-stopper open" id="btnStopper">● Mở nút cao su</button>
+
+    <div class="control-group" id="volGroup">
+      <label>Thể tích V <span class="val" id="volLabel">0 mL (0.000 L)</span></label>
+      <input type="range" id="volumeSlider" min="0" max="40" step="0.5" value="0">
+    </div>
+
+    <div class="control-group" id="tempGroup" style="display:none">
       <label>Nhiệt độ nước <span class="val" id="tempLabel">20°C</span></label>
       <input type="range" id="tempSlider" min="20" max="90" step="1" value="20">
     </div>
@@ -321,7 +327,7 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
     </div>
 
     <div class="buttons">
-      <button class="btn btn-record" id="btnRecord" data-tour="record" disabled>GHI KẾT QUẢ</button>
+      <button class="btn btn-record" id="btnRecord" disabled>GHI KẾT QUẢ</button>
     </div>
 
     <div class="error-section">
@@ -360,14 +366,14 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
         </div>
       </div>
 
-      <div class="tab-panel" data-tab="charts" data-tour="charts">
+      <div class="tab-panel" data-tab="charts" id="tourCharts">
         <div class="charts-row" id="chartsRow">
           <div class="chart-box"><div class="chart-title" id="chartTitle1">p – V</div><div class="chart-canvas-wrap"><canvas id="chart1"></canvas></div></div>
           <div class="chart-box"><div class="chart-title" id="chartTitle2">p – 1/V</div><div class="chart-canvas-wrap"><canvas id="chart2"></canvas></div></div>
         </div>
       </div>
 
-      <div class="tab-panel" data-tab="analysis" data-tour="analysis">
+      <div class="tab-panel" data-tab="analysis" id="tourAnalysis">
         <div class="analysis-grid">
           <div class="analysis-item"><div class="label">Số lần đo</div><div class="value" id="anaCount">0</div></div>
           <div class="analysis-item"><div class="label" id="anaAvgLabel">TB pV</div><div class="value" id="anaAvg">—</div></div>
@@ -403,66 +409,69 @@ tbody tr:hover{background:rgba(34,211,238,.05)}
     </div>
   </div>
 </div>
-<div id="tourHint" class="tour-hint"></div>
 
 <script>
 'use strict';
 
 // ============ CONSTANTS ============
-const ATM_P = 101325;       // Pa
-const BOYLE_PV = ATM_P * 20; // Pa·mL (pV const for Boyle)
-const CHARLES_P = 110000;    // Pa (1.1×10⁵, constant for Charles)
-const CHARLES_V0 = 20;       // mL
-const CHARLES_T0_C = 20;     // °C
+const K_PV_L_ATM = 0.02; // L.atm
+const K_PV_M3_PA = 2026.5; // Pa.m3
+const CHARLES_P = 1.0; // atm (constant)
+const CHARLES_V0 = 20; // mL
+const CHARLES_T0_C = 20;
 const CHARLES_K = CHARLES_V0 / (CHARLES_T0_C + 273.15);
-
-const BOYLE_VOLUMES = [15, 20, 25, 30, 35]; // mL for measurements
 
 // ============ STATE ============
 const state = {
   mode: 'boyle',
-  boyle: {
-    stopperOpen: true,
-    volume: 20,
-    hadOpened: false,
-    records: []
-  },
-  charles: {
-    stopperOpen: true,
-    waterTemp: 20,
-    volume: 20,
-    hadOpened: false,
-    records: []
-  },
+  unitSystem: 'L_atm', // 'L_atm' or 'm3_Pa'
+  boyle: { stopperOpen: true, volume: 0, hadOpened: false, records: [] },
+  charles: { stopperOpen: false, waterTemp: 20, volume: 20, hadOpened: false, records: [] },
   errorOn: true,
   errorLevel: 100
 };
 
 // ============ PHYSICS ============
-function boyleP(V) { return BOYLE_PV / V; }         // Pa
+function getPressure(vol_mL) {
+  if (vol_mL < 0.1) return 0;
+  if (state.unitSystem === 'L_atm') return K_PV_L_ATM / (vol_mL / 1000);
+  return K_PV_M3_PA / (vol_mL / 1000000);
+}
 function charlesV(T_C) { return CHARLES_K * (T_C + 273.15); }
-
 function applyError(theoretical, bound) {
   if (!state.errorOn) return theoretical;
   const scale = state.errorLevel / 100;
   return theoretical + (Math.random() * 2 - 1) * bound * scale;
 }
-
 function measureBoyle() {
   const V = state.boyle.volume;
-  const pTheo = boyleP(V);
-  const pMeas = applyError(pTheo, 1000); // ±1000 Pa
+  const pTheo = getPressure(V);
+  const pMeas = applyError(pTheo, state.unitSystem === 'L_atm' ? 0.01 : 1000);
   return { V, pTheo, pMeas, pVTheo: pTheo * V, pVMeas: pMeas * V };
 }
-
 function measureCharles() {
   const T_C = state.charles.waterTemp;
   const VTheo = charlesV(T_C);
-  const VMeas = applyError(VTheo, 0.5); // ±0.5 mL
-  const Tmeas_C = applyError(T_C, 0.5); // ±0.5 °C
+  const VMeas = applyError(VTheo, 0.5);
+  const Tmeas_C = applyError(T_C, 0.5);
   const T_K = T_C + 273.15;
   const Tm_K = Tmeas_C + 273.15;
   return { T_C, T_K, Tm_C: Tmeas_C, Tm_K, VTheo, VMeas, VT: VMeas / Tm_K };
+}
+
+// ============ FORMAT ============
+function fmtV(vol_mL) {
+  if (state.unitSystem === 'L_atm') return (vol_mL / 1000).toFixed(3) + ' L';
+  return (vol_mL / 1000000).toExponential(2) + ' m³';
+}
+function fmtP(vol_mL) {
+  const p = getPressure(vol_mL);
+  if (vol_mL < 0.1) return '--';
+  return state.unitSystem === 'L_atm' ? p.toFixed(2) + ' atm' : p.toFixed(0) + ' Pa';
+}
+function fmtPV(vol_mL) {
+  if (state.unitSystem === 'L_atm') return K_PV_L_ATM.toFixed(3) + ' L·atm';
+  return K_PV_M3_PA.toFixed(1) + ' Pa·m³';
 }
 
 // ============ CANVAS ============
@@ -494,7 +503,6 @@ function fitCanvas(canvas, ctx, wrap, logW, logH) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.scale(fw * dpr / logW, fh * dpr / logH);
 }
-
 function fitSim() { fitCanvas(simCanvas, simCtx, simCanvas.parentElement, SIM_LOG_W, SIM_LOG_H); }
 function fitGauge() { fitCanvas(gaugeCanvas, gaugeCtx, gaugeCanvas.parentElement, GAUGE_LOG_W, GAUGE_LOG_H); }
 
@@ -504,38 +512,30 @@ const CYL = { x: 110, y: 80, w: 280, h: 460 };
 const INNER = { x: CYL.x + 10, y: CYL.y + 10, w: CYL.w - 20, h: CYL.h - 20 };
 
 function getGasRange() {
-  if (state.mode === 'boyle') {
-    const V = state.boyle.volume;
-    const gasH = (V / 40) * INNER.h;
-    return { top: INNER.y + INNER.h - gasH, bottom: INNER.y + INNER.h };
-  } else {
-    const V = charlesV(state.charles.waterTemp);
-    const gasH = (V / 40) * INNER.h;
-    return { top: INNER.y + INNER.h - gasH, bottom: INNER.y + INNER.h };
-  }
+  let V;
+  if (state.mode === 'boyle') V = state.boyle.volume;
+  else V = charlesV(state.charles.waterTemp);
+  const gasH = (V / 40) * INNER.h;
+  return { top: INNER.y + INNER.h - gasH, bottom: INNER.y + INNER.h };
 }
-
 function initMolecules() {
   molecules = [];
   const range = getGasRange();
-  const count = 40;
-  for (let i = 0; i < count; i++) {
+  if (range.bottom - range.top <= 2) return; // Không có khí
+  for (let i = 0; i < 40; i++) {
     const angle = Math.random() * Math.PI * 2;
     molecules.push({
       x: INNER.x + 10 + Math.random() * (INNER.w - 20),
-      y: range.top + 10 + Math.random() * Math.max(10, range.bottom - range.top - 20),
-      vx: Math.cos(angle) * 60,
-      vy: Math.sin(angle) * 60,
-      r: 2.5 + Math.random()
+      y: range.top + 10 + Math.random() * Math.max(2, range.bottom - range.top - 20),
+      vx: Math.cos(angle) * 60, vy: Math.sin(angle) * 60, r: 2.5 + Math.random()
     });
   }
 }
-
 function updateMolecules(dt) {
   const range = getGasRange();
+  if (range.bottom - range.top <= 5) return;
   molecules.forEach(m => {
-    m.x += m.vx * dt;
-    m.y += m.vy * dt;
+    m.x += m.vx * dt; m.y += m.vy * dt;
     const minX = INNER.x + m.r, maxX = INNER.x + INNER.w - m.r;
     const minY = range.top + m.r, maxY = range.bottom - m.r;
     if (m.x < minX) { m.x = minX; m.vx = Math.abs(m.vx); }
@@ -545,390 +545,232 @@ function updateMolecules(dt) {
   });
 }
 
-// ============ DRAW SIM (BOYLE) ============
+// ============ DRAW SIM ============
 function drawBoyle() {
   const ctx = simCtx;
   ctx.clearRect(0, 0, SIM_LOG_W, SIM_LOG_H);
   const b = state.boyle;
 
-  // Glass cylinder
   const g = ctx.createLinearGradient(CYL.x, 0, CYL.x + CYL.w, 0);
-  g.addColorStop(0, 'rgba(80,130,200,0.06)');
-  g.addColorStop(0.4, 'rgba(150,200,255,0.16)');
-  g.addColorStop(0.6, 'rgba(150,200,255,0.16)');
-  g.addColorStop(1, 'rgba(80,130,200,0.06)');
-  ctx.fillStyle = g;
-  ctx.fillRect(CYL.x, CYL.y, CYL.w, CYL.h);
+  g.addColorStop(0, 'rgba(80,130,200,0.06)'); g.addColorStop(0.4, 'rgba(150,200,255,0.16)');
+  g.addColorStop(0.6, 'rgba(150,200,255,0.16)'); g.addColorStop(1, 'rgba(80,130,200,0.06)');
+  ctx.fillStyle = g; ctx.fillRect(CYL.x, CYL.y, CYL.w, CYL.h);
+  ctx.fillStyle = 'rgba(15,25,55,0.5)'; ctx.fillRect(INNER.x, INNER.y, INNER.w, INNER.h);
 
-  ctx.fillStyle = 'rgba(15,25,55,0.5)';
-  ctx.fillRect(INNER.x, INNER.y, INNER.w, INNER.h);
-
-  // Gas glow
   const range = getGasRange();
-  const gasGrad = ctx.createLinearGradient(0, range.top, 0, range.bottom);
-  gasGrad.addColorStop(0, 'rgba(34,211,238,0.1)');
-  gasGrad.addColorStop(1, 'rgba(59,130,246,0.15)');
-  ctx.fillStyle = gasGrad;
-  ctx.fillRect(INNER.x, range.top, INNER.w, range.bottom - range.top);
+  if (range.bottom - range.top > 2) {
+    const gasGrad = ctx.createLinearGradient(0, range.top, 0, range.bottom);
+    gasGrad.addColorStop(0, 'rgba(34,211,238,0.1)'); gasGrad.addColorStop(1, 'rgba(59,130,246,0.15)');
+    ctx.fillStyle = gasGrad; ctx.fillRect(INNER.x, range.top, INNER.w, range.bottom - range.top);
+  }
 
-  // Volume ticks (10-40 mL)
-  for (let v = 10; v <= 40; v += 1) {
+  for (let v = 5; v <= 40; v += 1) {
     const y = INNER.y + INNER.h - (v / 40) * INNER.h;
     const isMajor = v % 5 === 0;
-    const len = isMajor ? 14 : 6;
     ctx.strokeStyle = isMajor ? 'rgba(138,180,248,0.7)' : 'rgba(138,180,248,0.3)';
     ctx.lineWidth = isMajor ? 1.5 : 1;
-    ctx.beginPath();
-    ctx.moveTo(INNER.x, y);
-    ctx.lineTo(INNER.x + len, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(INNER.x, y); ctx.lineTo(INNER.x + (isMajor ? 14 : 6), y); ctx.stroke();
     if (isMajor) {
-      ctx.fillStyle = 'rgba(180,210,255,0.85)';
-      ctx.font = 'bold 10px system-ui';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(v.toString(), INNER.x + len + 3, y);
+      ctx.fillStyle = 'rgba(180,210,255,0.85)'; ctx.font = 'bold 10px system-ui';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(v.toString(), INNER.x + 17, y);
     }
   }
 
-  // Molecules
   molecules.forEach(m => {
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
     const mg = ctx.createRadialGradient(m.x - m.r * 0.3, m.y - m.r * 0.3, 0, m.x, m.y, m.r);
-    mg.addColorStop(0, '#a5f3fc');
-    mg.addColorStop(1, '#22d3ee');
-    ctx.fillStyle = mg;
-    ctx.shadowBlur = 5;
-    ctx.shadowColor = 'rgba(34,211,238,0.6)';
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    mg.addColorStop(0, '#a5f3fc'); mg.addColorStop(1, '#22d3ee');
+    ctx.fillStyle = mg; ctx.shadowBlur = 5; ctx.shadowColor = 'rgba(34,211,238,0.6)';
+    ctx.fill(); ctx.shadowBlur = 0;
   });
 
-  // Piston
   const pistonY = range.top - 16;
   const pistonG = ctx.createLinearGradient(0, pistonY, 0, pistonY + 16);
-  pistonG.addColorStop(0, '#c8d8ee');
-  pistonG.addColorStop(1, '#7a94b8');
-  ctx.fillStyle = pistonG;
-  ctx.fillRect(INNER.x, pistonY, INNER.w, 16);
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  ctx.fillRect(INNER.x, pistonY, INNER.w, 2);
+  pistonG.addColorStop(0, '#c8d8ee'); pistonG.addColorStop(1, '#7a94b8');
+  ctx.fillStyle = pistonG; ctx.fillRect(INNER.x, pistonY, INNER.w, 16);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(INNER.x, pistonY, INNER.w, 2);
 
-  // Rod
   if (pistonY > INNER.y + 30) {
-    const rodW = 18;
-    const rodX = INNER.x + INNER.w / 2 - rodW / 2;
-    ctx.fillStyle = 'rgba(160,185,215,0.9)';
-    ctx.fillRect(rodX, INNER.y + 5, rodW, pistonY - INNER.y - 5);
+    const rodW = 18, rodX = INNER.x + INNER.w / 2 - rodW / 2;
+    ctx.fillStyle = 'rgba(160,185,215,0.9)'; ctx.fillRect(rodX, INNER.y + 5, rodW, pistonY - INNER.y - 5);
   }
 
-  // Rubber stopper at bottom
   const stopperY = INNER.y + INNER.h - 20;
-  const stopperG = ctx.createLinearGradient(0, stopperY, 0, stopperY + 22);
   if (b.stopperOpen) {
-    stopperG.addColorStop(0, '#e8b050');
-    stopperG.addColorStop(1, '#a06a20');
-    // Draw open (offset to side)
-    ctx.fillStyle = stopperG;
-    ctx.fillRect(INNER.x + INNER.w - 40, stopperY + 10, 35, 18);
+    ctx.fillStyle = '#e8b050'; ctx.fillRect(INNER.x + INNER.w - 40, stopperY + 10, 35, 18);
   } else {
-    stopperG.addColorStop(0, '#8b6914');
-    stopperG.addColorStop(1, '#5a4410');
-    ctx.fillStyle = stopperG;
-    ctx.fillRect(INNER.x, stopperY, INNER.w, 20);
+    ctx.fillStyle = '#8b6914'; ctx.fillRect(INNER.x, stopperY, INNER.w, 20);
   }
 
-  // Outline
-  ctx.strokeStyle = 'rgba(100,180,255,0.5)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(CYL.x, CYL.y, CYL.w, CYL.h);
-
-  // Glass reflection
+  ctx.strokeStyle = 'rgba(100,180,255,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(CYL.x, CYL.y, CYL.w, CYL.h);
   const rg = ctx.createLinearGradient(CYL.x, 0, CYL.x + 30, 0);
-  rg.addColorStop(0, 'rgba(255,255,255,0.12)');
-  rg.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = rg;
-  ctx.fillRect(CYL.x, CYL.y, 30, CYL.h);
+  rg.addColorStop(0, 'rgba(255,255,255,0.12)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = rg; ctx.fillRect(CYL.x, CYL.y, 30, CYL.h);
 
-  // Stopper status
-  ctx.fillStyle = b.stopperOpen ? '#f59e0b' : '#10b981';
-  ctx.font = 'bold 11px system-ui';
+  ctx.fillStyle = b.stopperOpen ? '#f59e0b' : '#10b981'; ctx.font = 'bold 11px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText(b.stopperOpen ? '○ NÚT ĐANG MỞ' : '● NÚT ĐÃ ĐÓNG', CYL.x + CYL.w / 2, CYL.y - 12);
 }
 
-// ============ DRAW SIM (CHARLES) ============
 function drawCharles() {
   const ctx = simCtx;
   ctx.clearRect(0, 0, SIM_LOG_W, SIM_LOG_H);
   const c = state.charles;
 
-  // Beaker
-  const beakerX = CYL.x - 50;
-  const beakerY = CYL.y - 20;
-  const beakerW = CYL.w + 100;
-  const beakerH = CYL.h + 60;
+  const beakerX = CYL.x - 50, beakerY = CYL.y - 20, beakerW = CYL.w + 100, beakerH = CYL.h + 60;
+  ctx.strokeStyle = 'rgba(150,200,255,0.5)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(beakerX, beakerY); ctx.lineTo(beakerX, beakerY + beakerH);
+  ctx.lineTo(beakerX + beakerW, beakerY + beakerH); ctx.lineTo(beakerX + beakerW, beakerY); ctx.stroke();
 
-  // Beaker glass outline
-  ctx.strokeStyle = 'rgba(150,200,255,0.5)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(beakerX, beakerY);
-  ctx.lineTo(beakerX, beakerY + beakerH);
-  ctx.lineTo(beakerX + beakerW, beakerY + beakerH);
-  ctx.lineTo(beakerX + beakerW, beakerY);
-  ctx.stroke();
-
-  // Water fill (level = beakerH - 70, keeps cylinder bottom submerged)
-  const waterTopY = beakerY + 60;
-  const waterH = beakerH - 100;
-
-  // Water temperature color
-  const t = (c.waterTemp - 20) / 70; // 0-1
-  const waterR = Math.round(40 + t * 180);
-  const waterG = Math.round(80 + t * 60);
-  const waterB = Math.round(180 - t * 80);
+  const waterTopY = beakerY + 60, waterH = beakerH - 100;
+  const t = (c.waterTemp - 20) / 70;
+  const waterR = Math.round(40 + t * 180), waterG = Math.round(80 + t * 60), waterB = Math.round(180 - t * 80);
 
   const wGrad = ctx.createLinearGradient(0, waterTopY, 0, waterTopY + waterH);
   wGrad.addColorStop(0, `rgba(${waterR},${waterG},${waterB},${0.15 + t * 0.2})`);
   wGrad.addColorStop(1, `rgba(${waterR},${waterG},${waterB},${0.25 + t * 0.25})`);
-  ctx.fillStyle = wGrad;
-  ctx.fillRect(beakerX + 2, waterTopY, beakerW - 4, waterH);
+  ctx.fillStyle = wGrad; ctx.fillRect(beakerX + 2, waterTopY, beakerW - 4, waterH);
+  ctx.strokeStyle = `rgba(${waterR},${waterG},${waterB},0.6)`; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(beakerX + 2, waterTopY); ctx.lineTo(beakerX + beakerW - 2, waterTopY); ctx.stroke();
 
-  // Water surface
-  ctx.strokeStyle = `rgba(${waterR},${waterG},${waterB},0.6)`;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(beakerX + 2, waterTopY);
-  ctx.lineTo(beakerX + beakerW - 2, waterTopY);
-  ctx.stroke();
-
-  // Steam if hot
   if (c.waterTemp > 50) {
     ctx.fillStyle = `rgba(255,255,255,${(c.waterTemp - 50) / 40 * 0.1})`;
     for (let i = 0; i < 8; i++) {
-      const sx = beakerX + 30 + Math.random() * (beakerW - 60);
-      const sy = waterTopY - 15 - Math.random() * 30;
       ctx.beginPath();
-      ctx.arc(sx, sy, 3 + Math.random() * 3, 0, Math.PI * 2);
+      ctx.arc(beakerX + 30 + Math.random() * (beakerW - 60), waterTopY - 15 - Math.random() * 30, 3 + Math.random() * 3, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  // Cylinder
   const g = ctx.createLinearGradient(CYL.x, 0, CYL.x + CYL.w, 0);
-  g.addColorStop(0, 'rgba(80,130,200,0.1)');
-  g.addColorStop(0.5, 'rgba(150,200,255,0.2)');
-  g.addColorStop(1, 'rgba(80,130,200,0.1)');
-  ctx.fillStyle = g;
-  ctx.fillRect(CYL.x, CYL.y, CYL.w, CYL.h);
+  g.addColorStop(0, 'rgba(80,130,200,0.1)'); g.addColorStop(0.5, 'rgba(150,200,255,0.2)'); g.addColorStop(1, 'rgba(80,130,200,0.1)');
+  ctx.fillStyle = g; ctx.fillRect(CYL.x, CYL.y, CYL.w, CYL.h);
+  ctx.fillStyle = 'rgba(15,25,55,0.4)'; ctx.fillRect(INNER.x, INNER.y, INNER.w, INNER.h);
 
-  ctx.fillStyle = 'rgba(15,25,55,0.4)';
-  ctx.fillRect(INNER.x, INNER.y, INNER.w, INNER.h);
-
-  // Gas region
   const range = getGasRange();
   const gasGrad = ctx.createLinearGradient(0, range.top, 0, range.bottom);
-  const gt = t;
-  gasGrad.addColorStop(0, `rgba(${Math.round(34 + gt * 200)},${Math.round(211 - gt * 100)},238,0.1)`);
-  gasGrad.addColorStop(1, `rgba(${Math.round(59 + gt * 180)},${Math.round(130 - gt * 50)},246,0.15)`);
-  ctx.fillStyle = gasGrad;
-  ctx.fillRect(INNER.x, range.top, INNER.w, range.bottom - range.top);
+  gasGrad.addColorStop(0, `rgba(${Math.round(34 + t * 200)},${Math.round(211 - t * 100)},238,0.1)`);
+  gasGrad.addColorStop(1, `rgba(${Math.round(59 + t * 180)},${Math.round(130 - t * 50)},246,0.15)`);
+  ctx.fillStyle = gasGrad; ctx.fillRect(INNER.x, range.top, INNER.w, range.bottom - range.top);
 
-  // Volume ticks
   for (let v = 10; v <= 40; v += 1) {
     const y = INNER.y + INNER.h - (v / 40) * INNER.h;
     const isMajor = v % 5 === 0;
-    const len = isMajor ? 14 : 6;
     ctx.strokeStyle = isMajor ? 'rgba(138,180,248,0.7)' : 'rgba(138,180,248,0.3)';
     ctx.lineWidth = isMajor ? 1.5 : 1;
-    ctx.beginPath();
-    ctx.moveTo(INNER.x, y);
-    ctx.lineTo(INNER.x + len, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(INNER.x, y); ctx.lineTo(INNER.x + (isMajor ? 14 : 6), y); ctx.stroke();
     if (isMajor) {
-      ctx.fillStyle = 'rgba(180,210,255,0.85)';
-      ctx.font = 'bold 10px system-ui';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(v.toString(), INNER.x + len + 3, y);
+      ctx.fillStyle = 'rgba(180,210,255,0.85)'; ctx.font = 'bold 10px system-ui';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(v.toString(), INNER.x + 17, y);
     }
   }
 
-  // Molecules (moved by temperature)
   molecules.forEach(m => {
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
     const mg = ctx.createRadialGradient(m.x - m.r * 0.3, m.y - m.r * 0.3, 0, m.x, m.y, m.r);
-    mg.addColorStop(0, gt > 0.5 ? '#fed7aa' : '#a5f3fc');
-    mg.addColorStop(1, gt > 0.5 ? '#f97316' : '#22d3ee');
-    ctx.fillStyle = mg;
-    ctx.fill();
+    mg.addColorStop(0, t > 0.5 ? '#fed7aa' : '#a5f3fc');
+    mg.addColorStop(1, t > 0.5 ? '#f97316' : '#22d3ee');
+    ctx.fillStyle = mg; ctx.fill();
   });
 
-  // Piston
   const pistonY = range.top - 16;
   const pistonG = ctx.createLinearGradient(0, pistonY, 0, pistonY + 16);
-  pistonG.addColorStop(0, '#c8d8ee');
-  pistonG.addColorStop(1, '#7a94b8');
-  ctx.fillStyle = pistonG;
-  ctx.fillRect(INNER.x, pistonY, INNER.w, 16);
+  pistonG.addColorStop(0, '#c8d8ee'); pistonG.addColorStop(1, '#7a94b8');
+  ctx.fillStyle = pistonG; ctx.fillRect(INNER.x, pistonY, INNER.w, 16);
 
-  // Rod
   if (pistonY > INNER.y + 30) {
-    const rodW = 18;
-    const rodX = INNER.x + INNER.w / 2 - rodW / 2;
-    ctx.fillStyle = 'rgba(160,185,215,0.9)';
-    ctx.fillRect(rodX, INNER.y + 5, rodW, pistonY - INNER.y - 5);
+    const rodW = 18, rodX = INNER.x + INNER.w / 2 - rodW / 2;
+    ctx.fillStyle = 'rgba(160,185,215,0.9)'; ctx.fillRect(rodX, INNER.y + 5, rodW, pistonY - INNER.y - 5);
   }
 
-  // Rubber stopper (always closed for Charles except step 1)
   const stopperY = INNER.y + INNER.h - 20;
-  const stopperG = ctx.createLinearGradient(0, stopperY, 0, stopperY + 20);
   if (c.stopperOpen) {
-    stopperG.addColorStop(0, '#e8b050');
-    stopperG.addColorStop(1, '#a06a20');
-    ctx.fillStyle = stopperG;
-    ctx.fillRect(INNER.x + INNER.w - 40, stopperY + 10, 35, 18);
+    ctx.fillStyle = '#e8b050'; ctx.fillRect(INNER.x + INNER.w - 40, stopperY + 10, 35, 18);
   } else {
-    stopperG.addColorStop(0, '#8b6914');
-    stopperG.addColorStop(1, '#5a4410');
-    ctx.fillStyle = stopperG;
-    ctx.fillRect(INNER.x, stopperY, INNER.w, 20);
+    ctx.fillStyle = '#8b6914'; ctx.fillRect(INNER.x, stopperY, INNER.w, 20);
   }
 
-  // Cylinder outline
-  ctx.strokeStyle = 'rgba(100,180,255,0.5)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(CYL.x, CYL.y, CYL.w, CYL.h);
+  ctx.strokeStyle = 'rgba(100,180,255,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(CYL.x, CYL.y, CYL.w, CYL.h);
 
-  // Thermometer
-  const therX = beakerX + 20;
-  const therY = waterTopY + 10;
-  const therH = waterH - 20;
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
-  ctx.fillRect(therX, therY, 8, therH);
-  ctx.strokeStyle = 'rgba(100,150,200,0.6)';
-  ctx.strokeRect(therX, therY, 8, therH);
-  // Bulb
-  ctx.beginPath();
-  ctx.arc(therX + 4, therY + therH + 6, 8, 0, Math.PI * 2);
-  ctx.fillStyle = t > 0.5 ? '#ef4444' : '#f97316';
-  ctx.fill();
-  // Column
+  const therX = beakerX + 20, therY = waterTopY + 10, therH = waterH - 20;
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(therX, therY, 8, therH);
+  ctx.strokeStyle = 'rgba(100,150,200,0.6)'; ctx.strokeRect(therX, therY, 8, therH);
+  ctx.beginPath(); ctx.arc(therX + 4, therY + therH + 6, 8, 0, Math.PI * 2);
+  ctx.fillStyle = t > 0.5 ? '#ef4444' : '#f97316'; ctx.fill();
   const colH = therH * t;
   ctx.fillStyle = t > 0.5 ? '#ef4444' : '#f97316';
   ctx.fillRect(therX + 2, therY + therH - colH, 4, colH);
-  // Label
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 11px system-ui';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
   ctx.fillText(c.waterTemp + '°C', therX + 4, therY - 8);
 
-  // Status
-  ctx.fillStyle = c.stopperOpen ? '#f59e0b' : '#10b981';
-  ctx.font = 'bold 11px system-ui';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = c.stopperOpen ? '#f59e0b' : '#10b981'; ctx.font = 'bold 11px system-ui';
   ctx.fillText(c.stopperOpen ? '○ NÚT ĐANG MỞ' : '● NÚT ĐÃ ĐÓNG', CYL.x + CYL.w / 2, CYL.y - 12);
 }
 
-// ============ DRAW GAUGE ============
 function drawGauge() {
   const ctx = gaugeCtx;
   ctx.clearRect(0, 0, GAUGE_LOG_W, GAUGE_LOG_H);
+  const cx = GAUGE_LOG_W / 2, cy = GAUGE_LOG_H / 2 + 5, r = 78;
+  const start = Math.PI * 0.75, end = Math.PI * 2.25, sweep = end - start;
 
-  const cx = GAUGE_LOG_W / 2;
-  const cy = GAUGE_LOG_H / 2 + 5;
-  const r = 78;
-  const start = Math.PI * 0.75;
-  const end = Math.PI * 2.25;
-  const sweep = end - start;
+  ctx.beginPath(); ctx.arc(cx, cy, r, start, end);
+  ctx.strokeStyle = 'rgba(100,150,220,0.15)'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
 
-  // Arc bg
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, start, end);
-  ctx.strokeStyle = 'rgba(100,150,220,0.15)';
-  ctx.lineWidth = 10;
-  ctx.lineCap = 'round';
-  ctx.stroke();
-
-  // Zones
-  [
-    { from: 0, to: 0.33, color: 'rgba(34,211,238,0.55)' },
-    { from: 0.33, to: 0.66, color: 'rgba(59,130,246,0.55)' },
-    { from: 0.66, to: 1, color: 'rgba(168,85,247,0.55)' }
-  ].forEach(z => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, start + sweep * z.from, start + sweep * z.to);
-    ctx.strokeStyle = z.color;
-    ctx.lineWidth = 6;
-    ctx.stroke();
+  [{ from: 0, to: 0.33, color: 'rgba(34,211,238,0.55)' },
+   { from: 0.33, to: 0.66, color: 'rgba(59,130,246,0.55)' },
+   { from: 0.66, to: 1, color: 'rgba(168,85,247,0.55)' }].forEach(z => {
+    ctx.beginPath(); ctx.arc(cx, cy, r, start + sweep * z.from, start + sweep * z.to);
+    ctx.strokeStyle = z.color; ctx.lineWidth = 6; ctx.stroke();
   });
 
-  // Ticks + labels
-  const maxP = state.mode === 'boyle' ? 250000 : 200000;
+  const maxP = state.unitSystem === 'L_atm' ? 2.0 : 200000;
   for (let i = 0; i <= 5; i++) {
     const ang = start + sweep * (i / 5);
-    const x1 = cx + Math.cos(ang) * (r - 4);
-    const y1 = cy + Math.sin(ang) * (r - 4);
-    const x2 = cx + Math.cos(ang) * (r + 3);
-    const y2 = cy + Math.sin(ang) * (r + 3);
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.strokeStyle = 'rgba(138,180,248,0.6)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    const lx = cx + Math.cos(ang) * (r - 18);
-    const ly = cy + Math.sin(ang) * (r - 18);
-    ctx.fillStyle = 'rgba(180,210,255,0.8)';
-    ctx.font = '9px system-ui';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(Math.round(maxP * i / 5 / 1000), lx, ly);
+    const x1 = cx + Math.cos(ang) * (r - 4), y1 = cy + Math.sin(ang) * (r - 4);
+    const x2 = cx + Math.cos(ang) * (r + 3), y2 = cy + Math.sin(ang) * (r + 3);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = 'rgba(138,180,248,0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+    const lx = cx + Math.cos(ang) * (r - 18), ly = cy + Math.sin(ang) * (r - 18);
+    ctx.fillStyle = 'rgba(180,210,255,0.8)'; ctx.font = '9px system-ui';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let val = maxP * i / 5;
+    if (state.unitSystem === 'L_atm') {
+      ctx.fillText(val.toFixed(1), lx, ly);
+    } else {
+      ctx.fillText((val/1000).toFixed(0) + 'k', lx, ly);
+    }
   }
 
-  // Needle
-  const P = state.mode === 'boyle' ? boyleP(state.boyle.volume) : CHARLES_P;
+  let P = 0;
+  if (state.mode === 'boyle') P = getPressure(state.boyle.volume);
+  else P = state.unitSystem === 'L_atm' ? 1.0 : 101325;
+  
   const norm = Math.max(0, Math.min(1, P / maxP));
   const needleAngle = start + sweep * norm;
 
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(needleAngle);
-  ctx.beginPath();
-  ctx.moveTo(-8, 0);
-  ctx.lineTo(r - 16, 0);
-  ctx.strokeStyle = '#22d3ee';
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = 'round';
-  ctx.shadowBlur = 6;
-  ctx.shadowColor = '#22d3ee';
-  ctx.stroke();
-  ctx.shadowBlur = 0;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(needleAngle);
+  ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(r - 16, 0);
+  ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  ctx.shadowBlur = 6; ctx.shadowColor = '#22d3ee'; ctx.stroke(); ctx.shadowBlur = 0;
   ctx.restore();
 
-  // Hub
-  ctx.beginPath();
-  ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-  ctx.fillStyle = '#22d3ee';
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-  ctx.fillStyle = '#0a0e27';
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = '#22d3ee'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fillStyle = '#0a0e27'; ctx.fill();
 
-  // Digital
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 18px system-ui';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText((P / 1000).toFixed(0), cx, cy + 42);
-  ctx.font = '9px system-ui';
-  ctx.fillStyle = '#7a8ba5';
-  ctx.fillText('kPa', cx, cy + 58);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (state.boyle.volume < 0.1 && state.mode === 'boyle') {
+    ctx.fillText('--', cx, cy + 42);
+  } else if (state.unitSystem === 'L_atm') {
+    ctx.fillText(P.toFixed(2), cx, cy + 42);
+  } else {
+    ctx.fillText(P.toFixed(0), cx, cy + 42);
+  }
+  
+  ctx.font = '9px system-ui'; ctx.fillStyle = '#7a8ba5';
+  ctx.fillText(state.unitSystem === 'L_atm' ? 'atm' : 'Pa', cx, cy + 58);
 }
 
 // ============ CHARTS ============
@@ -939,269 +781,213 @@ function resizeChart(canvas, ctx) {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = Math.round(rect.width * dpr);
   canvas.height = Math.round(rect.height * dpr);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.scale(dpr, dpr);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.scale(dpr, dpr);
   return { w: rect.width, h: rect.height };
 }
-
 function drawAxes(ctx, W, H, pad, xLabel, yLabel, xLabels, yLabels) {
-  ctx.strokeStyle = 'rgba(100,150,220,0.1)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(100,150,220,0.1)'; ctx.lineWidth = 1;
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
   for (let i = 0; i <= 5; i++) {
-    const x = pad.l + pw * (i / 5);
-    const y = pad.t + ph * (i / 5);
+    const x = pad.l + pw * (i / 5), y = pad.t + ph * (i / 5);
     ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(100,180,255,0.6)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(pad.l, pad.t);
-  ctx.lineTo(pad.l, pad.t + ph);
-  ctx.lineTo(pad.l + pw, pad.t + ph);
-  ctx.stroke();
+  ctx.strokeStyle = 'rgba(100,180,255,0.6)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
 
-  ctx.fillStyle = 'rgba(180,210,255,0.85)';
-  ctx.font = '9px system-ui';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  xLabels.forEach((lbl, i) => {
-    ctx.fillText(lbl, pad.l + pw * (i / (xLabels.length - 1)), pad.t + ph + 4);
-  });
-  ctx.fillStyle = '#a8b8d0';
-  ctx.font = '10px system-ui';
+  ctx.fillStyle = 'rgba(180,210,255,0.85)'; ctx.font = '9px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  xLabels.forEach((lbl, i) => ctx.fillText(lbl, pad.l + pw * (i / (xLabels.length - 1)), pad.t + ph + 4));
+  ctx.fillStyle = '#a8b8d0'; ctx.font = '10px system-ui';
   ctx.fillText(xLabel, pad.l + pw / 2, pad.t + ph + 20);
 
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   yLabels.forEach((lbl, i) => {
-    ctx.fillStyle = 'rgba(180,210,255,0.85)';
-    ctx.font = '9px system-ui';
+    ctx.fillStyle = 'rgba(180,210,255,0.85)'; ctx.font = '9px system-ui';
     ctx.fillText(lbl, pad.l - 4, pad.t + ph - ph * (i / (yLabels.length - 1)));
   });
 }
 
 function drawChart1() {
-  const dims = resizeChart(chart1, chart1Ctx);
-  if (!dims) return;
-  const { w: W, h: H } = dims;
-  const ctx = chart1Ctx;
+  const dims = resizeChart(chart1, chart1Ctx); if (!dims) return;
+  const { w: W, h: H } = dims, ctx = chart1Ctx;
   ctx.clearRect(0, 0, W, H);
   const pad = { l: 44, r: 14, t: 14, b: 34 };
-  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-  if (pw <= 0 || ph <= 0) return;
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b; if (pw <= 0 || ph <= 0) return;
 
   if (state.mode === 'boyle') {
     document.getElementById('chartTitle1').textContent = 'p – V (đường hypebol)';
-    const yMax = 250000, xMax = 40;
-    const yLabels = ['0', '50', '100', '150', '200', '250'];
-    const xLabels = ['0', '8', '16', '24', '32', '40'];
-    drawAxes(ctx, W, H, pad, 'V (mL)', 'p (kPa)', xLabels, yLabels);
-
-    // Theoretical curve
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (let v = 10; v <= 40; v += 0.5) {
-      const p = boyleP(v);
-      if (p > yMax) continue;
-      const x = pad.l + pw * (v / xMax);
-      const y = pad.t + ph - ph * (p / yMax);
-      if (!started) { ctx.moveTo(x, y); started = true; }
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Records
-    state.boyle.records.forEach(r => {
-      if (r.pMeas > yMax) return;
-      const x = pad.l + pw * (r.V / xMax);
-      const y = pad.t + ph - ph * (r.pMeas / yMax);
-      // Error bar
-      if (state.errorOn) {
-        const dy = ph * (500 / yMax);
-        ctx.strokeStyle = '#a855f7';
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(x, y - dy); ctx.lineTo(x, y + dy); ctx.stroke();
+    
+    if (state.unitSystem === 'L_atm') {
+      const yMax = 2.0, xMax = 0.04;
+      drawAxes(ctx, W, H, pad, 'V (L)', 'p (atm)', ['0','0.008','0.016','0.024','0.032','0.040'], ['0','0.4','0.8','1.2','1.6','2.0']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+      let started = false;
+      for (let vmL = 10; vmL <= 40; vmL += 0.5) {
+        const p = getPressure(vmL); if (p > yMax) continue;
+        const x = pad.l + pw * ((vmL/1000) / xMax), y = pad.t + ph - ph * (p / yMax);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
       }
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#a855f7';
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
       ctx.stroke();
-    });
+      state.boyle.records.forEach(r => {
+        if (r.pMeas > yMax) return;
+        const x = pad.l + pw * ((r.V/1000) / xMax), y = pad.t + ph - ph * (r.pMeas / yMax);
+        if (state.errorOn) {
+          const dy = ph * (0.005 / yMax);
+          ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, y - dy); ctx.lineTo(x, y + dy); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+    } else {
+      const yMax = 200000, xMax = 0.00004;
+      drawAxes(ctx, W, H, pad, 'V (m³)', 'p (Pa)', ['0','8e-6','16e-6','24e-6','32e-6','40e-6'], ['0','40k','80k','120k','160k','200k']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+      let started = false;
+      for (let vmL = 10; vmL <= 40; vmL += 0.5) {
+        const p = getPressure(vmL); if (p > yMax) continue;
+        const x = pad.l + pw * ((vmL/1000000) / xMax), y = pad.t + ph - ph * (p / yMax);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      state.boyle.records.forEach(r => {
+        if (r.pMeas > yMax) return;
+        const x = pad.l + pw * ((r.V/1000000) / xMax), y = pad.t + ph - ph * (r.pMeas / yMax);
+        if (state.errorOn) {
+          const dy = ph * (500 / yMax);
+          ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, y - dy); ctx.lineTo(x, y + dy); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+    }
   }
 }
 
 function drawChart2() {
-  const dims = resizeChart(chart2, chart2Ctx);
-  if (!dims) return;
-  const { w: W, h: H } = dims;
-  const ctx = chart2Ctx;
+  const dims = resizeChart(chart2, chart2Ctx); if (!dims) return;
+  const { w: W, h: H } = dims, ctx = chart2Ctx;
   ctx.clearRect(0, 0, W, H);
   const pad = { l: 44, r: 14, t: 14, b: 34 };
-  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-  if (pw <= 0 || ph <= 0) return;
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b; if (pw <= 0 || ph <= 0) return;
 
   if (state.mode === 'boyle') {
     document.getElementById('chartTitle2').textContent = 'p – 1/V (đường thẳng)';
-    const yMax = 250000, xMax = 0.1;
-    const yLabels = ['0', '50', '100', '150', '200', '250'];
-    const xLabels = ['0', '0.02', '0.04', '0.06', '0.08', '0.10'];
-    drawAxes(ctx, W, H, pad, '1/V (mL⁻¹)', 'p (kPa)', xLabels, yLabels);
-
-    // Theoretical line
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pad.l, pad.t + ph);
-    const yEnd = BOYLE_PV * xMax;
-    if (yEnd <= yMax) {
-      const x1 = pad.l + pw;
-      const y1 = pad.t + ph - ph * (yEnd / yMax);
-      ctx.lineTo(x1, y1);
-    } else {
-      const xAtYMax = yMax / BOYLE_PV;
-      const x1 = pad.l + pw * (xAtYMax / xMax);
-      ctx.lineTo(x1, pad.t);
-    }
-    ctx.stroke();
-
-    state.boyle.records.forEach(r => {
-      const invV = 1 / r.V;
-      if (invV > xMax || r.pMeas > yMax) return;
-      const x = pad.l + pw * (invV / xMax);
-      const y = pad.t + ph - ph * (r.pMeas / yMax);
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#a855f7';
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
+    
+    if (state.unitSystem === 'L_atm') {
+      const yMax = 2.0, xMax = 100;
+      drawAxes(ctx, W, H, pad, '1/V (L⁻¹)', 'p (atm)', ['0','20','40','60','80','100'], ['0','0.4','0.8','1.2','1.6','2.0']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t + ph);
+      const yEnd = K_PV_L_ATM * xMax;
+      if (yEnd <= yMax) { ctx.lineTo(pad.l + pw, pad.t + ph - ph * (yEnd / yMax)); }
+      else { ctx.lineTo(pad.l + pw * ((yMax / K_PV_L_ATM) / xMax), pad.t); }
       ctx.stroke();
-    });
+      
+      state.boyle.records.forEach(r => {
+        if (r.V < 0.1) return;
+        const invV = 1 / (r.V / 1000); if (invV > xMax || r.pMeas > yMax) return;
+        const x = pad.l + pw * (invV / xMax), y = pad.t + ph - ph * (r.pMeas / yMax);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+    } else {
+      const yMax = 200000, xMax = 100000;
+      drawAxes(ctx, W, H, pad, '1/V (m⁻³)', 'p (Pa)', ['0','20k','40k','60k','80k','100k'], ['0','40k','80k','120k','160k','200k']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t + ph);
+      const yEnd = K_PV_M3_PA * xMax;
+      if (yEnd <= yMax) { ctx.lineTo(pad.l + pw, pad.t + ph - ph * (yEnd / yMax)); }
+      else { ctx.lineTo(pad.l + pw * ((yMax / K_PV_M3_PA) / xMax), pad.t); }
+      ctx.stroke();
+      
+      state.boyle.records.forEach(r => {
+        if (r.V < 0.1) return;
+        const invV = 1 / (r.V / 1000000); if (invV > xMax || r.pMeas > yMax) return;
+        const x = pad.l + pw * (invV / xMax), y = pad.t + ph - ph * (r.pMeas / yMax);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+    }
   }
 }
 
 function drawCharlesChart() {
-  // Replace both charts with V-T for Charles
   document.getElementById('chartTitle1').textContent = 'V – T (đường thẳng qua gốc)';
   document.getElementById('chartTitle2').textContent = 'V – t(°C) (đường cắt trục hoành tại -273°C)';
-
-  // Chart 1: V vs T(K)
   const dims = resizeChart(chart1, chart1Ctx);
   if (dims) {
-    const { w: W, h: H } = dims;
-    const ctx = chart1Ctx;
+    const { w: W, h: H } = dims, ctx = chart1Ctx;
     ctx.clearRect(0, 0, W, H);
     const pad = { l: 44, r: 14, t: 14, b: 34 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     if (pw > 0 && ph > 0) {
       const yMax = 30, xMin = 273, xMax = 373;
-      const yLabels = ['0', '6', '12', '18', '24', '30'];
-      const xLabels = ['273', '293', '313', '333', '353', '373'];
-      drawAxes(ctx, W, H, pad, 'T (K)', 'V (mL)', xLabels, yLabels);
-
-      // Theoretical
-      ctx.strokeStyle = '#22d3ee';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
+      drawAxes(ctx, W, H, pad, 'T (K)', 'V (mL)', ['273','293','313','333','353','373'], ['0','6','12','18','24','30']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
       for (let T = xMin; T <= xMax; T += 2) {
-        const V = CHARLES_K * T;
-        if (V > yMax) continue;
-        const x = pad.l + pw * ((T - xMin) / (xMax - xMin));
-        const y = pad.t + ph - ph * (V / yMax);
+        const V = CHARLES_K * T; if (V > yMax) continue;
+        const x = pad.l + pw * ((T - xMin) / (xMax - xMin)), y = pad.t + ph - ph * (V / yMax);
         if (T === xMin) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-
       state.charles.records.forEach(r => {
         if (r.VMeas > yMax || r.Tm_K < xMin || r.Tm_K > xMax) return;
-        const x = pad.l + pw * ((r.Tm_K - xMin) / (xMax - xMin));
-        const y = pad.t + ph - ph * (r.VMeas / yMax);
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#a855f7';
-        ctx.fill();
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        const x = pad.l + pw * ((r.Tm_K - xMin) / (xMax - xMin)), y = pad.t + ph - ph * (r.VMeas / yMax);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
       });
     }
   }
-
-  // Chart 2: V vs t(°C) to show x-intercept at -273°C
   const dims2 = resizeChart(chart2, chart2Ctx);
   if (dims2) {
-    const { w: W, h: H } = dims2;
-    const ctx = chart2Ctx;
+    const { w: W, h: H } = dims2, ctx = chart2Ctx;
     ctx.clearRect(0, 0, W, H);
     const pad = { l: 44, r: 14, t: 14, b: 34 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     if (pw > 0 && ph > 0) {
       const yMax = 30, xMin = -273, xMax = 100;
-      const yLabels = ['0', '6', '12', '18', '24', '30'];
-      const xLabels = ['-273', '-198', '-123', '-48', '27', '100'];
-      drawAxes(ctx, W, H, pad, 't (°C)', 'V (mL)', xLabels, yLabels);
-
-      ctx.strokeStyle = '#22d3ee';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
+      drawAxes(ctx, W, H, pad, 't (°C)', 'V (mL)', ['-273','-198','-123','-48','27','100'], ['0','6','12','18','24','30']);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
       for (let t = -273; t <= 100; t += 5) {
-        const V = CHARLES_K * (t + 273.15);
-        if (V > yMax || V < 0) continue;
-        const x = pad.l + pw * ((t - xMin) / (xMax - xMin));
-        const y = pad.t + ph - ph * (V / yMax);
+        const V = CHARLES_K * (t + 273.15); if (V > yMax || V < 0) continue;
+        const x = pad.l + pw * ((t - xMin) / (xMax - xMin)), y = pad.t + ph - ph * (V / yMax);
         if (t === -273) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-
       state.charles.records.forEach(r => {
-        const t = r.Tm_C;
-        if (r.VMeas > yMax || t < xMin || t > xMax) return;
-        const x = pad.l + pw * ((t - xMin) / (xMax - xMin));
-        const y = pad.t + ph - ph * (r.VMeas / yMax);
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#a855f7';
-        ctx.fill();
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        const t = r.Tm_C; if (r.VMeas > yMax || t < xMin || t > xMax) return;
+        const x = pad.l + pw * ((t - xMin) / (xMax - xMin)), y = pad.t + ph - ph * (r.VMeas / yMax);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#a855f7'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
       });
     }
   }
 }
-
 function drawCharts() {
-  if (state.mode === 'boyle') {
-    drawChart1();
-    drawChart2();
-  } else {
-    drawCharlesChart();
-  }
+  if (state.mode === 'boyle') { drawChart1(); drawChart2(); }
+  else drawCharlesChart();
 }
 
 // ============ READOUTS ============
 function updateReadouts() {
   if (state.mode === 'boyle') {
     const b = state.boyle;
-    document.getElementById('readV').textContent = b.volume.toFixed(1) + ' mL';
-    document.getElementById('readP').textContent = (boyleP(b.volume) / 1000).toFixed(1) + ' kPa';
+    document.getElementById('readV').textContent = fmtV(b.volume);
+    document.getElementById('readP').textContent = fmtP(b.volume);
     document.getElementById('lblT').textContent = 'T';
     document.getElementById('readT').textContent = '20 °C';
     document.getElementById('lblPV').textContent = 'pV';
-    document.getElementById('readPV').textContent = (BOYLE_PV / 1000).toFixed(1);
-    document.getElementById('volLabel').textContent = b.volume.toFixed(1) + ' mL';
+    document.getElementById('readPV').textContent = b.volume > 0.1 ? fmtPV(b.volume) : '--';
+    document.getElementById('volLabel').textContent = b.volume + ' mL (' + fmtV(b.volume) + ')';
   } else {
     const c = state.charles;
     const V = charlesV(c.waterTemp);
     document.getElementById('readV').textContent = V.toFixed(2) + ' mL';
-    document.getElementById('readP').textContent = (CHARLES_P / 1000).toFixed(1) + ' kPa';
+    const p = state.unitSystem === 'L_atm' ? '1.00 atm' : '101325 Pa';
+    document.getElementById('readP').textContent = p;
     document.getElementById('lblT').textContent = 'T (°C)';
     document.getElementById('readT').textContent = c.waterTemp;
     document.getElementById('lblPV').textContent = 'V/T';
@@ -1212,21 +998,15 @@ function updateReadouts() {
 }
 
 // ============ ANIMATION LOOP ============
-let lastTime = 0;
-let rafId = null;
+let lastTime = 0, rafId = null;
 function loop(t) {
   if (!lastTime) lastTime = t;
-  const dt = Math.min((t - lastTime) / 1000, 0.05);
-  lastTime = t;
-
+  const dt = Math.min((t - lastTime) / 1000, 0.05); lastTime = t;
   updateMolecules(dt);
-  if (state.mode === 'boyle') drawBoyle();
-  else drawCharles();
+  if (state.mode === 'boyle') drawBoyle(); else drawCharles();
   drawGauge();
-
   rafId = requestAnimationFrame(loop);
 }
-
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     if (rafId === null) { lastTime = 0; rafId = requestAnimationFrame(loop); }
@@ -1241,24 +1021,14 @@ function switchMode(mode) {
   document.querySelectorAll('.exp-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   document.getElementById('modeBadge').textContent = mode === 'boyle' ? 'ĐỊNH LUẬT BOYLE' : 'ĐỊNH LUẬT CHARLES';
   document.getElementById('infoBadge').textContent = mode === 'boyle' ? 'pV = hằng số (T = const)' : 'V/T = hằng số (p = const)';
-
-  // Show/hide controls
   document.getElementById('tempGroup').style.display = mode === 'charles' ? 'flex' : 'none';
-  document.getElementById('volumeSlider').disabled = mode === 'charles';
-  document.getElementById('volumeSlider').parentElement.style.display = mode === 'charles' ? 'none' : 'flex';
-  if (mode === 'charles') {
-    document.getElementById('volumeSlider').parentElement.style.display = 'none';
-  } else {
-    document.getElementById('volumeSlider').parentElement.style.display = 'flex';
-  }
+  
+  if (mode === 'charles') document.getElementById('volGroup').style.display = 'none';
+  else document.getElementById('volGroup').style.display = 'flex';
 
-  // Reset stopper button label
   updateStopperBtn();
-  // Enable/disable record
   updateButtons();
-  // Re-init molecules
   initMolecules();
-  // Refresh everything
   updateReadouts();
   renderTable();
   drawCharts();
@@ -1267,24 +1037,32 @@ function switchMode(mode) {
   updateTheory();
   requestAnimationFrame(() => { fitSim(); fitGauge(); drawCharts(); });
 }
-
 function updateStopperBtn() {
   const btn = document.getElementById('btnStopper');
   const isOpen = state.mode === 'boyle' ? state.boyle.stopperOpen : state.charles.stopperOpen;
   btn.textContent = isOpen ? '● Mở nút cao su' : '○ Đóng nút cao su';
   btn.classList.toggle('open', isOpen);
 }
-
 function updateButtons() {
   const btn = document.getElementById('btnRecord');
   const isOpen = state.mode === 'boyle' ? state.boyle.stopperOpen : state.charles.stopperOpen;
-  btn.disabled = isOpen;
+  const isZero = state.mode === 'boyle' && state.boyle.volume < 0.1;
+  btn.disabled = isOpen || isZero;
   const sb = document.getElementById('statusBox');
   if (isOpen) { sb.textContent = 'NÚT ĐANG MỞ'; sb.className = 'status warning'; }
+  else if (isZero) { sb.textContent = 'CHƯA CÓ KHÍ'; sb.className = 'status warning'; }
   else { sb.textContent = 'SẴN SÀNG GHI'; sb.className = 'status running'; }
 }
 
-// ============ STOpper TOGGLE ============
+// ============ EVENT LISTENERS ============
+document.getElementById('unitSel').addEventListener('change', e => {
+  state.unitSystem = e.target.value;
+  updateReadouts();
+  renderTable();
+  drawCharts();
+  if (state.mode === 'boyle') drawGauge();
+});
+
 document.getElementById('btnStopper').addEventListener('click', () => {
   if (state.mode === 'boyle') {
     state.boyle.stopperOpen = !state.boyle.stopperOpen;
@@ -1293,31 +1071,24 @@ document.getElementById('btnStopper').addEventListener('click', () => {
     state.charles.stopperOpen = !state.charles.stopperOpen;
     if (state.charles.stopperOpen) state.charles.hadOpened = true;
   }
-  updateStopperBtn();
-  updateButtons();
-  checkTourAdvance();
+  updateStopperBtn(); updateButtons();
+  checkTourAutoNext();
 });
 
-// ============ VOLUME SLIDER ============
 document.getElementById('volumeSlider').addEventListener('input', e => {
   if (state.mode === 'boyle') {
     state.boyle.volume = parseFloat(e.target.value);
-    updateReadouts();
-    drawGauge();
-    checkTourAdvance();
+    updateReadouts(); drawGauge(); updateButtons(); initMolecules();
+    checkTourAutoNext();
   }
 });
 
-// ============ TEMP SLIDER (Charles) ============
 document.getElementById('tempSlider').addEventListener('input', e => {
   state.charles.waterTemp = parseInt(e.target.value);
-  initMolecules(); // re-init to spread in new volume
-  updateReadouts();
-  drawGauge();
-  checkTourAdvance();
+  initMolecules(); updateReadouts(); drawGauge();
+  checkTourAutoNext();
 });
 
-// ============ CANVAS DRAG ============
 let dragging = false;
 function getCanvasCoord(e) {
   const rect = simCanvas.getBoundingClientRect();
@@ -1327,16 +1098,13 @@ function getCanvasCoord(e) {
 }
 function tryDrag(coord) {
   if (state.mode !== 'boyle') return;
-  if (coord.x < CYL.x || coord.x > CYL.x + CYL.w) return;
-  if (coord.y < CYL.y || coord.y > CYL.y + CYL.h) return;
-  const range = INNER.y + INNER.h;
-  const gasH = range - coord.y;
-  const V = Math.max(10, Math.min(40, (gasH / INNER.h) * 40));
+  if (coord.x < CYL.x || coord.x > CYL.x + CYL.w || coord.y < CYL.y || coord.y > CYL.y + CYL.h) return;
+  const gasH = (INNER.y + INNER.h) - coord.y;
+  const V = Math.max(0, Math.min(40, (gasH / INNER.h) * 40));
   state.boyle.volume = Math.round(V * 2) / 2;
   document.getElementById('volumeSlider').value = state.boyle.volume;
-  updateReadouts();
-  drawGauge();
-  checkTourAdvance();
+  updateReadouts(); drawGauge(); updateButtons(); initMolecules();
+  checkTourAutoNext();
 }
 simCanvas.addEventListener('mousedown', e => { dragging = true; tryDrag(getCanvasCoord(e)); e.preventDefault(); });
 document.addEventListener('mousemove', e => { if (dragging) tryDrag(getCanvasCoord(e)); });
@@ -1345,51 +1113,33 @@ simCanvas.addEventListener('touchstart', e => { dragging = true; tryDrag(getCanv
 document.addEventListener('touchmove', e => { if (dragging) { tryDrag(getCanvasCoord(e)); e.preventDefault(); } }, { passive: false });
 document.addEventListener('touchend', () => { dragging = false; });
 
-// ============ RECORD ============
 document.getElementById('btnRecord').addEventListener('click', () => {
   if (state.mode === 'boyle') {
     const m = measureBoyle();
-    state.boyle.records.push({
-      V: m.V, pTheo: m.pTheo, pMeas: m.pMeas, pV: m.pVMeas, pVTheo: m.pVTheo, ts: Date.now()
-    });
+    state.boyle.records.push({ V: m.V, pTheo: m.pTheo, pMeas: m.pMeas, pV: m.pVMeas, pVTheo: m.pVTheo, ts: Date.now() });
     saveRecords();
   } else {
     const m = measureCharles();
-    state.charles.records.push({
-      T_C: m.T_C, T_K: m.T_K, Tm_C: m.Tm_C, Tm_K: m.Tm_K,
-      VTheo: m.VTheo, VMeas: m.VMeas, VT: m.VT, ts: Date.now()
-    });
+    state.charles.records.push({ T_C: m.T_C, T_K: m.T_K, Tm_C: m.Tm_C, Tm_K: m.Tm_K, VTheo: m.VTheo, VMeas: m.VMeas, VT: m.VT, ts: Date.now() });
     saveRecords();
   }
-  renderTable();
-  drawCharts();
-  updateAnalysis();
-  updateSteps();
-  checkTourAdvance();
+  renderTable(); drawCharts(); updateAnalysis(); updateSteps();
+  checkTourAutoNext();
 });
 
-// ============ RESET ============
 document.getElementById('btnReset').addEventListener('click', () => {
   if (!confirm('Đặt lại thí nghiệm (xóa dữ liệu đo hiện tại)?')) return;
   if (state.mode === 'boyle') {
-    state.boyle = { stopperOpen: true, volume: 20, hadOpened: false, records: [] };
-    document.getElementById('volumeSlider').value = 20;
+    state.boyle = { stopperOpen: true, volume: 0, hadOpened: false, records: [] };
+    document.getElementById('volumeSlider').value = 0;
   } else {
-    state.charles = { stopperOpen: true, waterTemp: 20, volume: 20, hadOpened: false, records: [] };
+    state.charles = { stopperOpen: false, waterTemp: 20, volume: 20, hadOpened: false, records: [] };
     document.getElementById('tempSlider').value = 20;
   }
-  saveRecords();
-  initMolecules();
-  updateStopperBtn();
-  updateButtons();
-  updateReadouts();
-  renderTable();
-  drawCharts();
-  updateAnalysis();
-  updateSteps();
+  saveRecords(); initMolecules(); updateStopperBtn(); updateButtons(); updateReadouts();
+  renderTable(); drawCharts(); updateAnalysis(); updateSteps();
 });
 
-// ============ ERROR CONTROLS ============
 document.getElementById('errorToggle').addEventListener('click', () => {
   state.errorOn = !state.errorOn;
   document.getElementById('errorToggle').classList.toggle('on', state.errorOn);
@@ -1401,49 +1151,39 @@ document.getElementById('errorSlider').addEventListener('input', e => {
 
 // ============ TABLE ============
 function renderTable() {
-  const thead = document.getElementById('tableHead');
-  const tbody = document.getElementById('tableBody');
+  const thead = document.getElementById('tableHead'), tbody = document.getElementById('tableBody');
   if (state.mode === 'boyle') {
-    thead.innerHTML = '<tr><th>#</th><th>V (mL)</th><th>p lý thuyết (kPa)</th><th>p đo (kPa)</th><th>pV (Pa·mL)</th><th></th></tr>';
+    const uV = state.unitSystem === 'L_atm' ? 'L' : 'm³';
+    const uP = state.unitSystem === 'L_atm' ? 'atm' : 'Pa';
+    const uPV = state.unitSystem === 'L_atm' ? 'L·atm' : 'Pa·m³';
+    thead.innerHTML = `<tr><th>#</th><th>V (${uV})</th><th>p lý thuyết (${uP})</th><th>p đo (${uP})</th><th>pV (${uPV})</th><th></th></tr>`;
     const recs = state.boyle.records;
     document.getElementById('recCount').textContent = recs.length + ' lần đo';
-    if (!recs.length) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có dữ liệu. Đóng nút cao su và nhấn "GHI KẾT QUẢ".</td></tr>';
-      return;
-    }
+    if (!recs.length) { tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có dữ liệu. Đóng nút cao su và nhấn "GHI KẾT QUẢ".</td></tr>'; return; }
     tbody.innerHTML = '';
     recs.forEach((r, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${i + 1}</td>
-        <td>${r.V.toFixed(1)}</td>
-        <td>${(r.pTheo / 1000).toFixed(2)}</td>
-        <td>${(r.pMeas / 1000).toFixed(2)}</td>
-        <td>${r.pV.toFixed(0)}</td>
-        <td><button class="del-btn" data-idx="${i}">Xóa</button></td>
-      `;
-      tbody.appendChild(tr);
+      let vFmt, pTheoFmt, pMeasFmt, pvFmt;
+      if (state.unitSystem === 'L_atm') {
+        vFmt = (r.V / 1000).toFixed(3);
+        pTheoFmt = r.pTheo.toFixed(3);
+        pMeasFmt = r.pMeas.toFixed(3);
+        pvFmt = r.pV.toFixed(4);
+      } else {
+        vFmt = (r.V / 1000000).toExponential(2);
+        pTheoFmt = r.pTheo.toFixed(0);
+        pMeasFmt = r.pMeas.toFixed(0);
+        pvFmt = r.pV.toFixed(1);
+      }
+      tbody.insertAdjacentHTML('beforeend', `<tr><td>${i + 1}</td><td>${vFmt}</td><td>${pTheoFmt}</td><td>${pMeasFmt}</td><td>${pvFmt}</td><td><button class="del-btn" data-idx="${i}">Xóa</button></td></tr>`);
     });
   } else {
     thead.innerHTML = '<tr><th>#</th><th>t (°C)</th><th>T (K)</th><th>V đo (mL)</th><th>V/T (mL/K)</th><th></th></tr>';
     const recs = state.charles.records;
     document.getElementById('recCount').textContent = recs.length + ' lần đo';
-    if (!recs.length) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có dữ liệu. Đóng nút, đun nước và ghi kết quả.</td></tr>';
-      return;
-    }
+    if (!recs.length) { tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có dữ liệu. Đóng nút, đun nước và ghi kết quả.</td></tr>'; return; }
     tbody.innerHTML = '';
     recs.forEach((r, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${i + 1}</td>
-        <td>${r.Tm_C.toFixed(1)}</td>
-        <td>${r.Tm_K.toFixed(2)}</td>
-        <td>${r.VMeas.toFixed(2)}</td>
-        <td>${r.VT.toFixed(4)}</td>
-        <td><button class="del-btn" data-idx="${i}">Xóa</button></td>
-      `;
-      tbody.appendChild(tr);
+      tbody.insertAdjacentHTML('beforeend', `<tr><td>${i + 1}</td><td>${r.Tm_C.toFixed(1)}</td><td>${r.Tm_K.toFixed(2)}</td><td>${r.VMeas.toFixed(2)}</td><td>${r.VT.toFixed(4)}</td><td><button class="del-btn" data-idx="${i}">Xóa</button></td></tr>`);
     });
   }
   tbody.querySelectorAll('.del-btn').forEach(b => {
@@ -1451,10 +1191,7 @@ function renderTable() {
       const idx = parseInt(b.dataset.idx);
       if (state.mode === 'boyle') state.boyle.records.splice(idx, 1);
       else state.charles.records.splice(idx, 1);
-      saveRecords();
-      renderTable();
-      drawCharts();
-      updateAnalysis();
+      saveRecords(); renderTable(); drawCharts(); updateAnalysis(); updateSteps();
     });
   });
 }
@@ -1465,10 +1202,7 @@ document.getElementById('btnClearAll').addEventListener('click', () => {
   if (!confirm('Xóa toàn bộ dữ liệu đo?')) return;
   if (state.mode === 'boyle') state.boyle.records = [];
   else state.charles.records = [];
-  saveRecords();
-  renderTable();
-  drawCharts();
-  updateAnalysis();
+  saveRecords(); renderTable(); drawCharts(); updateAnalysis(); updateSteps();
 });
 
 document.getElementById('btnExport').addEventListener('click', () => {
@@ -1476,36 +1210,32 @@ document.getElementById('btnExport').addEventListener('click', () => {
   if (state.mode === 'boyle') {
     const recs = state.boyle.records;
     if (!recs.length) { alert('Chưa có dữ liệu.'); return; }
-    csv = 'Lần đo,V (mL),p lý thuyết (Pa),p đo (Pa),pV (Pa.mL),Nhiệt độ (K)\n';
+    const uV = state.unitSystem === 'L_atm' ? 'L' : 'm3';
+    const uP = state.unitSystem === 'L_atm' ? 'atm' : 'Pa';
+    csv = `Lần đo,V (${uV}),p lý thuyết (${uP}),p đo (${uP}),pV,Nhiệt độ (K)\n`;
     recs.forEach((r, i) => {
-      csv += `${i + 1},${r.V.toFixed(2)},${r.pTheo.toFixed(1)},${r.pMeas.toFixed(1)},${r.pV.toFixed(1)},293.15\n`;
+      let vFmt = state.unitSystem === 'L_atm' ? (r.V/1000).toFixed(4) : (r.V/1000000).toExponential(4);
+      let pTheoFmt = state.unitSystem === 'L_atm' ? r.pTheo.toFixed(4) : r.pTheo.toFixed(1);
+      let pMeasFmt = state.unitSystem === 'L_atm' ? r.pMeas.toFixed(4) : r.pMeas.toFixed(1);
+      let pvFmt = state.unitSystem === 'L_atm' ? r.pV.toFixed(5) : r.pV.toFixed(2);
+      csv += `${i + 1},${vFmt},${pTheoFmt},${pMeasFmt},${pvFmt},293.15\n`;
     });
   } else {
     const recs = state.charles.records;
     if (!recs.length) { alert('Chưa có dữ liệu.'); return; }
     csv = 'Lần đo,t (°C),T (K),V lý thuyết (mL),V đo (mL),V/T (mL/K)\n';
-    recs.forEach((r, i) => {
-      csv += `${i + 1},${r.Tm_C.toFixed(2)},${r.Tm_K.toFixed(2)},${r.VTheo.toFixed(3)},${r.VMeas.toFixed(3)},${r.VT.toFixed(5)}\n`;
-    });
+    recs.forEach((r, i) => { csv += `${i + 1},${r.Tm_C.toFixed(2)},${r.Tm_K.toFixed(2)},${r.VTheo.toFixed(3)},${r.VMeas.toFixed(3)},${r.VT.toFixed(5)}\n`; });
   }
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `boyle_charles_${state.mode}.csv`;
-  a.click();
+  const a = document.createElement('a'); a.href = url; a.download = `boyle_charles_${state.mode}.csv`; a.click();
   URL.revokeObjectURL(url);
 });
 
 // ============ LOCALSTORAGE ============
 const LS_KEY = 'boyle_charles_lab_v2';
 function saveRecords() {
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify({
-      boyle: state.boyle.records,
-      charles: state.charles.records
-    }));
-  } catch (e) {}
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ boyle: state.boyle.records, charles: state.charles.records })); } catch (e) {}
 }
 function loadRecords() {
   try {
@@ -1526,26 +1256,30 @@ function updateAnalysis() {
     document.getElementById('anaCount').textContent = recs.length;
     document.getElementById('anaAvgLabel').textContent = 'TB pV';
     if (recs.length < 2) {
-      document.getElementById('anaAvg').textContent = recs.length === 1 ? (recs[0].pV / 1000).toFixed(1) : '—';
+      document.getElementById('anaAvg').textContent = recs.length === 1 ? (state.unitSystem === 'L_atm' ? recs[0].pV.toFixed(4) : recs[0].pV.toFixed(1)) : '—';
       document.getElementById('anaStd').textContent = '—';
       document.getElementById('anaRel').textContent = '—';
-      box.className = 'conclusion empty';
-      box.textContent = 'Cần ít nhất 2 lần đo để phân tích.';
+      box.className = 'conclusion empty'; box.textContent = 'Cần ít nhất 2 lần đo để phân tích.';
       return;
     }
     const pvs = recs.map(r => r.pV);
     const mean = pvs.reduce((a, b) => a + b, 0) / pvs.length;
     const std = Math.sqrt(pvs.reduce((a, b) => a + (b - mean) ** 2, 0) / pvs.length);
     const rel = std / mean * 100;
-    document.getElementById('anaAvg').textContent = (mean / 1000).toFixed(1);
-    document.getElementById('anaStd').textContent = (std / 1000).toFixed(2);
+    if (state.unitSystem === 'L_atm') {
+      document.getElementById('anaAvg').textContent = mean.toFixed(4);
+      document.getElementById('anaStd').textContent = std.toFixed(4);
+    } else {
+      document.getElementById('anaAvg').textContent = mean.toFixed(1);
+      document.getElementById('anaStd').textContent = std.toFixed(1);
+    }
     document.getElementById('anaRel').textContent = rel.toFixed(2) + '%';
     let cls = 'conclusion ok', verdict;
     if (rel < 3) verdict = 'Kết quả <b>RẤT PHÙ HỢP</b> với định luật Boyle (pV không đổi).';
     else if (rel < 8) verdict = 'Kết quả <b>PHÙ HỢP</b> với định luật Boyle trong sai số cho phép.';
     else { verdict = 'Kết quả có độ lệch lớn. Có thể do sai số dụng cụ hoặc sai số ngẫu nhiên.'; cls = 'conclusion warn'; }
     box.className = cls;
-    box.innerHTML = `<b>pV trung bình:</b> ${(mean / 1000).toFixed(2)} kPa·mL — <b>Độ lệch chuẩn:</b> ${(std / 1000).toFixed(2)} — <b>Độ lệch:</b> ${rel.toFixed(2)}%<br><b>Nhận xét:</b> ${verdict}`;
+    box.innerHTML = `<b>pV trung bình:</b> ${state.unitSystem === 'L_atm' ? mean.toFixed(4)+' L·atm' : mean.toFixed(1)+' Pa·m³'} — <b>Độ lệch:</b> ${rel.toFixed(2)}%<br><b>Nhận xét:</b> ${verdict}`;
   } else {
     const recs = state.charles.records;
     document.getElementById('anaCount').textContent = recs.length;
@@ -1554,8 +1288,7 @@ function updateAnalysis() {
       document.getElementById('anaAvg').textContent = recs.length === 1 ? recs[0].VT.toFixed(4) : '—';
       document.getElementById('anaStd').textContent = '—';
       document.getElementById('anaRel').textContent = '—';
-      box.className = 'conclusion empty';
-      box.textContent = 'Cần ít nhất 2 lần đo để phân tích.';
+      box.className = 'conclusion empty'; box.textContent = 'Cần ít nhất 2 lần đo để phân tích.';
       return;
     }
     const vts = recs.map(r => r.VT);
@@ -1570,7 +1303,7 @@ function updateAnalysis() {
     else if (rel < 8) verdict = 'Kết quả <b>PHÙ HỢP</b> với định luật Charles trong sai số cho phép.';
     else { verdict = 'Kết quả có độ lệch lớn. Có thể do sai số dụng cụ hoặc chưa đạt cân bằng nhiệt.'; cls = 'conclusion warn'; }
     box.className = cls;
-    box.innerHTML = `<b>V/T trung bình:</b> ${mean.toFixed(4)} mL/K — <b>Độ lệch chuẩn:</b> ${std.toFixed(4)} — <b>Độ lệch:</b> ${rel.toFixed(2)}%<br><b>Nhận xét:</b> ${verdict}`;
+    box.innerHTML = `<b>V/T trung bình:</b> ${mean.toFixed(4)} mL/K — <b>Độ lệch:</b> ${rel.toFixed(2)}%<br><b>Nhận xét:</b> ${verdict}`;
   }
 }
 
@@ -1591,7 +1324,7 @@ function updateTheory() {
       <p><b>p–V:</b> hypebol. <b>p–1/V:</b> đường thẳng qua gốc.</p>
       <h4>Ứng dụng</h4>
       <ul><li>Bơm xe đạp, ống tiêm</li><li>Hô hấp: phổi nở → p giảm → khí tràn vào</li><li>Bình xịt, ống hút</li></ul>
-      <div class="note">Mô phỏng lý tưởng hóa, có mô phỏng sai số dụng cụ (±1000 Pa) và sai số ngẫu nhiên. Không thay thế thí nghiệm thực tế.</div>
+      <div class="note">Mô phỏng lý tưởng hóa. Bạn có thể chọn hệ đơn vị L.atm hoặc m³.Pa. Không thay thế thí nghiệm thực tế.</div>
     `;
   } else {
     el.innerHTML = `
@@ -1607,39 +1340,55 @@ function updateTheory() {
       <p><b>V–T(K):</b> đường thẳng qua gốc tọa độ. <b>V–t(°C):</b> đường thẳng cắt trục hoành tại −273°C.</p>
       <h4>Ứng dụng</h4>
       <ul><li>Khinh khí cầu, bóng bay khi trời nóng</li><li>Nhiệt kế khí</li><li>Động cơ nhiệt</li></ul>
-      <div class="note">Mô phỏng lý tưởng hóa, có mô phỏng sai số dụng cụ (±0,5 mL, ±0,5°C) và sai số ngẫu nhiên. Không thay thế thí nghiệm thực tế.</div>
+      <div class="note">Mô phỏng lý tưởng hóa, có mô phỏng sai số dụng cụ và sai số ngẫu nhiên. Không thay thế thí nghiệm thực tế.</div>
     `;
   }
 }
 
 // ============ STEPS ============
 const BOYLE_STEPS = [
-  { n: 1, title: 'Bố trí thiết bị', desc: 'Xi lanh + pít-tông + nút cao su + áp kế, bố trí như hình SGK.' },
-  { n: 2, title: 'Lấy khí và thiết lập ban đầu', desc: 'Mở nút cao su → điều chỉnh pít-tông ngang vạch 20 mL → đóng chặt nút.' },
-  { n: 3, title: 'Đo lần 1 tại V = 15 mL', desc: 'Ấn pít-tông từ từ xuống vạch 15 mL. Đọc áp kế và ghi kết quả.' },
-  { n: 4, title: 'Đo các lần tiếp theo (20, 25, 30, 35 mL)', desc: 'Lần lượt điều chỉnh pít-tông đến 20, 25, 30, 35 mL. Sau mỗi lần đọc áp kế và ghi kết quả.' }
+  { n: 1, title: 'Mở nút & Kéo pít-tông', desc: 'Mở nút cao su và kéo pít-tông lên vạch 20 mL.' },
+  { n: 2, title: 'Đóng nút cao su', desc: 'Đóng chặt nút để giữ khí bên trong.' },
+  { n: 3, title: 'Kéo xuống 15 mL', desc: 'Ấn pít-tông xuống vạch 15 mL.' },
+  { n: '3.1', title: 'Ghi kết quả', desc: 'Đọc áp kế và nhấn GHI KẾT QUẢ.' },
+  { n: '3.2', title: 'Kéo lên 20 mL', desc: 'Kéo pít-tông lên vạch 20 mL.' },
+  { n: '3.3', title: 'Ghi kết quả', desc: 'Đọc áp kế và nhấn GHI KẾT QUẢ.' },
+  { n: '3.4', title: 'Kéo lên 25 mL', desc: 'Kéo pít-tông lên vạch 25 mL.' },
+  { n: '3.5', title: 'Ghi kết quả', desc: 'Đọc áp kế và nhấn GHI KẾT QUẢ.' },
+  { n: '3.6', title: 'Kéo lên 30 mL', desc: 'Kéo pít-tông lên vạch 30 mL.' },
+  { n: '3.7', title: 'Ghi kết quả', desc: 'Đọc áp kế và nhấn GHI KẾT QUẢ.' },
+  { n: '3.8', title: 'Kéo lên 35 mL', desc: 'Kéo pít-tông lên vạch 35 mL.' },
+  { n: '3.9', title: 'Ghi kết quả', desc: 'Đọc áp kế và nhấn GHI KẾT QUẢ để hoàn thành.' }
 ];
-
 const CHARLES_STEPS = [
-  { n: 1, title: 'Lấy khí và thiết lập ban đầu', desc: 'Mở nút cao su → điều chỉnh pít-tông về 20 mL → đóng chặt. Áp suất khí = 1,1×10⁵ Pa.' },
-  { n: 2, title: 'Bố trí thiết bị', desc: 'Đặt xi lanh vào ca nhựa, chuẩn bị nước nóng ~90°C, que khuấy, nhiệt kế.' },
-  { n: 3, title: 'Đun nóng và ghi kết quả', desc: 'Đổ nước nóng ngập phần khí → khuấy nhẹ ~30s → đợi nhiệt độ ổn định → pít-tông tự điều chỉnh để giữ p = 1,1×10⁵ Pa → đọc T và V → ghi kết quả.' }
+  { n: 1, title: 'Đóng nút cao su', desc: 'Mở nút (nếu đang đóng) và đóng chặt lại. Thể tích mặc định 20 mL.' },
+  { n: 2, title: 'Đun nóng', desc: 'Đặt xi lanh vào ca nước, tăng nhiệt độ nước lên từ từ.' },
+  { n: 3, title: 'Ghi kết quả', desc: 'Đọc nhiệt độ và thể tích, nhấn GHI KẾT QUẢ.' }
 ];
-
 function getSteps() { return state.mode === 'boyle' ? BOYLE_STEPS : CHARLES_STEPS; }
 
 function isStepComplete(i) {
   if (state.mode === 'boyle') {
     const b = state.boyle;
-    if (i === 0) return b.hadOpened;
-    if (i === 1) return b.hadOpened && !b.stopperOpen && Math.abs(b.volume - 20) < 0.5;
-    if (i === 2) return b.records.some(r => Math.abs(r.V - 15) < 0.5);
-    if (i === 3) return BOYLE_VOLUMES.every(v => b.records.some(r => Math.abs(r.V - v) < 0.5));
+    const lastRec = b.records.length > 0 ? b.records[b.records.length-1] : null;
+    
+    if (i === 0) return b.stopperOpen && Math.abs(b.volume - 20) < 0.5;
+    if (i === 1) return !b.stopperOpen;
+    if (i === 2) return b.volume === 15;
+    if (i === 3) return lastRec && lastRec.V === 15;
+    if (i === 4) return b.volume === 20;
+    if (i === 5) return lastRec && lastRec.V === 20;
+    if (i === 6) return b.volume === 25;
+    if (i === 7) return lastRec && lastRec.V === 25;
+    if (i === 8) return b.volume === 30;
+    if (i === 9) return lastRec && lastRec.V === 30;
+    if (i === 10) return b.volume === 35;
+    if (i === 11) return lastRec && lastRec.V === 35;
   } else {
     const c = state.charles;
-    if (i === 0) return c.hadOpened && !c.stopperOpen;
-    if (i === 1) return !c.stopperOpen;
-    if (i === 2) return c.records.length >= 1;
+    if (i === 0) return !c.stopperOpen;
+    if (i === 1) return c.waterTemp > 20;
+    if (i === 2) return c.records.length > 0;
   }
   return false;
 }
@@ -1684,126 +1433,123 @@ document.querySelectorAll('.tab-btn').forEach(b => {
 });
 
 // ============ TOUR ============
-const tour = {
-  active: false,
-  currentStep: 0,
-  targetEl: null,
-  origStyle: null,
-  checkInt: null
-};
+const tour = { active: false, currentStep: 0, targetEls: [], origStyles: [], hideTimer: null };
 
 function getTourSteps() {
   if (state.mode === 'boyle') {
+    const uL = state.unitSystem === 'L_atm' ? '0.020 L' : '2.0e-5 m³';
+    const uL15 = state.unitSystem === 'L_atm' ? '0.015 L' : '1.5e-5 m³';
     return [
-      {
-        target: '#simWrap',
-        title: 'Bước 1: Bố trí thiết bị',
-        msg: 'Quan sát mô hình: xi lanh (có vạch chia), pít-tông, nút cao su ở đáy, áp kế bên cạnh. Bố trí như hình SGK.',
-        canAdvance: () => state.boyle.hadOpened
-      },
-      {
-        target: '#btnStopper',
-        title: 'Bước 2: Lấy khí và thiết lập ban đầu',
-        msg: 'Nhấn "Mở nút cao su" để lấy khí. Kéo pít-tông về vạch 20 mL. Sau đó nhấn "Đóng nút cao su" để bịt kín.',
-        canAdvance: () => state.boyle.hadOpened && !state.boyle.stopperOpen && Math.abs(state.boyle.volume - 20) < 0.5
-      },
-      {
-        target: '#volumeSlider',
-        title: 'Bước 3: Đo lần 1 (15 mL)',
-        msg: 'Kéo pít-tông từ từ xuống vạch 15 mL. Quan sát áp kế bên cạnh và nhấn "GHI KẾT QUẢ".',
-        canAdvance: () => state.boyle.records.some(r => Math.abs(r.V - 15) < 0.5)
-      },
-      {
-        target: '#volumeSlider',
-        title: 'Bước 4: Đo các lần tiếp theo',
-        msg: 'Lần lượt điều chỉnh đến 20, 25, 30, 35 mL. Sau mỗi lần, đọc áp kế và nhấn GHI KẾT QUẢ.',
-        canAdvance: () => [20, 25, 30, 35].every(v => state.boyle.records.some(r => Math.abs(r.V - v) < 0.5))
-      }
+      { target: ['#btnStopper', '#volGroup'], title: 'Bước 1: Mở nút & Kéo lên 20 mL', msg: `Mở nút cao su và kéo pít-tông lên vạch 20 mL (tương đương ${uL}).` },
+      { target: '#btnStopper', title: 'Bước 2: Đóng nút cao su', msg: 'Đóng chặt nút để giữ khí bên trong xi lanh.' },
+      { target: '#volGroup', title: 'Bước 3: Kéo xuống 15 mL', msg: `Ấn pít-tông xuống vạch 15 mL (tương đương ${uL15}).` },
+      { target: '#btnRecord', title: 'Bước 3.1: Ghi kết quả', msg: 'Đọc áp kế và nhấn nút GHI KẾT QUẢ.' },
+      { target: '#volGroup', title: 'Bước 3.2: Kéo lên 20 mL', msg: `Kéo pít-tông lên vạch 20 mL (tương đương ${uL}).` },
+      { target: '#btnRecord', title: 'Bước 3.3: Ghi kết quả', msg: 'Đọc áp kế và nhấn nút GHI KẾT QUẢ.' },
+      { target: '#volGroup', title: 'Bước 3.4: Kéo lên 25 mL', msg: 'Kéo pít-tông lên vạch 25 mL.' },
+      { target: '#btnRecord', title: 'Bước 3.5: Ghi kết quả', msg: 'Đọc áp kế và nhấn nút GHI KẾT QUẢ.' },
+      { target: '#volGroup', title: 'Bước 3.6: Kéo lên 30 mL', msg: 'Kéo pít-tông lên vạch 30 mL.' },
+      { target: '#btnRecord', title: 'Bước 3.7: Ghi kết quả', msg: 'Đọc áp kế và nhấn nút GHI KẾT QUẢ.' },
+      { target: '#volGroup', title: 'Bước 3.8: Kéo lên 35 mL', msg: 'Kéo pít-tông lên vạch 35 mL.' },
+      { target: '#btnRecord', title: 'Bước 3.9: Ghi kết quả', msg: 'Đọc áp kế và nhấn nút GHI KẾT QUẢ để hoàn thành.' }
     ];
   } else {
     return [
-      {
-        target: '#btnStopper',
-        title: 'Bước 1: Lấy khí và thiết lập',
-        msg: 'Nhấn "Mở nút cao su", điều chỉnh pít-tông về 20 mL (đã mặc định). Sau đó nhấn "Đóng nút cao su" để bịt kín. Áp suất khí = 1,1×10⁵ Pa.',
-        canAdvance: () => state.charles.hadOpened && !state.charles.stopperOpen
-      },
-      {
-        target: '#simWrap',
-        title: 'Bước 2: Bố trí thiết bị',
-        msg: 'Đặt xi lanh vào ca nhựa. Chuẩn bị nước nóng ~90°C, que khuấy, nhiệt kế. (Bố trí như hình SGK).',
-        canAdvance: () => true
-      },
-      {
-        target: '#tempSlider',
-        title: 'Bước 3: Đun nóng và ghi kết quả',
-        msg: 'Kéo thanh trượt nhiệt độ lên gần 90°C. Pít-tông tự điều chỉnh để giữ áp suất không đổi. Đọc nhiệt kế và thể tích, nhấn GHI KẾT QUẢ.',
-        canAdvance: () => state.charles.records.length >= 1
-      }
+      { target: '#btnStopper', title: 'Bước 1: Đóng nút cao su', msg: 'Mở nút (nếu đang đóng) và đóng chặt lại. Thể tích mặc định 20 mL.' },
+      { target: '#tempGroup', title: 'Bước 2: Đun nóng', msg: 'Đặt xi lanh vào ca nước, tăng nhiệt độ nước lên từ từ.' },
+      { target: '#btnRecord', title: 'Bước 3: Ghi kết quả', msg: 'Đọc nhiệt độ và thể tích, nhấn GHI KẾT QUẢ.' }
     ];
   }
 }
 
-function startTour() { startTourAt(getCurrentStep()); }
+function startTour() { startTourAt(0); }
 
 function startTourAt(idx) {
   tour.active = true;
   tour.currentStep = idx;
   document.getElementById('tourOverlay').classList.add('active');
+  document.getElementById('tourOverlay').classList.remove('tour-hidden');
   showTourStep(idx);
-  if (tour.checkInt) clearInterval(tour.checkInt);
-  tour.checkInt = setInterval(checkTourAdvance, 400);
+  resetTourTimer();
 }
 
 function stopTour() {
   tour.active = false;
-  if (tour.targetEl && tour.origStyle) restoreEl(tour.targetEl, tour.origStyle);
-  tour.targetEl = null; tour.origStyle = null;
+  restoreEls();
   document.getElementById('tourOverlay').classList.remove('active');
-  if (tour.checkInt) { clearInterval(tour.checkInt); tour.checkInt = null; }
+  clearTimeout(tour.hideTimer);
 }
 
-function restoreEl(el, orig) {
-  el.style.position = orig.position || '';
-  el.style.zIndex = orig.zIndex || '';
+function resetTourTimer() {
+  if (!tour.active) return;
+  document.getElementById('tourOverlay').classList.remove('tour-hidden');
+  clearTimeout(tour.hideTimer);
+  tour.hideTimer = setTimeout(() => {
+    if (tour.active) document.getElementById('tourOverlay').classList.add('tour-hidden');
+  }, 1500); // Ẩn sau 1.5 giây không tương tác
 }
-function elevateEl(el) {
-  const orig = { position: el.style.position, zIndex: el.style.zIndex };
-  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-  el.style.zIndex = '9992';
-  return orig;
+
+function checkTourAutoNext() {
+  if (!tour.active) return;
+  const steps = getTourSteps();
+  const step = steps[tour.currentStep];
+  if (step && step.canAdvance && step.canAdvance()) {
+    // Nếu có thể tự động chuyển bước, nhưng người dùng dặn là không chặn nút, nên ta bỏ qua auto-next.
+  }
+}
+
+function restoreEls() {
+  tour.targetEls.forEach((el, i) => {
+    const orig = tour.origStyles[i];
+    el.style.position = orig.position || '';
+    el.style.zIndex = orig.zIndex || '';
+  });
+  tour.targetEls = [];
+  tour.origStyles = [];
 }
 
 function showTourStep(idx) {
-  if (tour.targetEl && tour.origStyle) restoreEl(tour.targetEl, tour.origStyle);
+  restoreEls();
   tour.currentStep = idx;
   const steps = getTourSteps();
   const step = steps[idx];
   if (!step) { stopTour(); return; }
 
   requestAnimationFrame(() => {
-    const el = document.querySelector(step.target);
-    if (!el) return;
-    tour.targetEl = el;
-    tour.origStyle = elevateEl(el);
+    const targets = Array.isArray(step.target) ? step.target : [step.target];
+    const els = targets.map(t => document.querySelector(t)).filter(Boolean);
+    if (!els.length) return;
 
-    const rect = el.getBoundingClientRect();
+    tour.targetEls = els;
+    tour.origStyles = els.map(el => {
+      const orig = { position: el.style.position, zIndex: el.style.zIndex };
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.style.zIndex = '9992';
+      return orig;
+    });
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      minX = Math.min(minX, r.left);
+      minY = Math.min(minY, r.top);
+      maxX = Math.max(maxX, r.right);
+      maxY = Math.max(maxY, r.bottom);
+    });
+
     const spot = document.getElementById('tourSpotlight');
-    spot.style.top = (rect.top - 6) + 'px';
-    spot.style.left = (rect.left - 6) + 'px';
-    spot.style.width = (rect.width + 12) + 'px';
-    spot.style.height = (rect.height + 12) + 'px';
+    spot.style.top = (minY - 6) + 'px';
+    spot.style.left = (minX - 6) + 'px';
+    spot.style.width = (maxX - minX + 12) + 'px';
+    spot.style.height = (maxY - minY + 12) + 'px';
 
     document.getElementById('tourTitle').textContent = step.title;
     document.getElementById('tourMsg').textContent = step.msg;
     document.getElementById('tourCounter').textContent = `Bước ${idx + 1}/${steps.length}`;
     document.getElementById('tourPrev').disabled = idx === 0;
-
-    const canAdv = step.canAdvance && step.canAdvance();
-    document.getElementById('tourNext').disabled = !canAdv;
     document.getElementById('tourNext').textContent = idx === steps.length - 1 ? 'Hoàn thành' : 'Tiếp tục';
 
-    positionTooltip(rect);
+    positionTooltip({ left: minX, right: maxX, top: minY, bottom: maxY, width: maxX - minX, height: maxY - minY });
   });
 }
 
@@ -1843,25 +1589,22 @@ function positionTooltip(targetRect) {
   tip.style.visibility = 'visible';
 }
 
-function checkTourAdvance() {
-  if (!tour.active) return;
-  const steps = getTourSteps();
-  const step = steps[tour.currentStep];
-  if (!step || !step.canAdvance) return;
-  if (step.canAdvance()) {
-    document.getElementById('tourNext').disabled = false;
-  }
-}
+document.addEventListener('mousemove', resetTourTimer);
+document.addEventListener('mousedown', resetTourTimer);
+document.addEventListener('touchstart', resetTourTimer);
+document.addEventListener('keydown', resetTourTimer);
 
 document.getElementById('tourNext').addEventListener('click', () => {
   if (!tour.active) return;
   const steps = getTourSteps();
   if (tour.currentStep >= steps.length - 1) { stopTour(); return; }
   showTourStep(tour.currentStep + 1);
+  resetTourTimer();
 });
 document.getElementById('tourPrev').addEventListener('click', () => {
   if (!tour.active || tour.currentStep === 0) return;
   showTourStep(tour.currentStep - 1);
+  resetTourTimer();
 });
 document.getElementById('tourExit').addEventListener('click', stopTour);
 document.getElementById('btnTour').addEventListener('click', startTour);
@@ -1870,36 +1613,27 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && tour.active) stopTour();
 });
 
-// Block clicks outside target during tour
-document.addEventListener('click', e => {
-  if (!tour.active) return;
-  if (e.target.closest('#tourTooltip')) return;
-  if (tour.targetEl && tour.targetEl.contains(e.target)) return;
-  e.preventDefault();
-  e.stopPropagation();
-  const hint = document.getElementById('tourHint');
-  hint.textContent = '⚠ Hãy tương tác với vùng được highlight (viền cyan).';
-  hint.classList.add('show');
-  setTimeout(() => hint.classList.remove('show'), 2200);
-}, true);
-
 // ============ RESIZE ============
 window.addEventListener('resize', () => {
-  fitSim();
-  fitGauge();
-  drawCharts();
-  if (tour.active && tour.targetEl) {
-    const rect = tour.targetEl.getBoundingClientRect();
+  fitSim(); fitGauge(); drawCharts();
+  if (tour.active && tour.targetEls.length) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    tour.targetEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      minX = Math.min(minX, r.left);
+      minY = Math.min(minY, r.top);
+      maxX = Math.max(maxX, r.right);
+      maxY = Math.max(maxY, r.bottom);
+    });
     const spot = document.getElementById('tourSpotlight');
-    spot.style.top = (rect.top - 6) + 'px';
-    spot.style.left = (rect.left - 6) + 'px';
-    spot.style.width = (rect.width + 12) + 'px';
-    spot.style.height = (rect.height + 12) + 'px';
-    positionTooltip(rect);
+    spot.style.top = (minY - 6) + 'px';
+    spot.style.left = (minX - 6) + 'px';
+    spot.style.width = (maxX - minX + 12) + 'px';
+    spot.style.height = (maxY - minY + 12) + 'px';
+    positionTooltip({ left: minX, right: maxX, top: minY, bottom: maxY, width: maxX - minX, height: maxY - minY });
   }
 });
 
-// ============ MODE TAB CLICKS ============
 document.querySelectorAll('.exp-tab').forEach(b => {
   b.addEventListener('click', () => switchMode(b.dataset.mode));
 });
@@ -1908,24 +1642,14 @@ document.querySelectorAll('.exp-tab').forEach(b => {
 function init() {
   loadRecords();
   initMolecules();
-  fitSim();
-  fitGauge();
-  updateReadouts();
-  updateStopperBtn();
-  updateButtons();
-  renderTable();
-  updateAnalysis();
-  updateSteps();
-  updateTheory();
+  fitSim(); fitGauge();
+  updateReadouts(); updateStopperBtn(); updateButtons();
+  renderTable(); updateAnalysis(); updateSteps(); updateTheory();
   requestAnimationFrame(() => {
-    fitSim();
-    fitGauge();
-    drawCharts();
-    lastTime = 0;
-    rafId = requestAnimationFrame(loop);
+    fitSim(); fitGauge(); drawCharts();
+    lastTime = 0; rafId = requestAnimationFrame(loop);
   });
 }
-
 init();
 </script>
 </body>
