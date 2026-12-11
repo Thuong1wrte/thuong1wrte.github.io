@@ -100,7 +100,7 @@ body.fx #fig .mer,body.fx #fig .nd,body.fx #fig .sp{animation-play-state:running
 <g id="lf"><path class="bd rim" d="M146 150C118 190 106 252 124 300C138 324 172 326 198 312L196 296C176 306 156 302 148 284C142 252 152 206 164 176Z"/><path class="mer" d="M126 318C100 280 112 214 152 172C176 200 192 232 198 258"/><path class="mer" d="M100 340C122 312 160 288 196 266"/><circle class="nd" cx="126" cy="318" r="3"/><circle class="nd" cx="100" cy="340" r="3"/></g>
 <path class="mer w" d="M200 76C216 100 218 150 208 196C203 224 201 244 200 258"/><path class="mer" d="M200 76C216 100 218 150 208 196C203 224 201 244 200 258"/>
 <circle class="nd" cx="200" cy="76" r="3.5"/><circle class="nd" cx="200" cy="134" r="3"/><circle class="nd" cx="200" cy="182" r="3"/>
-<circle class="hl" cx="200" cy="262" r="46" fill="url(#hg)"/><circle class="sp" cx="200" cy="262" r="38"/><circle class="sp r" cx="200" cy="262" r="26"/><circle class="nd" cx="200" cy="262" r="4.5"/></svg></div>
+<g transform="translate(200,262) scale(0.21) translate(-200,-262)"><circle class="hl" cx="200" cy="262" r="46" fill="url(#hg)"/><circle class="sp" cx="200" cy="262" r="38"/><circle class="sp r" cx="200" cy="262" r="26"/><circle class="nd" cx="200" cy="262" r="4.5"/></g></svg></div>
 <div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c"><button class="b" data-a="pre" data-m="25">25 phút</button><button class="b" data-a="pre" data-m="45">45 phút</button><button class="b" data-a="pre" data-m="60">60 phút</button><button class="b" data-a="pre" data-m="90">90 phút</button><br><input id="cm" type="number" min="1" max="600" placeholder="Số phút" style="width:100px"><button class="b" data-a="cu">Đặt thời gian</button></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button></div>
@@ -120,33 +120,23 @@ const SN = ['Sơ giai', 'Trung giai', 'Cao giai', 'Đỉnh phong'];
 const ZN = ['thanh đồng', 'hồng thiết', 'bạch ngân', 'hoàng kim', 'tử tinh', 'tiên nguyên bích', 'tiên nguyên lam', 'tiên nguyên hồng', 'tiên nguyên cực'];
 const C = [[95,179,161],[217,83,79],[223,230,238],[245,197,66],[181,123,255],[94,242,214],[110,168,255],[255,138,216],[255,243,176]];
 
-/* ============================================================
-   CẤU HÌNH TẬP TRUNG — CHỈNH SỬA TẠI ĐÂY
-   ============================================================ */
 const CF = {
-  // Nhập định
-  cyc: 25 * 60 * 1000,   // 25 phút / cổ trùng
-  maxGu: 8,              // tối đa / phiên
-  // Dung lượng năng lượng theo đại cảnh giới (index 0..8)
+  cyc: 25 * 60 * 1000,
+  maxGu: 8,
   CAP: [220, 550, 1300, 3000, 7000, 18000, 45000, 110000, 280000],
-  // Hồi phục offline
-  REGEN: { base: 3600, speedup: 0.2 }, // giây để đầy ở cảnh giới 0; +20%/cảnh giới
-  // Kích hoạt cổ trùng
+  REGEN: { base: 3600, speedup: 0.2 },
   HUNT: {
-    costPct: 0.04,   // 4% max năng lượng người chơi (cơ sở)
-    costMult: 1.45,  // nhân theo số chuyển cổ trùng
+    costPct: 0.04, costMult: 1.45,
     failBase: 30, failMin: 5,
     x1Base: 45, x1Min: 30,
     x2Base: 15, x2Min: 25,
     x3Base: 7,  x3Min: 25,
     x5Base: 3,  x5Min: 15,
   },
-  // Hợp thể (giữ nguyên)
   fuse: [90, 80, 68, 55, 42, 32, 24, 16],
-  // Đột phá đại cảnh giới (giữ nguyên công thức cũ)
   base: i => Math.max(12, Math.round(90 - 2.2 * i)),
   pen: .35,
-  rate: r => 1 + .6 * (r - 1), // (unused sau nâng cấp, giữ để tương thích)
+  rate: r => 1 + .6 * (r - 1),
 };
 
 const cap = r => CF.CAP[Math.max(0, Math.min(8, r | 0))];
@@ -161,9 +151,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const fmt = ms => { ms = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(ms / 60)).padStart(2, '0') + ':' + String(ms % 60).padStart(2, '0') };
 const bar = p => '<div class="bar"><i style="width:' + Math.min(100, p * 100).toFixed(1) + '%"></i></div>';
 
-/* ============================================================
-   DỮ LIỆU
-   ============================================================ */
 const RS = [
   { id: 'lt', n: 'Linh Thảo', b: 4, d: 'Cỏ thấm linh khí, phổ biến.' },
   { id: 'nt', n: 'Nguyên Thạch', b: 7, d: 'Đá chứa chân nguyên, khá hiếm.' },
@@ -247,9 +234,6 @@ function tryTakeOver(e) { if (!e) return false; if (ownsSession(e)) return true;
 function snap() { if (S.se && S.se.tab && S.se.tab !== TAB_ID) return; if (S.se && S.se.run) sync(); save() }
 function stash() { try { localStorage.setItem(K + '.prev', JSON.stringify(S)) } catch (e) {} }
 
-/* ============================================================
-   ÂM THANH
-   ============================================================ */
 let AC = null, amb = null;
 function au() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)() } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC }
 function tone(f, d, v, ty, t0) { if (!S.set.snd) return; const c = au(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (t0 || 0); o.type = ty || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d) }
@@ -257,28 +241,21 @@ const sfx = { bell() { tone(440, 3, .25); tone(1318, 2, .07); tone(660, 2.5, .1)
 function ambOn() { if (!S.set.snd || !S.set.amb || amb || !(S.se && S.se.run)) return; const c = au(); if (!c) return; const g = c.createGain(); g.gain.value = .03; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 300; const os = [110, 164.8, 111].map(x => { const o = c.createOscillator(); o.frequency.value = x; o.connect(f); o.start(); return o }); f.connect(g); g.connect(c.destination); amb = { os, g } }
 function ambOff() { if (amb) { const a = amb; amb = null; try { a.g.gain.setTargetAtTime(0, AC.currentTime, .15) } catch (e) {} setTimeout(() => a.os.forEach(o => { try { o.stop() } catch (e) {} }), 700) } }
 
-/* ============================================================
-   NĂNG LƯỢNG: HỒI PHỤC THEO THỜI GIAN THỰC
-   ============================================================ */
 function regenRate(r) { return cap(r) / (CF.REGEN.base / (1 + r * CF.REGEN.speedup)) }
 function regenEnergy() {
-  // Không cộng dồn khi đang nhập định chủ động (sync đã xử lý)
   if (S.se && S.se.run) return;
   const now = Date.now();
   const last = S.enLast;
   if (!last || !isFinite(last) || last > now || last <= 0) { S.enLast = now; return }
   const dt = (now - last) / 1000;
   if (dt <= 0) { S.enLast = now; return }
-  if (dt > 86400 * 400) { S.enLast = now; return }  // chống dữ liệu rác
+  if (dt > 86400 * 400) { S.enLast = now; return }
   const c = cap(S.r);
   const add = Math.min(c - S.zy, dt * regenRate(S.r));
   if (add > 0) S.zy = Math.min(c, S.zy + add);
   S.enLast = now;
 }
 
-/* ============================================================
-   KÍCH HOẠT CỔ TRÙNG
-   ============================================================ */
 function huntCost(gRealm) {
   return Math.ceil(cap(S.r) * CF.HUNT.costPct * Math.pow(CF.HUNT.costMult, gRealm - 1));
 }
@@ -298,9 +275,6 @@ function rollHunt(gRealm) {
   return 5;
 }
 
-/* ============================================================
-   NHẬP ĐỊNH
-   ============================================================ */
 function fel(e) { return e ? Math.min(e.dur, e.acc + (e.run ? Math.max(0, Date.now() - e.last) : 0)) : 0 }
 
 function sync() {
@@ -312,7 +286,9 @@ function sync() {
   if (d > 0) {
     const c = cap(S.r);
     const z = Math.max(0, Math.min(c - S.zy, d / 1000 * c / 1800));
-    const x = d / 6e4 * xr(idx());
+    const xpCap = need(idx());
+    const room = Math.max(0, xpCap - S.xp);
+    const x = Math.min(room, d / 6e4 * xr(idx()));
     S.zy += z;
     S.xp += x;
     e.gz += z;
@@ -346,7 +322,7 @@ function finish(auto) {
   if (!e) return;
   if (!ownsSession(e)) return say('Tab khác đang giữ phiên nhập định. Không thể kết thúc tại tab này.');
   sync();
-  S.enLast = Date.now();  // chặn regen tính trùng thời gian nhập định
+  S.enLast = Date.now();
   e.run = 0;
   ambOff();
   const already = S.gu.aw.includes(e.t0);
@@ -378,9 +354,6 @@ function flash(big) { if (RM) return; const f = $('#fl'); f.classList.remove('go
 
 let ei = -1;
 
-/* ============================================================
-   ACTIONS
-   ============================================================ */
 const A = {
   nav(b) {
     $$('.s').forEach(x => x.classList.toggle('on', x.id === b.dataset.v));
@@ -389,11 +362,10 @@ const A = {
     if (b.dataset.v === 'nv') rTk();
     render(); kick();
   },
-
   start() {
     if (S.se) return;
     if (!acquireLock()) return say('Một tab khác đang chạy phiên nhập định. Hãy kết thúc phiên đó trước.');
-    regenEnergy();  // chốt regen trước khi bắt đầu
+    regenEnergy();
     au();
     const t = Date.now();
     S.se = { dur: S.set.mins * 6e4, acc: 0, cr: 0, run: 1, last: t, gz: 0, gx: 0, t0: t, tab: TAB_ID };
@@ -403,24 +375,22 @@ const A = {
     save();
     render();
   },
-
   pause() {
     const e = S.se;
     if (!e || !e.run) return;
     if (!tryTakeOver(e)) return say('Tab khác đang giữ phiên nhập định. Hãy đợi khóa hết hạn hoặc kết thúc ở tab đó.');
     sync();
     e.run = 0;
-    S.enLast = Date.now();  // từ giờ regen chạy tiếp
+    S.enLast = Date.now();
     ambOff();
     save();
     render();
   },
-
   resume() {
     const e = S.se;
     if (!e || e.run) return;
     if (!tryTakeOver(e)) return say('Tab khác đang giữ phiên nhập định. Hãy đợi khóa hết hạn hoặc kết thúc ở tab đó.');
-    regenEnergy();  // chốt regen trong thời gian tạm dừng
+    regenEnergy();
     au();
     e.last = Date.now();
     e.run = 1;
@@ -429,7 +399,6 @@ const A = {
     save();
     render();
   },
-
   end() {
     const e = S.se;
     if (!e) return;
@@ -440,26 +409,19 @@ const A = {
     });
     else finish(0);
   },
-
-  pre(b) {
-    if (!S.se) { S.set.mins = +b.dataset.m; save(); render() }
-  },
+  pre(b) { if (!S.se) { S.set.mins = +b.dataset.m; save(); render() } },
   cu() {
     if (S.se) return;
     const v = Math.round(+$('#cm').value);
     if (v >= 1 && v <= 600) { S.set.mins = v; $('#cm').value = ''; save(); render() }
     else say('Nhập số phút từ 1 đến 600.');
   },
-
-  /* ----- ĐỘT PHÁ ----- */
   bt() {
     if (S.se) return say('Hãy kết thúc phiên nhập định trước khi đột phá.');
     const i = idx();
     if (i >= 35 || S.xp < need(i)) return;
     au();
-
     if (S.s < 3) {
-      // Tiểu cảnh giới: 100% thành công, không tiêu hao tài nguyên
       const n = need(i), a = lbl(i);
       S.xp -= n;
       S.s++;
@@ -472,8 +434,6 @@ const A = {
       setTimeout(() => modal(RUNE + '<h2>Đột phá thành công</h2><p>' + a + '</p><p>đã tiến vào <b>' + b + '</b></p><p>' + energyName() + ': ' + nf(S.zy) + ' / ' + nf(cap(S.r)) + '</p>'), RM ? 0 : 1200);
       return;
     }
-
-    // Đại cảnh giới: mở hộp thoại có tài nguyên hỗ trợ
     modal(RUNE + '<h2>Đột phá đại cảnh giới</h2><p>' + lbl(i) + ' → <b>' + lbl(i + 1) + '</b></p><p>Tỷ lệ cơ bản: <b>' + CF.base(i) + '%</b></p>' +
       RS.map(r => {
         const n = S.gu.res[r.id] || 0;
@@ -484,7 +444,6 @@ const A = {
     $('#md>div').classList.add('dlg');
     bUp();
   },
-
   bgo() {
     if (S.se) return;
     const { i, c, p } = bp(), n = need(i);
@@ -494,14 +453,11 @@ const A = {
     const a = lbl(i), b = lbl(i + 1);
     const oldR = S.r;
     A.ok();
-
     if (ok) {
       S.xp -= n;
       S.s++;
       if (S.s > 3) { S.s = 0; S.r++; }
       S.enLast = Date.now();
-
-      // Lục chuyển đặc biệt: Ngũ chuyển Đỉnh phong → Lục chuyển Sơ giai
       if (oldR === 4 && S.r === 5) {
         const oldCap = cap(4), newCap = cap(5);
         const pct = oldCap > 0 ? Math.min(1, S.zy / oldCap) : 0;
@@ -519,7 +475,6 @@ const A = {
           '<p><small>Cổ trùng Lục chuyển trở lên nay được gọi là <b>Tiên cổ</b>.</small></p></div>'), RM ? 0 : 2000);
         return;
       }
-
       S.bt.push({ t: Date.now(), a, b, ok: 1, p, type: '' });
       shake = RM ? 0 : 1;
       boom(S.s === 0);
@@ -544,8 +499,6 @@ const A = {
       ? RUNE + '<h2>Đột phá thành công</h2><p>' + a + '</p><p>đã tiến vào <b>' + b + '</b></p><p>' + energyName() + ': ' + nf(S.zy) + ' / ' + nf(cap(S.r)) + '</p>'
       : RUNE + '<h2 class="fail">Đột phá thất bại</h2><p>Bình cảnh chưa vỡ, vẫn ở ' + a + '.</p><p>Tỷ lệ đã dùng: ' + p + '%</p>'), RM ? 0 : 1700);
   },
-
-  /* ----- KÍCH HOẠT CỔ TRÙNG ----- */
   hunt(b) {
     if (S.se) return say('Hãy kết thúc phiên nhập định trước khi kích hoạt cổ trùng.');
     if (BZ) return;
@@ -556,21 +509,13 @@ const A = {
     regenEnergy();
     const cost = huntCost(r);
     if (S.zy < cost) return say('Không đủ ' + energyName() + '. Cần ' + nf(cost) + ', hiện có ' + nf(S.zy) + '.');
-
-    // Trừ năng lượng
     S.zy = Math.max(0, S.zy - cost);
     S.enLast = Date.now();
-
-    // Sinh kết quả
     const mult = rollHunt(r);
     const res = RI[g.res];
     if (mult > 0) S.gu.res[g.res] = (S.gu.res[g.res] || 0) + mult;
-
-    // Ghi lịch sử
     S.gu.act = (S.gu.act || []).slice(-49);
     S.gu.act.push({ t: Date.now(), id: g.id, r, cost, mult, res: g.res });
-
-    // Hiệu ứng
     if (mult === 0) {
       tone(98, 1.2, .2, 'sawtooth');
       say('Kích hoạt thất bại! Mất ' + nf(cost) + ' ' + energyName() + '.', 1);
@@ -592,10 +537,8 @@ const A = {
     render();
     gUI();
   },
-
   ok() { cb = null; $('#md').classList.remove('on'); if (lf && lf.focus) lf.focus() },
   yes() { const f = cb; A.ok(); if (f) f() },
-
   add() {
     const n = $('#tn').value.trim().slice(0, 80);
     if (!n) return say('Hãy nhập tên nhiệm vụ.');
@@ -615,10 +558,8 @@ const A = {
   },
   cx() { ei = -1; rTk() },
   rm(b) { const i = +b.dataset.i; ask('Xóa nhiệm vụ này?', () => { ei = -1; S.tk.splice(i, 1); save(); rTk() }) },
-
   snd() { S.set.snd ^= 1; if (!S.set.snd) ambOff(); else ambOn(); save(); render() },
   amb() { S.set.amb ^= 1; S.set.amb ? ambOn() : ambOff(); save(); render() },
-
   ex() { if (S.se && ownsSession(S.se)) sync(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'chan-nhan-dao-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) },
   im() { if (S.se && !ownsSession(S.se)) return say('Không thể nhập dữ liệu khi tab khác đang chạy phiên nhập định.'); $('#fi').click() },
   rs() {
@@ -627,7 +568,6 @@ const A = {
       stash(); ambOff(); releaseLock(); lock = 0; S = def(); save(); render(); rTk(); rLog();
     });
   },
-
   gsel(b) { SEL = b.dataset.k; gs = ''; $('#hr').textContent = ''; $('#hz').classList.remove('go', 'ok', 'no'); gUI(); $('#hz').scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }) },
   hgo() {
     if (BZ) return;
@@ -654,51 +594,39 @@ const A = {
   },
 };
 
-/* ============================================================
-   HIỂN THỊ
-   ============================================================ */
 function render() {
-  regenEnergy();  // đồng bộ năng lượng theo thời gian thực
+  regenEnergy();
   const i = idx(), n = need(i), c = cap(S.r), e = S.se;
   const dur = e ? e.dur : S.set.mins * 6e4, el = fel(e);
   const en = energyName(), ap = apertureName();
-
   document.body.style.setProperty('--c', 'rgb(' + C[S.r] + ')');
   document.body.style.setProperty('--cr', '' + C[S.r]);
   document.body.classList.toggle('run', !!(e && e.run));
-
   {
     const cnLabel = S.r >= 5 ? ZN[S.r] : en + ' ' + ZN[S.r];
     const rt = '<span>' + lbl(i) + '</span><small>' + cnLabel + '</small>';
     if (rt !== rk) { rk = rt; $('#rl').innerHTML = rt }
   }
-
   $('#tm').textContent = fmt(dur - el);
   $('#fc').textContent = e ? 'Đã tập trung ' + Math.floor(el / 6e4) + ' phút ' + Math.floor(el / 1000 % 60) + ' giây · ' + en + ' +' + Math.round(e.gz) + ' · tu vi +' + e.gx.toFixed(1) : 'Chưa nhập định';
   $('#sb').style.width = (dur ? el / dur * 100 : 0) + '%';
-
   $('#bS').hidden = !!e; $('#bP').hidden = !(e && e.run); $('#bR').hidden = !(e && !e.run); $('#bE').hidden = !e;
   const other = !!e && !ownsSession(e) && lockHeldByOther();
   $('#bS').disabled = lockHeldByOther(); $('#bP').disabled = other; $('#bR').disabled = other; $('#bE').disabled = other;
-
   $$('[data-a=pre]').forEach(b => { b.classList.toggle('on', +b.dataset.m === S.set.mins); b.disabled = !!e });
   $('[data-a=cu]').disabled = !!e;
-
   const pz = S.zy / c, pq = i >= 35 ? 1 : S.xp / n;
   const rr = regenRate(S.r);
   const h = '<div class="hd">' +
     '<div class="pl"><span>' + en + '</span><b>' + nf(S.zy) + ' / ' + nf(c) + '</b>' + bar(pz) + '<small>' + Math.round(pz * 100) + '% ' + ap + ' · +' + rr.toFixed(2) + '/giây</small></div>' +
-    '<div class="pl tv"><span>Tu vi</span><b>' + nf(S.xp) + ' / ' + (i >= 35 ? 'cực hạn' : nf(n)) + '</b>' + bar(pq) + '<small>' + (i >= 35 ? 'Đỉnh cao Cổ Sư' : 'đột phá lên ' + lbl(i + 1)) + '</small></div>' +
+    '<div class="pl tv"><span>Tu vi</span><b>' + nf(S.xp) + ' / ' + (i >= 35 ? 'cực hạn' : nf(n)) + '</b>' + bar(pq) + '<small>' + (i >= 35 ? 'Đỉnh cao Cổ Sư' : 'đột phá lên ' + lbl(i + 1)) + ' · +' + nf(Math.round(xr(i))) + ' tu vi/phút</small></div>' +
     '</div>';
   if (h !== lh) { lh = h; $('#st').innerHTML = h; $('#st2').innerHTML = h }
-
   $$('.bt').forEach(b => b.disabled = !(i < 35 && S.xp >= n));
-
   TI = e && e.run ? .6 + .4 * el / dur : e ? .3 : .08 + .18 * S.zy / c;
   const ld = '<div class="ld">' + RN.map((q, k) => '<i class="' + (k < S.r ? 'dn' : k == S.r ? 'cu' : '') + '" style="--k:' + C[k] + '" title="' + q + ' chuyển">' + (k + 1) + '</i>').join('') + '</div>' +
     '<div class="pp">' + SN.map((q, k) => '<span class="' + (k < S.s ? 'dn' : k == S.s ? 'cu' : '') + '">' + q + '</span>').join('') + '</div>';
   if (ld !== ll) { ll = ld; $('#lad').innerHTML = ld }
-
   $('#bsn').textContent = 'Âm thanh: ' + (S.set.snd ? 'bật' : 'tắt');
   $('#bam').textContent = 'Âm thanh môi trường: ' + (S.set.amb ? 'bật' : 'tắt');
   $('#bsn').setAttribute('aria-pressed', S.set.snd ? 'true' : 'false');
@@ -706,9 +634,6 @@ function render() {
   $('#cv').setAttribute('aria-label', ap + ', ' + en + ' ' + Math.round(S.zy / c * 100) + '%');
 }
 
-/* ============================================================
-   NHIỆM VỤ / NHẬT KÝ
-   ============================================================ */
 function rTk() {
   const t = S.tk, dn = t.filter(x => x.d).length;
   $('#tp').textContent = 'Hoàn thành ' + dn + '/' + t.length + ' nhiệm vụ · dự kiến ' + t.reduce((a, x) => a + x.m, 0) + ' phút';
@@ -727,12 +652,10 @@ function rLog() {
   const T = k => L.reduce((a, x) => a + x[k], 0);
   $('#ls').innerHTML = '<p>Số phiên: <b>' + L.length + '</b> · Tổng thời gian: <b>' + Math.round(T('d') / 6e4) + ' phút</b></p><p>' + energyName() + ': <b>' + nf(T('z')) + '</b> · Tu vi: <b>' + T('x').toFixed(1) + '</b> · Nhiệm vụ đã xong: <b>' + S.tk.filter(x => x.d && x.d >= lo).length + '</b></p>';
   $('#lg').innerHTML = L.length ? L.slice(0, 100).map(x => '<div class="row"><span>' + new Date(x.t).toLocaleString('vi-VN') + '<br>' + Math.round(x.d / 6e4) + ' phút · ' + lbl(x.r * 4 + x.s) + '</span><span>+' + x.z + ' ' + energyName().toLowerCase() + '<br>+' + x.x + ' tu vi</span></div>').join('') + (L.length > 100 ? '<p>Và ' + (L.length - 100) + ' phiên cũ hơn.</p>' : '') : '<p>Chưa có phiên nhập định nào trong khoảng này.</p>';
-
   $('#lb').innerHTML = S.bt.length ? S.bt.slice().reverse().map(x => {
     const label = x.type === 'xian' ? '✦ Thành Tiên · ' : x.ok === 0 ? '✗ Thất bại · ' : '✓ ';
     return '<div class="row"><span>' + new Date(x.t).toLocaleString('vi-VN') + '</span><span>' + label + esc(x.a) + ' → ' + esc(x.b) + (x.p ? ' · ' + x.p + '%' : '') + '</span></div>';
   }).join('') : '<p>Chưa đột phá lần nào.</p>';
-
   const acts = (S.gu.act || []).slice().reverse().slice(0, 50);
   $('#lh').innerHTML = acts.length ? acts.map(a => {
     const g = GI[a.id], res = RI[a.res];
@@ -742,11 +665,11 @@ function rLog() {
   }).join('') : '<p>Chưa có lần kích hoạt nào.</p>';
 }
 
-/* ============================================================
-   CANVAS — KHÔNG KHIẾU
-   ============================================================ */
+/* ============ CANVAS — KHÔNG KHIẾU ============ */
 const cv = $('#cv'), x = cv.getContext('2d'), dpEl = $('#dp'), fig = $('#fig');
 const SX = 200, SY = 262, R = 96, LOW = (navigator.hardwareConcurrency || 4) <= 4, Q = LOW ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+/* Tỷ lệ thu nhỏ Không khiếu/Tiên khiếu quanh tâm (SX,SY). 0.21 → đường kính 40đv ≈ 42% đan điền. */
+const AP_SCALE = 0.21;
 const C2 = [[196,120,60],[255,170,60],[150,190,255],[255,120,40],[255,90,200],[120,255,170],[170,140,255],[255,200,230],[255,255,255]];
 let MP = LOW ? 22 : 40, P = [], RP = [], BB = [], MT = [], shake = 0, raf = 0, lt = 0, TI = .1, CUR = .1, lv = .05, FL = 0, BK = { t: 0, n: 1, big: 0 }, cc = C[S.r].slice(), c2 = C2[S.r].slice(), LQ = 0, ema = 0;
 cv.width = 400 * Q; cv.height = 440 * Q;
@@ -769,6 +692,8 @@ function draw(t) {
   let g = x.createLinearGradient(0, 0, 0, 380);
   g.addColorStop(0, col(0)); g.addColorStop(.6, col(.03 + .09 * I)); g.addColorStop(1, col(.05 + .1 * I));
   x.fillStyle = g; x.beginPath(); x.moveTo(176, 0); x.lineTo(224, 0); x.lineTo(350, 380); x.lineTo(50, 380); x.fill();
+  /* Mandala Không khiếu — scale quanh tâm (SX,SY) */
+  x.save(); x.translate(SX, SY); x.scale(AP_SCALE, AP_SCALE); x.translate(-SX, -SY);
   x.save(); x.translate(200, 372); x.scale(1, .2);
   for (let k = 0; k < (hi ? 4 : 3); k++) { x.save(); x.rotate(t * (k % 2 ? -.12 : .09) * (1 + I)); x.strokeStyle = col(.16 + .4 * I); x.setLineDash(k == 1 ? [2, 8] : k == 2 ? [22, 8, 3, 8] : [46, 12]); x.lineWidth = k ? 1.6 : 3; x.beginPath(); x.arc(0, 0, 172 - k * 28, 0, 7); x.stroke(); x.restore() }
   x.rotate(t * .06); x.fillStyle = col(.2 + .45 * I);
@@ -776,8 +701,11 @@ function draw(t) {
   x.strokeStyle = col(.18 + .32 * I); x.lineWidth = 1.8;
   for (let q = 0; q < (hi ? 2 : 1); q++) { x.rotate(q ? .5236 : 0); for (let s = 0; s < 2; s++) { x.beginPath(); for (let k = 0; k < 4; k++) { const a = k * 2.094 + s * 3.1416, px = Math.cos(a) * 124, py = Math.sin(a) * 124; k ? x.lineTo(px, py) : x.moveTo(px, py) } x.stroke() } }
   x.restore();
+  x.restore(); /* đóng scale mandala */
   MT.forEach(m => { m.y -= .1 * m.z * (1 + I); m.x += Math.sin(t * .4 + m.p) * .12 * m.z; if (m.y < -4) { m.y = 444; m.x = Math.random() * 400 } x.globalAlpha = (.18 + .5 * m.z) * (.55 + .45 * Math.sin(t * 1.7 + m.p)) * (.6 + .6 * I); x.fillStyle = col(1); x.fillRect(m.x, m.y, 1 + m.z * 1.6, 1 + m.z * 1.6) }); x.globalAlpha = 1;
-  g = x.createRadialGradient(SX, SY, R * .7, SX, SY, R * (1.9 + .4 * I)); g.addColorStop(0, col(.12 + .2 * I + .5 * FL)); g.addColorStop(1, col(0)); x.fillStyle = g; x.fillRect(0, 90, 400, 350);
+  /* Quả cầu + chi tiết — scale quanh tâm (SX,SY) */
+  x.save(); x.translate(SX, SY); x.scale(AP_SCALE, AP_SCALE); x.translate(-SX, -SY);
+  g = x.createRadialGradient(SX, SY, R * .7, SX, SY, R * (1.9 + .4 * I)); g.addColorStop(0, col(.12 + .2 * I + .5 * FL)); g.addColorStop(1, col(0)); x.fillStyle = g; x.fillRect(SX - R * 2.5, SY - R * 2.5, R * 5, R * 5);
   x.globalCompositeOperation = 'source-over';
   g = x.createRadialGradient(SX - 24, SY - 34, 6, SX, SY, R); g.addColorStop(0, 'rgba(12,24,34,.9)'); g.addColorStop(.75, 'rgba(3,8,13,.92)'); g.addColorStop(1, col(.3));
   x.fillStyle = g; x.beginPath(); x.arc(SX, SY, R, 0, 7); x.fill();
@@ -833,6 +761,7 @@ function draw(t) {
     for (let k = 0; k < BK.n; k++) { const ph = u - k * .14; if (ph > 0 && ph < 1) { x.strokeStyle = (k % 2 ? sc : col)((1 - ph) * (1 - ph) * .9); x.lineWidth = 2 + (1 - ph) * (BK.big ? 16 : 9); x.beginPath(); x.arc(SX, SY, R + ph * (BK.big ? 330 : 230), 0, 7); x.stroke() } }
     if (BK.big && !RM) { x.fillStyle = col(BK.t * .3); for (let k = 0; k < 20; k++) { const a = k * .314 + t * .4, l = R + 20 + u * 300; x.beginPath(); x.moveTo(SX + Math.cos(a) * R, SY + Math.sin(a) * R); x.lineTo(SX + Math.cos(a - .045) * l, SY + Math.sin(a - .045) * l); x.lineTo(SX + Math.cos(a + .045) * l, SY + Math.sin(a + .045) * l); x.fill() } }
   }
+  x.restore(); /* đóng scale quả cầu */
   x.restore(); x.globalCompositeOperation = 'source-over';
   if (Math.abs(CUR - I0) > .002 || BK.t > 0) fig.style.setProperty('--i', CUR.toFixed(3));
   document.body.classList.toggle('fx', CUR > .2);
@@ -847,9 +776,6 @@ function loop(ts) {
 }
 function kick() { if (!raf && vis()) raf = requestAnimationFrame(loop) }
 
-/* ============================================================
-   CỔ TRÙNG
-   ============================================================ */
 const gN = d => Math.min(CF.maxGu, Math.floor(d / CF.cyc));
 const pk = () => { let t = GT.reduce((a, g) => a + g.w, 0) * Math.random(); for (const g of GT) { if ((t -= g.w) < 0) return g } return GT[0] };
 const gl = k => { const [a, b] = k.split(':'); return { g: GI[a], r: +b } };
@@ -860,7 +786,6 @@ function gAward(e) {
   if (g.aw.includes(e.t0)) return null;
   g.aw.push(e.t0);
   g.aw = g.aw.slice(-300);
-  // Chỉ thưởng cổ trùng — KHÔNG cộng tài nguyên tự động
   const n = gN(e.cr), got = [];
   for (let i = 0; i < n; i++) {
     const t = pk();
@@ -888,18 +813,15 @@ function gUI() {
   } else {
     $('#gh').textContent = 'Chọn ' + S.set.mins + ' phút: dự kiến ' + n0 + ' cổ trùng';
   }
-
   if (!$('#gu').classList.contains('on') || BZ) return;
   const f = +$('#gf').value;
   const ks = Object.keys(S.gu.inv).filter(k => hv(k) > 0 && (!f || gl(k).r === f))
     .sort((a, b) => gl(b).r - gl(a).r || gl(a).g.n.localeCompare(gl(b).g.n));
   const sel = hv(SEL) >= 2 && gl(SEL).r < 9 ? SEL : '';
   SEL = sel;
-
   const sg = JSON.stringify([ks.map(k => k + hv(k)), sel, RS.map(r => S.gu.res[r.id] || 0), f, Math.floor(S.zy), S.r]);
   if (sg === gs) return;
   gs = sg;
-
   const en = energyName();
   $('#gi').innerHTML = ks.length ? ks.map(k => {
     const { g, r } = gl(k), n = hv(k);
@@ -920,7 +842,6 @@ function gUI() {
       '<button class="b" data-a="hunt" data-k="' + k + '"' + (canHunt ? '' : ' disabled') + '>Kích hoạt (' + nf(cost) + ')</button>' +
       '</div>';
   }).join('') : '<p>Chưa có cổ trùng. Hoàn thành một phiên nhập định để nhận.</p>';
-
   const blocked = !!S.se || BZ;
   $('#ho').innerHTML = sel ? (() => {
     const { g, r } = gl(sel);
@@ -928,16 +849,11 @@ function gUI() {
       (S.se ? '<p><b>Hãy kết thúc phiên nhập định trước khi hợp thể.</b></p>' : '') +
       '<button class="b pri" data-a="hgo"' + (blocked ? ' disabled' : '') + '>Hợp thể</button>';
   })() : '<p>Chọn một loại cổ trùng có từ 2 con trở lên để đặt vào trận pháp.</p>';
-
   $('#hz').style.setProperty('--k', sel ? C[gl(sel).r - 1] : '217,184,96');
   $('#hz .o').textContent = $('#hz .o+.o').textContent = sel ? gl(sel).g.i : '';
-
   $('#gr').innerHTML = RS.map(r => '<div class="row"><span><b>' + r.n + '</b> ×' + (S.gu.res[r.id] || 0) + '<br><small>' + r.d + ' Tăng ' + r.b + '% tỷ lệ đột phá đại cảnh giới. Kiếm bằng cách kích hoạt cổ trùng.</small></span></div>').join('');
 }
 
-/* ============================================================
-   ĐỘT PHÁ — ĐẠI CẢNH GIỚI
-   ============================================================ */
 const bp = () => {
   const i = idx();
   const c = [...$$('#md [data-r]')].filter(x => x.checked && (S.gu.res[x.dataset.r] || 0) > 0).map(x => x.dataset.r);
@@ -951,9 +867,6 @@ $('#md').addEventListener('change', bUp);
 $('#gf').innerHTML = '<option value="0">Tất cả số chuyển</option>' + RN.map((q, k) => '<option value="' + (k + 1) + '">' + q + ' chuyển</option>').join('');
 $('#gf').onchange = () => { gs = ''; gUI() };
 
-/* ============================================================
-   KHỞI ĐỘNG
-   ============================================================ */
 document.addEventListener('click', e => {
   if (e.target.id === 'md') return A.ok();
   const b = e.target.closest('[data-a]');
