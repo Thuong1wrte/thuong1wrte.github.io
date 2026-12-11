@@ -156,7 +156,7 @@ const guName = r => r >= 6 ? 'Tiên cổ' : 'Cổ trùng';
 
 const lbl = i => RN[i >> 2] + ' chuyển ' + SN[i & 3];
 const need = i => Math.round(60 * Math.pow(1.22, i) * (i % 4 == 3 ? 1.5 : 1));
-const xr = i => 1.5 * Math.pow(1.12, i);
+const xr = i => need(i) / 50;
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = ms => { ms = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(ms / 60)).padStart(2, '0') + ':' + String(ms % 60).padStart(2, '0') };
 const bar = p => '<div class="bar"><i style="width:' + Math.min(100, p * 100).toFixed(1) + '%"></i></div>';
