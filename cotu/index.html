@@ -1366,7 +1366,7 @@ const GD = (() => {
     'Mở mục <b>Cổ trùng</b>, xuống <b>Kho cổ trùng</b>.',
     'Mỗi thẻ hiện số lượng (×n), tên, chuyển, độ hiếm, tài nguyên tìm được, chi phí và xác suất.',
     'Dùng ô <b>Lọc theo số chuyển</b> để chỉ xem một chuyển.',
-    'Nút <b>Kích hoạt</b> dùng cổ trùng đó; nút <b>Hợp thể</b> đặt cổ trùng vào trận pháp hợp luyện.']) +
+    'Nút <b>Kích hoạt</b> dùng cổ trùng đó; nút <b>Hợp thể</b> mở hộp thoại xem trước để hợp luyện (Chương 8).']) +
     nt('Kích hoạt không làm mất cổ trùng: bạn chỉ tốn nguyên lực. Ứng dụng không có chức năng xóa hay bán cổ trùng.')],
 
   ['Kích hoạt cổ trùng và Gacha', () => ol([
@@ -1391,17 +1391,35 @@ const GD = (() => {
     h4('Mối liên hệ') + ol(['Nhập định → nhận <b>cổ trùng</b> và <b>nguyên lực</b>.', 'Dùng <b>nguyên lực</b> kích hoạt <b>cổ trùng</b> → nhận <b>tài nguyên</b>.', 'Dùng <b>tài nguyên</b> khi đột phá đại cảnh giới → tỷ lệ thành công cao hơn.']) +
     nt('Tài nguyên không tự sinh, không nhận qua nhiệm vụ và không mua được. Chỉ kích hoạt cổ trùng mới cho tài nguyên. Xem số lượng ở <b>Thiên tài địa bảo</b> (mục Cổ trùng) hoặc trong hộp thoại đột phá.')],
 
-  ['Hợp luyện cổ trùng', () => `<p>Hợp luyện (trong ứng dụng gọi là <b>Hợp thể</b>) dùng 2 cổ trùng để thử tạo 1 cổ trùng cùng loại ở chuyển cao hơn.</p>` +
-    h4('Các bước') + ol([
-    'Kết thúc phiên nhập định.',
-    'Có ít nhất <b>2 cổ trùng cùng loại và cùng chuyển</b> (khác loại hoặc khác chuyển không hợp được).',
-    'Trên thẻ cổ trùng, bấm <b>Hợp thể</b>: cổ trùng vào <b>Trận pháp hợp thể</b>, hiện tỷ lệ thành công.',
-    'Bấm nút <b>Hợp thể</b> bên dưới trận pháp. Không tốn nguyên lực.']) +
-    h4('Kết quả') + ul(['<b>Thành công</b>: mất 2 con, nhận 1 con cùng loại ở chuyển kế.', '<b>Thất bại</b>: trận pháp tan vỡ, mất 1 con, còn lại 1 con.']) +
-    tb(['Hợp từ', 'Thành', 'Tỷ lệ thành công', 'Trung bình tốn'], CF.fuse.map((p, r) => [RN[r] + ' chuyển', RN[r + 1] + ' chuyển', p + '%', ((1 + p / 100) / (p / 100)).toFixed(1) + ' con'])) +
-    `<p>Giới hạn: ${RN[8]} chuyển là cao nhất, không hợp thêm được; không hợp khi đang có phiên nhập định hoặc khi tab khác đang giữ phiên.</p>` +
-    ex(`có 2 ${GT[0].n} ${RN[0]} chuyển, tỷ lệ ${CF.fuse[0]}%. Thành công: còn 1 ${GT[0].n} ${RN[1]} chuyển (hết ${GT[0].n} ${RN[0]} chuyển). Thất bại: còn 1 ${GT[0].n} ${RN[0]} chuyển, cần thêm con nữa mới thử lại.`) +
-    nt('Cột "Trung bình tốn" là số cổ trùng cùng loại tiêu hao trung bình để ra 1 con chuyển kế, tính từ tỷ lệ trong cấu hình.')],
+  ['Hợp luyện cổ trùng', () => {
+    const g0 = GT.find(g => g.n === 'Nguyệt Quang Cổ') || GT[0];
+    return h4('Giới thiệu') + `<p>Hợp luyện (trong ứng dụng gọi là <b>Hợp thể</b>) dùng 2 cổ trùng <b>cùng loại, cùng chuyển</b> để thử hợp thành 1 cổ trùng cùng loại ở chuyển kế. Nghi thức có thể thành hoặc bại, và <b>không tiêu hao Chân nguyên hay Tiên nguyên</b>.</p>` +
+    nt('Quy trình: <b>chọn cổ trùng → xem trước → xác nhận → animation → nhận kết quả</b>. Chưa bấm Xác nhận thì cổ trùng của bạn vẫn nguyên vẹn.') +
+    h4('Điều kiện hợp luyện') + ul([
+    'Có ít nhất <b>2 cổ trùng cùng loại và cùng chuyển</b>.',
+    'Hai cổ trùng khác loại không hợp được với nhau.',
+    'Hai cổ trùng khác chuyển không hợp được với nhau.',
+    `Cổ trùng ${RN[8]} chuyển là cao nhất, không hợp luyện thêm được.`,
+    'Không có phiên nhập định đang chạy (hãy kết thúc phiên trước).',
+    'Không có tab khác đang giữ quyền phiên nhập định.']) +
+    h4('Quy trình hợp luyện') + ol([
+    '<b>Chọn cổ trùng.</b> Vào mục <b>Cổ trùng</b>, tìm thẻ cổ trùng đủ điều kiện trong <b>Kho cổ trùng</b> và bấm nút <b>Hợp thể</b>.',
+    '<b>Xem trước.</b> Hộp thoại <b>Trận pháp hợp luyện</b> hiện ở giữa màn hình, cho bạn xem:' + ul(['hai cổ trùng sắp được hợp, kèm tên và chuyển;', 'tỷ lệ thành công hiện tại và số cổ trùng bạn đang có;', 'kết quả dự kiến khi thành công và khi thất bại.']) + 'Bạn có thể xem thoải mái trước khi quyết định.',
+    '<b>Hủy hoặc xác nhận.</b>' + ul(['<b>Hủy</b>: đóng hộp thoại, không mất cổ trùng, không tính xác suất.', '<b>Xác nhận hợp luyện</b>: bắt đầu giao dịch; kết quả được xác định đúng một lần.']),
+    '<b>Animation.</b> Trận pháp thức tỉnh trong hộp thoại, hai cổ trùng tiến vào, được tinh luyện và dung hợp. Bạn có thể bấm <b>Bỏ qua</b> để xem kết quả ngay; việc bỏ qua không làm đổi kết quả đã xác định.',
+    '<b>Nhận kết quả.</b> Hộp thoại hiện kết quả cuối cùng và số cổ trùng còn lại trong kho. Bấm <b>Đóng</b> để về Kho cổ trùng.']) +
+    h4('Kết quả hợp luyện') + tb(['Kết quả', 'Tiêu hao', 'Nhận được'], [['Thành công', '2 cổ trùng đầu vào', '1 cổ trùng cùng loại ở chuyển kế'], ['Thất bại', '1 cổ trùng đầu vào', 'Còn lại 1 cổ trùng ban đầu']]) +
+    ul(['Hợp luyện thành công không tạo thêm cổ trùng miễn phí: hai con đầu vào được đổi thành một con ở chuyển cao hơn.', 'Hợp luyện thất bại chỉ mất một con; con còn lại vẫn được giữ.', 'Không tiêu hao Chân nguyên hay Tiên nguyên.', 'Kết quả chỉ được công bố sau khi dữ liệu giao dịch đã lưu thành công.']) +
+    h4('Tỷ lệ thành công') + tb(['Hợp luyện', 'Tỷ lệ thành công', 'Trung bình tốn'], CF.fuse.map((p, r) => [RN[r] + ' → ' + RN[r + 1] + ' chuyển', p + '%', ((1 + p / 100) / (p / 100)).toFixed(1) + ' con'])) +
+    nt('Cột "Trung bình tốn" là số cổ trùng cùng loại tiêu hao trung bình để ra 1 con chuyển kế, tính từ tỷ lệ trong cấu hình.') +
+    h4('Khi dữ liệu không lưu được') + '<p>Ứng dụng chỉ công bố kết quả sau khi lưu được giao dịch vào dữ liệu. Nếu việc lưu thất bại (ví dụ trình duyệt hết dung lượng lưu trữ hoặc chặn ghi):</p>' + ul([
+    'cổ trùng được khôi phục về đúng trạng thái trước giao dịch;', 'không có kết quả hợp luyện nào được công bố và không có animation;', 'hộp thoại hiện thông báo <b>DỮ LIỆU CHƯA ĐƯỢC LƯU</b>;', 'bạn có thể bấm <b>Thử lại hợp luyện</b>, hoặc <b>Hủy</b> để đóng hộp thoại.']) +
+    nt('Lần thử lại là một giao dịch mới và có thể cho kết quả khác. Kết quả chưa lưu thành công không được tính là một lần hợp luyện đã hoàn thành. Nếu lỗi lặp lại, hãy dùng <b>Xuất dữ liệu JSON</b> trong mục Thiết lập để giữ bản sao.') +
+    h4('Ví dụ minh họa') + '<div class="ex"><b>Ví dụ:</b> bạn có 2 ' + g0.n + ' ' + RN[0] + ' chuyển, tỷ lệ thành công ' + CF.fuse[0] + '%.' + ul([
+    'Thành công: mất 2 ' + g0.n + ' ' + RN[0] + ' chuyển, nhận 1 ' + g0.n + ' ' + RN[1] + ' chuyển.',
+    'Thất bại: mất 1 ' + g0.n + ' ' + RN[0] + ' chuyển, còn lại 1 ' + g0.n + ' ' + RN[0] + ' chuyển (cần thêm con nữa mới thử lại được).',
+    'Cả hai trường hợp đều không tốn Chân nguyên hay Tiên nguyên.']) + '</div>';
+  }],
 
   ['Nhiệm vụ và nhật ký', () => h4('Nhiệm vụ') + ul([
     'Mục <b>Nhiệm vụ</b> là danh sách việc cần làm của riêng bạn: nhập tên (tối đa 80 ký tự), số phút dự kiến, bấm <b>Thêm</b> (tối đa 300 nhiệm vụ).',
