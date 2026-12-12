@@ -1,0 +1,1717 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chân Nhân Đạo</title><style>
+:root{--cr:95,179,161;--c:#5fb3a1;--gd:#d9b860;--pn:#0b1319;--ln:#1d2b35}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 0,#0d1d26,#04060a 70%) fixed;color:#cdd8dc;font:15px/1.6 "Noto Serif","Times New Roman",Georgia,serif;min-height:100vh}
+#app{display:flex;min-height:100vh}
+nav{width:150px;padding:16px 8px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;background:#060a0e}
+nav h1{font-size:18px;color:var(--gd);text-align:center;margin-bottom:10px}
+nav button{background:none;border:0;border-left:2px solid transparent;color:#8fa3ab;font:inherit;padding:10px;text-align:left;cursor:pointer}
+nav button.on{color:var(--gd);border-color:var(--c);background:#0d1a22}
+main{flex:1;padding:14px;max-width:860px;margin:auto;width:100%}
+.s{display:none}.s.on{display:block}
+h2{color:var(--gd);font-weight:600;font-size:20px;margin-bottom:8px}
+.p{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:12px;margin-bottom:12px}
+.b{background:none;border:1px solid var(--gd);color:var(--gd);padding:8px 14px;border-radius:4px;font:inherit;cursor:pointer;margin:3px}
+.b:hover:not(:disabled){background:#d9b86022}.b:disabled{opacity:.35;cursor:default}.b.on{background:#d9b86033}
+.b:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--c)}
+input,select{background:#060a0e;border:1px solid var(--ln);color:inherit;padding:8px;border-radius:4px;font:inherit;font-size:16px;max-width:100%}
+.bar{height:8px;background:#060a0e;border:1px solid var(--ln);border-radius:4px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0000,var(--c))}
+.vis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.vis svg{width:min(240px,43vw);height:auto}.vis canvas{width:min(280px,46vw);height:auto}
+#tm{font-size:46px;text-align:center;color:var(--gd);font-variant-numeric:tabular-nums;letter-spacing:3px}
+.c{text-align:center}
+.cs{stroke:var(--c)}#fig .tc{stop-color:rgb(var(--cr))}
+.spin{transform-origin:100px 162px;animation:sp 3s linear infinite}
+.spin{animation-play-state:paused}body.run .spin{animation-play-state:running}
+@keyframes fl{to{stroke-dashoffset:-28}}@keyframes sp{to{transform:rotate(360deg)}}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}.row span{flex:1;min-width:120px}
+.d{text-decoration:line-through;opacity:.5}
+#md{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}#md.on{display:flex}
+#md>div{background:var(--pn);border:1px solid var(--c);padding:22px;border-radius:8px;text-align:center;max-width:360px;box-shadow:0 0 40px var(--c)}
+#fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:8;background:radial-gradient(circle,#fff,var(--c) 40%,#0000 72%)}#fl.go{animation:fo 1.8s ease-out}@keyframes fo{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+@media(max-width:700px){#app{display:block}nav{position:fixed;bottom:0;left:0;right:0;width:auto;flex-direction:row;padding:0 0 env(safe-area-inset-bottom);border:0;border-top:1px solid var(--ln);z-index:5;gap:0}nav h1{display:none}nav button{flex:1;text-align:center;padding:12px 2px;font-size:13px;border-left:0;border-top:2px solid transparent}nav button.on{border-top-color:var(--c)}main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}#tm{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}#fl.go{animation:none}}
+#ts{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#0d1a22;border:1px solid var(--gd);color:#e8dcb0;padding:8px 14px;border-radius:6px;z-index:10;max-width:90vw;display:none;font-size:14px}#ts.on{display:block}.row input{flex:1;min-width:100px}
+html{background:#03060a}
+body{background:radial-gradient(ellipse at 50% -10%,#10232d 0,#060b10 55%,#020407 100%) fixed}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,rgba(var(--cr),.1),transparent 70%),radial-gradient(45% 35% at 80% 70%,rgba(90,120,170,.09),transparent 70%);animation:dr 80s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(0,0,0,.62) 100%)}
+@keyframes dr{to{transform:translate3d(6%,4%,0) scale(1.15)}}
+#app{position:relative;z-index:2}
+nav{background:linear-gradient(90deg,#03060a,#070e14)}nav h1{letter-spacing:.2em;text-shadow:0 0 10px rgba(217,184,96,.4)}nav button{letter-spacing:.08em;transition:color .2s,background .2s}
+.s.on{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{text-align:center;letter-spacing:.08em;text-shadow:0 0 14px rgba(var(--cr),.45)}
+#rl{margin-bottom:2px}#rl span{display:block;font-size:26px;background:linear-gradient(#f6e7b4,#c59a3a);-webkit-background-clip:text;background-clip:text;color:transparent}#rl small{display:block;font-size:13px;color:rgb(var(--cr));letter-spacing:.22em;font-weight:400;text-shadow:none}
+.p{position:relative;background:linear-gradient(180deg,rgba(14,26,34,.8),rgba(7,13,18,.85));border-color:rgba(217,184,96,.22);box-shadow:inset 0 0 26px rgba(0,0,0,.55)}.p::before{content:"";position:absolute;inset:3px;border:1px solid rgba(217,184,96,.07);pointer-events:none}
+.b{transition:background .2s,box-shadow .2s}.b:hover:not(:disabled){box-shadow:0 0 12px rgba(217,184,96,.3)}
+.b.pri{padding:12px 26px;font-size:17px;letter-spacing:.12em;border-color:#e8c872;color:#f6e7b4;background:linear-gradient(180deg,rgba(217,184,96,.2),rgba(217,184,96,.04));box-shadow:0 0 18px rgba(var(--cr),.25),inset 0 0 12px rgba(217,184,96,.15)}
+#tm{font-size:54px;text-shadow:0 0 20px rgba(var(--cr),.6)}
+.bar{height:6px}.bar i{box-shadow:0 0 8px rgb(var(--cr))}
+#stage{position:relative;width:min(100%,520px);aspect-ratio:400/440;margin:6px auto 10px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 64%,rgba(var(--cr),.12),transparent 62%),radial-gradient(ellipse at 50% 0,#0e1f2a,#03060a 78%);box-shadow:0 0 0 1px rgba(217,184,96,.28),0 0 50px rgba(var(--cr),.16),inset 0 0 70px #000}
+#stage canvas,#stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage::before{content:"";position:absolute;inset:-30%;z-index:3;pointer-events:none;background:radial-gradient(30% 22% at 30% 70%,rgba(180,210,230,.07),transparent),radial-gradient(34% 22% at 72% 40%,rgba(180,210,230,.06),transparent);animation:dr 40s ease-in-out infinite alternate}
+#stage::after{content:"";position:absolute;inset:6px;z-index:4;pointer-events:none;border:1px solid rgba(217,184,96,.14);background:linear-gradient(#d9b860,#d9b860) 0 0/16px 1px,linear-gradient(#d9b860,#d9b860) 0 0/1px 16px,linear-gradient(#d9b860,#d9b860) 100% 0/16px 1px,linear-gradient(#d9b860,#d9b860) 100% 0/1px 16px,linear-gradient(#d9b860,#d9b860) 0 100%/16px 1px,linear-gradient(#d9b860,#d9b860) 0 100%/1px 16px,linear-gradient(#d9b860,#d9b860) 100% 100%/16px 1px,linear-gradient(#d9b860,#d9b860) 100% 100%/1px 16px;background-repeat:no-repeat}
+#fig{--i:.1;z-index:2}
+#fig .rim{fill:none;stroke:rgb(var(--cr));stroke-width:1.3;stroke-opacity:calc(.22 + var(--i)*.6)}#fig .bd{fill:url(#bd)}
+#fig .rim{stroke-linejoin:miter;stroke-miterlimit:8}#fig .fc{fill:none;stroke:rgb(var(--cr));stroke-width:1;stroke-linejoin:miter;stroke-opacity:calc(.14 + var(--i)*.45)}#qc{z-index:3}
+#fig .hl{opacity:calc(var(--i)*.6)}
+@keyframes pu{50%{transform:scale(1.7)}}
+.hd{display:flex;gap:12px;flex-wrap:wrap}.pl{flex:1 1 140px;min-width:0}.pl span{display:block;font-size:12px;letter-spacing:.18em;color:#8fa3ab}.pl b{display:block;font-size:20px;color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}.pl small{color:#7f929a;font-size:12px}.pl.tv .bar i{background:linear-gradient(90deg,#0000,#d9b860);box-shadow:0 0 8px #d9b860}
+.ld{display:flex;justify-content:space-between;gap:4px;margin-bottom:10px}.ld i{flex:1;max-width:36px;aspect-ratio:1;border-radius:50%;border:1px solid rgba(var(--k),.35);display:grid;place-items:center;font-style:normal;font-size:12px;color:rgba(var(--k),.6)}.ld i.dn{background:rgba(var(--k),.5);color:#04070a}.ld i.cu{border-color:rgb(var(--k));color:#fff;background:rgba(var(--k),.25);box-shadow:0 0 14px rgb(var(--k)),inset 0 0 8px rgb(var(--k))}
+.pp{display:flex;gap:6px}.pp span{flex:1;text-align:center;font-size:12px;padding:4px 0;border-bottom:2px solid var(--ln);color:#6f838b}.pp span.dn{border-color:rgba(var(--cr),.5);color:#9fb3ba}.pp span.cu{border-color:rgb(var(--cr));color:#efe0ae}
+#md{background:#000a}#md>div{background:linear-gradient(#0e1b24,#060b10);box-shadow:0 0 60px rgba(var(--cr),.5);animation:pop .5s ease}#md h2{font-size:24px;letter-spacing:.12em}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+#fl.big{animation-duration:3.2s}
+@media(max-width:700px){#tm{font-size:44px}}
+@media(prefers-reduced-motion:reduce){body::before,#stage::before,.s.on,#md>div{animation:none}}
+#tw{position:relative;width:min(280px,76vw);aspect-ratio:1;margin:4px auto;display:grid;place-items:center}#tw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tw circle{fill:none}.rt{stroke:rgba(217,184,96,.18);stroke-width:1.2}.rp{stroke:rgb(var(--cr));stroke-width:2.4;stroke-linecap:round;stroke-dasharray:289;transform:rotate(-90deg);transform-origin:50px 50px;filter:drop-shadow(0 0 3px rgb(var(--cr)));transition:stroke-dashoffset .5s linear}.ru{stroke:rgba(217,184,96,.45);stroke-width:.8;stroke-dasharray:2 5;transform-origin:50px 50px;animation:sp 40s linear infinite;animation-play-state:paused}body.run .ru{animation-play-state:running}
+#gh{font-size:13px;color:#8fa3ab;margin-bottom:6px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.gc{position:relative;padding:10px;border:1px solid rgba(var(--k),.55);border-radius:6px;background:radial-gradient(circle at 50% 0,rgba(var(--k),.16),rgba(6,10,14,.9) 70%);box-shadow:0 0 var(--g) rgba(var(--k),.3);text-align:center;font-size:13px}.gc.hi{animation:gl 3.5s ease-in-out infinite alternate}@keyframes gl{to{box-shadow:0 0 calc(var(--g)*1.6) rgba(var(--k),.5)}}
+.gc .gi{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 4px;border-radius:50%;font-style:normal;font-size:24px;color:#fff;background:radial-gradient(circle,rgba(var(--k),.85),rgba(var(--k),.1) 72%);box-shadow:0 0 12px rgba(var(--k),.6)}
+.gc b{display:block;color:#efe0ae}.gc small{color:#8fa3ab}.gc p{margin:4px 0;font-size:12px;color:#9fb3ba;line-height:1.4}.gn{position:absolute;top:6px;right:8px;color:#efe0ae;font-weight:600}
+.gc .sm{font-size:11px;color:#8fa3ab;margin:3px 0;line-height:1.4}.gc .sm b{color:#efe0ae;display:inline}
+.gc .good{color:#8fdc9f}.gc .fail{color:#c67d94}
+#md>div.dlg{width:100%;max-width:380px}.rs{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--ln);border-radius:4px;margin:4px 0;text-align:left;cursor:pointer}.rs input{width:18px;height:18px;accent-color:#d9b860}#bf{font-size:26px;color:#f6e7b4;text-shadow:0 0 12px rgba(var(--cr),.7)}
+.bk{width:120px;height:120px;display:block;margin:-6px auto 2px}.bk circle{fill:none;stroke:rgba(217,184,96,.5);stroke-dasharray:3 7;transform-origin:50px 50px;animation:sp 10s linear infinite}.bk circle+circle{animation-direction:reverse;stroke:rgba(var(--cr),.6)}.bk text{fill:#e8c872;font-size:30px;text-anchor:middle}
+#fl.bad{background:radial-gradient(circle,#5b1d4a,#1a0a22 50%,#0000 75%)}.fail{color:#b58aa8!important;text-shadow:0 0 14px #5b1d4a!important}body.sh #app{animation:shk .5s}@keyframes shk{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.gl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.gb{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(var(--k),.6);border-radius:14px;font-size:13px}.gb i{font-style:normal}
+.xian h2{background:linear-gradient(90deg,#f6e7b4,#88d8ff,#f6e7b4);-webkit-background-clip:text;background-clip:text;color:transparent;animation:shx 3s ease-in-out infinite alternate}@keyframes shx{to{filter:brightness(1.4)}}
+@media(prefers-reduced-motion:reduce){.ru,.gc.hi,.hz svg,.bk circle,body.sh #app,.xian h2{animation:none}.hz .o{transition:none}}
+#gz{position:fixed;inset:0;z-index:12;background:rgba(2,5,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6e7b4;overflow:hidden}#gz[hidden]{display:none}
+#gcv{position:absolute;inset:0;width:100%;height:100%}#gt,#gv,#gz .gb{position:relative;z-index:2}
+#gt{min-height:1.2em;padding:0 12px;font-size:clamp(26px,8vw,64px);font-weight:700;letter-spacing:.1em;opacity:0;text-shadow:0 0 22px var(--gc)}
+#gt.on{animation:gp .7s cubic-bezier(.2,1.6,.4,1) both}#gt.x5{font-size:clamp(38px,13vw,108px)}#gt.x0{color:#b58aa8}
+@keyframes gp{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+#gv{min-height:130px;margin-top:8px;font-size:clamp(15px,4vw,22px);opacity:0}#gv.on{animation:gq .8s .2s ease both}
+@keyframes gq{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#gv i{display:block;font-style:normal;font-size:54px;text-shadow:0 0 26px var(--gc);animation:gf 2.2s ease-in-out infinite alternate}@keyframes gf{to{transform:translateY(-9px)}}
+#gv b{font-size:1.25em}#gv.x5 b{font-size:1.9em;color:#fff;text-shadow:0 0 18px #ffd35a}#gv p{margin:6px 0 0;opacity:.85}
+#gz .gb{margin-top:14px}#gz .gb button{min-width:120px}
+#gz.sk{animation:gs .5s}@keyframes gs{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,6px)}}
+.row.x3{color:#f6e7b4;text-shadow:0 0 8px #d9b860}.row.x5{color:#fff;background:linear-gradient(90deg,#d9b86055,#0000);text-shadow:0 0 10px #ffd35a}
+@media(prefers-reduced-motion:reduce){#gz.sk,#gv i{animation:none}#gt.on,#gv.on{animation:none;opacity:1}}
+
+/* ===== LỚP ANIMATION (không áp dụng cho #gz / gacha) ===== */
+:root{--e1:cubic-bezier(.22,.8,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.s.on{animation-duration:.3s}
+.b,nav button,.gc,.rs,.row>button{transition:background .2s,box-shadow .25s,transform .15s var(--e1),opacity .2s,border-color .2s,color .2s}
+.b:active:not(:disabled),nav button:active,.row>button:active{transform:scale(.96)}
+.b:disabled{cursor:not-allowed;filter:saturate(.3)}
+.b[aria-pressed=true]{background:#d9b86033;box-shadow:0 0 12px rgba(217,184,96,.35)}
+.gc:hover{transform:translateY(-2px)}
+.rs:hover{background:#d9b86012}.rs:has(input:checked){border-color:#d9b860;background:#d9b86020}
+input:focus,select:focus{border-color:var(--c);box-shadow:0 0 0 2px rgba(var(--cr),.2)}
+.bt:not(:disabled){animation:rdy 2.6s ease-in-out infinite alternate}@keyframes rdy{to{box-shadow:0 0 16px rgba(217,184,96,.55)}}
+.ld i,.pp span{transition:background .5s,color .5s,border-color .5s,box-shadow .5s}
+.bar i{position:relative;overflow:hidden;transition:width .7s var(--e1)}
+body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:0;width:46px;background:linear-gradient(90deg,#0000,rgba(255,244,200,.75),#0000);animation:shn 2.2s linear infinite}
+@keyframes shn{from{transform:translateX(-110px);opacity:0}30%{opacity:1}to{transform:none;opacity:0}}
+.bar i[style*="100.0%"]{box-shadow:0 0 14px rgba(255,244,200,.55),0 0 8px #d9b860}
+#ts{display:block;visibility:hidden;opacity:0;transform:translate(-50%,-10px) scale(.97);transition:opacity .28s,transform .28s var(--e1),visibility 0s .28s;pointer-events:none;border-left:3px solid var(--gd)}
+#ts.on{visibility:visible;opacity:1;transform:translateX(-50%);transition-delay:0s}
+#ts.ok{border-left-color:#6fd3a8}#ts.wn{border-left-color:#e0a84a}#ts.er{border-left-color:#b58aa8;background:#1a1020}
+#md{display:flex;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .22s,visibility 0s .22s}
+#md.on{visibility:visible;opacity:1;pointer-events:auto;transition-delay:0s}
+#md>div{transition:transform .22s var(--e1)}#md:not(.on)>div{transform:scale(.96)}
+#md>div>*,#md .xian>:not(h2){animation:up .45s var(--e1) both}
+#md .gl .gb{animation:up .5s var(--e1) both;animation-delay:calc(.45s + var(--n,0)*.12s)}
+#fig{transform-origin:50% 76%;animation:br 5.4s ease-in-out infinite;animation-play-state:paused}body.run #fig{animation-play-state:running}@keyframes br{50%{transform:scale(1.006,1.016)}}
+#stage #fig{transition:filter .9s}#stage.pz #fig{filter:saturate(.4) brightness(.8)}
+#sfx{position:absolute;inset:0;z-index:5;pointer-events:none}
+#sfx i{position:absolute;left:50%;top:62%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border:1px solid rgba(var(--cr),.75);border-radius:50%;opacity:0}
+#sfx.in i{animation:rg 1.8s var(--e1) both}#sfx.out i{animation:rgi 1.6s ease-in-out both}#sfx i:nth-child(2){animation-delay:.25s}#sfx i:nth-child(3){animation-delay:.5s}
+@keyframes rg{from{opacity:.85;transform:scale(.3)}to{opacity:0;transform:scale(3.4)}}
+@keyframes rgi{from{opacity:0;transform:scale(3)}40%{opacity:.7}to{opacity:0;transform:scale(.3)}}
+#sfx b{position:absolute;top:12px;left:0;right:0;text-align:center;font-weight:400;font-size:15px;letter-spacing:.4em;color:#efe0ae;text-shadow:0 0 12px rgba(var(--cr),.8);opacity:0}
+#sfx.in b,#sfx.out b{animation:cap 2.2s ease both}#sfx.pzs b{opacity:.9}
+@keyframes cap{from{opacity:0;transform:translateY(8px)}15%,70%{opacity:1;transform:none}to{opacity:0}}
+#rl.chg span{animation:nmc .9s var(--e1)}@keyframes nmc{from{opacity:0;transform:translateY(-6px) scale(1.06);filter:brightness(1.6)}}
+#bk{position:fixed;inset:0;z-index:7;pointer-events:none;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(var(--cr),.16),rgba(2,5,10,.84) 70%)}
+#bk.on{display:grid;animation:bkf var(--d,1600ms) ease both}
+@keyframes bkf{0%{opacity:0}12%,86%{opacity:1}to{opacity:0}}
+#bk svg,#bk u,#bk em{grid-area:1/1}
+#bk svg{width:min(300px,70vw);overflow:visible}
+#bk circle{fill:none;stroke:rgba(217,184,96,.6);stroke-dasharray:4 7;transform-origin:50px 50px}
+#bk .r1{animation:sp calc(var(--d,1600ms)*.9) linear both}#bk .r2{stroke:rgba(var(--cr),.85);animation:sp calc(var(--d,1600ms)*.6) linear reverse both}
+#bk.on svg{animation:bki var(--d,1600ms) var(--e1) both}
+@keyframes bki{0%{transform:scale(.4);opacity:0}25%{opacity:1}70%{transform:none}to{transform:scale(1.5);opacity:.25}}
+#bk u{width:min(260px,62vw);aspect-ratio:1;border-radius:50%;border:2px solid rgba(var(--cr),.9);opacity:0}
+#bk.mj u{width:min(320px,76vw);border-width:3px}
+#bk.on u{animation:shw var(--d,1600ms) ease-out both;animation-delay:calc(var(--d,1600ms)*.5)}
+@keyframes shw{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.6)}}
+#bk em{font-style:normal;font-size:clamp(20px,6.5vw,38px);letter-spacing:.12em;text-align:center;padding:0 14px;color:#f6e7b4;text-shadow:0 0 18px rgba(var(--cr),.9);opacity:0}
+#bk.on em{animation:nm var(--d,1600ms) ease both}
+@keyframes nm{0%,55%{opacity:0;transform:scale(1.15)}72%,90%{opacity:1;transform:none}to{opacity:0}}
+#bk.xn{background:radial-gradient(circle at 50% 45%,rgba(110,242,214,.24),rgba(2,5,10,.9) 70%)}#bk.xn em{color:#c9fff0}
+#bk.no svg{filter:grayscale(1) hue-rotate(260deg)}#bk.no u{border-color:#b58aa8}#bk.no em{color:#d9b7cd;text-shadow:0 0 14px #5b1d4a}
+#bk.no.on u{animation-name:shr}@keyframes shr{from{opacity:.8;transform:scale(1.7)}to{opacity:0;transform:scale(.2)}}
+#fl{background:radial-gradient(circle,rgba(246,231,180,.6),rgba(var(--cr),.3) 42%,#0000 72%)}#fl.go{animation-name:fo2}@keyframes fo2{0%{opacity:0}18%{opacity:.5}to{opacity:0}}
+.gc.sel{border-color:#efe0ae;box-shadow:0 0 20px rgba(var(--k),.6)}.gc.sel .gi{animation:flt 2.2s ease-in-out infinite alternate}@keyframes flt{to{transform:translateY(-4px)}}
+.gc.nw,.row.nw{animation:cin .45s var(--e1) both}@keyframes cin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.gc.xo,.row.xo{animation:cout .26s ease-in both;pointer-events:none}@keyframes cout{to{opacity:0;transform:scale(.9)}}
+.row>button[aria-pressed=true]{color:#8fdc9f;border-color:#8fdc9f}
+.row>button.pop{animation:ck .45s var(--e1)}@keyframes ck{40%{transform:scale(1.25);box-shadow:0 0 12px #8fdc9f99}}
+.pu2{animation:pu3 .9s ease-out}@keyframes pu3{30%{background:rgba(217,184,96,.2);box-shadow:inset 0 0 14px rgba(217,184,96,.35)}}
+.fy{position:fixed;z-index:11;pointer-events:none;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#f6e7b4;font-size:18px;text-shadow:0 0 10px rgba(var(--k),.9)}
+.fy i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;background:radial-gradient(circle,rgba(var(--k),.9),rgba(var(--k),.15) 72%);box-shadow:0 0 12px rgba(var(--k),.7)}
+.fy.big{font-size:26px}.fy.big i{width:44px;height:44px;box-shadow:0 0 22px rgba(var(--k),.9)}
+@media(prefers-reduced-motion:reduce){.nw,.xo,#sfx i,#sfx b,#bk svg,#bk u,#bk .r1,#bk .r2,.bt:not(:disabled),.gc.sel .gi,.pu2,.pop,#md>div>*,#md .xian>*,#md .gl .gb,.bar i::after,#fig,#rl.chg span,#hr>b,.hz.go::before{animation:none!important}.bar i,#md,#ts{transition:none}#bk em{animation:none;opacity:1}#bk.on{animation:none;opacity:1}}
+
+/* ===== Sổ tay tu hành ===== */
+#sk{position:fixed;inset:0;z-index:8;background:#05090d;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#sk[hidden]{display:none}
+#sk>header,#sk>footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#060a0e;color:var(--gd);border:0 solid var(--ln)}
+#sk>header{border-bottom-width:1px;font-size:18px}#sk>footer{border-top-width:1px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#sk .sb{flex:1;display:flex;min-height:0}
+#skn{list-style:none;padding:8px;width:230px;flex:none;overflow:auto;border-right:1px solid var(--ln);margin:0}
+#skn button{display:block;width:100%;background:none;border:0;border-left:2px solid transparent;color:#8fa3ab;font:inherit;font-size:14px;line-height:1.35;padding:8px 10px;text-align:left;cursor:pointer}
+#skn button.on{color:var(--gd);border-color:var(--c);background:#0d1a22}
+#skc{flex:1;overflow:auto;padding:16px 22px 28px;font-size:15.5px;line-height:1.7;-webkit-overflow-scrolling:touch}#skc:focus{outline:0}
+#skc>*{max-width:760px;margin-left:auto;margin-right:auto}
+#skc h3{color:var(--gd);font-size:22px;margin-bottom:10px}#skc h4{color:#e8c872;font-size:16px;margin:18px auto 6px}
+#skc p{margin-bottom:8px}#skc ol,#skc ul{padding-left:22px;margin-bottom:8px}#skc li{margin-bottom:5px}
+#skc code{background:#0d1a22;border:1px solid var(--ln);padding:0 5px;border-radius:3px;font-size:14px}
+#skc .tw{overflow-x:auto;margin:6px auto 10px}#skc table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+#skc th,#skc td{border:1px solid var(--ln);padding:5px 8px;text-align:left;vertical-align:top}#skc th{background:#0d1a22;color:var(--gd);font-weight:600}
+#skc .nt{border-left:3px solid #e0a84a;background:#16130a;padding:8px 12px;border-radius:0 4px 4px 0}
+#skc .ex{border-left:3px solid #6fd3a8;background:#0a1612;padding:8px 12px;border-radius:0 4px 4px 0}
+#skc .me{background:#0d1a22;border:1px solid var(--ln);border-radius:4px;padding:8px 12px;font-size:14px}
+#skc details{border:1px solid var(--ln);border-radius:4px;margin-bottom:6px;background:#080f14}#skc summary{cursor:pointer;padding:9px 12px;color:#e8c872}#skc details>div{padding:2px 12px 10px}
+@media(max-width:700px){#sk .sb{flex-direction:column}#skn{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:4px}#skn li{flex:none}#skn button{white-space:nowrap;width:auto;border-left:0;border-bottom:2px solid transparent}#skn button.on{border-bottom-color:var(--c)}#skc{padding:12px 14px 24px}}
+.pfh{margin:0 0 8px}.pfc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(90deg,#0d1a22,#0a1319);border:1px solid #6b5a2a;border-radius:999px 8px 8px 999px;padding:4px 14px 4px 4px;color:#e8e2cc;cursor:pointer;font:inherit}.pfc b{display:block;color:#e8c872}.pfc small{color:#7fc8b8}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 55% 38%),hsl(var(--h) 60% 12%));border:2px solid #d9b860;box-shadow:0 0 0 2px #0a1319,0 0 10px hsl(var(--h) 70% 50%/.5);color:#f6e7b4;font-family:serif;transition:transform .2s}
+#pfm{position:fixed;inset:0;z-index:10;background:rgba(2,6,10,.82);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}#pfm.on{opacity:1;visibility:visible;transition-delay:0s}
+#pfm>div{width:100%;max-width:520px;background:linear-gradient(#0c1a22,#08121a);border:1px solid #d9b860;outline:1px solid #2f8f7d;outline-offset:3px;border-radius:10px;padding:16px;transform:translateY(8px);transition:transform .22s}#pfm.on>div{transform:none}
+#pfm h3{margin:12px 0 4px;color:#5ef2d6;font-size:13px;letter-spacing:.08em}#pfm p{display:flex;justify-content:space-between;gap:10px;margin:3px 0;font-size:14px}#pfm p b{color:#f6e7b4;text-align:right}
+.pbar{height:6px;background:#17242e;border-radius:3px;overflow:hidden;margin:4px 0}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#2f8f7d,#e8c872)}
+#pfm .ag{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#pfm .ag button{background:none;border:0;padding:0;cursor:pointer;border-radius:50%}#pfm .ag button.on .av{transform:scale(1.12);box-shadow:0 0 0 2px #5ef2d6}
+
+#fz{position:fixed;inset:0;z-index:9;display:grid;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(2,9,12,.9);overflow:auto;overscroll-behavior:contain}#fz[hidden]{display:none}
+.fzb{width:min(100%,420px);max-height:100%;overflow:auto;margin:auto;padding:14px 14px 0;text-align:center;background:radial-gradient(ellipse at 50% 28%,#0f3032,#071a20 58%,#030b0f);border:1px solid rgba(217,184,96,.6);border-radius:10px;box-shadow:0 0 0 3px #030b0f,0 0 0 4px rgba(217,184,96,.28),0 14px 50px #000,inset 0 0 40px rgba(95,179,161,.12)}
+.fzb h3{margin:0;color:var(--gd);letter-spacing:.16em;font-size:17px}.fzb .sub{margin:4px 0 0;color:#8fe3d0}
+.fzs{--k:217,184,96;position:relative;height:230px;margin:6px 0 4px;contain:layout paint}.fzs svg{position:absolute;left:50%;top:15px;width:200px;height:200px;margin-left:-100px;overflow:visible}.fzs svg *{transform-origin:100px 100px}
+.fzs .rg{fill:none;stroke:rgba(217,184,96,.6);stroke-width:1}[data-rg]{stroke-dasharray:1;stroke-dashoffset:0}#fzG{opacity:.6}.fzs .rn{fill:rgba(217,184,96,.85);font-size:9px;text-anchor:middle}
+#fzE{stroke:rgb(var(--k));stroke-width:2.5;stroke-dasharray:22 14;opacity:0}#fzW{stroke:#fff3c4;stroke-width:3;opacity:0}#fzL{stroke:#9ffbe8;stroke-width:3;stroke-dasharray:1;opacity:0}#fzK{stroke:#d8573f;stroke-width:2;stroke-dasharray:1;opacity:0}#fzX{opacity:0}#fzX line{stroke:#6ef2d6;stroke-width:1.5}#fzS circle{fill:#9fb0b4;opacity:0}#fzP g{opacity:0}#fzP circle{fill:rgb(var(--k))}
+.fzs .fb,.fzs .fc,.fzs .fr{position:absolute;left:50%;top:115px;width:54px;height:54px;margin:-27px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:27px;color:#fff;background:radial-gradient(circle,rgba(var(--k),.95),rgba(var(--k),.15) 72%);box-shadow:0 0 18px rgba(var(--k),.75)}
+.fzs .fb{transform:translateX(-62px)}.fzs .fb.r{transform:translateX(62px)}.fzs .fc{opacity:0;background:radial-gradient(circle,#fff,rgba(var(--k),.7) 45%,#0000 72%);box-shadow:none}.fzs .fr{opacity:0}
+.fzs .fp{position:absolute;left:50%;top:115px;margin:-17px -8px;font-size:26px;color:var(--gd);text-shadow:0 0 10px var(--gd)}.fzs .fn{position:absolute;top:150px;width:100px;font-size:12px;line-height:1.3;color:#cfeee6}.fn.l{left:50%;margin-left:-112px}.fn.q{left:50%;margin-left:12px}
+.fzf{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff,rgba(var(--k),.6) 35%,#0000 70%)}
+.fzs.fin .fb,.fzs.fin .fc,.fzs.fin .fp,.fzs.fin .fn{opacity:0}.fzs.fin .fr{opacity:1}.fzs.fin svg{opacity:.15}.fzs.fin.no svg{opacity:0}.fzs.fin.no .fr{filter:grayscale(.45) brightness(.8)}
+.fzi{text-align:left;font-size:14px;min-height:96px}.fzi p{margin:5px 0}.fzi .zt{display:block;text-align:center;font-size:16px;letter-spacing:.1em;margin-bottom:6px}.zt.ok{color:#8fe3d0;text-shadow:0 0 10px #5fb3a1}.zt.no{color:#e08a73}
+.fzB{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#030b0f 35%)}@media(max-height:560px){.fzs{height:190px}}
+.fzw{margin:0 0 8px;padding:8px;border:1px solid #d8573f;border-radius:6px;background:rgba(216,87,63,.1)}.fzw .zt{margin-bottom:4px}.fzw p{margin:0}
+</style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
+<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
+<main>
+<div id="pfh" class="pfh"></div>
+<section class="s on" id="dp"><h2 id="rl"></h2>
+<div id="stage"><canvas id="cv" width="400" height="440" role="img" aria-label="Không khiếu"></canvas>
+<svg id="fig" viewBox="0 0 400 440" role="img" aria-label="Cổ Sư đả tọa nhập định"><defs><linearGradient id="bd" x2="0" y2="1"><stop offset="0" stop-color="#0d1c27" stop-opacity=".72"/><stop offset="1" stop-color="#04080c" stop-opacity=".5"/></linearGradient><radialGradient id="hg"><stop offset="0" class="tc" stop-opacity=".85"/><stop offset="1" class="tc" stop-opacity="0"/></radialGradient></defs>
+<circle class="hl" cx="200" cy="94" r="56" fill="url(#hg)"/>
+<path class="bd rim" d="M84 352L126 324H274L316 352L276 376H124Z"/><path class="fc" d="M126 324L152 352H248L274 324M124 376L152 352M276 376L248 352"/>
+<path class="bd rim" d="M186 128H214L254 138L268 166L260 216L250 264L254 304H146L150 264L140 216L132 166L146 138Z"/><path class="fc" d="M146 140L200 170L254 140M186 128L200 170L214 128M200 170L214 214L236 304M150 290H250"/>
+<path class="bd rim" d="M191 112H209L213 130H187Z"/>
+<g id="lf"><path class="bd rim" d="M160 298L104 318L86 342L122 362L214 356L224 342L180 330Z"/><path class="fc" d="M104 320L206 352"/><path class="bd rim" d="M146 148L126 166L112 214L96 270L82 314L96 328L132 322L134 270L146 216L158 178Z"/><path class="fc" d="M112 214L146 216"/><path class="bd rim" d="M98 326L130 322L132 338L104 344Z"/></g>
+<path class="bd rim" d="M200 70L219 80L222 98L211 115L200 120L189 115L178 98L181 80Z"/><path class="bd rim" d="M181 84L183 66L200 58L217 66L219 84L211 76L200 72L189 76Z"/><path class="bd rim" d="M194 60L200 40L206 60Z"/><path class="rim" d="M190 62H210M187 97L196 99M204 99L213 97"/></svg><canvas id="qc" width="400" height="440" aria-hidden="true"></canvas></div>
+<div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
+<div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
+<div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></section>
+<section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><button class="b bt" data-a="bt">Đột phá</button></section>
+<section class="s" id="nv"><h2>Nhiệm vụ tu luyện</h2><div class="p"><input id="tn" placeholder="Tên nhiệm vụ" maxlength="80"> <input id="tmn" type="number" min="1" max="600" placeholder="Phút" style="width:80px"><button class="b" data-a="add">Thêm</button></div><div class="p"><div id="tp"></div><div class="bar"><i id="tb"></i></div><div id="tkl"></div></div></section>
+<section class="s" id="nk"><h2>Nhật ký tu luyện</h2><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></section>
+<section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
+<section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
+<div id="pfm"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const K = 'chanNhanDao.v1', LOCK_KEY = K + '.lock', LOCK_TTL = 45000;
+const TAB_ID = (() => { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID() } catch (e) {} return 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2) })();
+const RN = ['Nhất', 'Nhị', 'Tam', 'Tứ', 'Ngũ', 'Lục', 'Thất', 'Bát', 'Cửu'];
+const SN = ['Sơ giai', 'Trung giai', 'Cao giai', 'Đỉnh phong'];
+/* Bảng tên Chân nguyên / Tiên nguyên theo chuyển (chỉ là tên hiển thị; khóa lưu trữ giữ nguyên). Mọi giao diện lấy tên từ đây. */
+const ZN = ['Thanh Đồng Chân Nguyên', 'Xích Thiết Chân Nguyên', 'Bạch Ngân Chân Nguyên', 'Hoàng Kim Chân Nguyên', 'Tử Tinh Chân Nguyên', 'Thanh Đề Tiên Nguyên', 'Hồng Tảo Tiên Nguyên', 'Bạch Lệ Tiên Nguyên', 'Hoàng Hạnh Tiên Nguyên'];
+const C = [[95,179,161],[217,83,79],[223,230,238],[245,197,66],[181,123,255],[94,242,214],[110,168,255],[255,138,216],[255,243,176]];
+
+const CF = {
+  cyc: 25 * 60 * 1000,
+  max: 200 * 60 * 1000, /* giới hạn thời gian duy nhất của một phiên: 200 phút (= maxGu × cyc) */
+  maxGu: 8,
+  CAP: [100, 150, 220, 320, 460, 650, 900, 1250, 1700],
+  REGEN: { base: 3600, speedup: 0.2 },
+  HUNT: {
+    costPct: 0.04, costMult: 1.45,
+    /* Xác suất (%) theo CHUYỂN cổ trùng 1..9: [thất bại, x1, x2, x3, x5] — mỗi hàng cộng đúng 100 */
+    P: [[65, 22, 8, 4, 1], [55, 26, 11, 5, 3], [45, 29, 14, 8, 4], [35, 32, 17, 10, 6], [25, 34, 19, 14, 8],
+        [18, 35, 21, 16, 10], [12, 36, 22, 18, 12], [8, 37, 23, 19, 13], [5, 38, 24, 20, 13]],
+    /* Sản lượng cơ bản theo chuyển 1..9 (nhận = sản lượng × hệ số bạo kích) */
+    Y: [1, 2, 3, 4, 6, 9, 13, 18, 25],
+  },
+  /* Số lượng MỖI loại tài nguyên đã chọn cần cho đột phá đại cảnh giới: Nhất→Nhị … Bát→Cửu */
+  BTC: [12, 36, 72, 120, 220, 380, 600, 900],
+  fuse: [90, 80, 68, 55, 42, 32, 24, 16],
+  base: i => Math.max(12, Math.round(90 - 2.2 * i)),
+  pen: .35,
+  rate: r => 1 + .6 * (r - 1),
+  medSec: 1800, /* nhập định bấy nhiêu giây thì đầy khiếu: nguyên lực/giây = giới hạn ÷ medSec */
+  xpMin: 50, /* nhập định bấy nhiêu phút thì đầy thanh Tu vi của một giai: Tu vi/phút = need ÷ xpMin */
+};
+
+const cap = r => CF.CAP[Math.max(0, Math.min(8, r | 0))];
+const energyName = r => ZN[Math.max(0, Math.min(8, (r === undefined ? S.r : r) | 0))];
+const apertureName = () => S.r >= 5 ? 'Tiên khiếu' : 'Không khiếu';
+const guName = r => r >= 6 ? 'Tiên cổ' : 'Cổ trùng';
+
+const lbl = i => RN[i >> 2] + ' chuyển ' + SN[i & 3];
+const need = i => Math.round(60 * Math.pow(1.22, i) * (i % 4 == 3 ? 1.5 : 1));
+const xr = i => need(i) / CF.xpMin;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = ms => { ms = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(ms / 60)).padStart(2, '0') + ':' + String(ms % 60).padStart(2, '0') };
+const bar = p => '<div class="bar"><i style="width:' + Math.min(100, p * 100).toFixed(1) + '%"></i></div>';
+
+const RS = [
+  { id: 'lt', n: 'Linh Thảo', b: 4, d: 'Cỏ thấm linh khí, phổ biến.' },
+  { id: 'nt', n: 'Nguyên Thạch', b: 7, d: 'Đá chứa chân nguyên, khá hiếm.' },
+  { id: 'tt', n: 'Thiên Tinh', b: 12, d: 'Tinh túy trời đất, rất hiếm.' },
+  { id: 'dt', n: 'Địa Tủy', b: 18, d: 'Tủy mạch đất, cực hiếm.' }
+];
+const GT = [
+  { id: 'nq', n: 'Nguyệt Quang Cổ', i: '月', w: 4, res: 'lt', rt: .9, d: 'Ánh trăng ngưng tụ, tìm linh thảo quanh động phủ.' },
+  { id: 'hl', n: 'Hùng Lực Cổ',    i: '力', w: 4, res: 'lt', rt: .8, d: 'Sức gấu bền bỉ, đào linh thảo không mệt.' },
+  { id: 'nb', n: 'Ngọc Bì Cổ',     i: '玉', w: 3, res: 'nt', rt: .45, d: 'Da ngọc rắn chắc, cảm ứng nguyên thạch.' },
+  { id: 'tr', n: 'Tửu Trùng',      i: '酒', w: 3, res: 'nt', rt: .4, d: 'Ủ chân nguyên thành rượu, lọc nguyên thạch.' },
+  { id: 'pl', n: 'Phong Lang Cổ',  i: '風', w: 2, res: 'nt', rt: .5, d: 'Gió lốc cuốn nguyên thạch về tay.' },
+  { id: 'tq', n: 'Tiểu Quang Cổ',  i: '光', w: 2, res: 'tt', rt: .12, d: 'Soi tỏ thiên tinh giữa hư không.' },
+  { id: 'dc', n: 'Địa Chấn Cổ',    i: '地', w: 1, res: 'dt', rt: .06, d: 'Rung động địa mạch, gọi địa tủy trồi lên.' }
+];
+const GI = Object.fromEntries(GT.map(g => [g.id, g]));
+const RI = Object.fromEntries(RS.map(r => [r.id, r]));
+
+function gdef() { return { inv: {}, res: {}, fr: {}, aw: [], mo: { t: 0, ms: 0 }, act: [] } }
+function gfix(g) {
+  const f = gdef();
+  if (!g || typeof g !== 'object') return f;
+  const ni = v => isFinite(v) && v > 0 ? Math.min(1e6, Math.floor(+v)) : 0;
+  if (g.inv && typeof g.inv === 'object') for (const k in g.inv) {
+    const [a, b] = k.split(':'), r = +b;
+    if (GI[a] && r >= 1 && r <= 9 && ni(g.inv[k])) f.inv[k] = ni(g.inv[k]);
+  }
+  if (g.res && typeof g.res === 'object') RS.forEach(r => { f.res[r.id] = ni(g.res[r.id]); });
+  if (g.fr && typeof g.fr === 'object') RS.forEach(r => { const v = +g.fr[r.id]; f.fr[r.id] = isFinite(v) && v > 0 ? Math.min(v, .999) : 0; });
+  if (Array.isArray(g.aw)) f.aw = g.aw.filter(isFinite).map(Number).slice(-300);
+  if (g.mo && isFinite(g.mo.t) && isFinite(g.mo.ms)) f.mo = { t: +g.mo.t, ms: Math.max(0, +g.mo.ms) };
+  if (Array.isArray(g.act)) f.act = g.act.filter(x => x && isFinite(x.t) && x.t > 0).slice(-30).map(x => ({
+    t: +x.t, id: String(x.id), r: Math.max(1, Math.min(9, +x.r || 1)),
+    cost: Math.max(0, +x.cost || 0), mult: [0, 1, 2, 3, 5].includes(+x.mult) ? +x.mult : 0,
+    amt: isFinite(x.amt) && x.amt >= 0 ? Math.min(1e6, Math.floor(+x.amt)) : ([1, 2, 3, 5].includes(+x.mult) ? +x.mult : 0),
+    res: String(x.res)
+  }));
+  return f;
+}
+
+const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx() });
+
+function fix0(d) {
+  const f = def();
+  if (!d || typeof d !== 'object') return f;
+  const n = (v, a, b, x) => v !== null && v !== '' && isFinite(v) ? Math.min(b, Math.max(a, +v)) : x;
+  f.r = n(d.r, 0, 8, 0) | 0;
+  f.s = n(d.s, 0, 3, 0) | 0;
+  f.xp = n(d.xp, 0, 1e12, 0);
+  f.zy = Math.min(n(d.zy, 0, 1e12, 0), cap(f.r));
+  f.enLast = isFinite(d.enLast) && d.enLast > 0 && d.enLast <= Date.now() ? +d.enLast : Date.now();
+  if (Array.isArray(d.h)) f.h = d.h.filter(x => x && x.t > 0 && x.d >= 0).map(x => ({ t: +x.t, d: +x.d, z: +x.z || 0, x: +x.x || 0, r: n(x.r, 0, 8, 0) | 0, s: n(x.s, 0, 3, 0) | 0 })).slice(-20000);
+  if (Array.isArray(d.bt)) f.bt = d.bt.filter(x => x && x.t > 0).map(x => ({ t: +x.t, a: String(x.a), b: String(x.b), ok: x.ok === 0 ? 0 : 1, p: +x.p || 0, type: x.type ? String(x.type) : '' })).slice(-300);
+  if (Array.isArray(d.tk)) f.tk = d.tk.filter(x => x && typeof x.n === 'string').map(x => ({ n: x.n.slice(0, 80), m: n(x.m, 0, 600, 0) | 0, d: x.d ? +x.d || 1 : 0 })).slice(0, 300);
+  if (d.set) { const mg = !(+d.set.audioPrefsVersion >= 1); f.set.snd = mg ? 1 : (d.set.snd ? 1 : 0); f.set.amb = mg ? 1 : (d.set.amb ? 1 : 0); f.set.mins = n(d.set.mins, 1, 600, 25) | 0 }
+  if (d.se && d.se.dur > 0) {
+    const dr = CF.max, c = Math.min(n(d.se.cr, 0, 1e9, 0), dr), a = Math.min(dr, Math.max(c, n(d.se.acc, 0, 1e9, 0)));
+    f.se = { dur: dr, acc: a, cr: c, run: 0, last: 0, gz: +d.se.gz || 0, gx: +d.se.gx || 0, t0: +d.se.t0 || Date.now(), tab: d.se.tab ? String(d.se.tab) : '', gn: n(d.se.gn, 0, CF.maxGu, 0) | 0, gl: Array.isArray(d.se.gl) ? d.se.gl.filter(x => GI[x]).slice(0, CF.maxGu) : [] }
+  }
+  if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, CF.maxGu, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
+  return f;
+}
+function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); return f; }
+
+let S, lock = 0, bad = 0, sErr = 0, mig = 0;
+try {
+  const raw = localStorage.getItem(K);
+  if (raw === null) S = def();
+  else { try { const P = JSON.parse(raw); S = fix(P); mig = P && P.set && +P.set.audioPrefsVersion >= 1 ? 0 : 1 } catch (e) { sErr = 1; S = def(); try { localStorage.setItem(K + '.corrupt', raw) } catch (e2) { lock = 1 } } }
+} catch (e) { sErr = 2; S = def() }
+
+const idx = () => S.r * 4 + S.s, nf = v => Math.floor(v).toLocaleString('vi-VN'), RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function say(m, long) { const t = $('#ts'); t.textContent = m; t.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => t.classList.remove('on'), long ? 9000 : 3500) }
+function save() {
+  if (lock) return false;
+  if (S.se && S.se.tab) { if (S.se.tab !== TAB_ID) return false; if (!stillOwner()) { lostOwner(); return false } }
+  try { localStorage.setItem(K, JSON.stringify(S)); bad = 0; return true }
+  catch (e) { if (!bad) { bad = 1; say('Không thể lưu vào trình duyệt. Hãy dùng "Xuất dữ liệu JSON" để giữ bản sao.', 1) } return false }
+}
+/* Web Locks (nếu có): mỗi tab giữ 'cnd-live:<TAB_ID>' suốt đời tab, nên tab nền bị trình duyệt làm chậm timer vẫn được coi là còn sống và không bị tiếp quản. Khóa LocalStorage có token là lớp dự phòng. */
+const WLK = !!(window.navigator && navigator.locks && navigator.locks.request); let live = new Set(), wlOn = 0, wlRel = null;
+function wlHold() { if (!WLK || wlOn) return; wlOn = 1; navigator.locks.request('cnd-live:' + TAB_ID, () => new Promise(r => { wlRel = r; if (!wlOn) r() })).catch(() => {}) }
+function wlDrop() { wlOn = 0; if (wlRel) { wlRel(); wlRel = null } }
+function wlScan() { if (WLK) navigator.locks.query().then(q => { live = new Set((q.held || []).map(x => x.name)) }).catch(() => {}) }
+function readLock() { try { const r = localStorage.getItem(LOCK_KEY); if (!r) return null; const l = JSON.parse(r); if (!l || !l.id || !isFinite(l.exp)) return null; if (l.exp <= Date.now() && !live.has('cnd-live:' + l.id)) { localStorage.removeItem(LOCK_KEY); return null } return l } catch (e) { return null } }
+function lockHeldByOther() { const l = readLock(); return !!(l && l.id !== TAB_ID) }
+function ownsSession(e) { e = e || S.se; return !!e && (!e.tab || e.tab === TAB_ID) }
+/* Còn là chủ phiên? Khóa còn hiệu lực phải mang token của tab này; nếu khóa đã hết hạn thì bản lưu phải vẫn là đúng phiên này của tab này (chưa ai tiếp quản/kết thúc). */
+function stillOwner() {
+  const e = S.se; if (!e || e.tab !== TAB_ID) return true;
+  const l = readLock(); if (l) return l.id === TAB_ID;
+  try { const d = JSON.parse(localStorage.getItem(K)); return !!(d && d.se && d.se.t0 === e.t0 && d.se.tab === TAB_ID) } catch (x) { return true }
+}
+/* Mất quyền: ngừng ghi, nạp lại dữ liệu mới nhất từ LocalStorage, báo người dùng, KHÔNG tự giành lại. */
+function lostOwner() {
+  if (lostOwner.b) return; lostOwner.b = 1; wlDrop();
+  try { const raw = localStorage.getItem(K); if (raw) S = fix(JSON.parse(raw)); else S.se = null } catch (e) { S.se = null }
+  ambOff(); lostOwner.b = 0; render(); rTk(); rLog();
+  say('Phiên nhập định đã được tab khác tiếp quản. Tab này ngừng ghi dữ liệu và đã đồng bộ lại.', 1);
+}
+function acquireLock() { const l = readLock(); if (l && l.id !== TAB_ID) return false; try { localStorage.setItem(LOCK_KEY, JSON.stringify({ id: TAB_ID, exp: Date.now() + LOCK_TTL })) } catch (e) {} wlHold(); return true }
+function heartbeatLock() { if (S.se && S.se.tab === TAB_ID) { if (!stillOwner()) return lostOwner(); try { localStorage.setItem(LOCK_KEY, JSON.stringify({ id: TAB_ID, exp: Date.now() + LOCK_TTL })) } catch (e) {} } }
+function releaseLock() { const l = readLock(); if (!l || l.id === TAB_ID) { try { localStorage.removeItem(LOCK_KEY) } catch (e) {} wlDrop() } }
+function tryTakeOver(e) { if (!e) return false; if (ownsSession(e)) return true; if (lockHeldByOther()) return false; if (!acquireLock()) return false; e.tab = TAB_ID; heartbeatLock(); save(); return true }
+function snap() { if (S.se && S.se.tab && S.se.tab !== TAB_ID) return; if (S.se && S.se.tab === TAB_ID && !stillOwner()) return lostOwner(); if (S.se && S.se.run) sync(); save() }
+function stash() { try { localStorage.setItem(K + '.prev', JSON.stringify(S)); localStorage.setItem(K + '.prev.t', String(Date.now())) } catch (e) {} try { rBk() } catch (e) {} }
+
+let AC = null, amb = null, ambWant = 0, auHint = 0;
+function au() {
+  if (!AC) { try { const X = window.AudioContext || window.webkitAudioContext; if (!X) return null; AC = new X() } catch (e) { AC = null; return null } }
+  if (AC.state === 'suspended') { try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}) } catch (e) {} }
+  return AC.state === 'running' ? AC : null;
+}
+function tone(f, d, v, ty, t0) {
+  if (!S.set.snd) return; const c = au(); if (!c) return;
+  try { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (t0 || 0); o.type = ty || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(c.destination); o.onended = () => { try { o.disconnect(); g.disconnect() } catch (e) {} }; o.start(t); o.stop(t + d) } catch (e) {}
+}
+const sfx = { bell() { tone(440, 3, .25); tone(1318, 2, .07); tone(660, 2.5, .1) }, done() { tone(523, 1.5, .15); tone(659, 1.5, .15, 'sine', .25); tone(784, 2.5, .15, 'sine', .5) }, deep() { tone(55, 4, .4); tone(82, 4, .25, 'triangle'); tone(110, 3, .2, 'sine', .3) } };
+function ambStart() {
+  if (!ambWant || amb || !S.set.amb || !(S.se && S.se.run)) return; const c = au(); if (!c) return;
+  try {
+    const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(.03, c.currentTime + .6);
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 300;
+    const os = [110, 164.8, 111].map(x => { const o = c.createOscillator(); o.frequency.value = x; o.connect(f); o.start(); return o });
+    f.connect(g); g.connect(c.destination); amb = { os, g, f };
+  } catch (e) {}
+}
+function ambOn() {
+  if (!S.set.amb || amb || !(S.se && S.se.run)) return; ambWant = 1;
+  if (au()) return ambStart();
+  if (AC) { try { AC.resume().then(ambStart, () => {}) } catch (e) {} }
+  setTimeout(() => { if (ambWant && !amb && !auHint && (!AC || AC.state !== 'running')) { auHint = 1; say('Trình duyệt đang chặn âm thanh. Hãy chạm hoặc nhấn vào trang một lần để bật âm thanh.', 1) } }, 1500);
+}
+function ambOff() {
+  ambWant = 0;
+  if (amb) { const a = amb; amb = null; try { a.g.gain.cancelScheduledValues(AC.currentTime); a.g.gain.setTargetAtTime(0, AC.currentTime, .15) } catch (e) {} setTimeout(() => { a.os.forEach(o => { try { o.stop(); o.disconnect() } catch (e) {} }); try { a.f.disconnect(); a.g.disconnect() } catch (e) {} }, 700) }
+}
+
+function regenRate(r) { return cap(r) / (CF.REGEN.base / (1 + r * CF.REGEN.speedup)) }
+function regenEnergy() {
+  if (S.se && S.se.run) return;
+  const now = Date.now();
+  const last = S.enLast;
+  if (!last || !isFinite(last) || last > now || last <= 0) { S.enLast = now; return }
+  const dt = (now - last) / 1000;
+  if (dt <= 0) { S.enLast = now; return }
+  if (dt > 86400 * 400) { S.enLast = now; return }
+  const c = cap(S.r);
+  const add = Math.min(c - S.zy, dt * regenRate(S.r));
+  if (add > 0) S.zy = Math.min(c, S.zy + add);
+  S.enLast = now;
+}
+
+function huntCost(gRealm) {
+  return Math.ceil(cap(S.r) * CF.HUNT.costPct * Math.pow(CF.HUNT.costMult, gRealm - 1));
+}
+const btCost = () => CF.BTC[Math.max(0, Math.min(7, S.r | 0))] || 0;
+const huntYield = r => CF.HUNT.Y[Math.max(1, Math.min(9, r | 0)) - 1];
+function huntProbs(r) {
+  const p = CF.HUNT.P[Math.max(1, Math.min(9, r | 0)) - 1];
+  return { fail: p[0], x1: p[1], x2: p[2], x3: p[3], x5: p[4] };
+}
+function rollHunt(r) {
+  const p = huntProbs(r), x = Math.random() * 100;
+  let a = p.fail;
+  if (x < a) return 0;
+  for (const m of [1, 2, 3]) { a += p['x' + m]; if (x < a) return m }
+  return 5;
+}
+
+const lastMs = () => S.fin ? S.fin.d : 0;
+function fel(e) { return e ? Math.min(e.dur, e.acc + (e.run ? Math.max(0, Date.now() - e.last) : 0)) : 0 }
+
+function sync() {
+  const e = S.se;
+  if (!e) return 0;
+  const now = Date.now();
+  if (e.run) { e.acc = Math.min(e.dur, e.acc + Math.max(0, now - e.last)); e.last = now }
+  const el = e.acc, d = el - e.cr;
+  if (d > 0) {
+    const c = cap(S.r);
+    const z = Math.max(0, Math.min(c - S.zy, d / 1000 * c / CF.medSec));
+    const xpCap = need(idx());
+    const room = Math.max(0, xpCap - S.xp);
+    const x = Math.min(room, d / 6e4 * xr(idx()));
+    S.zy += z;
+    S.xp += x;
+    e.gz += z;
+    e.gx += x;
+    e.cr = el;
+  }
+  gAward(e);
+  return el;
+}
+
+let ls = 0, lh = '', ll = '', rk = '', cb = null, lf = null, capT = 0, LAST = 0;
+
+function tick() {
+  const e = S.se;
+  if (e) {
+    if (ownsSession(e)) {
+      if (e.tab === TAB_ID && !stillOwner()) return lostOwner();
+      const el = sync();
+      heartbeatLock();
+      if (el >= e.dur) return finish(1);
+      if (e.run && e.dur - el <= 600) { clearTimeout(capT); capT = setTimeout(tick, e.dur - el + 5) }
+      if (Date.now() - ls > 3e3) { ls = Date.now(); save() }
+    }
+    document.title = (e.run ? fmt(fel(e)) + ' · ' : '') + 'Chân Nhân Đạo';
+  } else {
+    document.title = 'Chân Nhân Đạo';
+    regenEnergy();
+  }
+  if (!document.hidden) render();
+}
+
+function finish(auto) {
+  const e = S.se;
+  if (!e) return;
+  if (!ownsSession(e)) return say('Tab khác đang giữ phiên nhập định. Không thể kết thúc tại tab này.');
+  sync();
+  LAST = e.acc;
+  S.enLast = Date.now();
+  e.run = 0;
+  ambOff();
+  const already = S.gu.aw.includes(e.t0);
+  if (!already && e.cr > 0) S.h.push({ t: e.t0, d: Math.round(e.cr), z: Math.round(e.gz), x: +e.gx.toFixed(1), r: S.r, s: S.s });
+  if (!already) { S.gu.aw.push(e.t0); S.gu.aw = S.gu.aw.slice(-300) }
+  S.fin = { d: Math.round(e.acc), n: e.gn | 0, t: Date.now(), a: auto ? 1 : 0 };
+  S.se = null;
+  const gr = already ? null : { n: e.gn | 0, got: (e.gl || []).map(id => GI[id]).filter(Boolean) };
+  P = P.filter(p => p.b);
+  save();
+  releaseLock();
+  burst();
+  FL = .9;
+  sfx.done();
+  setTimeout(() => modal('<h2>' + (auto ? 'Hoàn thành nhập định' : 'Kết thúc nhập định') + '</h2><p>Thời gian: ' + Math.floor(e.cr / 6e4) + ' phút</p><p>' + energyName() + ': +' + Math.round(e.gz) + '</p><p>Tu vi: +' + e.gx.toFixed(1) + '</p>' + gHtml(gr)), RM ? 0 : 1400);
+  render();
+  rLog();
+}
+
+function modal(h, nb) {
+  cb = null;
+  const m = $('#md');
+  if (!m.classList.contains('on')) lf = document.activeElement;
+  m.innerHTML = '<div>' + h + (nb ? '' : '<p><button class="b" data-a="ok">Đã rõ</button></p>') + '</div>';
+  m.classList.add('on');
+  const b = m.querySelector('button');
+  if (b) b.focus();
+}
+function ask(m, f) { modal('<p>' + m + '</p><p><button class="b" data-a="yes">Đồng ý</button><button class="b" data-a="ok">Hủy</button></p>', 1); cb = f; const c = $('#md [data-a=ok]'); if (c) c.focus() }
+function flash(big) { if (RM) return; const f = $('#fl'); f.classList.remove('go'); f.classList.toggle('big', !!big); void f.offsetWidth; f.classList.add('go') }
+
+let ei = -1;
+
+const A = {
+  nav(b) {
+    $$('.s').forEach(x => x.classList.toggle('on', x.id === b.dataset.v));
+    $$('nav button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-current', x === b ? 'page' : 'false') });
+    if (b.dataset.v === 'nk') rLog();
+    if (b.dataset.v === 'nv') rTk();
+    render(); kick();
+  },
+  start() {
+    if (S.se) return;
+    if (!acquireLock()) return say('Một tab khác đang chạy phiên nhập định. Hãy kết thúc phiên đó trước.');
+    regenEnergy();
+    au();
+    const t = Date.now();
+    LAST = 0;
+    S.fin = null;
+    S.se = { dur: CF.max, acc: 0, cr: 0, run: 1, last: t, gz: 0, gx: 0, t0: t, tab: TAB_ID, gn: 0, gl: [] };
+    heartbeatLock();
+    sfx.bell();
+    ambOn();
+    save();
+    render();
+  },
+  pause() {
+    const e = S.se;
+    if (!e || !e.run) return;
+    if (!tryTakeOver(e)) return say('Tab khác đang giữ phiên nhập định. Hãy đợi khóa hết hạn hoặc kết thúc ở tab đó.');
+    sync();
+    e.run = 0;
+    S.enLast = Date.now();
+    ambOff();
+    save();
+    render();
+  },
+  resume() {
+    const e = S.se;
+    if (!e || e.run) return;
+    if (!tryTakeOver(e)) return say('Tab khác đang giữ phiên nhập định. Hãy đợi khóa hết hạn hoặc kết thúc ở tab đó.');
+    regenEnergy();
+    au();
+    e.last = Date.now();
+    e.run = 1;
+    heartbeatLock();
+    ambOn();
+    save();
+    render();
+  },
+  end() {
+    const e = S.se;
+    if (!e) return;
+    if (!tryTakeOver(e)) return say('Tab khác đang giữ phiên nhập định. Hãy đợi khóa hết hạn hoặc kết thúc ở tab đó.');
+    const el = sync(), t0 = e.t0;
+    if (e.dur - el > 6e4) ask('Kết thúc phiên nhập định? Chân nguyên, tu vi và các cổ trùng đã nhận ở những mốc trước vẫn được giữ lại; phần chưa tới mốc kế tiếp không được tính.', () => {
+      if (S.se && S.se.t0 === t0) finish(0);
+    });
+    else finish(0);
+  },
+  bt() {
+    if (S.se) return say('Hãy kết thúc phiên nhập định trước khi đột phá.');
+    const i = idx();
+    if (i >= 35 || S.xp < need(i)) return;
+    au();
+    if (S.s < 3) {
+      const n = need(i), a = lbl(i);
+      S.xp -= n;
+      S.s++;
+      const b = lbl(idx());
+      S.bt.push({ t: Date.now(), a, b, ok: 1, p: 100, type: '' });
+      S.enLast = Date.now();
+      shake = RM ? 0 : 1;
+      sfx.deep();
+      save(); render(); rLog();
+      setTimeout(() => modal(RUNE + '<h2>Đột phá thành công</h2><p>' + a + '</p><p>đã tiến vào <b>' + b + '</b></p><p>' + energyName() + ': ' + nf(S.zy) + ' / ' + nf(cap(S.r)) + '</p>'), RM ? 0 : 1200);
+      return;
+    }
+    modal(RUNE + '<h2>Đột phá đại cảnh giới</h2><p>' + lbl(i) + ' → <b>' + lbl(i + 1) + '</b></p><p>Tỷ lệ cơ bản: <b>' + CF.base(i) + '%</b></p>' +
+      RS.map(r => {
+        const n = S.gu.res[r.id] || 0;
+        return '<label class="rs"><input type="checkbox" data-r="' + r.id + '"' + (n >= btCost() ? '' : ' disabled') + '><span>' + r.n + ' (+' + r.b + '%) · cần ' + btCost() + ' · có ' + n + '</span></label>';
+      }).join('') +
+      '<p>Tỷ lệ cuối: <b id="bf"></b></p><p><small>Thất bại: mất tài nguyên đã chọn và ' + Math.round(CF.pen * 100) + '% tu vi cần để đột phá.</small></p>' +
+      '<p><button class="b pri" data-a="bgo">Bắt đầu đột phá</button><button class="b" data-a="ok">Hủy</button></p>', 1);
+    $('#md>div').classList.add('dlg');
+    bUp();
+  },
+  bgo() {
+    if (S.se) return;
+    const { i, c, p } = bp(), n = need(i);
+    if (i >= 35 || S.xp < n) return;
+    const q = btCost();
+    if (A.bgo.t && Date.now() - A.bgo.t < 2500) return;
+    if (c.some(id => (S.gu.res[id] || 0) < q)) return say('Không đủ tài nguyên để đột phá.');
+    A.bgo.t = Date.now();
+    c.forEach(id => { S.gu.res[id] -= q });
+    const ok = Math.random() * 100 < p;
+    const a = lbl(i), b = lbl(i + 1);
+    const oldR = S.r;
+    A.ok();
+    if (ok) {
+      S.xp -= n;
+      S.s++;
+      if (S.s > 3) { S.s = 0; S.r++; }
+      S.enLast = Date.now();
+      if (oldR === 4 && S.r === 5) {
+        const oldCap = cap(4), newCap = cap(5);
+        const pct = oldCap > 0 ? Math.min(1, S.zy / oldCap) : 0;
+        S.zy = Math.min(newCap, pct * newCap);
+        S.bt.push({ t: Date.now(), a, b, ok: 1, p, type: 'xian' });
+        shake = RM ? 0 : 1;
+        boom(1);
+        flash(1);
+        sfx.deep(); sfx.done();
+        tone(660, 4, .3, 'sine', .5);
+        tone(880, 3, .2, 'sine', 1.5);
+        save(); render(); rLog();
+        A.nav($('nav [data-v=dp]'));
+        setTimeout(() => modal('<div class="xian">' + RUNE + '<h2>Thành Tiên!</h2><p>Không khiếu chuyển hóa thành <b>Tiên khiếu</b></p><p>Chân nguyên hóa thành <b>Tiên nguyên</b></p><p>Đã tiến vào <b>' + b + '</b> — ' + ZN[5] + '</p><p>' + ZN[5] + ': ' + nf(S.zy) + ' / ' + nf(newCap) + '</p>' +
+          '<p><small>Cổ trùng Lục chuyển trở lên nay được gọi là <b>Tiên cổ</b>.</small></p></div>'), RM ? 0 : 2000);
+        return;
+      }
+      S.bt.push({ t: Date.now(), a, b, ok: 1, p, type: '' });
+      shake = RM ? 0 : 1;
+      boom(S.s === 0);
+      sfx.deep();
+    } else {
+      S.xp = Math.max(0, S.xp - Math.round(n * CF.pen));
+      S.bt.push({ t: Date.now(), a, b, ok: 0, p, type: '' });
+      shake = RM ? 0 : .5;
+      tone(98, 2.5, .3, 'sawtooth');
+      tone(73, 3, .2, 'triangle', .2);
+      const f = $('#fl');
+      f.classList.add('bad');
+      f.classList.remove('go');
+      void f.offsetWidth;
+      f.classList.add('go');
+      document.body.classList.add('sh');
+      setTimeout(() => { f.classList.remove('bad'); document.body.classList.remove('sh') }, 2200);
+    }
+    save(); render(); rLog();
+    A.nav($('nav [data-v=dp]'));
+    setTimeout(() => modal(ok
+      ? RUNE + '<h2>Đột phá thành công</h2><p>' + a + '</p><p>đã tiến vào <b>' + b + '</b></p><p>' + energyName() + ': ' + nf(S.zy) + ' / ' + nf(cap(S.r)) + '</p>'
+      : RUNE + '<h2 class="fail">Đột phá thất bại</h2><p>Bình cảnh chưa vỡ, vẫn ở ' + a + '.</p><p>Tỷ lệ đã dùng: ' + p + '%</p>'), RM ? 0 : 1700);
+  },
+  fx() { FX = !FX; try { localStorage.setItem(K + '.fx', FX ? '1' : '0') } catch (e) {} $('#bfx').textContent = 'Hoạt cảnh: ' + (FX ? 'Bật' : 'Tắt') },
+  hunt(b) {
+    if (S.se) return say('Hãy kết thúc phiên nhập định trước khi kích hoạt cổ trùng.');
+    if (BZ) return;
+    const k = b.dataset.k;
+    const n = hv(k);
+    if (n < 1) return;
+    const { g, r } = gl(k);
+    regenEnergy();
+    const cost = huntCost(r);
+    if (S.zy < cost) return say('Không đủ ' + energyName() + '. Cần ' + nf(cost) + ', hiện có ' + nf(S.zy) + '.');
+    S.zy = Math.max(0, S.zy - cost);
+    S.enLast = Date.now();
+    const mult = rollHunt(r), amt = mult * huntYield(r), res = RI[g.res];
+    if (amt > 0) S.gu.res[g.res] = (S.gu.res[g.res] || 0) + amt;
+    S.gu.act = (S.gu.act || []).slice(-29);
+    S.gu.act.push({ t: Date.now(), id: g.id, r, cost, mult, amt, res: g.res });
+    S.pf.na++;
+    save();
+    try { gacha({ g, r, cost, mult, amt, res }) } catch (e) { BZ = 0; GZ = null; $('#gz').hidden = true; say(mult ? 'Thu được ' + amt + ' ' + res.n + ' (x' + mult + ').' : 'Kích hoạt thất bại! Mất ' + nf(cost) + ' ' + energyName() + '.', 1) }
+    gs = '';
+    render();
+    gUI();
+  },
+  ok() { cb = null; $('#md').classList.remove('on'); if (lf && lf.focus) lf.focus() },
+  yes() { const f = cb; A.ok(); if (f) f() },
+  add() {
+    const n = $('#tn').value.trim().slice(0, 80);
+    if (!n) return say('Hãy nhập tên nhiệm vụ.');
+    if (S.tk.length >= 300) return say('Đã đạt tối đa 300 nhiệm vụ.');
+    S.tk.push({ n, m: Math.min(600, Math.max(0, Math.round(+$('#tmn').value) || 0)), d: 0 });
+    $('#tn').value = $('#tmn').value = '';
+    save(); rTk();
+  },
+  tg(b) { const t = S.tk[+b.dataset.i]; if (t) { t.d = t.d ? 0 : Date.now(); save(); rTk() } },
+  ed(b) { ei = +b.dataset.i; rTk(); const f = $('#en'); if (f) f.focus() },
+  sv() {
+    const t = S.tk[ei], n = $('#en').value.trim().slice(0, 80);
+    if (!t) return;
+    if (!n) return say('Tên nhiệm vụ không được để trống.');
+    t.n = n; t.m = Math.min(600, Math.max(0, Math.round(+$('#em').value) || 0));
+    ei = -1; save(); rTk();
+  },
+  cx() { ei = -1; rTk() },
+  rm(b) { const i = +b.dataset.i; ask('Xóa nhiệm vụ này?', () => { ei = -1; S.tk.splice(i, 1); save(); rTk() }) },
+  snd() { S.set.snd ^= 1; save(); render(); if (S.set.snd) tone(660, .3, .08) },
+  amb() { S.set.amb ^= 1; S.set.amb ? ambOn() : ambOff(); save(); render() },
+  ex() { if (S.se && ownsSession(S.se)) sync(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = pfFile(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) },
+  im() { if (S.se && !ownsSession(S.se)) return say('Không thể nhập dữ liệu khi tab khác đang chạy phiên nhập định.'); $('#fi').click() },
+  rs() {
+    if (S.se && !ownsSession(S.se)) return say('Không thể xóa dữ liệu khi tab khác đang chạy phiên nhập định.');
+    ask('Xóa toàn bộ dữ liệu tu luyện? Trình duyệt vẫn giữ một bản dự phòng gần nhất, nhưng nên xuất JSON trước.', () => {
+      stash(); ambOff(); releaseLock(); lock = 0; S = def(); save(); render(); rTk(); rLog();
+    });
+  },
+  gsel(b) { openFz(b.dataset.k, b) },
+};
+
+function render() {
+  regenEnergy();
+  const i = idx(), n = need(i), c = cap(S.r), e = S.se;
+  const dur = CF.max, el = e ? fel(e) : lastMs();
+  const en = energyName(), ap = apertureName();
+  document.body.style.setProperty('--c', 'rgb(' + C[S.r] + ')');
+  document.body.style.setProperty('--cr', '' + C[S.r]);
+  document.body.classList.toggle('run', !!(e && e.run));
+  {
+    const cnLabel = ZN[S.r];
+    const rt = '<span>' + lbl(i) + '</span><small>' + cnLabel + '</small>';
+    if (rt !== rk) { rk = rt; $('#rl').innerHTML = rt }
+  }
+  $('#tm').textContent = fmt(el);
+  $('#fc').textContent = e ? 'Đã tập trung ' + Math.floor(el / 6e4) + ' phút ' + Math.floor(el / 1000 % 60) + ' giây · ' + en + ' +' + Math.round(e.gz) + ' · tu vi +' + e.gx.toFixed(1) : S.fin ? 'Phiên đã kết thúc · ' + Math.floor(S.fin.d / 6e4) + ' phút · nhận ' + S.fin.n + '/' + CF.maxGu + ' cổ trùng' + (S.fin.d >= CF.max ? ' · đủ ' + CF.max / 6e4 + ' phút' : '') : 'Chưa nhập định';
+  $('#sb').style.width = (dur ? el / dur * 100 : 0) + '%';
+  $('#bS').hidden = !!e; $('#bP').hidden = !(e && e.run); $('#bR').hidden = !(e && !e.run); $('#bE').hidden = !e;
+  const other = !!e && !ownsSession(e) && lockHeldByOther();
+  $('#bS').disabled = lockHeldByOther(); $('#bP').disabled = other; $('#bR').disabled = other; $('#bE').disabled = other;
+  const pz = S.zy / c, pq = i >= 35 ? 1 : S.xp / n;
+  const rr = regenRate(S.r);
+  const h = '<div class="hd">' +
+    '<div class="pl"><span>' + en + '</span><b>' + nf(S.zy) + ' / ' + nf(c) + '</b>' + bar(pz) + '<small>' + Math.round(pz * 100) + '% ' + ap + ' · +' + rr.toFixed(2) + '/giây</small></div>' +
+    '<div class="pl tv"><span>Tu vi</span><b>' + nf(S.xp) + ' / ' + (i >= 35 ? 'cực hạn' : nf(n)) + '</b>' + bar(pq) + '<small>' + (i >= 35 ? 'Đỉnh cao Cổ Sư' : 'đột phá lên ' + lbl(i + 1)) + ' · +' + nf(Math.round(xr(i))) + ' tu vi/phút</small></div>' +
+    '</div>';
+  if (h !== lh) { lh = h; $('#st').innerHTML = h; $('#st2').innerHTML = h }
+  $$('.bt').forEach(b => b.disabled = !(i < 35 && S.xp >= n));
+  TI = e && e.run ? .6 + .4 * el / dur : e ? .3 : .08 + .18 * S.zy / c;
+  const ld = '<div class="ld">' + RN.map((q, k) => '<i class="' + (k < S.r ? 'dn' : k == S.r ? 'cu' : '') + '" style="--k:' + C[k] + '" title="' + q + ' chuyển">' + (k + 1) + '</i>').join('') + '</div>' +
+    '<div class="pp">' + SN.map((q, k) => '<span class="' + (k < S.s ? 'dn' : k == S.s ? 'cu' : '') + '">' + q + '</span>').join('') + '</div>';
+  if (ld !== ll) { ll = ld; $('#lad').innerHTML = ld }
+  $('#bsn').textContent = 'Âm thanh hiệu ứng: ' + (S.set.snd ? 'bật' : 'tắt'); $('#bsn').classList.toggle('on', !!S.set.snd); $('#bam').classList.toggle('on', !!S.set.amb);
+  $('#bam').textContent = 'Âm thanh môi trường: ' + (S.set.amb ? 'bật' : 'tắt');
+  $('#bsn').setAttribute('aria-pressed', S.set.snd ? 'true' : 'false');
+  $('#bam').setAttribute('aria-pressed', S.set.amb ? 'true' : 'false');
+  $('#cv').setAttribute('aria-label', ap + ', ' + en + ' ' + Math.round(S.zy / c * 100) + '%');
+}
+
+function rTk() {
+  const t = S.tk, dn = t.filter(x => x.d).length;
+  $('#tp').textContent = 'Hoàn thành ' + dn + '/' + t.length + ' nhiệm vụ · dự kiến ' + t.reduce((a, x) => a + x.m, 0) + ' phút';
+  $('#tb').style.width = (t.length ? dn / t.length * 100 : 0) + '%';
+  $('#tkl').innerHTML = t.length ? t.map((x, i) => i === ei
+    ? '<div class="row"><input id="en" maxlength="80" value="' + esc(x.n) + '" aria-label="Tên nhiệm vụ"><input id="em" type="number" min="0" max="600" value="' + x.m + '" aria-label="Số phút dự kiến" style="width:80px"><button class="b" data-a="sv">Lưu</button><button class="b" data-a="cx">Hủy</button></div>'
+    : '<div class="row"><button class="b" data-a="tg" data-i="' + i + '" aria-pressed="' + (x.d ? 'true' : 'false') + '" aria-label="Đã hoàn thành: ' + esc(x.n) + '">' + (x.d ? '✓' : '○') + '</button><span class="' + (x.d ? 'd' : '') + '">' + esc(x.n) + (x.m ? ' · ' + x.m + ' phút' : '') + '</span><button class="b" data-a="ed" data-i="' + i + '">Sửa</button><button class="b" data-a="rm" data-i="' + i + '">Xóa</button></div>'
+  ).join('') : '<p>Chưa có nhiệm vụ. Hãy thêm một việc cần làm.</p>';
+}
+
+function rLog() {
+  const f = $('#ft').value, d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  if (f == 'w') d0.setDate(d0.getDate() - 6);
+  const lo = f == 'a' ? 0 : +d0;
+  const L = S.h.filter(x => x.t >= lo).reverse();
+  const T = k => L.reduce((a, x) => a + x[k], 0);
+  $('#ls').innerHTML = '<p>Số phiên: <b>' + L.length + '</b> · Tổng thời gian: <b>' + Math.round(T('d') / 6e4) + ' phút</b></p><p>' + energyName() + ': <b>' + nf(T('z')) + '</b> · Tu vi: <b>' + T('x').toFixed(1) + '</b> · Nhiệm vụ đã xong: <b>' + S.tk.filter(x => x.d && x.d >= lo).length + '</b></p>';
+  $('#lg').innerHTML = L.length ? L.slice(0, 100).map(x => '<div class="row"><span>' + new Date(x.t).toLocaleString('vi-VN') + '<br>' + Math.round(x.d / 6e4) + ' phút · ' + lbl(x.r * 4 + x.s) + '</span><span>+' + x.z + ' ' + energyName(x.r) + '<br>+' + x.x + ' tu vi</span></div>').join('') + (L.length > 100 ? '<p>Và ' + (L.length - 100) + ' phiên cũ hơn.</p>' : '') : '<p>Chưa có phiên nhập định nào trong khoảng này.</p>';
+  $('#lb').innerHTML = S.bt.length ? S.bt.slice().reverse().map(x => {
+    const label = x.type === 'xian' ? '✦ Thành Tiên · ' : x.ok === 0 ? '✗ Thất bại · ' : '✓ ';
+    return '<div class="row"><span>' + new Date(x.t).toLocaleString('vi-VN') + '</span><span>' + label + esc(x.a) + ' → ' + esc(x.b) + (x.p ? ' · ' + x.p + '%' : '') + '</span></div>';
+  }).join('') : '<p>Chưa đột phá lần nào.</p>';
+  const acts = (S.gu.act || []).slice().reverse();
+  const rows = n => acts.slice(0, n).map(a => {
+    const g = GI[a.id], res = RI[a.res], cls = a.mult === 0 ? 'fail' : a.mult === 5 ? 'x5' : a.mult === 3 ? 'x3' : a.mult ? 'good' : '';
+    return '<div class="row ' + cls + '"><span>' + new Date(a.t).toLocaleString('vi-VN') + '</span><span>' + (g ? g.n : '?') + ' · ' + RN[a.r - 1] + ' chuyển · ' + (res ? res.n : '?') + '</span><span>' + (a.mult === 0 ? 'Thất bại' : 'x' + a.mult + ' · +' + a.amt) + ' · -' + nf(a.cost) + ' ' + energyName() + '</span></div>';
+  }).join('') || '<p>Chưa có lần kích hoạt nào.</p>';
+  $('#lh').innerHTML = rows(30); $('#ha').innerHTML = rows(15);
+}
+
+/* ============ GACHA — HOẠT CẢNH KÍCH HOẠT (chỉ hiển thị; kết quả đã chốt & lưu trước khi chạy) ============ */
+let FX = 1, GZ = null;
+try { FX = localStorage.getItem(K + '.fx') !== '0' } catch (e) {}
+$('#bfx').textContent = 'Hoạt cảnh: ' + (FX ? 'Bật' : 'Tắt');
+const RG = { lt: '草', nt: '石', tt: '星', dt: '髓' }, RU = '天地玄黃宇宙洪荒日月盈昃';
+const GTXT = { 0: 'KÍCH HOẠT THẤT BẠI', 1: 'KÍCH HOẠT THÀNH CÔNG', 2: 'BẠO KÍCH x2', 3: 'ĐẠI BẠO KÍCH x3', 5: 'CỰC HẠN x5' };
+function gsize() { const cv = $('#gcv'), d = GZ ? GZ.dpr : 1; cv.width = innerWidth * d; cv.height = innerHeight * d }
+function gacha(o) {
+  const z = $('#gz'), tier = o.r <= 3 ? 1 : o.r <= 6 ? 2 : 3, fast = !FX || RM, now = performance.now();
+  BZ = 1; gs = '';
+  const G = GZ = { o, tier, fast, T: tier === 3 ? 2500 : tier === 2 ? 2100 : 1800, col: C[o.r - 1].join(','), P: [], done: 0, tr: 0, t0: now, last: now, dpr: Math.min(2, window.devicePixelRatio || 1) };
+  z.hidden = false; z.className = ''; z.style.setProperty('--gc', 'rgb(' + G.col + ')');
+  $('#gt').className = $('#gv').className = ''; $('#gt').textContent = ''; $('#gv').innerHTML = '';
+  $('#gz button').textContent = 'Bỏ qua';
+  if (fast) return greveal();
+  gsize(); G.cx = $('#gcv').getContext('2d');
+  tone(110, G.T / 1e3 + .6, .1); tone(220, G.T / 1e3, .06, 'triangle', .2); tone(660, .3, .06, 'square', G.T / 1e3 - .35);
+  G.to = setTimeout(() => GZ === G && !G.done && greveal(), G.T + 900);
+  G.raf = requestAnimationFrame(gloop);
+}
+function greveal() {
+  const G = GZ; if (!G || G.done) return;
+  const o = G.o, m = o.mult;
+  G.done = 1; G.tr = performance.now(); clearTimeout(G.to);
+  $('#gt').textContent = GTXT[m]; $('#gt').className = 'on x' + m;
+  $('#gv').innerHTML = (m ? '<i>' + RG[o.res.id] + '</i><b>' + o.res.n + ' +' + o.amt + '</b>' : '<b>Không nhận được tài nguyên</b>') + '<p>' + o.g.n + ' ' + RN[o.r - 1] + ' chuyển · tiêu hao ' + nf(o.cost) + ' ' + energyName() + '</p>';
+  $('#gv').className = 'on x' + m;
+  $('#gz button').textContent = 'Đóng';
+  if (!G.fast && (m === 0 || m >= 3)) { const z = $('#gz'); z.classList.remove('sk'); void z.offsetWidth; z.classList.add('sk') }
+  if (m === 0) { tone(98, 1.4, .25, 'sawtooth'); tone(55, 1.8, .3, 'triangle', .05) }
+  else if (m === 1) sfx.bell();
+  else if (m === 2) { sfx.done(); tone(1046, 1.2, .12, 'sine', .3) }
+  else if (m === 3) { sfx.done(); tone(880, 1.5, .2, 'sine', .3) }
+  else { sfx.deep(); sfx.done(); tone(1318, 3, .2, 'sine', .6); tone(1760, 2.5, .12, 'sine', .9) }
+  if (!G.fast) for (let i = 0, k = m === 0 ? 70 : 40 + 25 * Math.min(m, 4); i < k; i++) {
+    const a = Math.random() * 6.2832, sm = m === 0 && i > 44, v = (.08 + Math.random() * .35) * (m === 5 ? 1.5 : 1) * (sm ? .15 : 1);
+    G.P.push({ ty: 1, x: 0, y: 0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (sm ? .03 : 0), g: m === 0 && !sm ? .0006 : 0, l: 1, z: sm ? 6 + Math.random() * 8 : 2 + Math.random() * 3, c: sm ? '90,80,100' : m === 0 ? '150,120,170' : m >= 2 ? '255,214,102' : G.col });
+  }
+}
+function gclose() {
+  const G = GZ; if (!G) return;
+  clearTimeout(G.to); cancelAnimationFrame(G.raf);
+  GZ = null; $('#gz').hidden = true; BZ = 0; gs = '';
+  gUI(); rLog();
+}
+function gloop(ts) {
+  const G = GZ; if (!G) return;
+  G.raf = requestAnimationFrame(gloop);
+  const dt = Math.min(50, ts - G.last); G.last = ts;
+  try { gdraw(ts - G.t0, dt) } catch (e) { cancelAnimationFrame(G.raf); greveal() }
+  if (!G.done && ts - G.t0 >= G.T) greveal();
+}
+function gdraw(t, dt) {
+  const G = GZ, o = G.o, tier = G.tier, T = G.T, cx = G.cx, P = G.P, m = o.mult, d = G.dpr, W = cx.canvas.width, H = cx.canvas.height;
+  const x0 = W / 2, y0 = H * .42, k = Math.min(1, t / T), tr = G.done ? performance.now() - G.tr : -1;
+  const R = Math.min(W, H) * (.17 + .04 * tier) * (G.done && m >= 2 ? 1.12 : 1), gold = G.done && m >= 2 ? '255,214,102' : G.col;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H);
+  if (!G.done && m === 5 && t > T - 450) { cx.globalAlpha = Math.min(.65, (t - T + 450) / 450 * .65); cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H) }
+  let pulse = k < .5 ? .5 + k : .75 + .25 * Math.sin(t / (90 - 50 * k)) + .15 * Math.sin(t / 31);
+  if (G.done) pulse = m === 0 ? (tr < 500 ? (Math.sin(tr / 25) > 0 ? .7 : .1) : 0) : 1 + .15 * Math.sin(tr / 120);
+  const rr = R * (.5 + .6 * k + (tr > 0 && m ? Math.min(1, tr / 400) * (m >= 3 ? 1 : .5) : 0)), gr = cx.createRadialGradient(x0, y0, 0, x0, y0, rr);
+  gr.addColorStop(0, 'rgba(255,255,255,' + Math.max(0, .85 * pulse) + ')'); gr.addColorStop(.35, 'rgba(' + gold + ',' + Math.max(0, .5 * pulse) + ')'); gr.addColorStop(1, 'rgba(' + gold + ',0)');
+  cx.globalAlpha = 1; cx.fillStyle = gr; cx.fillRect(x0 - rr, y0 - rr, rr * 2, rr * 2);
+  const nr = 2 + tier + (G.done && m >= 3 ? 1 : 0) + (G.done && m === 5 ? 1 : 0), ra = Math.min(1, t / 500) * (G.done && m === 0 ? Math.max(0, 1 - tr / 450) : 1);
+  if (ra > 0) {
+    cx.save(); cx.translate(x0, y0); cx.lineWidth = 1.5 * d; cx.font = 13 * d + 'px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    for (let j = 0; j < nr; j++) {
+      const rj = R * (1.05 - j * .15) * (G.done && m >= 2 ? 1 + Math.min(1, tr / 500) * .15 : 1), sp = (j % 2 ? -1 : 1) * (.0004 + .0016 * k * k) * (1 + .35 * j) * (G.done ? .6 : 1);
+      cx.save(); cx.rotate(t * sp); cx.globalAlpha = ra * (j ? .75 : 1); cx.strokeStyle = cx.fillStyle = 'rgb(' + gold + ')';
+      cx.setLineDash(j % 2 ? [4 * d, 6 * d] : []); cx.beginPath(); cx.arc(0, 0, rj, 0, 6.2832); cx.stroke();
+      if (j <= tier) { const q = 6 + 3 * tier; for (let i = 0; i < q; i++) { const a = i / q * 6.2832; cx.fillText(RU[(i + j) % RU.length], Math.cos(a) * rj, Math.sin(a) * rj) } }
+      if (tier > 1 && j === 1) { const s = tier === 3 ? 7 : 5, st = tier === 3 ? 3 : 2; cx.beginPath(); for (let i = 0; i <= s; i++) { const a = i * st * 6.2832 / s; i ? cx.lineTo(Math.cos(a) * rj, Math.sin(a) * rj) : cx.moveTo(Math.cos(a) * rj, Math.sin(a) * rj) } cx.stroke() }
+      cx.restore();
+    }
+    cx.restore();
+  }
+  if (!G.done && P.length < 40 + 30 * tier) for (let i = 0, n = 1 + tier + (k > .5 ? 2 : 0); i < n; i++) P.push({ ty: 0, a: Math.random() * 6.2832, dd: R * (1.3 + Math.random() * .9), s: .05 + Math.random() * .1, l: 1, c: G.col });
+  for (let i = P.length - 1; i >= 0; i--) {
+    const p = P[i];
+    if (p.ty === 0) { p.dd -= p.s * dt * d * (1 + 2.5 * k); p.a += .0015 * dt; if (p.dd < R * .08) { P.splice(i, 1); continue } p.x = Math.cos(p.a) * p.dd; p.y = Math.sin(p.a) * p.dd; p.l = Math.min(1, p.dd / (R * .5)) }
+    else { p.vy += p.g * dt; p.vx *= .992; p.x += p.vx * dt * d; p.y += p.vy * dt * d; p.l -= dt / 1700; if (p.l <= 0) { P.splice(i, 1); continue } }
+    const z = (p.ty ? p.z : 2) * d; cx.globalAlpha = Math.max(0, p.l) * (p.c === '90,80,100' ? .5 : 1); cx.fillStyle = 'rgb(' + p.c + ')'; cx.fillRect(x0 + p.x - z / 2, y0 + p.y - z / 2, z, z);
+  }
+  if (tr >= 0 && m === 0 && tr < 1300) {
+    cx.globalAlpha = Math.max(0, 1 - tr / 1300); cx.strokeStyle = 'rgb(220,190,255)'; cx.lineWidth = 2 * d;
+    for (let i = 0; i < 7; i++) { let a = i * .9 + .3, x = x0, y = y0; cx.beginPath(); cx.moveTo(x, y); for (let s = 0; s < 6; s++) { if (s / 6 > Math.min(1, tr / 350)) break; a += Math.sin(i * 7.1 + s * 3.3) * .6; x += Math.cos(a) * R * .2; y += Math.sin(a) * R * .2; cx.lineTo(x, y) } cx.stroke() }
+  }
+  if (tr >= 0 && m) {
+    const bw = R * (m === 1 ? .18 : .3) * Math.min(1, tr / 300), bg = cx.createLinearGradient(0, 0, 0, y0);
+    bg.addColorStop(0, 'rgba(' + gold + ',0)'); bg.addColorStop(1, 'rgba(' + gold + ',.55)');
+    cx.globalAlpha = Math.min(1, tr / 300) * Math.max(.25, 1 - tr / 2500); cx.fillStyle = bg; cx.fillRect(x0 - bw / 2, 0, bw, y0);
+  }
+  if (tr >= 0 && m >= 2) {
+    cx.strokeStyle = 'rgb(255,226,140)'; cx.lineWidth = (m === 5 ? 3 : 2) * d;
+    for (let j = 0; j < 2; j++) { cx.globalAlpha = Math.max(0, 1 - tr / 1400); cx.beginPath(); cx.arc(x0, y0, R * (.9 + tr / 700 + j * .3), 0, 6.2832); cx.stroke() }
+    if (m >= 3) {
+      const n = m === 5 ? 24 : 14, L = R * (1.2 + 2 * Math.min(1, tr / 500)); cx.globalAlpha = Math.max(0, 1 - tr / 1600) * .8; cx.beginPath();
+      for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + tr * .0003; cx.moveTo(x0 + Math.cos(a) * R * .3, y0 + Math.sin(a) * R * .3); cx.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L) }
+      cx.stroke();
+    }
+  }
+  if (tr >= 0 && m === 5 && tr < 900) { cx.globalAlpha = 1 - tr / 900; cx.fillStyle = 'rgb(255,236,170)'; cx.fillRect(0, 0, W, H) }
+  cx.globalAlpha = 1;
+}
+$('#gz').onclick = e => { if (GZ && e.target.closest('button')) GZ.done ? gclose() : greveal() };
+document.addEventListener('visibilitychange', () => { if (document.hidden && GZ && !GZ.done) greveal() });
+addEventListener('resize', () => { if (GZ && GZ.cx) gsize() });
+
+/* ============ CANVAS — KHÔNG KHIẾU ============ */
+const cv = $('#cv'), x = cv.getContext('2d'), dpEl = $('#dp'), fig = $('#fig');
+const SX = 200, SY = 262, R = 96, LOW = (navigator.hardwareConcurrency || 4) <= 4, Q = LOW ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+/* Tỷ lệ thu nhỏ Không khiếu/Tiên khiếu quanh tâm (SX,SY). 0.21 → đường kính 40đv ≈ 42% đan điền. */
+const AP_SCALE = 0.21;
+const C2 = [[196,120,60],[255,170,60],[150,190,255],[255,120,40],[255,90,200],[120,255,170],[170,140,255],[255,200,230],[255,255,255]];
+let MP = LOW ? 14 : 24, P = [], RP = [], BB = [], MT = [], shake = 0, raf = 0, lt = 0, TI = .1, CUR = .1, lv = .05, FL = 0, BK = { t: 0, n: 1, big: 0 }, cc = C[S.r].slice(), c2 = C2[S.r].slice(), LQ = 0, ema = 0;
+cv.width = 400 * Q; cv.height = 440 * Q;
+const qc = $('#qc'), qx = qc.getContext('2d'); qc.width = 400 * Q; qc.height = 440 * Q;
+let pt = 0, AG = 0, qd = 0;
+for (let k = 0; k < 16; k++) BB.push({ x: SX + (Math.random() - .5) * R, y: SY + Math.random() * R, v: .15 + Math.random() * .4 });
+for (let k = 0; k < (LOW ? 16 : 26); k++) MT.push({ x: Math.random() * 400, y: Math.random() * 440, z: .3 + Math.random() * .7, p: Math.random() * 6.28 });
+/* Hạt linh khí: xuất hiện rải rác quanh nhân vật, bay cong về Tiên khiếu (SX,SY), thu nhỏ rồi tan vào Đan Điền */
+function np() {
+  const z = Math.random(); let px, py;
+  if (z < .38) { px = 10 + Math.random() * 70; py = 30 + Math.random() * 340 }
+  else if (z < .76) { px = 320 + Math.random() * 70; py = 30 + Math.random() * 340 }
+  else if (z < .88) { px = 60 + Math.random() * 280; py = 8 + Math.random() * 26 }
+  else { px = 40 + Math.random() * 320; py = 384 + Math.random() * 46 }
+  return { x: px, y: py, vx: 0, vy: 0, s: .9 + Math.random() * 1.5, b: .5 + Math.random() * .45, k: Math.random() < .5 ? -1 : 1, f: .75 + Math.random() * .5, ph: Math.random() * 6.28, a: 0, age: 0 }
+}
+function burst() { /* hết phiên: không sinh thêm hạt, hạt đang bay tự mờ dần trong draw() */ }
+function boom(big) { BK = { t: 1, n: big ? 3 : 1, big }; FL = 1; flash(big) }
+
+function draw(t) {
+  const e = S.se, run = e && e.run, r = S.r, hi = r > 4, I0 = CUR;
+  CUR += (TI - CUR) * .05;
+  lv += (Math.max(.04, Math.min(1, S.zy / cap(S.r))) - lv) * .04;
+  FL *= .95; shake *= .95; if (shake < .02) shake = 0;
+  for (let k = 0; k < 3; k++) { cc[k] += (C[r][k] - cc[k]) * .05; c2[k] += (C2[r][k] - c2[k]) * .05 }
+  const I = CUR, col = a => 'rgba(' + (cc[0] | 0) + ',' + (cc[1] | 0) + ',' + (cc[2] | 0) + ',' + a + ')', sc = a => 'rgba(' + (c2[0] | 0) + ',' + (c2[1] | 0) + ',' + (c2[2] | 0) + ',' + a + ')';
+  x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 400, 440); x.save();
+  if (shake) x.translate((Math.random() - .5) * shake * 8, (Math.random() - .5) * shake * 8);
+  x.globalCompositeOperation = 'lighter';
+  let g = x.createLinearGradient(0, 0, 0, 380);
+  g.addColorStop(0, col(0)); g.addColorStop(.6, col(.03 + .09 * I)); g.addColorStop(1, col(.05 + .1 * I));
+  x.fillStyle = g; x.beginPath(); x.moveTo(176, 0); x.lineTo(224, 0); x.lineTo(350, 380); x.lineTo(50, 380); x.fill();
+  /* Mandala Không khiếu — scale quanh tâm (SX,SY) */
+  x.save(); x.translate(SX, SY); x.scale(AP_SCALE, AP_SCALE); x.translate(-SX, -SY);
+  x.save(); x.translate(200, 372); x.scale(1, .2);
+  for (let k = 0; k < (hi ? 4 : 3); k++) { x.save(); x.rotate(t * (k % 2 ? -.12 : .09) * (1 + I)); x.strokeStyle = col(.16 + .4 * I); x.setLineDash([]); x.lineWidth = k ? 1.6 : 3; x.beginPath(); x.arc(0, 0, 172 - k * 28, 0, 7); x.stroke(); x.restore() }
+  x.rotate(t * .06); x.fillStyle = col(.2 + .45 * I);
+  for (let k = 0; k < 24; k++) { x.save(); x.rotate(k / 24 * 6.283); x.fillRect(150, -3, k % 3 ? 5 : 13, k % 2 ? 2 : 5); x.restore() }
+  x.strokeStyle = col(.18 + .32 * I); x.lineWidth = 1.8;
+  for (let q = 0; q < (hi ? 2 : 1); q++) { x.rotate(q ? .5236 : 0); for (let s = 0; s < 2; s++) { x.beginPath(); for (let k = 0; k < 4; k++) { const a = k * 2.094 + s * 3.1416, px = Math.cos(a) * 124, py = Math.sin(a) * 124; k ? x.lineTo(px, py) : x.moveTo(px, py) } x.stroke() } }
+  x.restore();
+  x.restore(); /* đóng scale mandala */
+  MT.forEach(m => { m.y -= .1 * m.z * (1 + I); m.x += Math.sin(t * .4 + m.p) * .12 * m.z; if (m.y < -4) { m.y = 444; m.x = Math.random() * 400 } x.globalAlpha = (.18 + .5 * m.z) * (.55 + .45 * Math.sin(t * 1.7 + m.p)) * (.6 + .6 * I); x.fillStyle = col(1); x.fillRect(m.x, m.y, 1 + m.z * 1.6, 1 + m.z * 1.6) }); x.globalAlpha = 1;
+  /* Quả cầu + chi tiết — scale quanh tâm (SX,SY) */
+  x.save(); x.translate(SX, SY); x.scale(AP_SCALE, AP_SCALE); x.translate(-SX, -SY);
+  g = x.createRadialGradient(SX, SY, R * .7, SX, SY, R * (1.9 + .4 * I)); g.addColorStop(0, col(.12 + .2 * I + .5 * FL)); g.addColorStop(1, col(0)); x.fillStyle = g; x.fillRect(SX - R * 2.5, SY - R * 2.5, R * 5, R * 5);
+  x.globalCompositeOperation = 'source-over';
+  g = x.createRadialGradient(SX - 24, SY - 34, 6, SX, SY, R); g.addColorStop(0, 'rgba(12,24,34,.9)'); g.addColorStop(.75, 'rgba(3,8,13,.92)'); g.addColorStop(1, col(.3));
+  x.fillStyle = g; x.beginPath(); x.arc(SX, SY, R, 0, 7); x.fill();
+  x.save(); x.beginPath(); x.arc(SX, SY, R, 0, 7); x.clip();
+  if (!LQ) { x.lineWidth = 1; x.strokeStyle = col(.1 + .14 * I); for (let k = 0; k < 3; k++) { x.beginPath(); x.ellipse(SX, SY, Math.abs(Math.cos(t * .14 + k * 1.047)) * R, R, 0, 0, 7); x.stroke() } for (let k = -2; k <= 2; k++) { const yy = k * R * .33, rr = Math.sqrt(R * R - yy * yy); x.beginPath(); x.ellipse(SX, SY + yy, rr, rr * .15, 0, 0, 7); x.stroke() } }
+  const L = SY + R - 2 * R * lv, hw = Math.sqrt(Math.max(0, R * R - (L - SY) * (L - SY))), am = 2 + 1.5 * I + 3.5 * I * (run ? 1 : .3) + shake * 8, ry = Math.min(hw * .17, 17), wv = (q, p) => Math.sin(q * .05 + t * 1.8 + p) * am + Math.sin(q * .11 - t * 2.6 + p) * am * .45;
+  g = x.createLinearGradient(0, L - ry, 0, SY + R); g.addColorStop(0, col(.6 + .04 * r)); g.addColorStop(.5, col(.36)); g.addColorStop(1, 'rgba(2,6,10,.94)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(SX - R - 4, SY + R + 4);
+  for (let q = SX - R - 4; q <= SX + R + 4; q += 6) x.lineTo(q, L + ry + wv(q, 0));
+  x.lineTo(SX + R + 4, SY + R + 4); x.fill();
+  g = x.createLinearGradient(0, L - ry, 0, L + ry); g.addColorStop(0, col(.9)); g.addColorStop(1, sc(.55));
+  x.fillStyle = g; x.beginPath();
+  for (let q = SX - hw - 4; q <= SX + hw + 4; q += 6) { const yy = L - ry + wv(q, 1.7); q < SX - hw - 3 ? x.moveTo(q, yy) : x.lineTo(q, yy) }
+  for (let q = SX + hw + 4; q >= SX - hw - 4; q -= 6) x.lineTo(q, L + ry + wv(q, 0));
+  x.fill();
+  x.globalCompositeOperation = 'lighter';
+  x.strokeStyle = col(.5 + .4 * I); x.lineWidth = 1.2; x.beginPath();
+  for (let q = SX - hw; q <= SX + hw; q += 6) { const yy = L + ry + wv(q, 0); q == SX - hw ? x.moveTo(q, yy) : x.lineTo(q, yy) }
+  x.stroke();
+  x.fillStyle = 'rgba(255,255,255,' + (.12 + .2 * I) + ')';
+  for (let k = 0; k < 3; k++) { x.beginPath(); x.ellipse(SX + Math.sin(t * .35 + k * 2.1) * hw * .55, L + Math.sin(t + k) * ry * .4, 10 + k * 7, 1.5, 0, 0, 7); x.fill() }
+  x.save(); x.beginPath(); x.rect(0, L - ry, 400, 440); x.clip();
+  g = x.createRadialGradient(SX, SY + R * .45, 2, SX, SY + R * .45, R * .95); g.addColorStop(0, sc(.28 + .45 * I + .4 * FL)); g.addColorStop(1, sc(0)); x.fillStyle = g; x.fillRect(SX - R, SY - R, 2 * R, 2 * R);
+  if (!LQ) { const vs = t * (.4 + 2.4 * I), vy = Math.max(L + ry * 2.2, SY + R * .2); x.lineWidth = 2 + 2 * I; for (let j = 0; j < 3; j++) { x.strokeStyle = sc(.1 + .42 * I); x.beginPath(); for (let rr = 6; rr < R * .86; rr += 5) { const a = j * 2.094 + vs - rr * .05, px = SX + Math.cos(a) * rr, py = vy + Math.sin(a) * rr * .3; rr == 6 ? x.moveTo(px, py) : x.lineTo(px, py) } x.stroke() } }
+  x.fillStyle = col(.8);
+  BB.forEach(b => { b.y -= b.v * (.5 + 2.5 * I); if (b.y < L + ry) { b.y = SY + R - Math.random() * 16; b.x = SX + (Math.random() - .5) * R * 1.5 } x.fillRect(b.x, b.y, 2, 2) });
+  x.restore();
+  g = x.createRadialGradient(SX, L, 4, SX, L, R * 1.25); g.addColorStop(0, col(.12 + .25 * I + .3 * FL)); g.addColorStop(1, col(0)); x.fillStyle = g; x.fillRect(SX - R, SY - R, 2 * R, 2 * R);
+  x.strokeStyle = col(.6); x.lineWidth = 1.2;
+  RP.forEach(p => { p.r += .9; p.a -= .02; x.globalAlpha = Math.max(0, p.a); x.beginPath(); x.ellipse(p.x, L, p.r, p.r * .2, 0, 0, 7); x.stroke() }); x.globalAlpha = 1;
+  RP = RP.filter(p => p.a > 0);
+  x.restore(); x.globalCompositeOperation = 'source-over';
+  g = x.createRadialGradient(SX, SY, R - 12, SX, SY, R + 5); g.addColorStop(0, col(0)); g.addColorStop(.72, col(.22 + .35 * I)); g.addColorStop(.92, col(.85)); g.addColorStop(1, col(0)); x.fillStyle = g; x.beginPath(); x.arc(SX, SY, R + 5, 0, 7); x.fill();
+  const th = Math.asin(Math.max(-1, Math.min(1, (L - SY) / R)));
+  x.lineCap = 'round'; x.strokeStyle = col(.25 + .55 * I + .4 * FL); x.lineWidth = 6; x.beginPath(); x.arc(SX, SY, R - 3, th, Math.PI - th); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.26)'; x.lineWidth = 5; x.beginPath(); x.arc(SX, SY, R - 9, 3.55, 4.45); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 3; x.beginPath(); x.arc(SX, SY, R - 9, .25, .7); x.stroke(); x.lineCap = 'butt';
+  x.globalCompositeOperation = 'lighter';
+  if (hi) { x.save(); x.translate(SX, SY); x.rotate(-t * .1); x.fillStyle = sc(.5 + .4 * I); for (let k = 0; k < 12; k++) { x.save(); x.rotate(k / 12 * 6.283); x.translate(R + 22, 0); x.rotate(.785); x.fillRect(-2.5, -2.5, 5, 5); x.restore() } x.restore(); x.lineWidth = 2; for (let k = 0; k < 2; k++) { x.strokeStyle = sc(.12 + .25 * I); x.beginPath(); for (let q = 40; q <= 360; q += 8) { const yy = 64 + k * 14 + Math.sin(q * .03 + t * .8 + k) * 14; q == 40 ? x.moveTo(q, yy) : x.lineTo(q, yy) } x.stroke() } }
+  if (BK.t > 0) {
+    const u = 1 - BK.t; BK.t = Math.max(0, BK.t - (RM ? .04 : .011));
+    for (let k = 0; k < BK.n; k++) { const ph = u - k * .14; if (ph > 0 && ph < 1) { x.strokeStyle = (k % 2 ? sc : col)((1 - ph) * (1 - ph) * .9); x.lineWidth = 2 + (1 - ph) * (BK.big ? 16 : 9); x.beginPath(); x.arc(SX, SY, R + ph * (BK.big ? 330 : 230), 0, 7); x.stroke() } }
+    if (BK.big && !RM) { x.fillStyle = col(BK.t * .3); for (let k = 0; k < 20; k++) { const a = k * .314 + t * .4, l = R + 20 + u * 300; x.beginPath(); x.moveTo(SX + Math.cos(a) * R, SY + Math.sin(a) * R); x.lineTo(SX + Math.cos(a - .045) * l, SY + Math.sin(a - .045) * l); x.lineTo(SX + Math.cos(a + .045) * l, SY + Math.sin(a + .045) * l); x.fill() } }
+  }
+  x.restore(); /* đóng scale quả cầu */
+  x.restore(); x.globalCompositeOperation = 'source-over';
+  /* ===== Linh khí hội tụ vào Tiên khiếu: canvas #qc phủ trên nhân vật ===== */
+  const dt = Math.min(.06, Math.max(.001, t - pt)); pt = t;
+  if (run && P.length < MP && Math.random() < (RM ? .05 : .12)) P.push(np());
+  AG *= .9;
+  if (P.length || AG > .01) {
+    qx.setTransform(Q, 0, 0, Q, 0, 0); qx.clearRect(0, 0, 400, 440); qx.globalCompositeOperation = 'lighter'; qd = 1;
+    P = P.filter(p => {
+      p.a = run ? Math.min(1, p.a + dt * 1.2) : p.a - dt * 2.4; p.age += dt;
+      if (p.a <= 0 || p.age > 12) return false;
+      const dx = SX - p.x, dy = SY - p.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, n = Math.min(1, d / 230);
+      const v = (44 + 110 * (1 - n) * (1 - n)) * p.f * (run ? 1 : .4), sw = p.k * (.55 * n + .1) * v + Math.sin(t * 1.6 + p.ph) * 9 * n, m = Math.min(1, dt * 2.4);
+      p.vx += (ux * v - uy * sw - p.vx) * m; p.vy += (uy * v + ux * sw - p.vy) * m; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (d < 5) { FL = Math.min(.22, FL + .03); AG = Math.min(1, AG + .3); if (RP.length < 5 && Math.random() < .5) RP.push({ x: SX + (Math.random() - .5) * hw * 1.4, r: 2, a: 1 }); return false }
+      const al = p.a * p.b, rr = p.s * (d < 30 ? .35 + .65 * d / 30 : 1);
+      qx.fillStyle = col(.16 * al); qx.beginPath(); qx.arc(p.x, p.y, rr * 2.8, 0, 7); qx.fill();
+      qx.fillStyle = d < 30 ? 'rgba(255,255,255,' + .9 * al + ')' : sc(.95 * al); qx.beginPath(); qx.arc(p.x, p.y, rr, 0, 7); qx.fill();
+      return true
+    });
+    if (AG > .01) { const g2 = qx.createRadialGradient(SX, SY, 1, SX, SY, 26); g2.addColorStop(0, sc(.6 * AG)); g2.addColorStop(.5, col(.22 * AG)); g2.addColorStop(1, col(0)); qx.fillStyle = g2; qx.beginPath(); qx.arc(SX, SY, 26, 0, 7); qx.fill() }
+    qx.globalCompositeOperation = 'source-over'
+  } else if (qd) { qx.setTransform(1, 0, 0, 1, 0, 0); qx.clearRect(0, 0, qc.width, qc.height); qd = 0 }
+  if (Math.abs(CUR - I0) > .002 || BK.t > 0) fig.style.setProperty('--i', CUR.toFixed(3));
+  document.body.classList.toggle('fx', CUR > .2);
+}
+
+const vis = () => !document.hidden && dpEl.classList.contains('on');
+function loop(ts) {
+  if (!vis()) { raf = 0; return }
+  raf = requestAnimationFrame(loop);
+  const gap = S.se && S.se.run || BK.t > 0 || CUR > .25 ? 33 : 50;
+  if (ts - lt >= gap) { lt = ts; const s0 = performance.now(); draw(ts / 1000); ema = ema * .9 + (performance.now() - s0) * .1; if (!LQ && ema > 14) { LQ = 1; MP = Math.min(MP, 16) } }
+}
+function kick() { if (!raf && vis()) raf = requestAnimationFrame(loop) }
+
+const gN = d => Math.min(CF.maxGu, Math.floor(d / CF.cyc));
+const pk = () => { let t = GT.reduce((a, g) => a + g.w, 0) * Math.random(); for (const g of GT) { if ((t -= g.w) < 0) return g } return GT[0] };
+const gl = k => { const [a, b] = k.split(':'); return { g: GI[a], r: +b } };
+const hv = k => S.gu.inv[k] || 0;
+
+function gTot() { let t = 0; for (const k in S.gu.inv) t += S.gu.inv[k] | 0; return t }
+
+/* Trao cổ trùng NGAY tại từng mốc CF.cyc. e.gn = số cổ trùng đã trao trong phiên, lưu cùng phiên, nên tạm dừng / tiếp tục / tải lại không trao trùng. */
+function gAward(e) {
+  const want = Math.min(CF.maxGu, Math.floor(e.acc / CF.cyc)), g = S.gu;
+  if (!Array.isArray(e.gl)) e.gl = [];
+  let n = 0, last = null;
+  while ((e.gn | 0) < want) {
+    last = pk();
+    const key = last.id + ':1';
+    g.inv[key] = (g.inv[key] || 0) + 1;
+    e.gl.push(last.id);
+    e.gn = (e.gn | 0) + 1;
+    n++;
+  }
+  if (!n) return;
+  S.pf.ng += n;
+  save();
+  sfx.done();
+  say(n === 1
+    ? 'Mốc ' + e.gn * CF.cyc / 6e4 + ' phút — Thu được 1 ' + guName(1) + ': ' + last.n + ' (' + RN[0] + ' chuyển). Kho có ' + gTot() + ' cổ trùng.'
+    : 'Đạt thêm ' + n + ' mốc (tới ' + e.gn * CF.cyc / 6e4 + ' phút) — Thu được ' + n + ' cổ trùng. Kho có ' + gTot() + ' cổ trùng.', 1);
+}
+
+function gHtml(r) {
+  if (!r) return '<p>Phiên này đã được xử lý trước đó, không cộng thêm phần thưởng.</p>';
+  if (!r.n) return '<p>Chưa tới mốc ' + CF.cyc / 6e4 + ' phút nên không nhận cổ trùng. Tu vi và năng lượng vẫn được tích lũy.</p>';
+  return '<p>Tổng cộng nhận <b>' + r.n + '</b> cổ trùng (đã trao ngay tại từng mốc ' + CF.cyc / 6e4 + ' phút):</p><div class="gl">' + r.got.map(t => '<span class="gb" style="--k:' + C[0] + '"><i>' + t.i + '</i>' + t.n + '</span>').join('') + '</div><p><small>Tài nguyên chỉ nhận được bằng cách kích hoạt cổ trùng.</small></p>';
+}
+
+let SEL = '', BZ = 0, gs = '';
+
+function gUI() {
+  const e = S.se, dur = CF.max, el = e ? fel(e) : lastMs();
+  $('#rp').style.strokeDashoffset = 289 * (1 - (dur ? el / dur : 0));
+  if (e) {
+    const other = e.tab && e.tab !== TAB_ID;
+    const gn = Math.min(CF.maxGu, e.gn | 0);
+    $('#gh').textContent = (other ? 'Phiên đang chạy ở tab khác. ' : '') + 'Đã tập trung ' + Math.floor(el / 6e4) + ' phút · đã nhận ' + gn + '/' + CF.maxGu + ' cổ trùng' + (gn < CF.maxGu ? ' · mốc kế tiếp: ' + (gn + 1) * CF.cyc / 6e4 + ' phút' : '') + ' · kho: ' + gTot();
+  } else {
+    $('#gh').textContent = 'Tối đa ' + CF.max / 6e4 + ' phút · mỗi ' + CF.cyc / 6e4 + ' phút nhận 1 cổ trùng, tối đa ' + CF.maxGu + ' cổ trùng mỗi phiên';
+  }
+  if (!$('#gu').classList.contains('on') || BZ) return;
+  const f = +$('#gf').value;
+  const ks = Object.keys(S.gu.inv).filter(k => hv(k) > 0 && (!f || gl(k).r === f))
+    .sort((a, b) => gl(b).r - gl(a).r || gl(a).g.n.localeCompare(gl(b).g.n));
+  const sel = hv(SEL) >= 2 && gl(SEL).r < 9 ? SEL : '';
+  SEL = sel;
+  const sg = JSON.stringify([ks.map(k => k + hv(k)), sel, RS.map(r => S.gu.res[r.id] || 0), f, Math.floor(S.zy), S.r]);
+  if (sg === gs) return;
+  gs = sg;
+  const en = energyName();
+  $('#gi').innerHTML = ks.length ? ks.map(k => {
+    const { g, r } = gl(k), n = hv(k);
+    const cost = huntCost(r);
+    const probs = huntProbs(r);
+    const res = RI[g.res];
+    const canHunt = S.zy >= cost && !S.se && !BZ;
+    const canFuse = n >= 2 && r < 9 && !S.se && !BZ;
+    return '<div class="gc' + (r > 5 ? ' hi' : '') + '" style="--k:' + C[r - 1] + ';--g:' + (4 + r * 3) + 'px">' +
+      '<span class="gn">×' + n + '</span>' +
+      '<i class="gi">' + g.i + '</i>' +
+      '<b>' + g.n + '</b>' +
+      '<small>' + RN[r - 1] + ' chuyển · ' + guName(r) + ' · ' + (g.w >= 3 ? 'phổ thông' : g.w == 2 ? 'hiếm' : 'cực hiếm') + '</small>' +
+      '<p>' + g.d + '</p>' +
+      '<p class="sm">Tìm: <b>' + res.n + '</b> · Chi phí: <b>' + nf(cost) + '</b> ' + en + '</p>' +
+      '<p class="sm">Thất bại ' + probs.fail.toFixed(1) + '% · x1 ' + probs.x1.toFixed(1) + '% · x2 ' + probs.x2.toFixed(1) + '% · x3 ' + probs.x3.toFixed(1) + '% · x5 ' + probs.x5.toFixed(1) + '%</p>' +
+      '<button class="b" data-a="gsel" data-k="' + k + '"' + (canFuse ? '' : ' disabled') + '>Hợp thể</button> ' +
+      '<button class="b" data-a="hunt" data-k="' + k + '"' + (canHunt ? '' : ' disabled') + '>Kích hoạt (' + nf(cost) + ')</button>' +
+      '</div>';
+  }).join('') : '<p>Chưa có cổ trùng. Nhập định đủ ' + CF.cyc / 6e4 + ' phút để nhận con đầu tiên.</p>';
+  $('#gr').innerHTML = RS.map(r => '<div class="row"><span><b>' + r.n + '</b> ×' + (S.gu.res[r.id] || 0) + '<br><small>' + r.d + ' Tăng ' + r.b + '% tỷ lệ đột phá đại cảnh giới. Kiếm bằng cách kích hoạt cổ trùng.</small></span></div>').join('');
+}
+
+const bp = () => {
+  const i = idx();
+  const c = [...$$('#md [data-r]')].filter(x => x.checked && (S.gu.res[x.dataset.r] || 0) >= btCost()).map(x => x.dataset.r);
+  return { i, c, p: Math.min(100, CF.base(i) + c.reduce((a, id) => a + RI[id].b, 0)) };
+};
+const bUp = () => { const o = $('#bf'); if (o) o.textContent = bp().p + '%' };
+const RUNE = '<svg class="bk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/><text x="50" y="61">道</text></svg>';
+
+$('#md').addEventListener('change', bUp);
+{ const r0 = render; render = function () { r0(); gUI() } }
+$('#gf').innerHTML = '<option value="0">Tất cả số chuyển</option>' + RN.map((q, k) => '<option value="' + (k + 1) + '">' + q + ' chuyển</option>').join('');
+$('#gf').onchange = () => { gs = ''; gUI() };
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'md') return A.ok();
+  const b = e.target.closest('[data-a]');
+  if (b && !b.disabled && A[b.dataset.a]) A[b.dataset.a](b);
+});
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#md').classList.contains('on')) A.ok(); else if (!$('#sk').hidden) A.skx() });
+document.addEventListener('visibilitychange', () => { if (document.hidden) snap(); else { tick(); kick() } });
+addEventListener('pagehide', snap);
+addEventListener('storage', e => {
+  if (e.key === LOCK_KEY) {
+    if (S.se && S.se.tab === TAB_ID && lockHeldByOther()) say('Một tab khác đã chiếm khóa phiên nhập định. Tab này sẽ ngừng ghi đè.', 1);
+    return;
+  }
+  if (e.key !== K || !e.newValue) return;
+  if (S.se && S.se.tab === TAB_ID && !stillOwner()) return lostOwner();
+  if (S.se && ownsSession(S.se)) { say('Bỏ qua cập nhật từ tab khác vì tab này đang giữ phiên nhập định.', 1); return }
+  try { S = fix(JSON.parse(e.newValue)) } catch (er) { return }
+  ambOff();
+  render(); rTk(); rLog();
+  say('Dữ liệu vừa được cập nhật từ một tab khác.');
+});
+$('#ft').onchange = rLog;
+$('#tn').onkeydown = e => { if (e.key === 'Enter') A.add() };
+$('#fi').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (f.size > 5e6) return say('Tệp quá lớn (tối đa 5 MB).');
+  const r = new FileReader();
+  r.onerror = () => say('Không đọc được tệp.');
+  r.onload = () => {
+    let d;
+    try { d = JSON.parse(r.result); if (!d || typeof d !== 'object' || Array.isArray(d) || !('r' in d)) throw 0 }
+    catch (er) { return modal('<h2>Dữ liệu không hợp lệ</h2><p>Tệp không đúng định dạng của Chân Nhân Đạo.</p>') }
+    ask('Nhập dữ liệu sẽ thay thế dữ liệu hiện tại. Trình duyệt giữ lại một bản dự phòng. Tiếp tục?', () => {
+      if (applyData(d, K + '.prev')) say('Đã nhập dữ liệu.' + (S.se ? ' Phiên nhập định đang ở trạng thái tạm dừng.' : ''), 1);
+    });
+  };
+  r.readAsText(f);
+};
+{ const l = $('#lf'), m = l.cloneNode(true); m.removeAttribute('id'); m.setAttribute('transform', 'matrix(-1 0 0 1 400 0)'); l.after(m) }
+
+
+/* ============ LỚP ANIMATION GIAO DIỆN — chỉ trình bày kết quả đã được logic chốt.
+   KHÔNG chạm gacha (#gz, gacha(), greveal(), gclose(), gloop(), gdraw()). ============ */
+(function () {
+  const GP = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  const xo = n => n.nodeType === 1 && n.classList.contains('xo');
+  const dk = n => { const q = n.nodeType === 1 && (n.dataset.k ? n : n.querySelector('[data-k]')); return q ? q.dataset.k : '' };
+  const ct = n => { const p = n.parentNode; return !!p && p.nodeType === 1 && p.matches('.pl b,.gn,#gr .row>span') };
+  /* đếm số mượt cho tu vi / chân nguyên / số lượng */
+  function cnt(n, t) {
+    const re = /^(\D*?)(\d[\d.]*)([\s\S]*)$/, a = re.exec(n.data), b = re.exec(t);
+    if (RM || !a || !b) { n.data = t; return }
+    const f = +a[2].replace(/\./g, ''), g = +b[2].replace(/\./g, '');
+    if (!isFinite(f) || !isFinite(g) || f === g) { n.data = t; return }
+    const t0 = performance.now(), D = 300 + Math.min(600, Math.abs(g - f) * 3);
+    n._c = t0;
+    (function s(ts) {
+      if (n._c !== t0) return;
+      const k = Math.min(1, (ts - t0) / D);
+      n.data = k < 1 ? b[1] + nf(f + (g - f) * (1 - (1 - k) * (1 - k))) + b[3] : t;
+      if (k < 1) requestAnimationFrame(s);
+    })(t0);
+  }
+  /* cập nhật DOM tại chỗ (không dựng lại danh sách → hết nhấp nháy; thanh tiến độ được transition) */
+  function mn(a, b) {
+    if (a.nodeType !== 1) { if (a.data !== b.data) ct(a) ? cnt(a, b.data) : (a.data = b.data); return }
+    const keep = [...a.classList].filter(c => /^(nw|sel|pu2|pop)$/.test(c)).join(' '), v = ((b.getAttribute('class') || '') + ' ' + keep).trim();
+    if ((a.getAttribute('class') || '') !== v) v ? a.setAttribute('class', v) : a.removeAttribute('class');
+    [...a.attributes].forEach(t => { if (t.name !== 'class' && !b.hasAttribute(t.name)) a.removeAttribute(t.name) });
+    [...b.attributes].forEach(t => { if (t.name !== 'class' && a.getAttribute(t.name) !== t.value) a.setAttribute(t.name, t.value) });
+    if (!/^(INPUT|SELECT|TEXTAREA)$/.test(a.nodeName)) mc(a, b, '', 0);
+  }
+  function mc(a, b, m, an) {
+    const olds = [...a.childNodes].filter(n => !xo(n)), used = new Set(), ix = new Map();
+    const kf = n => (m === 'k' && dk(n)) || (n.nodeType === 1 ? n.outerHTML : n.data);
+    if (m) olds.forEach(o => { const k = kf(o); if (!ix.has(k)) ix.set(k, o) });
+    let prev = null;
+    [...b.childNodes].forEach((n, i) => {
+      let o = null;
+      if (m) { o = ix.get(kf(n)) || null; if (o && used.has(o)) o = null }
+      else { o = olds[i] || null; if (o && o.nodeName !== n.nodeName) o = null }
+      if (o) { used.add(o); if (m !== 'h') mn(o, n) }
+      else { o = n.cloneNode(true); if (an && o.nodeType === 1) o.classList.add('nw') }
+      const w = prev ? prev.nextSibling : a.firstChild;
+      if (o !== w) a.insertBefore(o, w);
+      prev = o;
+    });
+    olds.forEach(o => { if (!used.has(o)) { if (an && o.nodeType === 1) { o.classList.add('xo'); setTimeout(() => o.remove(), 280) } else o.remove() } });
+  }
+  function inst(sel, m, an, cb) {
+    const el = $(sel); if (!el) return;
+    Object.defineProperty(el, 'innerHTML', { configurable: true, get() { return GP.get.call(this) }, set(h) {
+      const t = document.createElement('template'); t.innerHTML = h;
+      const first = !this.firstChild; mc(this, t.content, m, an && !first); if (cb) cb(this, first);
+    } });
+  }
+  ['#st', '#st2', '#lad', '#ho', '#ls', '#gr'].forEach(s => inst(s, '', 0));
+  inst('#gi', 'k', 1); inst('#tkl', '', 1); ['#lg', '#lb', '#lh', '#ha'].forEach(s => inst(s, 'h', 1));
+  inst('#rl', '', 0, (el, f) => { if (!f) { el.classList.remove('chg'); void el.offsetWidth; el.classList.add('chg') } });
+  document.addEventListener('animationend', e => { if (e.animationName === 'cin') e.target.classList.remove('nw'); if (e.animationName === 'ck') e.target.classList.remove('pop') });
+
+  /* ---- Nhập định: bắt đầu / tạm dừng / tiếp tục / kết thúc ---- */
+  const st = $('#stage'); st.insertAdjacentHTML('beforeend', '<div id="sfx"><i></i><i></i><i></i><b></b></div>');
+  const sx = $('#sfx'), sb = sx.querySelector('b');
+  function stg(t, k) { sx.className = ''; sb.textContent = t; void sx.offsetWidth; sx.className = k; clearTimeout(stg.t); stg.t = setTimeout(() => { if (sx.className === k) sx.className = '' }, 2300) }
+  { const g = A.start; A.start = function (b) { const h = !!S.se; g.call(A, b); if (!h && S.se && S.se.run) stg('Nhập định', 'in') } }
+  { const g = A.resume; A.resume = function (b) { const w = !!(S.se && S.se.run); g.call(A, b); if (!w && S.se && S.se.run) stg('Tiếp tục', 'in') } }
+  { const g = finish; finish = function (a) { const h = !!S.se; g(a); if (h && !S.se) stg('Xuất định', 'out') } }
+  { const g = render; render = function () { g(); const p = !!(S.se && !S.se.run); st.classList.toggle('pz', p);
+      if (p) { if (!sx.classList.contains('pzs')) { sb.textContent = 'Tạm dừng'; sx.className = 'pzs' } } else if (sx.classList.contains('pzs')) sx.className = '' } }
+
+  /* ---- Đột phá: tiểu / đại cảnh giới / Ngũ→Lục chuyển / thất bại (kết quả lấy từ S.bt do logic ghi) ---- */
+  const bkEl = document.createElement('div'); bkEl.id = 'bk';
+  bkEl.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r1" cx="50" cy="50" r="44"/><circle class="r2" cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="20"/></svg><u></u><em></em>';
+  document.body.appendChild(bkEl);
+  function brk(e) {
+    const ok = e.ok !== 0, xi = e.type === 'xian', mj = ok && /Sơ giai$/.test(e.b), d = RM ? 500 : !ok ? 1700 : xi || mj ? 2000 : 1200;
+    bkEl.className = ''; bkEl.style.setProperty('--d', d + 'ms'); bkEl.querySelector('em').textContent = ok ? e.b : 'Bình cảnh chưa vỡ';
+    void bkEl.offsetWidth; bkEl.className = 'on ' + (ok ? '' : 'no ') + (xi ? 'xn mj' : mj ? 'mj' : '');
+    clearTimeout(brk.t); brk.t = setTimeout(() => { bkEl.className = '' }, d);
+  }
+  ['bt', 'bgo'].forEach(n => { const g = A[n]; A[n] = function (b) { const l = S.bt.length; g.call(A, b); if (S.bt.length > l) brk(S.bt[S.bt.length - 1]) } });
+
+  /* ---- Kho cổ trùng, hợp thể, kích hoạt (hiệu ứng quanh gacha, không sửa gacha) ---- */
+  { const g = gUI; gUI = function () { g(); $$('#gi .gc').forEach(c => { const b = c.querySelector('[data-k]'); c.classList.toggle('sel', !!b && b.dataset.k === SEL) }) } }
+  const RC = { lt: '120,210,130', nt: '120,170,255', tt: '255,226,150', dt: '200,150,255' };
+  let PH = null;
+  const deny = b => { if (b.animate && !RM) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }], { duration: 320 }) };
+  const pulse = r => { if (!r) return; r.classList.remove('pu2'); void r.offsetWidth; r.classList.add('pu2'); setTimeout(() => r.classList.remove('pu2'), 900) };
+  { const g = A.hunt; A.hunt = function (b) {
+      const l0 = S.gu.act[S.gu.act.length - 1]; g.call(A, b); const l1 = S.gu.act[S.gu.act.length - 1];
+      if (l1 && l1 !== l0) PH = { k: b.dataset.k, res: l1.res, amt: l1.amt, mult: l1.mult }; else deny(b);
+  } }
+  function fly(p) {
+    const row = $('#gr').children[RS.findIndex(r => r.id === p.res)], card = $('#gi [data-k="' + p.k + '"]'), src = (card && card.closest('.gc')) || $('#gi');
+    const a = src.getBoundingClientRect(), x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, el = document.createElement('div');
+    el.className = 'fy' + (p.mult >= 3 ? ' big' : ''); el.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;--k:' + RC[p.res];
+    el.innerHTML = '<i>' + RG[p.res] + '</i><b>+' + p.amt + (p.mult > 1 ? ' ×' + p.mult : '') + '</b>'; document.body.appendChild(el);
+    if (RM) { el.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 900 }).onfinish = () => { el.remove(); pulse(row) }; return }
+    const t = row ? row.getBoundingClientRect() : a, dx = Math.max(20, Math.min(innerWidth - 20, t.left + 30)) - x0, dy = Math.max(30, Math.min(innerHeight - 60, t.top + t.height / 2)) - y0;
+    el.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-120%) scale(1.15)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-120%) scale(1.15)', opacity: 1, offset: .5 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) translate(-50%,-50%) scale(.45)', opacity: .15 }], { duration: 1100, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => { el.remove(); pulse(row) };
+  }
+  new MutationObserver(() => { if ($('#gz').hidden && PH) { const p = PH; PH = null; if (p.amt > 0) fly(p) } }).observe($('#gz'), { attributes: true, attributeFilter: ['hidden'] });
+
+  /* ---- Nhiệm vụ, thông báo, hộp thoại ---- */
+  { const g = A.tg; A.tg = function (b) { g.call(A, b); if (b.getAttribute('aria-pressed') === 'true') b.classList.add('pop') } }
+  { const g = say; say = function (m, l) { g(m, l); $('#ts').className = 'on ' + (/thất bại|bị hỏng|chặn|Không thể|không lưu/i.test(m) ? 'er' : /Không đủ|Hãy |Nhập số|[Tt]ab khác|tối đa/.test(m) ? 'wn' : /Thu được|Đã nhập|cập nhật/.test(m) ? 'ok' : '') } }
+  { const g = modal; modal = function (h, nb) { g(h, nb); const m = $('#md');
+      m.querySelectorAll(':scope>div>*,:scope .xian>:not(h2)').forEach((c, i) => { c.style.animationDelay = Math.min(i, 8) * .08 + 's' });
+      m.querySelectorAll('.gl .gb').forEach((c, i) => c.style.setProperty('--n', i)) } }
+})();
+
+/* ============ SỔ TAY TU HÀNH ============
+   Mọi con số/tên gọi được đọc trực tiếp từ CF, RN, SN, ZN, GT, RS và các hàm tính (need, xr, cap, huntCost, huntProbs, btCost…).
+   Khi cấu hình đổi, sổ tay tự hiển thị theo số mới (nội dung được dựng lại mỗi lần mở / chuyển chương). */
+const GD = (() => {
+  const tb = (h, r) => '<div class="tw"><table><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + r.map(a => '<tr>' + a.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+  const ol = a => '<ol>' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>', ul = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  const nt = t => '<p class="nt">' + t + '</p>', ex = t => '<p class="ex"><b>Ví dụ:</b> ' + t + '</p>', h4 = t => '<h4>' + t + '</h4>';
+  const cm = () => CF.cyc / 6e4, mx = () => CF.max / 6e4, sum = a => a.reduce((x, y) => x + y, 0);
+  const tw = () => sum(GT.map(g => g.w)), rar = g => g.w >= 3 ? 'phổ thông' : g.w == 2 ? 'hiếm' : 'cực hiếm';
+  const avg = r => { const p = huntProbs(r); return (p.x1 + 2 * p.x2 + 3 * p.x3 + 5 * p.x5) / 100 * huntYield(r) };
+  const rsN = () => RS.map(r => r.n).join(', '), rsB = () => sum(RS.map(r => r.b));
+  const rfill = r => Math.round(CF.REGEN.base / (1 + r * CF.REGEN.speedup) / 60);
+  const me = () => '<b>' + lbl(idx()) + '</b> · ' + energyName() + ' ' + nf(S.zy) + '/' + nf(cap(S.r)) + ' · Tu vi ' + nf(S.xp) + '/' + (idx() >= 35 ? 'cực hạn' : nf(need(idx()))) + ' · ' + RS.map(r => r.n + ' ×' + (S.gu.res[r.id] || 0)).join(', ') + ' · ' + Object.values(S.gu.inv).reduce((a, b) => a + b, 0) + ' cổ trùng';
+  const bigRows = () => CF.BTC.map((q, r) => { const i = r * 4 + 3; return [lbl(i) + ' → ' + lbl(i + 1), nf(need(i)), CF.base(i) + '%', q, Math.min(100, CF.base(i) + rsB()) + '%'] });
+  const stg = () => '<p class="me">Hiện tại của bạn: ' + me() + '</p>';
+
+  return [
+  ['Tổng quan về Chân Nhân Đạo', () => `<p><b>Chân Nhân Đạo</b> là ứng dụng tu luyện chạy theo thời gian thực. Bạn "nhập định" (bấm giờ để tập trung làm việc hoặc học tập), nhân vật Cổ Sư của bạn mạnh dần qua ${RN.length} chuyển, mỗi chuyển có ${SN.length} giai. Mọi tiến độ được lưu ngay trong trình duyệt này.</p>
+<p><b>Mục tiêu:</b> đột phá qua ${RN.length * SN.length} cảnh giới, từ ${lbl(0)} đến ${lbl(RN.length * SN.length - 1)}.</p>` + h4('Thuật ngữ') + ul([
+    `<b>Nhập định</b> (phiên tu luyện): một lần bấm giờ, dài tối đa ${mx()} phút. Cứ mỗi ${cm()} phút bạn nhận 1 cổ trùng.`,
+    `<b>Cảnh giới</b>: cấp độ nhân vật, ví dụ ${lbl(0)}. <i>Chuyển</i> là cấp lớn (${RN.join(', ')}), <i>giai</i> là cấp nhỏ (${SN.join(', ')}).`,
+    '<b>Tu vi</b>: điểm kinh nghiệm. Nhập định làm Tu vi tăng; thanh Tu vi đầy thì bạn được đột phá.',
+    `<b>Chân nguyên / Tiên nguyên</b>: "năng lượng" của nhân vật, chứa trong khiếu và có giới hạn. Nhất–Ngũ chuyển gọi là Chân nguyên (khiếu: Không khiếu); từ Lục chuyển gọi là Tiên nguyên (khiếu: Tiên khiếu). Dùng để kích hoạt cổ trùng.`,
+    '<b>Cổ trùng</b>: con trùng nhận được khi nhập định. Kích hoạt nó (tốn nguyên lực) để đi tìm tài nguyên.',
+    `<b>Tài nguyên</b>: ${rsN()}. Chỉ dùng để tăng tỷ lệ thành công khi đột phá đại cảnh giới.`]) +
+    h4('Vòng lặp phát triển') + ol(['Nhập định → nhận Tu vi, nguyên lực và cổ trùng.', 'Kết thúc phiên → dùng nguyên lực kích hoạt cổ trùng để kiếm tài nguyên.', 'Đủ Tu vi → đột phá. Từ Đỉnh phong lên chuyển kế cần thêm tài nguyên để tăng tỷ lệ.', 'Có hai cổ trùng giống nhau → hợp luyện thành cổ trùng chuyển cao hơn, kiếm tài nguyên tốt hơn.']) +
+    nt('Tài nguyên không tự sinh theo thời gian, không nhận qua nhiệm vụ. Cách duy nhất để có tài nguyên là kích hoạt cổ trùng.')],
+
+  ['Hướng dẫn bắt đầu tu luyện', () => ol([
+    'Mở mục <b>Động phủ</b> trên thanh điều hướng.',
+    'Bấm <b>Bắt đầu nhập định</b>. Bộ đếm hiện <code>00:00</code> và tăng dần theo giờ thực.',
+    `Đọc bộ đếm: dạng <code>PHÚT:GIÂY</code>; quá 60 phút vẫn đếm phút (ví dụ <code>125:30</code>). Chạm <code>${mx()}:00</code> thì phiên tự kết thúc, bộ đếm không bao giờ vượt quá mốc này.`,
+    'Cần nghỉ: bấm <b>Tạm dừng</b>; muốn chạy tiếp: bấm <b>Tiếp tục</b>. <b>Thời gian tạm dừng không được tính</b>; cổ trùng đã nhận không bị mất hay trao lại.',
+    'Muốn dừng hẳn: bấm <b>Kết thúc nhập định</b> (nếu còn xa giới hạn, ứng dụng hỏi xác nhận). Mọi thứ đã nhận được giữ nguyên.']) +
+    h4('Bạn nhận gì khi nhập định?') + ul([
+    `<b>Tu vi</b>: +${xr(idx()).toFixed(1)} mỗi phút ở cảnh giới hiện tại (${lbl(idx())}). Thanh Tu vi dừng ở mức cần để đột phá, không tích thừa.`,
+    `<b>${energyName()}</b>: +${(cap(S.r) / CF.medSec * 60).toFixed(1)} mỗi phút, nhập định ${CF.medSec / 60} phút là đầy (tối đa ${nf(cap(S.r))}).`,
+    `<b>Cổ trùng</b>: nhận ngay tại từng mốc ${cm()} phút, bảng dưới.`]) +
+    tb(['Thời gian nhập định', 'Tổng cổ trùng đã nhận'], Array.from({ length: CF.maxGu }, (_, k) => [(k + 1) * cm() + ' phút', k + 1])) +
+    `<p>Ngay khi chạm mốc, cổ trùng được cộng thẳng vào <b>Kho cổ trùng</b> và có thông báo ở đầu màn hình. Cổ trùng mới nhận luôn là Nhất chuyển, loại ngẫu nhiên (Chương 5). Mỗi phiên tối đa ${CF.maxGu} con, không có con thứ ${CF.maxGu + 1}.</p>` +
+    ex(`nhập định ${4 * cm()} phút = đã qua 4 mốc = nhận 4 cổ trùng. Dừng ở phút ${4 * cm() + 10} vẫn là 4 con vì 10 phút lẻ chưa tới mốc kế. Nhập định đủ ${mx()} phút = ${CF.maxGu} con rồi tự kết thúc.`) +
+    ex(`nhập định ${cm()} phút, Tạm dừng 2 giờ, rồi Tiếp tục: bộ đếm vẫn là ${cm()}:00 và con đầu tiên đã nằm trong kho. Cần nhập định thêm ${cm()} phút nữa mới tới mốc kế.`) +
+    h4('Lưu ý') + ul([
+    'Đóng hoặc tải lại trang giữa phiên: dữ liệu vẫn còn, phiên chuyển sang <b>Tạm dừng</b>. Thời gian đóng trang không được tính. Mở lại và bấm Tiếp tục hoặc Kết thúc.',
+    'Phiên đã kết thúc: bộ đếm giữ thời gian cuối cùng (kể cả sau khi tải lại) cho tới khi bạn bấm <b>Bắt đầu nhập định</b> để mở phiên mới (bộ đếm về 00:00).',
+    'Ứng dụng không có tu luyện khi đóng trang. Chỉ nguyên lực tự hồi theo giờ thực (Chương 4).',
+    'Mỗi lúc chỉ một tab trình duyệt giữ được phiên. Đang có phiên thì không đột phá, không kích hoạt hoặc hợp luyện cổ trùng được.'])],
+
+  ['Cảnh giới và đột phá', () => stg() + `<p>Có ${RN.length * SN.length} cảnh giới = ${RN.length} chuyển × ${SN.length} giai (${SN.join(' → ')}). Mục <b>Nội thị</b> hiện bậc thang cảnh giới của bạn.</p>` +
+    h4('Tu vi, nguyên lực và tài nguyên đột phá khác nhau thế nào?') + tb(['', 'Là gì', 'Nhận từ', 'Dùng để'], [
+    ['Tu vi', 'Điểm kinh nghiệm', 'Nhập định', 'Bị trừ khi đột phá'],
+    ['Chân nguyên / Tiên nguyên', 'Năng lượng có giới hạn', 'Nhập định, tự hồi', '<b>Kích hoạt cổ trùng.</b> Đột phá không trừ nguyên lực'],
+    ['Tài nguyên', rsN(), 'Kích hoạt cổ trùng', 'Tùy chọn: tăng tỷ lệ đột phá đại cảnh giới']]) +
+    h4('Tu vi cần để rời mỗi giai') + tb(['Chuyển'].concat(SN), RN.map((q, r) => [q].concat(SN.map((_, k) => r * 4 + k >= 35 ? '—' : nf(need(r * 4 + k)))))) +
+    `<p>Mỗi giai cần đúng ${CF.xpMin} phút nhập định để đầy Tu vi (kể từ 0). Đỉnh phong cần nhiều Tu vi hơn các giai trước.</p>` +
+    h4('Đột phá tiểu cảnh giới (trong một chuyển)') + `<p>Khi thanh Tu vi đầy, nút <b>Đột phá</b> (ở Động phủ và Nội thị) sáng lên. Bấm là thành công 100%, trừ đúng lượng Tu vi, không cần tài nguyên.</p>` +
+    h4('Đột phá đại cảnh giới (Đỉnh phong → Sơ giai chuyển kế)') + ol([
+    'Kết thúc phiên nhập định (đang nhập định không đột phá được).',
+    'Thanh Tu vi phải đầy, rồi bấm <b>Đột phá</b>: hộp thoại liệt kê các tài nguyên.',
+    `Tích vào loại tài nguyên muốn dùng (mỗi loại cần <b>đủ ${btCost()}</b> cái ở chuyển hiện tại, ô thiếu sẽ bị khóa). Mỗi loại cộng thêm tỷ lệ: ${RS.map(r => r.n + ' +' + r.b + '%').join(', ')}.`,
+    'Xem <b>Tỷ lệ cuối</b> rồi bấm <b>Bắt đầu đột phá</b>. Không chọn tài nguyên nào vẫn đột phá được, với tỷ lệ cơ bản.']) +
+    tb(['Đột phá', 'Tu vi cần', 'Tỷ lệ cơ bản', 'Mỗi loại cần', 'Tối đa (đủ cả ' + RS.length + ' loại)'], bigRows()) +
+    h4('Kết quả') + ul([
+    '<b>Thành công</b>: trừ Tu vi, lên Sơ giai chuyển kế, giới hạn nguyên lực tăng. Từ Ngũ lên Lục chuyển là <b>Thành Tiên</b>: Không khiếu thành Tiên khiếu, Chân nguyên thành Tiên nguyên (giữ nguyên phần trăm đang chứa) và cổ trùng Lục chuyển trở lên gọi là Tiên cổ.',
+    `<b>Thất bại</b>: vẫn ở Đỉnh phong, mất ${Math.round(CF.pen * 100)}% Tu vi cần để đột phá (bù lại bằng khoảng ${Math.round(CF.pen * CF.xpMin)} phút nhập định).`,
+    'Tài nguyên đã tích chọn bị tiêu hao <b>dù thành công hay thất bại</b>.']) +
+    h4('Khi nào chưa đột phá được?') + ul(['Thanh Tu vi chưa đầy: nút Đột phá bị khóa.', 'Đang có phiên nhập định: ứng dụng nhắc kết thúc phiên trước.', `Đã ở ${lbl(RN.length * SN.length - 1)}: cực hạn, không còn cảnh giới kế.`])],
+
+  ['Chân nguyên và Tiên nguyên', () => stg() + tb(['Chuyển', 'Tên nguyên lực', 'Giới hạn chứa', 'Hồi mỗi giây', 'Tự hồi đầy từ 0'], RN.map((q, r) => [q, ZN[r], nf(cap(r)), regenRate(r).toFixed(2), rfill(r) + ' phút'])) +
+    h4('Chân nguyên và Tiên nguyên khác nhau thế nào?') + `<p>Cùng một vai trò (năng lượng để kích hoạt cổ trùng), khác ở tên và quy mô. ${RN.slice(0, 5).join(', ')} chuyển dùng <b>Chân nguyên</b> trong Không khiếu. Khi đột phá lên Lục chuyển (Thành Tiên), Không khiếu thành Tiên khiếu và nguyên lực thành <b>Tiên nguyên</b> với giới hạn lớn hơn nhiều.</p>` +
+    h4('Hồi phục và giới hạn') + ul([
+    `<b>Nhập định</b>: nguyên lực tăng ${nf(cap(S.r))} trong ${CF.medSec / 60} phút (đầy khiếu).`,
+    `<b>Tự hồi</b>: khi không chạy bộ đếm (chưa bắt đầu, đang tạm dừng, đã kết thúc), nguyên lực hồi theo giờ thực, kể cả lúc đóng trang. Chuyển càng cao hồi càng nhanh (bảng trên).`,
+    'Khi đầy, lượng tăng thêm bị bỏ phí: nhập định lúc khiếu đã đầy vẫn nhận Tu vi và cổ trùng nhưng không thêm nguyên lực.']) +
+    h4('Dùng vào việc gì?') + `<p>Chỉ để <b>kích hoạt cổ trùng</b>. Chi phí mỗi lần = giới hạn nguyên lực hiện tại × ${Math.round(CF.HUNT.costPct * 1000) / 10}% × ${String(CF.HUNT.costMult).replace('.', ',')}<sup>(chuyển cổ trùng − 1)</sup>, làm tròn lên. Hợp luyện và đột phá không tốn nguyên lực.</p>` +
+    tb(['Cổ trùng', 'Chi phí kích hoạt với khiếu hiện tại'], RN.map((q, r) => [q + ' chuyển', nf(huntCost(r + 1))])) +
+    nt('Không đủ nguyên lực thì nút Kích hoạt bị khóa và ứng dụng báo cần bao nhiêu, đang có bao nhiêu. Hãy quản lý nguyên lực: tiêu bớt bằng cách kích hoạt trước khi nhập định để lần nhập định sau không bị phí khi khiếu đầy.')],
+
+  ['Hệ thống cổ trùng', () => `<p>Cổ trùng là sinh vật bạn nuôi; mỗi loại chuyên tìm một loại tài nguyên. Bạn nhận cổ trùng khi nhập định (mỗi ${cm()} phút một con), luôn là <b>Nhất chuyển</b>, loại ngẫu nhiên theo tỷ lệ dưới đây.</p>` +
+    tb(['Cổ trùng', 'Tìm tài nguyên', 'Độ hiếm', 'Tỷ lệ nhận', 'Công dụng'], GT.map(g => [g.i + ' ' + g.n, RI[g.res].n, rar(g), (g.w / tw() * 100).toFixed(1) + '%', g.d])) +
+    h4('Chuyển số') + `<p>Cổ trùng có chuyển từ ${RN[0]} đến ${RN[8]}. Chuyển cao có được nhờ hợp luyện (Chương 8). Từ ${RN[5]} chuyển trở lên gọi là <b>Tiên cổ</b>. Chuyển càng cao, kích hoạt tốn nhiều nguyên lực hơn nhưng xác suất tốt hơn và sản lượng cao hơn (Chương 6).</p>` +
+    h4('Xem, chọn và quản lý') + ol([
+    'Mở mục <b>Cổ trùng</b>, xuống <b>Kho cổ trùng</b>.',
+    'Mỗi thẻ hiện số lượng (×n), tên, chuyển, độ hiếm, tài nguyên tìm được, chi phí và xác suất.',
+    'Dùng ô <b>Lọc theo số chuyển</b> để chỉ xem một chuyển.',
+    'Nút <b>Kích hoạt</b> dùng cổ trùng đó; nút <b>Hợp thể</b> đặt cổ trùng vào trận pháp hợp luyện.']) +
+    nt('Kích hoạt không làm mất cổ trùng: bạn chỉ tốn nguyên lực. Ứng dụng không có chức năng xóa hay bán cổ trùng.')],
+
+  ['Kích hoạt cổ trùng và Gacha', () => ol([
+    'Kết thúc phiên nhập định (đang có phiên, kể cả tạm dừng, thì không kích hoạt được).',
+    'Vào mục <b>Cổ trùng</b>, chọn thẻ cổ trùng muốn dùng và đọc <b>Chi phí</b>.',
+    `So với nguyên lực hiện có (${energyName()} ${nf(S.zy)}/${nf(cap(S.r))}); nút <b>Kích hoạt</b> chỉ sáng khi đủ.`,
+    'Bấm <b>Kích hoạt</b>. Nguyên lực bị trừ ngay, hoạt cảnh chạy (có nút <b>Bỏ qua</b>; nút <b>Hoạt cảnh: Bật/Tắt</b> ở mục Cổ trùng để tắt hẳn).',
+    'Nhận kết quả (bảng dưới). Tài nguyên được cộng vào mục <b>Thiên tài địa bảo</b> cuối trang Cổ trùng.']) +
+    h4('Các kết quả') + tb(['Kết quả', 'Ý nghĩa'], [['Thất bại', 'Không nhận gì, mất nguyên lực'], ['Thành công x1', 'Nhận 1 × sản lượng cơ bản'], ['Bạo kích x2', 'Nhận 2 × sản lượng'], ['Đại bạo kích x3', 'Nhận 3 × sản lượng'], ['Cực hạn x5', 'Nhận 5 × sản lượng']]) +
+    h4('Xác suất theo chuyển cổ trùng (%)') + tb(['Chuyển', 'Chi phí', 'Thất bại', 'x1', 'x2', 'x3', 'x5', 'Sản lượng cơ bản', 'Trung bình/lần'], RN.map((q, r) => { const p = huntProbs(r + 1); return [q, nf(huntCost(r + 1)), p.fail, p.x1, p.x2, p.x3, p.x5, huntYield(r + 1), avg(r + 1).toFixed(2)] })) +
+    '<p>Tài nguyên nhận = hệ số × sản lượng cơ bản. Mỗi lần kích hoạt độc lập: thất bại liên tiếp không "bù" cho lần sau.</p>' +
+    h4('Lưu ý') + ul([
+    '<b>Nguyên lực đã tiêu không được hoàn lại</b>, kể cả khi thất bại.',
+    'Cổ trùng không mất sau khi kích hoạt, dùng lại được.',
+    'Chuyển cao: thất bại ít hơn, sản lượng lớn hơn, nhưng chi phí cũng cao hơn.',
+    'Không có nút kích hoạt hàng loạt: bấm từng lần. Muốn nhanh hơn hãy bấm Bỏ qua hoặc tắt hoạt cảnh.']) +
+    ex(`${GT[0].n} ${RN[0]} chuyển tốn ${nf(huntCost(1))} ${energyName()}, thất bại ${huntProbs(1).fail}% (mất nguyên lực, không có gì); thành công x1 nhận ${huntYield(1)} ${RI[GT[0].res].n}.`)],
+
+  ['Tài nguyên và cách sử dụng', () => tb(['Tài nguyên', 'Nguồn nhận (kích hoạt)', 'Tăng tỷ lệ đột phá', 'Mô tả'], RS.map(r => ['<b>' + r.n + '</b>', GT.filter(g => g.res === r.id).map(g => g.n).join(', '), '+' + r.b + '%', r.d])) +
+    h4('Dùng vào đâu?') + `<p>Chỉ dùng khi <b>đột phá đại cảnh giới</b> (từ Đỉnh phong lên chuyển kế). Mỗi loại bạn tích chọn sẽ tốn một lượng cố định (bảng dưới) và cộng thêm tỷ lệ thành công. Không có công dụng nào khác.</p>` +
+    tb(['Đột phá lên', 'Số lượng mỗi loại'], CF.BTC.map((q, r) => [RN[r + 1] + ' chuyển', nf(q)])) +
+    h4('Mối liên hệ') + ol(['Nhập định → nhận <b>cổ trùng</b> và <b>nguyên lực</b>.', 'Dùng <b>nguyên lực</b> kích hoạt <b>cổ trùng</b> → nhận <b>tài nguyên</b>.', 'Dùng <b>tài nguyên</b> khi đột phá đại cảnh giới → tỷ lệ thành công cao hơn.']) +
+    nt('Tài nguyên không tự sinh, không nhận qua nhiệm vụ và không mua được. Chỉ kích hoạt cổ trùng mới cho tài nguyên. Xem số lượng ở <b>Thiên tài địa bảo</b> (mục Cổ trùng) hoặc trong hộp thoại đột phá.')],
+
+  ['Hợp luyện cổ trùng', () => `<p>Hợp luyện (trong ứng dụng gọi là <b>Hợp thể</b>) dùng 2 cổ trùng để thử tạo 1 cổ trùng cùng loại ở chuyển cao hơn.</p>` +
+    h4('Các bước') + ol([
+    'Kết thúc phiên nhập định.',
+    'Có ít nhất <b>2 cổ trùng cùng loại và cùng chuyển</b> (khác loại hoặc khác chuyển không hợp được).',
+    'Trên thẻ cổ trùng, bấm <b>Hợp thể</b>: cổ trùng vào <b>Trận pháp hợp thể</b>, hiện tỷ lệ thành công.',
+    'Bấm nút <b>Hợp thể</b> bên dưới trận pháp. Không tốn nguyên lực.']) +
+    h4('Kết quả') + ul(['<b>Thành công</b>: mất 2 con, nhận 1 con cùng loại ở chuyển kế.', '<b>Thất bại</b>: trận pháp tan vỡ, mất 1 con, còn lại 1 con.']) +
+    tb(['Hợp từ', 'Thành', 'Tỷ lệ thành công', 'Trung bình tốn'], CF.fuse.map((p, r) => [RN[r] + ' chuyển', RN[r + 1] + ' chuyển', p + '%', ((1 + p / 100) / (p / 100)).toFixed(1) + ' con'])) +
+    `<p>Giới hạn: ${RN[8]} chuyển là cao nhất, không hợp thêm được; không hợp khi đang có phiên nhập định hoặc khi tab khác đang giữ phiên.</p>` +
+    ex(`có 2 ${GT[0].n} ${RN[0]} chuyển, tỷ lệ ${CF.fuse[0]}%. Thành công: còn 1 ${GT[0].n} ${RN[1]} chuyển (hết ${GT[0].n} ${RN[0]} chuyển). Thất bại: còn 1 ${GT[0].n} ${RN[0]} chuyển, cần thêm con nữa mới thử lại.`) +
+    nt('Cột "Trung bình tốn" là số cổ trùng cùng loại tiêu hao trung bình để ra 1 con chuyển kế, tính từ tỷ lệ trong cấu hình.')],
+
+  ['Nhiệm vụ và nhật ký', () => h4('Nhiệm vụ') + ul([
+    'Mục <b>Nhiệm vụ</b> là danh sách việc cần làm của riêng bạn: nhập tên (tối đa 80 ký tự), số phút dự kiến, bấm <b>Thêm</b> (tối đa 300 nhiệm vụ).',
+    'Bấm nút tròn ○ để đánh dấu xong (✓); <b>Sửa</b>, <b>Xóa</b> để chỉnh. Phần đầu trang cho biết số nhiệm vụ đã xong và tổng phút dự kiến.',
+    '<b>Hoàn thành nhiệm vụ không nhận thưởng</b> (không cộng Tu vi, cổ trùng hay tài nguyên). Hãy dùng nó để lên kế hoạch cho các phiên nhập định.']) +
+    h4('Nhật ký tu luyện') + ul([
+    'Bộ lọc <b>Tất cả / Hôm nay / 7 ngày qua</b> và phần tóm tắt: số phiên, tổng phút, nguyên lực, Tu vi, nhiệm vụ đã xong.',
+    'Danh sách phiên: ngày giờ, số phút, cảnh giới lúc đó, nguyên lực và Tu vi nhận được.',
+    '<b>Lịch sử đột phá</b>: thành công, thất bại, Thành Tiên và tỷ lệ đã dùng.',
+    '<b>Lịch sử kích hoạt cổ trùng</b>: cổ trùng, tài nguyên, hệ số, chi phí (lưu 30 lần gần nhất).']) +
+    nt('Dùng nhật ký để xem mình nhập định đều đặn chưa, đột phá thất bại ở đâu và kích hoạt cổ trùng nào lời nhất. Ở <b>Thiết lập</b> có Xuất/Nhập dữ liệu JSON để sao lưu.')],
+
+  ['Lộ trình dành cho người mới', () => stg() +
+    h4('Bước 1: Bắt đầu tu luyện') + ol([`Mở <b>Động phủ</b>, bấm <b>Bắt đầu nhập định</b>.`, `Ở lại tới phút ${cm()}: thông báo cho biết bạn nhận cổ trùng đầu tiên. Giai đầu (${lbl(0)}) cần ${nf(need(0))} Tu vi, tức ${CF.xpMin} phút nhập định.`, `Nhập định ${CF.xpMin} phút là bạn có 2 cổ trùng và đủ Tu vi lên giai kế. Bấm <b>Kết thúc nhập định</b>.`]) +
+    h4('Bước 2: Làm quen với cổ trùng') + ol(['Mở mục <b>Cổ trùng</b>, đọc từng thẻ trong Kho cổ trùng.', `Xem dòng "Tìm: ..." để biết cổ trùng cho tài nguyên nào. Mới nhận thì tất cả đều ${RN[0]} chuyển.`, 'Chọn thẻ muốn dùng, đọc Chi phí và xác suất.']) +
+    h4('Bước 3: Tích lũy tài nguyên') + ol(['Bấm <b>Kích hoạt</b> trên thẻ đã chọn, xem kết quả (nhớ phải đang không có phiên).', 'Lặp lại tới khi nguyên lực không đủ chi phí, rồi nhập định tiếp để nạp lại và nhận thêm cổ trùng.', `Mục tiêu: gom tài nguyên cho lần đột phá đại cảnh giới đầu tiên (${lbl(3)} → ${lbl(4)}): mỗi loại muốn dùng cần ${CF.BTC[0]} cái.`]) +
+    h4('Bước 4: Chuẩn bị đột phá') + ol(['Kiểm tra thanh Tu vi (Động phủ hoặc Nội thị): đầy thì nút Đột phá sáng.', 'Nguyên lực không bị trừ khi đột phá, nhưng cần cho việc kiếm tài nguyên.', `Ở Đỉnh phong, kiểm tra số tài nguyên trong Thiên tài địa bảo so với mức cần (${btCost()} mỗi loại ở chuyển hiện tại).`]) +
+    h4('Bước 5: Đột phá cảnh giới') + ol(['Bấm <b>Đột phá</b>. Giai thường: thành công ngay. Đỉnh phong: chọn tài nguyên, xem Tỷ lệ cuối, bấm <b>Bắt đầu đột phá</b>.', 'Kiểm tra cảnh giới mới ở Nội thị: giới hạn nguyên lực và tên nguyên lực có thể đã đổi.', 'Xem kết quả trong Nhật ký → Lịch sử đột phá.']) +
+    h4('Bước 6: Phát triển lâu dài') + ul([`Nhập định đủ ${mx()} phút để nhận ${CF.maxGu} cổ trùng mỗi phiên.`, 'Gom các cặp cổ trùng giống nhau để hợp luyện lên chuyển cao.', 'Ưu tiên kích hoạt cổ trùng chuyển cao để có tỷ lệ tốt và sản lượng lớn.', 'Lặp lại: nhập định, kích hoạt, đột phá.'])],
+
+  ['Câu hỏi thường gặp và lỗi người mới', () => {
+    const q = (a, b) => '<details><summary>' + a + '</summary><div>' + b + '</div></details>';
+    return q('Vì sao không thể kích hoạt cổ trùng?', 'Ba nguyên nhân thường gặp: (1) đang có phiên nhập định, kể cả tạm dừng, hãy <b>Kết thúc nhập định</b>; (2) không đủ nguyên lực; (3) chưa có cổ trùng nào trong kho.') +
+      q('Vì sao không đủ nguyên lực?', `Chi phí tăng theo chuyển cổ trùng (Chương 4). Nạp lại bằng cách nhập định (đầy sau ${CF.medSec / 60} phút) hoặc chờ tự hồi (${rfill(S.r)} phút để đầy từ 0 ở chuyển hiện tại).`) +
+      q('Vì sao không thể đột phá?', 'Thanh Tu vi chưa đầy, hoặc đang có phiên nhập định. Ở Đỉnh phong, ô tài nguyên bị khóa nếu thiếu số lượng, nhưng vẫn đột phá được với tỷ lệ cơ bản.') +
+      q('Vì sao nhập định mà không nhận thêm cổ trùng?', `Cổ trùng chỉ trao tại mốc ${cm()} phút, ${cm() * 2} phút… Thời gian tạm dừng không tính; một phiên tối đa ${CF.maxGu} con. Nếu vừa tải lại trang, phiên đang Tạm dừng: bấm Tiếp tục.`) +
+      q('Vì sao Gacha thất bại?', 'Đây là xác suất, có thể thất bại dù chi phí đã trả (Chương 6). Cổ trùng chuyển cao có tỷ lệ thất bại thấp hơn.') +
+      q('Vì sao hợp luyện thất bại?', 'Hợp luyện cũng là xác suất (Chương 8); thất bại mất 1 con trong 2 con.') +
+      q('Tạm dừng có mất tiến trình không?', 'Không. Thời gian, Tu vi, nguyên lực và cổ trùng đã nhận được giữ nguyên; thời gian tạm dừng không được tính.') +
+      q('Tải lại trang có mất dữ liệu không?', 'Không. Dữ liệu lưu trong trình duyệt này. Phiên đang chạy chuyển sang Tạm dừng, không tính thời gian đóng trang và không trao thưởng trùng. Xóa dữ liệu trình duyệt hoặc dùng chế độ ẩn danh sẽ mất dữ liệu, hãy dùng <b>Xuất dữ liệu JSON</b> ở Thiết lập để sao lưu.') +
+      q(`Khi đạt ${mx()} phút thì chuyện gì xảy ra?`, `Bạn nhận con cổ trùng thứ ${CF.maxGu} rồi phiên tự kết thúc, hiện bảng tổng kết. Bộ đếm giữ <code>${mx()}:00</code>.`) +
+      q('Làm thế nào để bắt đầu phiên mới?', 'Bấm <b>Bắt đầu nhập định</b> ở Động phủ. Bộ đếm về 00:00.') +
+      q('Tu vi hoặc nguyên lực không tăng dù đang nhập định?', 'Thanh Tu vi đầy thì dừng tăng (hãy đột phá); khiếu đầy thì nguyên lực dừng tăng (hãy kích hoạt cổ trùng để tiêu bớt).') +
+      q('Có tu luyện khi đóng trang được không?', 'Không. Chỉ nguyên lực tự hồi theo giờ thực.') +
+      q('Hoàn thành nhiệm vụ có thưởng không?', 'Không, nhiệm vụ chỉ là danh sách việc cần làm.') +
+      q('Báo "tab khác đang chạy phiên"?', `Chỉ một tab giữ được phiên. Hãy kết thúc phiên ở tab đó, hoặc chờ khóa hết hạn (${LOCK_TTL / 1000} giây) sau khi đóng tab.`) +
+      q('Báo không lưu được vào trình duyệt?', 'Trình duyệt đang chặn hoặc hết chỗ lưu trữ. Dùng Xuất dữ liệu JSON thường xuyên để giữ bản sao.')
+  }]
+  ];
+})();
+
+let GCH = 0;
+function renderGuide() {
+  $('#skn').innerHTML = GD.map((x, i) => '<li><button data-a="skg" data-i="' + i + '"' + (i === GCH ? ' class="on" aria-current="true"' : '') + '>' + (i + 1) + '. ' + x[0] + '</button></li>').join('');
+  const c = $('#skc');
+  c.innerHTML = '<h3>Chương ' + (GCH + 1) + ': ' + GD[GCH][0] + '</h3>' + GD[GCH][1]();
+  c.scrollTop = 0;
+  $('#skg').textContent = (GCH + 1) + ' / ' + GD.length;
+  $('#skp').disabled = GCH === 0; $('#skf').disabled = GCH === GD.length - 1;
+}
+A.sk = () => { $('#sk').hidden = false; renderGuide(); $('#skc').focus() };
+A.skx = () => { $('#sk').hidden = true; const o = $('nav [data-a=sk]'); if (o) o.focus() };
+A.skg = b => { GCH = +b.dataset.i; renderGuide() };
+A.skp = () => { if (GCH > 0) { GCH--; renderGuide() } };
+A.skf = () => { if (GCH < GD.length - 1) { GCH++; renderGuide() } };
+
+tick(); rTk(); rLog(); kick(); setInterval(tick, 500);
+if (sErr === 1) say('Dữ liệu cũ bị hỏng nên đã được sao lưu riêng; ứng dụng bắt đầu lại từ đầu.', 1);
+if (sErr === 2) say('Trình duyệt chặn LocalStorage: tiến độ sẽ không được lưu. Hãy xuất JSON thường xuyên.', 1);
+if (lock) say('Dữ liệu cũ bị hỏng và không sao lưu được nên tạm thời chưa ghi đè. Hãy xuất hoặc xóa dữ liệu trong Thiết lập.', 1);
+if (S.se) {
+  const own = ownsSession(S.se);
+  modal('<h2>Phiên nhập định ' + (S.se.run ? 'đang chạy' : 'đang tạm dừng') + '</h2><p>' + (own ? 'Bấm Tiếp tục để nhập định tiếp, hoặc Kết thúc để nhận thành quả.' : 'Phiên này thuộc tab khác hoặc cần khôi phục sau khi tab cũ đóng. Nếu tab kia không còn hoạt động, hãy đợi khóa hết hạn rồi bấm Tiếp tục/Kết thúc.') + '</p>');
+}
+
+/* ============ ĐỢT 3: HỒ SƠ NGƯỜI CHƠI · NHẬP/KHÔI PHỤC AN TOÀN · PiP ============ */
+function pfx(p) {
+  p = p && typeof p === 'object' ? p : {};
+  const n = String(p.n || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24), c = v => isFinite(v) && v > 0 ? Math.min(1e9, Math.floor(+v)) : 0;
+  return { n: n.length >= 2 ? n : '', a: Math.max(0, Math.min(7, (+p.a | 0) || 0)), ask: p.ask ? 1 : 0, na: c(p.na), nf: c(p.nf), ng: c(p.ng) };
+}
+const AV = ['仙', '劍', '道', '月', '蓮', '龍', '雲', '印'], AVN = ['Tiên nhân', 'Kiếm tu', 'Đạo sĩ', 'Nguyệt ảnh', 'Liên hoa', 'Long ấn', 'Vân văn', 'Cổ ấn'];
+const pfE = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), pfName = () => S.pf.n || 'Đạo hữu';
+const avh = (a, z) => '<span class="av" style="--h:' + (a * 45 + 150) + ';width:' + z + 'px;height:' + z + 'px;font-size:' + Math.round(z * .5) + 'px" title="' + AVN[a] + '">' + AV[a] + '</span>';
+function pfFile() {
+  const n = pfName().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('') || 'NguoiChoi', d = new Date(), z = v => String(v).padStart(2, '0');
+  return 'Chan-Nhan-Dao_' + n.slice(0, 40) + '_' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '.json';
+}
+function pfSave() { if (!save()) say('Chưa lưu được hồ sơ (tab khác đang giữ phiên nhập định hoặc trình duyệt từ chối lưu).', 1) }
+function rPf() { const g = S.pf.n + '|' + S.pf.a + '|' + S.r + '|' + S.s; if (rPf.g === g) return; rPf.g = g; $('#pfh').innerHTML = '<button class="pfc" data-a="pf">' + avh(S.pf.a, 38) + '<span><b>' + pfE(pfName()) + '</b><small>' + RN[S.r] + ' chuyển · ' + SN[S.s] + '</small></span></button>' }
+const pfT = ms => Math.floor(ms / 36e5) + ' giờ ' + Math.floor(ms / 6e4) % 60 + ' phút', pfR = (a, b) => '<p><span>' + a + '</span><b>' + b + '</b></p>';
+function pfFill() {
+  const i = idx(), n = need(i), top = i >= 35, p = top ? 100 : Math.min(100, S.xp / n * 100), c = cap(S.r), z = Math.min(100, S.zy / c * 100), pp = S.pf;
+  const H = S.h, tot = H.reduce((a, x) => a + x.d, 0), xs = H.reduce((a, x) => a + (x.x || 0), 0), B = S.bt, bo = B.filter(x => x.ok).length, nt = B.length >= 300 ? ' (300 lần gần nhất)' : '';
+  const bT = {}, bR = Array(9).fill(0); let all = 0, xian = 0;
+  for (const k in S.gu.inv) { const [id, r] = k.split(':'), q = S.gu.inv[k] | 0; bT[id] = (bT[id] || 0) + q; bR[r - 1] += q; all += q; if (+r >= 6) xian += q }
+  const bar = v => '<div class="pbar"><i style="width:' + v.toFixed(1) + '%"></i></div>';
+  $('#pfs').innerHTML = '<h3>TU VI</h3>' + pfR('Hiện tại', nf(S.xp) + (top ? '' : ' / ' + nf(n))) + bar(p) + pfR('Tiến độ đột phá', top ? 'Đã đạt đỉnh' : p.toFixed(1) + '%') +
+    '<h3>' + energyName().toUpperCase() + '</h3>' + pfR('Hiện có / giới hạn', nf(S.zy) + ' / ' + nf(c)) + bar(z) + pfR('Dung lượng', z.toFixed(1) + '%') + pfR('Tốc độ hồi phục', regenRate(S.r).toFixed(2) + '/giây') +
+    '<h3>CỔ TRÙNG</h3>' + pfR('Tổng sở hữu', all) + pfR('Tiên cổ (từ ' + RN[5] + ' chuyển)', xian) + GT.map(g => pfR(g.n, bT[g.id] || 0)).join('') + pfR('Theo chuyển', bR.map((v, k) => RN[k] + ' ' + v).join(' · ')) +
+    '<h3>KHO TÀI NGUYÊN</h3>' + RS.map(r => pfR(r.n, nf(S.gu.res[r.id] || 0))).join('') +
+    '<h3>THÀNH TÍCH TU LUYỆN</h3>' + pfR('Số phiên nhập định', H.length) + pfR('Tổng thời gian', pfT(tot)) + pfR('Trung bình mỗi phiên', H.length ? Math.round(tot / H.length / 6e4) + ' phút' : 'chưa có dữ liệu') + pfR('Tu vi nhận qua nhập định', nf(xs)) +
+    pfR('Cổ trùng nhận qua mốc', pp.ng + ' (từ khi có hồ sơ)') + pfR('Lần kích hoạt cổ trùng', pp.na + ' (từ khi có hồ sơ)') + pfR('Lần hợp luyện', pp.nf + ' (từ khi có hồ sơ)') +
+    pfR('Đột phá thành công', bo + nt) + pfR('Đột phá thất bại', (B.length - bo) + nt);
+}
+let PMI = 0;
+function pfOpen(edit) {
+  const m = $('#pfm');
+  m.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Hồ sơ người chơi"><div style="display:flex;gap:14px;align-items:center"><span id="pfa">' + avh(S.pf.a, 72) + '</span><div><b id="pfn" style="font-size:20px;color:#e8c872">' + pfE(pfName()) + '</b><br><small id="pfl" style="color:#7fc8b8"></small></div></div>' +
+    '<details' + (edit || !S.pf.n ? ' open' : '') + '><summary style="cursor:pointer;margin:10px 0;color:#e8c872">Đổi tên · avatar</summary><input id="pfi" maxlength="24" placeholder="Tên nhân vật (2–24 ký tự)" value="' + pfE(S.pf.n) + '" style="width:60%"> <button class="b" data-k="nm">Lưu tên</button><div class="ag">' +
+    AV.map((_, k) => '<button data-k="av" data-i="' + k + '" class="' + (k === S.pf.a ? 'on' : '') + '" title="' + AVN[k] + '">' + avh(k, 44) + '</button>').join('') + '</div></details><div id="pfs"></div><p style="justify-content:center"><button class="b pri" data-k="x">Đóng</button></p></div>';
+  m.classList.add('on'); pfFill(); pfHead();
+  clearInterval(PMI); PMI = setInterval(() => { if (m.classList.contains('on')) { pfFill(); pfHead() } else clearInterval(PMI) }, 1000);
+}
+const pfHead = () => { const l = $('#pfl'); if (l) l.textContent = RN[S.r] + ' chuyển · ' + SN[S.s] }, pfClose = () => { $('#pfm').classList.remove('on'); clearInterval(PMI) };
+$('#pfm').onclick = e => {
+  const b = e.target.closest('[data-k]'), m = $('#pfm');
+  if (e.target === m || (b && b.dataset.k === 'x')) return pfClose();
+  if (!b) return;
+  if (b.dataset.k === 'nm') { const p = pfx({ n: $('#pfi').value }); if (p.n.length < 2) return say('Tên cần từ 2 đến 24 ký tự hợp lệ.'); S.pf.n = p.n; $('#pfi').value = p.n; $('#pfn').textContent = p.n; pfSave(); rPf(); say('Đã lưu tên.') }
+  else if (b.dataset.k === 'av') { S.pf.a = +b.dataset.i; pfSave(); rPf(); m.querySelectorAll('.ag button').forEach(x => x.classList.toggle('on', x === b)); $('#pfa').innerHTML = avh(S.pf.a, 72) }
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pfm').classList.contains('on')) pfClose() });
+A.pf = () => pfOpen();
+
+/* Áp dụng dữ liệu nhập/khôi phục: sao lưu bản hiện tại trước, gán phiên cho tab này (tạm dừng, không tính thời gian đã trôi qua), chỉ báo thành công khi LƯU xong. */
+function applyData(d, rk) {
+  const old = S, oldLock = lock;
+  try { localStorage.setItem(rk, JSON.stringify(old)); localStorage.setItem(rk + '.t', String(Date.now())) } catch (e) { say('Không sao lưu được dữ liệu hiện tại nên chưa thay thế gì.', 1); return 0 }
+  let n; try { n = fix(d) } catch (e) { say('Dữ liệu không hợp lệ, chưa thay thế gì.', 1); return 0 }
+  let got = 0;
+  if (n.se) { if (!acquireLock()) { say('Một tab khác đang giữ phiên nhập định nên chưa thể nhập phiên này.', 1); return 0 } got = 1; n.se.tab = TAB_ID; n.se.run = 0; n.se.last = 0 }
+  ambOff(); lock = 0; S = n;
+  if (!save()) { S = old; lock = oldLock; if (got && !(old.se && old.se.tab === TAB_ID)) releaseLock(); render(); say('Lưu dữ liệu mới thất bại. Dữ liệu cũ được giữ nguyên.', 1); return 0 }
+  if (!S.se) releaseLock(); else heartbeatLock();
+  rPf.g = ''; render(); rTk(); rLog(); rBk(); return 1;
+}
+function rBk() {
+  let h = 'Chưa có bản dự phòng.';
+  try { const r = localStorage.getItem(K + '.prev'); if (r) { const d = fix(JSON.parse(r)), t = +localStorage.getItem(K + '.prev.t'); h = 'Có bản dự phòng · ' + (t ? 'tạo lúc ' + new Date(t).toLocaleString('vi-VN') : 'không rõ thời điểm tạo') + ' · ' + pfE(d.pf.n || 'Đạo hữu') + ' · ' + RN[d.r] + ' chuyển ' + SN[d.s] } } catch (e) { h = 'Bản dự phòng bị hỏng, sẽ không được khôi phục.' }
+  $('#bk').innerHTML = '<p>' + h + '</p>';
+}
+A.rv = () => {
+  if (S.se && !ownsSession(S.se)) return say('Không thể khôi phục khi tab khác đang chạy phiên nhập định.');
+  let d; try { const r = localStorage.getItem(K + '.prev'); if (!r) return say('Chưa có bản dự phòng.'); d = JSON.parse(r); if (!d || typeof d !== 'object' || Array.isArray(d) || !('r' in d)) throw 0 }
+  catch (e) { return modal('<h2>Bản dự phòng không hợp lệ</h2><p>Bản này không được khôi phục và vẫn được giữ nguyên.</p>') }
+  const f = fix(d), t = +localStorage.getItem(K + '.prev.t');
+  ask('Khôi phục bản dự phòng' + (t ? ' tạo lúc ' + new Date(t).toLocaleString('vi-VN') : '') + '?<br><b>' + pfE(f.pf.n || 'Đạo hữu') + '</b> · ' + RN[f.r] + ' chuyển ' + SN[f.s] + (f.se ? ' · có phiên nhập định (sẽ ở trạng thái tạm dừng)' : '') + '<br>Dữ liệu hiện tại được lưu thành bản cứu hộ riêng trước khi thay thế.', () => { if (applyData(d, K + '.rescue')) say('Đã khôi phục bản dự phòng.', 1) });
+};
+
+/* Cửa sổ nổi (Document Picture-in-Picture): chỉ HIỂN THỊ và gọi lại A.start/pause/resume + finish; không có bộ đếm hay thưởng riêng. */
+let PW = 0, PIt = 0;
+const PCSS = 'body{margin:0;padding:8px 10px;background:#0a1219;color:#e8e2cc;font:12px system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;height:100vh}#n{display:flex;justify-content:space-between;gap:6px}#pn{color:#e8c872;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ps{color:#5ef2d6;white-space:nowrap}#pt{font:700 38px/1 ui-monospace,Consolas,monospace;text-align:center;color:#f6e7b4}#pb{height:5px;background:#17242e;border-radius:3px;overflow:hidden}#pi{display:block;height:100%;background:linear-gradient(90deg,#3aa58f,#e8c872)}#pg{display:flex;justify-content:space-between;font-size:11px;color:#9fb1b8}#pk{display:flex;gap:6px;margin-top:auto}#pk button{flex:1;padding:5px 0;border:1px solid #6b5a2a;background:#14202a;color:#e8c872;border-radius:4px;font:inherit;cursor:pointer}';
+function pipEnd() { try { if (PW) PW.clearInterval(PIt) } catch (e) {} PW = 0; PIt = 0 }
+function pipUpd() {
+  if (!PW) return;
+  try { tick() } catch (e) {}
+  const d = PW.document, e = S.se, own = !e || ownsSession(e), el = e ? fel(e) : lastMs(), mm = Math.floor(Math.min(el, CF.max) / 6e4), ss = Math.floor(el / 1000) % 60, z = v => String(v).padStart(2, '0');
+  const gn = e ? Math.min(CF.maxGu, e.gn | 0) : (S.fin ? Math.min(CF.maxGu, S.fin.n | 0) : 0), nx = (gn + 1) * CF.cyc - el, st = e ? (own ? (e.run ? 'Đang tu luyện' : 'Tạm dừng') : 'Tab khác giữ phiên') : 'Chưa nhập định';
+  d.getElementById('pn').textContent = pfName(); d.getElementById('ps').textContent = st;
+  d.getElementById('pt').textContent = z(mm) + ':' + z(ss); d.getElementById('pi').style.width = Math.min(100, el / CF.max * 100) + '%';
+  d.getElementById('pc').textContent = gn + '/' + CF.maxGu + ' cổ trùng';
+  d.getElementById('px').textContent = e && gn < CF.maxGu ? 'Mốc ' + (gn + 1) * CF.cyc / 6e4 + "' · còn " + z(Math.floor(Math.max(0, nx) / 6e4)) + ':' + z(Math.floor(Math.max(0, nx) / 1000) % 60) : '';
+  const sg = !own ? 'o' : !e ? 's' : e.run ? 'r' : 'p';
+  if (pipUpd.sg !== sg) { pipUpd.sg = sg; d.getElementById('pk').innerHTML = { o: '', s: '<button data-k="start">Bắt đầu</button>', r: '<button data-k="pause">Tạm dừng</button><button data-k="end">Kết thúc</button>', p: '<button data-k="resume">Tiếp tục</button><button data-k="end">Kết thúc</button>' }[sg] }
+}
+A.pip = async () => {
+  if (!window.documentPictureInPicture) return say('Trình duyệt này chưa hỗ trợ cửa sổ nổi (cần Chrome hoặc Edge 116 trở lên trên máy tính).', 1);
+  if (!window.isSecureContext) return say('Cửa sổ nổi chỉ hoạt động trên trang https hoặc localhost.', 1);
+  if (PW) { try { PW.focus() } catch (e) {} return }
+  try { PW = await documentPictureInPicture.requestWindow({ width: 260, height: 160 }) } catch (e) { PW = 0; return say('Không mở được cửa sổ nổi (trình duyệt từ chối hoặc cần bấm trực tiếp vào nút).', 1) }
+  const d = PW.document; pipUpd.sg = '';
+  d.head.innerHTML = '<meta charset="utf-8"><title>Chân Nhân Đạo</title><style>' + PCSS + '</style>';
+  d.body.innerHTML = '<div id="n"><b id="pn"></b><span id="ps"></span></div><div id="pt"></div><div id="pb"><i id="pi"></i></div><div id="pg"><span id="pc"></span><span id="px"></span></div><div id="pk"></div>';
+  d.getElementById('pk').onclick = ev => {
+    const k = ev.target.dataset && ev.target.dataset.k; if (!k) return;
+    if (k === 'end') {
+      if (!pipUpd.c) { pipUpd.c = 1; ev.target.textContent = 'Chắc chứ?'; PW.setTimeout(() => { pipUpd.c = 0; pipUpd.sg = '' }, 3000); return }
+      pipUpd.c = 0; const e = S.se; if (e && tryTakeOver(e)) finish(0); return;
+    }
+    A[k]();
+  };
+  PW.addEventListener('pagehide', pipEnd);
+  PIt = PW.setInterval(pipUpd, 500); pipUpd();
+};
+
+{ const _r = render; render = function () { _r.apply(this, arguments); rPf() } }
+rPf(); rBk(); wlScan(); setInterval(wlScan, 4000);
+if (!S.pf.n && !S.pf.ask) { S.pf.ask = 1; save(); pfOpen(1) }
+if (mig) save();
+
+/* ---- Modal hợp luyện + mở khóa âm thanh ---- */
+const unlockAu = () => { if (AC && AC.state === 'running') return; if (au()) ambOn(); else if (AC) { try { AC.resume().then(() => ambOn(), () => {}) } catch (e) {} } };
+['pointerdown', 'touchend', 'keydown', 'click'].forEach(e => addEventListener(e, unlockAu, { passive: true, capture: true }));
+let FZ = null;
+const FZG = '乾坤震巽坎離艮兌天地玄黃宇宙洪荒';
+function fzSvg(t, xian) {
+  const P = (a, q) => (100 + q * Math.cos(a)).toFixed(1) + ',' + (100 + q * Math.sin(a)).toFixed(1), tri = o => [0, 1, 2].map(i => P(o + i * 2.0944, 74)).join(' ');
+  let s = '<svg viewBox="0 0 200 200" aria-hidden="true"><g id="fzG"><circle data-rg class="rg" cx="100" cy="100" r="94" pathLength="1"/><g id="fzQ"><circle data-rg class="rg" cx="100" cy="100" r="76" pathLength="1"/><polygon data-rg class="rg" points="' + tri(-1.5708) + '" pathLength="1"/>' + (t > 1 ? '<polygon data-rg class="rg" points="' + tri(1.5708) + '" pathLength="1"/>' : '') + '</g>' + (t > 2 ? '<circle data-rg class="rg" cx="100" cy="100" r="42" pathLength="1"/>' : '') + '</g><g id="fzN">';
+  const N = 6 + t * 3; for (let i = 0; i < N; i++) { const a = i * 6.2832 / N; s += '<text class="rn" x="' + (100 + 85 * Math.sin(a)).toFixed(1) + '" y="' + (103 - 85 * Math.cos(a)).toFixed(1) + '">' + FZG[i % FZG.length] + '</text>' }
+  s += '</g><g id="fzP">'; for (let i = 0; i < 4 + t * 4; i++) s += '<g><circle cx="100" cy="' + (70 - (i * 17) % 52) + '" r="' + (1 + (i % 3) * .5) + '"/></g>';
+  s += '</g><circle id="fzE" class="rg" cx="100" cy="100" r="58"/><path id="fzL" class="rg" pathLength="1" d="M80 100H120"/><path id="fzK" class="rg" pathLength="1" d="M100 100L88 72L97 52M100 100L128 86L141 62M100 100L90 132L70 150"/>';
+  if (xian) { s += '<g id="fzX">'; for (let i = 0; i < 12; i++) { const a = i * .5236, c = Math.cos(a), n = Math.sin(a); s += '<line x1="' + (100 + 26 * c).toFixed(1) + '" y1="' + (100 + 26 * n).toFixed(1) + '" x2="' + (100 + 96 * c).toFixed(1) + '" y2="' + (100 + 96 * n).toFixed(1) + '"/>' } s += '</g>' }
+  s += '<circle id="fzW" class="rg" cx="100" cy="100" r="20"/><g id="fzS">'; for (let i = 0; i < 8; i++) s += '<circle cx="100" cy="100" r="2.4"/>';
+  return s + '</g></svg>';
+}
+function openFz(k, op) {
+  if (BZ || FZ) return;
+  if (S.se) return say('Hãy kết thúc phiên nhập định trước khi hợp luyện.');
+  if (lockHeldByOther()) return say('Một tab khác đang giữ phiên nhập định. Không thể hợp luyện lúc này.');
+  if (!k || hv(k) < 2) return say('Cần ít nhất 2 cổ trùng cùng loại và cùng chuyển.');
+  const { g, r } = gl(k); if (r > 8) return say('Cửu chuyển không thể hợp luyện.');
+  const t = r <= 3 ? 1 : r <= 5 ? 2 : 3, p = CF.fuse[r - 1], n = hv(k), nm = RN[r - 1] + ' chuyển', nn = RN[r] + ' chuyển', m = $('#fz');
+  FZ = { k, g, r, t, ph: 'pre', op: op || null, an: [], tm: [], bz: 0, ok: 0, nk: g.id + ':' + (r + 1) };
+  const fn = c => '<small class="fn ' + c + '">' + g.n + '<br>' + nm + '</small>';
+  m.innerHTML = '<div class="fzb"><h3>TRẬN PHÁP HỢP LUYỆN</h3><p class="sub">' + g.n + ' · ' + nm + '</p><div class="fzs" style="--k:' + C[r - 1] + '">' + fzSvg(t, r + 1 >= 6) + '<div class="fzf"></div><i class="fb">' + g.i + '</i><i class="fb r">' + g.i + '</i><b class="fp">+</b><i class="fc"></i><i class="fr" style="--k:' + C[r] + '">' + g.i + '</i>' + fn('l') + fn('q') + '</div>' +
+    '<div class="fzi" id="fzI" role="status"><p><b>Tỷ lệ thành công: ' + p + '%</b></p><p>Thành công: tiêu hao 2 ' + g.n + ' ' + nm + ', nhận 1 ' + g.n + ' ' + nn + ' (' + guName(r + 1) + ').</p><p>Thất bại: tiêu hao 1 ' + g.n + ' ' + nm + ', còn lại ' + (n - 1) + ' ' + g.n + ' ' + nm + '.</p><p>Đang sở hữu: ×' + n + ' · Chuyển dự kiến: ' + nn + '</p></div>' +
+    '<div class="fzB" id="fzB"><button class="b" data-z="x">Hủy</button><button class="b pri" data-z="go">Xác nhận hợp luyện</button></div></div>';
+  m.hidden = false; try { m.querySelector('[data-z=go]').focus({ preventScroll: true }) } catch (e) {}
+}
+const hasOwn = (o, key) => Object.prototype.hasOwnProperty.call(o, key);
+function fzRollback(z, p) {   /* không lưu được: trả đúng snapshot, không animation, không công bố kết quả */
+  const put = (o, key, had, v) => { if (had) o[key] = v; else delete o[key] };
+  try { put(p.inv, p.k, p.ik, p.vk); put(p.inv, p.nk, p.hn, p.vn); put(p.pf, 'nf', p.hf, p.nf) } catch (e) {}
+  BZ = 0; z.bz = 0; z.ok = 0; z.sv = 0; z.ph = 'pre';
+  const i = $('#fzI'), b = $('#fz [data-z=go]');
+  if (i) { const w = i.querySelector('.fzw'); if (w) w.remove(); i.insertAdjacentHTML('afterbegin', '<div class="fzw"><b class="zt no">DỮ LIỆU CHƯA ĐƯỢC LƯU</b><p>Giao dịch hợp luyện đã được hoàn tác, cổ trùng của bạn không bị mất. Hãy kiểm tra dung lượng hoặc quyền lưu trữ của trình duyệt, hoặc xuất dữ liệu JSON, rồi thử lại.</p></div>') }
+  if (b) { b.disabled = false; b.textContent = 'Thử lại hợp luyện'; try { b.focus({ preventScroll: true }) } catch (e) {} }
+  say('Dữ liệu chưa được lưu. Giao dịch hợp luyện đã được hoàn tác.', 1);
+}
+function fzGo() {
+  const z = FZ; if (!z || z.ph !== 'pre' || BZ) return;
+  z.ph = 'tx';   /* khóa giao dịch ngay, trước mọi bước khác: chặn nhấn lặp và chạy lồng nhau */
+  const { k, g, r, nk } = z, b = $('#fz [data-z=go]'); if (b) b.disabled = true;
+  if (S.se || lockHeldByOther() || hv(k) < 2 || r > 8) { z.ph = 'res'; fzClose(); return say('Không thể hợp luyện lúc này.') }
+  BZ = 1; z.bz = 1;
+  const inv = S.gu.inv, pf = S.pf, snap = { inv, pf, k, nk, ik: hasOwn(inv, k), vk: inv[k], hn: hasOwn(inv, nk), vn: inv[nk], hf: hasOwn(pf, 'nf'), nf: pf.nf };
+  const ok = Math.random() * 100 < CF.fuse[r - 1];   /* tính xác suất đúng một lần */
+  let saved = false;
+  try {
+    inv[k] -= ok ? 2 : 1;
+    if (ok) inv[nk] = hv(nk) + 1;
+    pf.nf++;
+    saved = save() === true;   /* bắt buộc kiểm tra kết quả lưu */
+  } catch (e) { saved = false }
+  if (!saved) return fzRollback(z, snap);
+  z.ok = ok; z.sv = 1; z.ph = 'run';   /* đã lưu: giao dịch bị khóa, animation chỉ trình bày kết quả đã lưu */
+  sfx.bell();
+  z.sn = () => { if (z.snd) return; z.snd = 1; ok ? sfx.done() : tone(98, 1.5, .25, 'sawtooth') };
+  z.tm.push(setTimeout(fzEnd, 7000));   /* chốt an toàn nếu animation lỗi */
+  try { fzAnim() } catch (e) { fzEnd() }
+}
+function fzAnim() {
+  const z = FZ, m = $('#fz'), q = s => m.querySelector(s), qa = s => m.querySelectorAll(s), ok = z.ok, t = z.t, T = 3300;
+  $('#fzI').innerHTML = '<p>Đang tinh luyện…</p>'; $('#fzB').innerHTML = '<button class="b" data-z="sk">Bỏ qua</button>';
+  try { q('[data-z=sk]').focus({ preventScroll: true }) } catch (e) {}
+  if (RM || !Element.prototype.animate) { z.tm.push(setTimeout(fzEnd, 250)); return }
+  const an = (e, kf, o) => { if (!e) return; const a = e.animate(kf, Object.assign({ fill: 'forwards', easing: 'ease' }, o)); z.an.push(a); return a };
+  const fl = a => a.map(v => ({ opacity: v, easing: 'steps(1,end)' }));
+  /* Giai đoạn 1: trận pháp thức tỉnh */
+  an(q('#fzG'), [{ opacity: .5, transform: 'scale(.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 900, easing: 'ease-out', fill: 'both' });
+  qa('[data-rg]').forEach((e, i) => an(e, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 700, delay: i * 140, fill: 'both' }));
+  an(q('#fzN'), [{ opacity: .35, transform: 'rotate(0) scale(1)' }, { opacity: 1, transform: 'rotate(90deg) scale(1)', offset: .4 }, { opacity: 1, transform: 'rotate(180deg) scale(1)', offset: .62 }, { opacity: .5, transform: 'rotate(430deg) scale(.3)' }], { duration: T, easing: 'linear' });
+  an(q('#fzQ'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-540deg)' }], { duration: 2400, delay: 900, easing: 'ease-in' });
+  qa('#fzP>g').forEach((e, i) => an(e, [{ opacity: 0, transform: 'rotate(0)' }, { opacity: 1, offset: .15 }, { opacity: 1, transform: 'rotate(' + (i % 2 ? -540 : 540) + 'deg)' }], { duration: 2800, delay: 300 + i * 60, easing: 'ease-in-out' }));
+  /* Giai đoạn 2: hai cổ trùng tiến vào theo quỹ đạo cong */
+  const bg = (e, s) => an(e, [{ transform: 'translate(' + -62 * s + 'px,0)', filter: 'brightness(1)' }, { transform: 'translate(' + -44 * s + 'px,-34px) scale(1.05)', offset: .45 }, { transform: 'translate(' + -16 * s + 'px,0) scale(1.08)', filter: 'brightness(1.5)' }], { duration: 1100, delay: 900, easing: 'cubic-bezier(.4,0,.2,1)' });
+  /* Giai đoạn 3: tinh luyện, xoáy vào tâm, hòa thành một khối sáng */
+  const sp = (e, s) => an(e, [{ transform: 'translate(' + -16 * s + 'px,0) scale(1.08)', opacity: 1 }, { transform: 'translate(0,' + -20 * s + 'px) scale(1)', offset: .3 }, { transform: 'translate(' + 14 * s + 'px,0) scale(.8)', offset: .55 }, { transform: 'translate(0,' + 10 * s + 'px) scale(.55)', offset: .8, opacity: 1 }, { transform: 'translate(0,0) scale(.2)', opacity: 0 }], { duration: 1300, delay: 2000, easing: 'ease-in' });
+  const bs = qa('.fb'); bg(bs[0], 1); bg(bs[1], -1); sp(bs[0], 1); sp(bs[1], -1);
+  an(q('.fp'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(2.2)' }], { duration: 500, delay: 1500 });
+  qa('.fn').forEach(e => an(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 1000 }));
+  an(q('#fzL'), [{ opacity: 0, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0 }], { duration: 600, delay: 1350, fill: 'both' });
+  an(q('#fzL'), [{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 2300 });
+  an(q('#fzE'), [{ opacity: 0, transform: 'rotate(0) scale(1.35)' }, { opacity: 1, offset: .2 }, { opacity: 1, transform: 'rotate(720deg) scale(.25)' }], { duration: 1400, delay: 1900, easing: 'ease-in' });
+  an(q('.fc'), [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.3)' }], { duration: 1300, delay: 2000, easing: 'ease-in' });
+  an(q('#fzP'), [{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: T + 100 });
+  /* Giai đoạn 4: công bố kết quả (đã chốt) */
+  if (ok) {
+    an(q('.fzf'), [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], { duration: 800, delay: T });
+    an(q('.fc'), [{ opacity: 1, transform: 'scale(1.3)' }, { opacity: 0, transform: 'scale(2.4)' }], { duration: 500, delay: T });
+    an(q('#fzW'), [{ opacity: 1, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(4.6)' }], { duration: 1000, delay: T, easing: 'ease-out' });
+    an(q('.fr'), [{ opacity: 0, transform: 'scale(.3)', filter: 'blur(8px) brightness(2.2)' }, { opacity: 1, transform: 'scale(1.18)', filter: 'blur(0) brightness(1.4)', offset: .6 }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0) brightness(1)' }], { duration: 900, delay: T + 150, easing: 'ease-out' });
+    an(q('#fzG'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: .12, transform: 'scale(1.2)' }], { duration: 1300, delay: T + 100 });
+    an(q('#fzN'), [{ opacity: .5 }, { opacity: 0 }], { duration: 1000, delay: T });
+    an(q('#fzX'), [{ opacity: 0, transform: 'rotate(0) scale(.6)' }, { opacity: .95, offset: .35 }, { opacity: 0, transform: 'rotate(50deg) scale(1.15)' }], { duration: 1300, delay: T + 100 });  /* tiên khí: từ Lục chuyển */
+  } else {
+    an(q('#fzG'), fl([1, .15, .85, .05, .6, 0]), { duration: 900, delay: T });
+    an(q('#fzN'), fl([.5, .1, .7, 0, .4, 0]), { duration: 900, delay: T });
+    an(q('#fzK'), [{ opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0 }], { duration: 350, delay: T });
+    an(q('#fzK'), [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: T + 900 });
+    an(q('.fzs'), [{ transform: 'translate(0)' }, { transform: 'translate(-6px,2px)' }, { transform: 'translate(5px,-3px)' }, { transform: 'translate(-4px,-1px)' }, { transform: 'translate(0)' }], { duration: 480, delay: T });
+    an(q('.fc'), [{ opacity: 1, transform: 'scale(1.3)', filter: 'none' }, { opacity: 0, transform: 'scale(.4)', filter: 'grayscale(1) brightness(.5)' }], { duration: 650, delay: T });
+    an(q('#fzE'), [{ opacity: 1, transform: 'rotate(720deg) scale(.25)' }, { opacity: 0, transform: 'rotate(900deg) scale(1.9)' }], { duration: 650, delay: T });
+    qa('#fzS circle').forEach((e, i) => { const a = i * .785 + .3, d = 55 + (i % 3) * 14; an(e, [{ opacity: 1, transform: 'translate(0,0)' }, { opacity: 0, transform: 'translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d + 40).toFixed(0) + 'px)' }], { duration: 1100, delay: T + 80, easing: 'ease-out' }) });
+    an(q('.fr'), [{ opacity: 0, transform: 'scale(.7)', filter: 'grayscale(1) brightness(.4)' }, { opacity: 1, transform: 'scale(1)', filter: 'grayscale(.45) brightness(.8)' }], { duration: 700, delay: T + 650 });
+  }
+  z.tm.push(setTimeout(z.sn, T), setTimeout(fzEnd, T + 1500));
+}
+function fzEnd() {   /* kết thúc (tự nhiên, bỏ qua, ẩn tab, hoặc lỗi): hiện kết quả đã chốt, không tính lại */
+  const z = FZ; if (!z || z.ph !== 'run' || !z.sv) return; z.ph = 'res';
+  z.tm.forEach(clearTimeout); z.tm = []; z.an.forEach(a => { try { a.cancel() } catch (e) {} }); z.an = []; if (z.sn) z.sn();
+  const { g, r, k, nk, ok } = z, nm = RN[r - 1] + ' chuyển', s = $('#fz .fzs'), i = $('#fzI'), b = $('#fzB'); if (!s || !i || !b) return;
+  s.classList.add('fin', ok ? 'ok' : 'no');
+  i.innerHTML = ok ? '<b class="zt ok">HỢP LUYỆN THÀNH CÔNG</b><p>Cổ trùng mới: ' + g.i + ' <b>' + g.n + '</b> · ' + RN[r] + ' chuyển (' + guName(r + 1) + ')</p><p>Đã tiêu hao: 2 ' + g.n + ' ' + nm + '</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + ' · ' + hv(nk) + ' ' + g.n + ' ' + RN[r] + ' chuyển</p>'
+    : '<b class="zt no">HỢP LUYỆN THẤT BẠI</b><p>Cổ trùng còn lại: ' + g.i + ' <b>' + g.n + '</b> · ' + nm + '</p><p>Đã mất: 1 con</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + '</p>';
+  b.innerHTML = '<button class="b pri" data-z="x">Đóng</button>'; try { b.firstChild.focus({ preventScroll: true }) } catch (e) {}
+}
+function fzClose() {
+  const z = FZ; if (!z || z.ph === 'run' || z.ph === 'tx') return;
+  z.tm.forEach(clearTimeout); z.an.forEach(a => { try { a.cancel() } catch (e) {} });
+  FZ = null; const m = $('#fz'); m.hidden = true; m.innerHTML = '';
+  if (z.bz) BZ = 0; gs = ''; SEL = ''; gUI();
+  const b = $('#gi [data-k="' + z.k + '"]'); if (b && !b.disabled) try { b.focus({ preventScroll: true }) } catch (e) {}
+}
+$('#fz').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { const a = b.dataset.z; a === 'go' ? fzGo() : a === 'sk' ? fzEnd() : fzClose() } else if (e.target.id === 'fz' && FZ && FZ.ph === 'pre') fzClose() });
+document.addEventListener('visibilitychange', () => { if (document.hidden && FZ && FZ.ph === 'run') fzEnd() });
+document.addEventListener('keydown', e => {
+  if (!FZ) return;
+  if (e.key === 'Escape') { e.preventDefault(); FZ.ph === 'run' ? fzEnd() : fzClose() }
+  else if (e.key === 'Tab') { const bs = [...$('#fz').querySelectorAll('button:not(:disabled)')]; if (!bs.length) return; const f = bs[0], l = bs[bs.length - 1]; if (e.shiftKey && document.activeElement === f) { e.preventDefault(); l.focus() } else if (!e.shiftKey && document.activeElement === l) { e.preventDefault(); f.focus() } }
+});
+</script></body></html>
