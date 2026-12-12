@@ -200,6 +200,17 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 .fzi{text-align:left;font-size:14px;min-height:96px}.fzi p{margin:5px 0}.fzi .zt{display:block;text-align:center;font-size:16px;letter-spacing:.1em;margin-bottom:6px}.zt.ok{color:#8fe3d0;text-shadow:0 0 10px #5fb3a1}.zt.no{color:#e08a73}
 .fzB{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#030b0f 35%)}@media(max-height:560px){.fzs{height:190px}}
 .fzw{margin:0 0 8px;padding:8px;border:1px solid #d8573f;border-radius:6px;background:rgba(216,87,63,.1)}.fzw .zt{margin-bottom:4px}.fzw p{margin:0}
+#mu{padding:10px 12px}#mu>b{color:var(--gd);letter-spacing:.05em}
+#mps{width:100%;max-width:360px;margin:0 auto;height:0}#mps.on{height:200px;margin:8px auto 4px}
+#mpw{position:fixed;z-index:4;background:#000;border:1px solid rgba(217,184,96,.4);border-radius:6px;overflow:hidden;box-shadow:0 0 16px #000a}#mpw.dk{right:10px;bottom:calc(66px + env(safe-area-inset-bottom));width:200px;height:200px}#mpc{width:100%;height:100%}#mpc iframe{display:block;width:100%;height:100%;border:0}
+#mu .mn{display:flex;align-items:center;gap:8px;margin-top:6px}#mu #mt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8dcb0}
+#mu .mr{display:flex;align-items:center;gap:8px;font:12px ui-monospace,Consolas,monospace;color:#9fb1b8}
+.mb{flex:1;height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}.mb s{display:block;width:100%;height:6px;background:#060a0e;border:1px solid var(--ln);border-radius:4px;overflow:hidden}.mb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3aa58f,#5ef2d6);box-shadow:0 0 8px rgba(94,242,214,.45);transition:width .5s linear}
+#mu .mc{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0}#mu .mc .b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:36px;padding:0;margin:0}#mu svg{width:16px;height:16px;fill:currentColor}#mu #mpt{border-color:#e8c872;color:#f6e7b4}#mu .b:disabled{opacity:.4;cursor:default}
+#mu .mi{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#mu .mi input{flex:1 1 180px;font-size:14px;padding:7px 8px}#mu .mi .b{margin:0;padding:7px 12px;font-size:14px;letter-spacing:0}
+#me{display:block;min-height:1em;color:#e0a07a;font-size:12px;margin:4px 0}
+#mq{max-height:132px;overflow:auto;margin:2px 0 6px}.qr{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--ln)}.qr.on .qt{color:#5ef2d6}.qt{flex:1;min-width:0;text-align:left;background:none;border:0;color:#b9c7cc;font:inherit;font-size:13px;padding:5px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qx{background:none;border:0;color:#8fa3ab;cursor:pointer;padding:4px 8px}
+#mu .mv{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}#mu .mv label{display:flex;align-items:center;gap:8px;flex:1}#mu #mvol{padding:0;border:0;background:none;accent-color:#d9b860;min-width:80px;width:auto;height:auto}#mu .mv .b{margin:0;padding:5px 10px;font-size:12px}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
 <button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
@@ -215,13 +226,13 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 <path class="bd rim" d="M200 70L219 80L222 98L211 115L200 120L189 115L178 98L181 80Z"/><path class="bd rim" d="M181 84L183 66L200 58L217 66L219 84L211 76L200 72L189 76Z"/><path class="bd rim" d="M194 60L200 40L206 60Z"/><path class="rim" d="M190 62H210M187 97L196 99M204 99L213 97"/></svg><canvas id="qc" width="400" height="440" aria-hidden="true"></canvas></div>
 <div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
-<div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></section>
+<div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></section>
 <section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="nv"><h2>Nhiệm vụ tu luyện</h2><div class="p"><input id="tn" placeholder="Tên nhiệm vụ" maxlength="80"> <input id="tmn" type="number" min="1" max="600" placeholder="Phút" style="width:80px"><button class="b" data-a="add">Thêm</button></div><div class="p"><div id="tp"></div><div class="bar"><i id="tb"></i></div><div id="tkl"></div></div></section>
 <section class="s" id="nk"><h2>Nhật ký tu luyện</h2><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
 <section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
-<div id="pfm"></div>
+<div id="pfm"></div><div id="mpw" hidden><div id="mpc"></div></div>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
@@ -377,7 +388,7 @@ function tryTakeOver(e) { if (!e) return false; if (ownsSession(e)) return true;
 function snap() { if (S.se && S.se.tab && S.se.tab !== TAB_ID) return; if (S.se && S.se.tab === TAB_ID && !stillOwner()) return lostOwner(); if (S.se && S.se.run) sync(); save() }
 function stash() { try { localStorage.setItem(K + '.prev', JSON.stringify(S)); localStorage.setItem(K + '.prev.t', String(Date.now())) } catch (e) {} try { rBk() } catch (e) {} }
 
-let AC = null, amb = null, ambWant = 0, auHint = 0;
+let AC = null, amb = null, ambWant = 0, auHint = 0, MPLAY = 0;
 function au() {
   if (!AC) { try { const X = window.AudioContext || window.webkitAudioContext; if (!X) return null; AC = new X() } catch (e) { AC = null; return null } }
   if (AC.state === 'suspended') { try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}) } catch (e) {} }
@@ -389,7 +400,7 @@ function tone(f, d, v, ty, t0) {
 }
 const sfx = { bell() { tone(440, 3, .25); tone(1318, 2, .07); tone(660, 2.5, .1) }, done() { tone(523, 1.5, .15); tone(659, 1.5, .15, 'sine', .25); tone(784, 2.5, .15, 'sine', .5) }, deep() { tone(55, 4, .4); tone(82, 4, .25, 'triangle'); tone(110, 3, .2, 'sine', .3) } };
 function ambStart() {
-  if (!ambWant || amb || !S.set.amb || !(S.se && S.se.run)) return; const c = au(); if (!c) return;
+  if (!ambWant || amb || !S.set.amb || !(S.se && S.se.run) || MPLAY) return; const c = au(); if (!c) return;
   try {
     const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(.03, c.currentTime + .6);
     const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 300;
@@ -398,7 +409,7 @@ function ambStart() {
   } catch (e) {}
 }
 function ambOn() {
-  if (!S.set.amb || amb || !(S.se && S.se.run)) return; ambWant = 1;
+  if (!S.set.amb || amb || !(S.se && S.se.run) || MPLAY) return; ambWant = 1;
   if (au()) return ambStart();
   if (AC) { try { AC.resume().then(ambStart, () => {}) } catch (e) {} }
   setTimeout(() => { if (ambWant && !amb && !auHint && (!AC || AC.state !== 'running')) { auHint = 1; say('Trình duyệt đang chặn âm thanh. Hãy chạm hoặc nhấn vào trang một lần để bật âm thanh.', 1) } }, 1500);
@@ -1560,30 +1571,241 @@ A.rv = () => {
   ask('Khôi phục bản dự phòng' + (t ? ' tạo lúc ' + new Date(t).toLocaleString('vi-VN') : '') + '?<br><b>' + pfE(f.pf.n || 'Đạo hữu') + '</b> · ' + RN[f.r] + ' chuyển ' + SN[f.s] + (f.se ? ' · có phiên nhập định (sẽ ở trạng thái tạm dừng)' : '') + '<br>Dữ liệu hiện tại được lưu thành bản cứu hộ riêng trước khi thay thế.', () => { if (applyData(d, K + '.rescue')) say('Đã khôi phục bản dự phòng.', 1) });
 };
 
-/* Cửa sổ nổi (Document Picture-in-Picture): chỉ HIỂN THỊ và gọi lại A.start/pause/resume + finish; không có bộ đếm hay thưởng riêng. */
+/* ============ NHẠC TU HÀNH · YouTube IFrame Player API chính thức ============
+   Một trình phát duy nhất (MU.P). Trang chính: iframe nằm trong #mpw (neo vào khu Nhạc tu hành, hoặc ghim góc 200×200 khi sang mục khác).
+   Cửa sổ nổi: iframe được tạo lại trong #pv của PiP tại đúng vị trí đã lưu. Trạng thái nhạc lưu riêng ở khóa K + '.mu' (không đụng khóa chính). */
+const MK = K + '.mu';
+const YE = { 2: 'Liên kết video không hợp lệ.', 5: 'Trình phát YouTube gặp lỗi, hãy thử lại.', 100: 'Video đã bị xóa, đặt riêng tư hoặc không khả dụng.', 101: 'Chủ video không cho phép phát ngoài YouTube.', 150: 'Chủ video không cho phép phát ngoài YouTube.', 153: 'YouTube từ chối nhúng (thiếu referrer). Hãy mở ứng dụng qua https hoặc localhost.' };
+const ICO = { pl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', ps: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>', nx: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg>', pv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-9 7 9 7zM5 5h2v14H5z"/></svg>' };
+const MU = { q: [], i: 0, vol: 70, last: '', P: null, host: null, st: -2, title: '', msg: '', tok: 0, want: 0, stopped: 1, sk: -1, errN: 0, hold: 0, hx: 0, gt: 0, sig: '' };
+try {
+  const m = JSON.parse(localStorage.getItem(MK) || 'null');
+  if (m && typeof m === 'object') {
+    MU.q = (Array.isArray(m.q) ? m.q : []).filter(x => x && (x.k === 'v' || x.k === 'l') && /^[\w-]{10,64}$/.test(x.id)).slice(0, 50).map(x => ({ k: x.k, id: x.id, t: String(x.t || '').slice(0, 120) }));
+    MU.i = Math.max(0, Math.min(MU.q.length - 1, m.i | 0)); MU.vol = isFinite(m.vol) && m.vol !== null ? Math.max(0, Math.min(100, +m.vol)) : 70; MU.last = String(m.last || '').slice(0, 300);
+  }
+} catch (e) {}
+const mpSave = () => { try { localStorage.setItem(MK, JSON.stringify({ q: MU.q, i: MU.i, vol: MU.vol, last: MU.last })) } catch (e) {} };
+const mmss = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0') };
+
+/* Nhận dạng link: watch?v= · youtu.be · shorts · embed · live · playlist (tham số list, ưu tiên hơn video). */
+function ytParse(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  let u; try { u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s) } catch (e) { return null }
+  const h = u.hostname.toLowerCase().replace(/^(www|m|music)\./, ''), p = u.pathname.split('/').filter(Boolean), l = u.searchParams.get('list') || '';
+  let v = '';
+  if (h === 'youtu.be') v = p[0] || '';
+  else if (h === 'youtube.com' || h === 'youtube-nocookie.com') { if (p[0] === 'watch') v = u.searchParams.get('v') || ''; else if (['shorts', 'embed', 'live', 'v'].includes(p[0])) v = p[1] || '' }
+  else return null;
+  if (/^[\w-]{10,64}$/.test(l)) return { k: 'l', id: l };
+  return v !== 'videoseries' && /^[\w-]{11}$/.test(v) ? { k: 'v', id: v } : null;
+}
+/* Mỗi cửa sổ (trang chính / PiP) tự nạp YouTube IFrame API của riêng nó, vì tin nhắn của iframe chỉ gửi về cửa sổ chứa nó. */
+function ytApi(w) {
+  if (w.YT && w.YT.Player) return Promise.resolve(w.YT);
+  if (w.__ytp) return w.__ytp;
+  return w.__ytp = new Promise((ok, no) => {
+    const pv = w.onYouTubeIframeAPIReady, s = w.document.createElement('script');
+    w.onYouTubeIframeAPIReady = () => { try { pv && pv() } catch (e) {} ok(w.YT) };
+    s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { w.__ytp = 0; no(new Error('net')) };
+    w.document.head.appendChild(s);
+    w.setTimeout(() => { if (!(w.YT && w.YT.Player)) { w.__ytp = 0; no(new Error('timeout')) } }, 15000);
+  });
+}
+const mpWin = () => PW || window;
+const mpBox = () => { try { return PW ? PW.document.getElementById('pv') : $('#mpc') } catch (e) { return null } };
+const mpT = () => { try { return MU.P && MU.P.getCurrentTime ? +MU.P.getCurrentTime() || 0 : 0 } catch (e) { return 0 } };
+const mpD = () => { try { return MU.P && MU.P.getDuration ? +MU.P.getDuration() || 0 : 0 } catch (e) { return 0 } };
+const mpIdx = () => { try { return MU.P.getPlaylistIndex() | 0 } catch (e) { return 0 } };
+function mpInner() { const e = MU.q[MU.i]; if (!MU.P || !e || e.k !== 'l') return 0; try { return Math.max(0, (MU.P.getPlaylist() || []).length - 1 - mpIdx()) } catch (x) { return 0 } }
+const mpNextOk = () => mpInner() > 0 || MU.i < MU.q.length - 1;
+const mpPrevOk = () => { const e = MU.q[MU.i]; return !!e && ((e.k === 'l' && mpIdx() > 0) || MU.i > 0) };
+const mpOn = () => MU.st === 1 || (MU.st === 3 && (!!MPLAY || !!MU.want));
+function mpSnap() { return { t: MU.stopped ? 0 : mpT(), pi: mpIdx(), play: !MU.stopped && mpOn() ? 1 : 0 } }
+/* Âm thanh môi trường: chỉ tạm ngắt khi YouTube THỰC SỰ phát (state 1); khôi phục qua ambOn() — hàm này tự kiểm tra amb bật + phiên đang chạy. */
+function mpAmb(on) { if (on) { if (!MPLAY) { MPLAY = 1; ambOff() } } else if (MPLAY) { MPLAY = 0; ambOn() } }
+function mpKill(keep) {
+  const P = MU.P; MU.P = null; MU.host = null; MU.st = -2; MU.want = 0; clearTimeout(MU.gt);
+  try { P && P.destroy() } catch (e) {}
+  try { const b = $('#mpc'); if (b) b.innerHTML = ''; if (PW) { const q = PW.document.getElementById('pv'); if (q) { q.innerHTML = ''; q.classList.remove('on') } } } catch (e) {}
+  if (!keep) mpAmb(0);
+}
+async function mpMount(ent, o) {
+  const tok = ++MU.tok, w = mpWin(); o = o || {}; mpKill(1);
+  try { await ytApi(w) } catch (e) { if (tok === MU.tok) { MU.msg = 'Không tải được YouTube IFrame API (kiểm tra mạng hoặc trình chặn quảng cáo).'; MU.want = 0; mpAmb(0); mpPaint() } return }
+  const box = mpBox(); if (tok !== MU.tok || w !== mpWin() || !box) return;
+  box.innerHTML = '<div></div>'; box.classList.add('on');
+  const pv = { controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 0 };
+  if (/^https?:$/.test(location.protocol)) pv.origin = location.origin;
+  MU.host = w; MU.stopped = 1; MU.st = -2;
+  MU.P = new w.YT.Player(box.firstChild, { width: '100%', height: '100%', playerVars: pv, events: {
+    onReady: ev => { if (tok !== MU.tok) return; try { ev.target.setVolume(MU.vol) } catch (e) {} mpSrc(ent, o) },
+    onStateChange: ev => { if (tok === MU.tok) mpState(ev.data) },
+    onError: ev => { if (tok === MU.tok) mpErr(ev.data) } } });
+  mpPaint(); if (PW) setTimeout(pipFit, 150);
+}
+function mpSrc(ent, o) {
+  const P = MU.P; o = o || {}; if (!P) return;
+  MU.stopped = 0; MU.want = o.play ? 1 : 0; MU.msg = '';
+  if (o.t) { MU.hold = Date.now() + 2500; MU.hx = o.t }
+  try {
+    if (ent.k === 'v') { const a = { videoId: ent.id, startSeconds: o.t || 0 }; o.play ? P.loadVideoById(a) : P.cueVideoById(a) }
+    else { const a = { listType: 'playlist', list: ent.id, index: o.pi || 0, startSeconds: o.t || 0 }; o.play ? P.loadPlaylist(a) : P.cuePlaylist(a) }
+    P.setVolume(MU.vol);
+  } catch (e) { MU.msg = 'Không nạp được bài nhạc.'; MU.want = 0 }
+  if (o.play) mpGuard();
+  mpPaint();
+}
+/* Trình duyệt chặn tự phát: không ép, chỉ báo để người chơi bấm Tiếp tục. */
+function mpGuard() { clearTimeout(MU.gt); MU.gt = setTimeout(() => { if (MU.want && !mpOn()) { MU.want = 0; MU.msg = 'Trình duyệt đang chặn tự phát. Hãy bấm Tiếp tục để nghe.'; mpAmb(0); mpPaint() } }, 3500) }
+function mpState(s) {
+  MU.st = s;
+  if (s === 1) { MU.want = 0; MU.msg = ''; MU.errN = 0; clearTimeout(MU.gt); mpAmb(1) }
+  else if (s === 2 || s === 5) mpAmb(0);
+  else if (s === 0) mpEnded();
+  mpPaint();
+}
+function mpEnded() {
+  if (mpInner() > 0) return;                                   /* playlist còn video: YouTube tự chuyển */
+  if (MU.i < MU.q.length - 1) return mpGo(MU.i + 1, 1);        /* hàng đợi: bài kế tiếp */
+  try { MU.P.stopVideo() } catch (e) {} MU.stopped = 1; MU.want = 0; mpAmb(0);   /* hết danh sách: dừng hẳn, không tự phát bài ngẫu nhiên */
+}
+function mpErr(c) {
+  MU.want = 0; MU.msg = YE[c] || 'Không phát được video này (mã ' + c + ').'; mpAmb(0);
+  if (c !== 153 && mpNextOk() && ++MU.errN <= MU.q.length + 2) setTimeout(() => { if (!mpOn() && mpNextOk()) mpNext() }, 1600);
+  mpPaint();
+}
+function mpTitle() {
+  try {
+    const v = MU.P.getVideoData(), t = v && v.title, e = MU.q[MU.i];
+    if (t && t !== MU.title) { MU.title = t; if (e && e.k === 'v' && e.t !== t.slice(0, 120)) { e.t = t.slice(0, 120); mpSave() } }
+    if (e && e.k === 'l') { const a = MU.P.getPlaylist(); if (a && a.length && !/video$/.test(e.t)) { e.t = 'Playlist · ' + a.length + ' video'; mpSave() } }
+  } catch (x) {}
+}
+function mpGo(i, play) {
+  const e = MU.q[i]; if (!e) return;
+  MU.i = i; MU.title = e.k === 'v' ? e.t : ''; MU.msg = ''; mpSave();
+  if (MU.P && MU.host === mpWin()) mpSrc(e, { play }); else mpMount(e, { play });
+  mpPaint();
+}
+function mpNext() { if (mpInner() > 0) { try { MU.P.nextVideo(); MU.want = 1; mpGuard() } catch (e) {} } else if (MU.i < MU.q.length - 1) mpGo(MU.i + 1, 1) }
+function mpPrev() { const e = MU.q[MU.i]; if (e && e.k === 'l' && mpIdx() > 0) { try { MU.P.previousVideo(); MU.want = 1; mpGuard() } catch (x) {} } else if (MU.i > 0) mpGo(MU.i - 1, 1) }
+function mpToggle() {
+  const P = MU.P;
+  if (!P || MU.stopped) { if (MU.q[MU.i]) mpGo(MU.i, 1); return }
+  try { if (mpOn()) { P.pauseVideo(); MU.want = 0 } else { MU.want = 1; MU.msg = ''; P.playVideo(); mpGuard() } } catch (e) {}
+  mpPaint();
+}
+function mpStop() { try { MU.P && MU.P.stopVideo() } catch (e) {} MU.want = 0; MU.stopped = 1; MU.st = -1; MU.msg = ''; clearTimeout(MU.gt); mpAmb(0); mpPaint() }
+function mpSeek(x) { const d = mpD(); if (!MU.P || !(d > 0)) return; try { MU.P.seekTo(x * d, true) } catch (e) {} MU.hold = Date.now() + 800; MU.hx = x * d; mpPaint() }
+function mpAdd(txt, play) {
+  const tk = String(txt || '').split(/[\s,]+/).filter(Boolean); let first = -1, bad = 0;
+  if (!tk.length) { MU.msg = 'Hãy dán link YouTube trước.'; return mpPaint() }
+  tk.forEach(s => { const r = ytParse(s); if (!r) return bad++; let i = MU.q.findIndex(x => x.k === r.k && x.id === r.id); if (i < 0) { if (MU.q.length >= 50) return; r.t = ''; MU.q.push(r); i = MU.q.length - 1 } if (first < 0) first = i });
+  MU.msg = bad ? (first < 0 ? 'Liên kết không hợp lệ. Hãy dán link video, shorts, youtu.be hoặc playlist của YouTube.' : bad + ' liên kết không hợp lệ đã được bỏ qua.') : '';
+  if (first >= 0) { MU.last = String(txt).trim().slice(0, 300); if (play) mpGo(first, 1); else if (!MU.P) MU.i = Math.min(MU.i, MU.q.length - 1); mpSave() }
+  mpPaint();
+}
+function mpDel(i) {
+  if (!MU.q[i]) return; const cur = i === MU.i;
+  MU.q.splice(i, 1); if (i < MU.i) MU.i--;
+  if (cur) { MU.title = ''; mpStop(); MU.i = Math.max(0, Math.min(MU.q.length - 1, MU.i)) }
+  if (!MU.q.length) { MU.i = 0; MU.title = ''; mpKill() }
+  mpSave(); mpPaint();
+}
+/* Chuyển trình phát giữa trang chính và cửa sổ nổi: lưu vị trí/âm lượng/danh sách → hủy iframe cũ → tạo lại tại vị trí đã lưu (không bao giờ có hai iframe). */
+function mpMove() {
+  const e = MU.q[MU.i]; if (!MU.P || !e) return mpPaint();
+  const s = mpSnap(); mpKill(1); mpMount(e, { t: s.t, pi: s.pi, play: s.play });
+}
+function mpPlace() {
+  const w = $('#mpw'), s = $('#mps'), inMain = !!MU.P && !PW;
+  w.hidden = !inMain; s.classList.toggle('on', inMain); if (!inMain) return;
+  if ($('#dp').classList.contains('on')) { const r = s.getBoundingClientRect(); w.classList.remove('dk'); w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px' }
+  else { w.style.cssText = ''; w.classList.add('dk') }
+}
+function mpBar(el) {
+  let dn = 0; const r = ev => { const b = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - b.left) / (b.width || 1))) };
+  el.addEventListener('pointerdown', ev => { if (!(mpD() > 0)) return; dn = 1; try { el.setPointerCapture(ev.pointerId) } catch (e) {} MU.sk = r(ev); mpPaint() });
+  el.addEventListener('pointermove', ev => { if (dn) { MU.sk = r(ev); mpPaint() } });
+  el.addEventListener('pointerup', ev => { if (!dn) return; dn = 0; const x = r(ev); MU.sk = -1; mpSeek(x) });
+  el.addEventListener('pointercancel', () => { dn = 0; MU.sk = -1; mpPaint() });
+}
+function mpPaint() {
+  const e = MU.q[MU.i], d = mpD(), t = Date.now() < MU.hold ? MU.hx : mpT(), r = MU.sk >= 0 ? MU.sk : d > 0 ? Math.min(1, t / d) : 0, on = mpOn();
+  if (MU.P && MU.st >= 0) mpTitle();
+  const ttl = MU.title || (MU.P && MU.want ? 'Đang tải…' : e ? (e.t || (e.k === 'l' ? 'Playlist YouTube' : 'Video YouTube')) : 'Chưa chọn bài nhạc');
+  const nx = mpNextOk(), pv = mpPrevOk(), live = !!MU.P && !MU.stopped, has = MU.q.length > 0;
+  const docs = [document]; try { if (PW) docs.push(PW.document) } catch (x) {}
+  docs.forEach(dc => { try {
+    const main = dc === document, g = id => dc.getElementById(id), tx = (id, v) => { const n = g(id); if (n && n.textContent !== v) n.textContent = v };
+    tx('mt', main ? ttl : (MU.msg || ttl)); const mt = g('mt'); if (mt) mt.title = ttl;
+    tx('m1', mmss(MU.sk >= 0 ? r * d : t)); tx('m2', mmss(d));
+    const f = dc.querySelector('#mb i'); if (f) f.style.width = (r * 100).toFixed(2) + '%';
+    const b = g('mpt'); if (b) { const k = on ? 'ps' : 'pl'; if (b.dataset.s !== k) { b.dataset.s = k; b.innerHTML = ICO[k]; b.title = on ? 'Tạm dừng nhạc' : 'Tiếp tục nhạc'; b.setAttribute('aria-label', b.title) } b.disabled = !has }
+    const n = g('mpn'); if (n) { n.disabled = !nx; if (!n.firstChild) n.innerHTML = ICO.nx; n.title = 'Bài tiếp theo' }
+    const o = g('mpo'); if (o) o.disabled = !live;
+    const p = g('mpp'); if (p) { p.disabled = !pv; if (!p.firstChild) p.innerHTML = ICO.pv; p.title = 'Bài trước' }
+    if (main) {
+      tx('me', MU.msg || (PW && MU.P ? 'Trình phát đang ở cửa sổ nổi.' : ''));
+      const v = g('mvol'); if (v && dc.activeElement !== v) v.value = MU.vol;
+      const sig = MU.q.map(x => x.id + x.t).join('|') + '#' + MU.i + (live ? 1 : 0), q = g('mq');
+      if (q && sig !== MU.sig) { MU.sig = sig; q.innerHTML = MU.q.map((x, k) => '<div class="qr' + (k === MU.i ? ' on' : '') + '"><button class="qt" data-a="mpq" data-k="p" data-i="' + k + '">' + (k + 1) + '. ' + pfE(x.t || (x.k === 'l' ? 'Playlist ' + x.id.slice(0, 10) + '…' : 'youtu.be/' + x.id)) + '</button><button class="qx" data-a="mpq" data-k="x" data-i="' + k + '" aria-label="Xóa khỏi hàng đợi">✕</button></div>').join('') }
+    }
+  } catch (x) {} });
+  mpPlace();
+}
+Object.assign(A, {
+  mpl() { mpAdd($('#mi').value, 1) }, mpa() { mpAdd($('#mi').value, 0) }, mpt: mpToggle, mpn: mpNext, mpp: mpPrev, mpo: mpStop,
+  mpq(b) { const i = +b.dataset.i; b.dataset.k === 'x' ? mpDel(i) : mpGo(i, 1) },
+  mpx() { MU.q = []; MU.i = 0; MU.title = ''; MU.msg = ''; mpKill(); mpSave(); mpPaint() },
+});
+
+/* ---- Cửa sổ nổi (Document Picture-in-Picture): CỤM TU LUYỆN (trên) → hai nút tu luyện → CỤM YOUTUBE MUSIC (dưới). ----
+   Chỉ HIỂN THỊ và gọi lại A.start/pause/resume + finish và các hàm nhạc; không có bộ đếm hay thưởng riêng. */
 let PW = 0, PIt = 0;
-const PCSS = 'body{margin:0;padding:8px 10px;background:#0a1219;color:#e8e2cc;font:12px system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;height:100vh}#n{display:flex;justify-content:space-between;gap:6px}#pn{color:#e8c872;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ps{color:#5ef2d6;white-space:nowrap}#pt{font:700 38px/1 ui-monospace,Consolas,monospace;text-align:center;color:#f6e7b4}#pb{height:5px;background:#17242e;border-radius:3px;overflow:hidden}#pi{display:block;height:100%;background:linear-gradient(90deg,#3aa58f,#e8c872)}#pg{display:flex;justify-content:space-between;font-size:11px;color:#9fb1b8}#pk{display:flex;gap:6px;margin-top:auto}#pk button{flex:1;padding:5px 0;border:1px solid #6b5a2a;background:#14202a;color:#e8c872;border-radius:4px;font:inherit;cursor:pointer}';
-function pipEnd() { try { if (PW) PW.clearInterval(PIt) } catch (e) {} PW = 0; PIt = 0 }
+const PCSS = 'body{margin:0;padding:7px 9px 8px;background:#0a1219;color:#e8e2cc;font:12px system-ui,sans-serif;box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;gap:6px;overflow-y:auto}section{display:flex;flex-direction:column;gap:5px}#c2{border-top:1px solid #6b5a2a;padding-top:7px}' +
+  '#n{display:flex;align-items:center;gap:6px}#pn{flex:1;min-width:0;color:#e8c872;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ps{color:#5ef2d6;white-space:nowrap;font-size:11px}.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;border:1px solid #d9b860;color:#f6e7b4;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 55% 38%),hsl(var(--h) 60% 12%))}' +
+  '#pt{font:700 40px/1 ui-monospace,Consolas,monospace;text-align:center;color:#f6e7b4;text-shadow:0 0 14px #e8c87255}#pb{height:5px;background:#17242e;border-radius:3px;overflow:hidden}#pi{display:block;height:100%;background:linear-gradient(90deg,#3aa58f,#5ef2d6 55%,#e8c872);box-shadow:0 0 8px #5ef2d688;transition:width .5s linear}#pg{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#9fb1b8}' +
+  'button{padding:6px 0;border:1px solid #6b5a2a;background:#14202a;color:#e8c872;border-radius:4px;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #5ef2d6}#pk{display:flex;gap:6px}#pk button{flex:1;padding:7px 0}' +
+  '#mn{display:flex;align-items:center;gap:6px}#mt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8dcb0}#mpo{flex:none;padding:4px 9px;font-size:11px}#mr{display:flex;align-items:center;gap:6px;font:11px ui-monospace,Consolas,monospace;color:#9fb1b8}' +
+  '.mb{flex:1;height:14px;display:flex;align-items:center;cursor:pointer;touch-action:none}.mb s{display:block;width:100%;height:5px;background:#17242e;border-radius:3px;overflow:hidden}.mb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3aa58f,#5ef2d6);box-shadow:0 0 6px #5ef2d666;transition:width .5s linear}' +
+  '#mc{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}#mc button{width:46px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}#mpt{grid-column:2}#mpn{grid-column:3;justify-self:end}svg{width:16px;height:16px;fill:currentColor}' +
+  '#pv{display:none;width:100%;height:200px;flex:none;background:#000;border:1px solid #6b5a2a;border-radius:4px;overflow:hidden}#pv.on{display:block}#pv iframe{display:block;width:100%;height:100%;border:0}';
+function pipFit() {
+  if (!PW) return;
+  try { const c = PW.document.getElementById('c2'), h = Math.ceil(c.getBoundingClientRect().bottom + 8) + PW.outerHeight - PW.innerHeight; if (Math.abs(h - PW.outerHeight) > 6) PW.resizeTo(PW.outerWidth, Math.max(240, Math.min(h, screen.availHeight - 60))) } catch (e) {}
+}
+function pipEnd() {
+  const s = MU.P ? mpSnap() : 0, e = MU.q[MU.i];
+  try { if (PW) PW.clearInterval(PIt) } catch (x) {}
+  PW = 0; PIt = 0;
+  if (s && e) { mpKill(1); mpMount(e, { t: s.t, pi: s.pi, play: s.play }) }
+  mpPaint();
+}
 function pipUpd() {
   if (!PW) return;
   try { tick() } catch (e) {}
-  const d = PW.document, e = S.se, own = !e || ownsSession(e), el = e ? fel(e) : lastMs(), mm = Math.floor(Math.min(el, CF.max) / 6e4), ss = Math.floor(el / 1000) % 60, z = v => String(v).padStart(2, '0');
-  const gn = e ? Math.min(CF.maxGu, e.gn | 0) : (S.fin ? Math.min(CF.maxGu, S.fin.n | 0) : 0), nx = (gn + 1) * CF.cyc - el, st = e ? (own ? (e.run ? 'Đang tu luyện' : 'Tạm dừng') : 'Tab khác giữ phiên') : 'Chưa nhập định';
-  d.getElementById('pn').textContent = pfName(); d.getElementById('ps').textContent = st;
-  d.getElementById('pt').textContent = z(mm) + ':' + z(ss); d.getElementById('pi').style.width = Math.min(100, el / CF.max * 100) + '%';
-  d.getElementById('pc').textContent = gn + '/' + CF.maxGu + ' cổ trùng';
-  d.getElementById('px').textContent = e && gn < CF.maxGu ? 'Mốc ' + (gn + 1) * CF.cyc / 6e4 + "' · còn " + z(Math.floor(Math.max(0, nx) / 6e4)) + ':' + z(Math.floor(Math.max(0, nx) / 1000) % 60) : '';
+  const d = PW.document, e = S.se, own = !e || ownsSession(e), el = e ? fel(e) : lastMs(), mm = Math.floor(Math.min(el, CF.max) / 6e4), ss = Math.floor(el / 1000) % 60, z = v => String(v).padStart(2, '0'), g = id => d.getElementById(id);
+  const gn = e ? Math.min(CF.maxGu, e.gn | 0) : (S.fin ? Math.min(CF.maxGu, S.fin.n | 0) : 0), rs = Math.ceil(Math.max(0, (gn + 1) * CF.cyc - el) / 1000), st = e ? (own ? (e.run ? 'Đang tu luyện' : 'Tạm dừng') : 'Tab khác giữ phiên') : 'Chưa nhập định';
+  const ak = S.pf.a + '|' + pfName(); if (pipUpd.ak !== ak) { pipUpd.ak = ak; g('pa').innerHTML = avh(S.pf.a, 18) }
+  g('pn').textContent = pfName(); g('ps').textContent = st;
+  g('pt').textContent = z(mm) + ':' + z(ss); g('pi').style.width = Math.min(100, el / CF.max * 100) + '%';
+  g('pc').textContent = gn + '/' + CF.maxGu + ' Cổ trùng';
+  g('px').textContent = gn >= CF.maxGu ? 'Đã nhận đủ Cổ trùng' : e ? 'Mốc ' + (gn + 1) * CF.cyc / 6e4 + ' phút · Còn ' + z(Math.floor(rs / 60)) + ':' + z(rs % 60) : S.fin ? 'Phiên đã kết thúc' : 'Mốc ' + CF.cyc / 6e4 + ' phút · Còn ' + CF.cyc / 6e4 + ':00';
   const sg = !own ? 'o' : !e ? 's' : e.run ? 'r' : 'p';
-  if (pipUpd.sg !== sg) { pipUpd.sg = sg; d.getElementById('pk').innerHTML = { o: '', s: '<button data-k="start">Bắt đầu</button>', r: '<button data-k="pause">Tạm dừng</button><button data-k="end">Kết thúc</button>', p: '<button data-k="resume">Tiếp tục</button><button data-k="end">Kết thúc</button>' }[sg] }
+  if (pipUpd.sg !== sg) { pipUpd.sg = sg; g('pk').innerHTML = { o: '', s: '<button data-k="start">Bắt đầu</button>', r: '<button data-k="pause">Tạm dừng</button><button data-k="end">Kết thúc</button>', p: '<button data-k="resume">Tiếp tục</button><button data-k="end">Kết thúc</button>' }[sg] }
+  mpPaint();
 }
 A.pip = async () => {
   if (!window.documentPictureInPicture) return say('Trình duyệt này chưa hỗ trợ cửa sổ nổi (cần Chrome hoặc Edge 116 trở lên trên máy tính).', 1);
   if (!window.isSecureContext) return say('Cửa sổ nổi chỉ hoạt động trên trang https hoặc localhost.', 1);
   if (PW) { try { PW.focus() } catch (e) {} return }
-  try { PW = await documentPictureInPicture.requestWindow({ width: 260, height: 160 }) } catch (e) { PW = 0; return say('Không mở được cửa sổ nổi (trình duyệt từ chối hoặc cần bấm trực tiếp vào nút).', 1) }
-  const d = PW.document; pipUpd.sg = '';
+  try { PW = await documentPictureInPicture.requestWindow({ width: 320, height: 520 }) } catch (e) { PW = 0; return say('Không mở được cửa sổ nổi (trình duyệt từ chối hoặc cần bấm trực tiếp vào nút).', 1) }
+  const d = PW.document; pipUpd.sg = ''; pipUpd.ak = '';
   d.head.innerHTML = '<meta charset="utf-8"><title>Chân Nhân Đạo</title><style>' + PCSS + '</style>';
-  d.body.innerHTML = '<div id="n"><b id="pn"></b><span id="ps"></span></div><div id="pt"></div><div id="pb"><i id="pi"></i></div><div id="pg"><span id="pc"></span><span id="px"></span></div><div id="pk"></div>';
+  d.body.innerHTML = '<section id="c1"><div id="n"><span id="pa"></span><b id="pn"></b><span id="ps"></span></div><div id="pt"></div><div id="pb"><i id="pi"></i></div><div id="pg"><span id="pc"></span><span id="px"></span></div><div id="pk"></div></section>' +
+    '<section id="c2"><div id="mn"><span id="mt">Chưa chọn bài nhạc</span><button id="mpo" data-a="mpo">Tắt nhạc</button></div><div id="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div id="mc"><button id="mpt" data-a="mpt"></button><button id="mpn" data-a="mpn"></button></div><div id="pv"></div></section>';
   d.getElementById('pk').onclick = ev => {
     const k = ev.target.dataset && ev.target.dataset.k; if (!k) return;
     if (k === 'end') {
@@ -1592,11 +1814,19 @@ A.pip = async () => {
     }
     A[k]();
   };
+  d.getElementById('c2').onclick = ev => { const b = ev.target.closest('button[data-a]'); if (b && !b.disabled && A[b.dataset.a]) A[b.dataset.a](b) };
+  mpBar(d.getElementById('mb'));
   PW.addEventListener('pagehide', pipEnd);
   PIt = PW.setInterval(pipUpd, 500); pipUpd();
+  mpMove(); setTimeout(pipFit, 200);
 };
+$('#mi').value = MU.last; mpBar($('#mb'));
+$('#mi').addEventListener('keydown', e => { if (e.key === 'Enter') A.mpl() });
+$('#mvol').addEventListener('input', e => { MU.vol = +e.target.value; try { MU.P && MU.P.setVolume(MU.vol) } catch (x) {} mpSave() });
+addEventListener('scroll', mpPlace, { passive: true }); addEventListener('resize', mpPlace);
+mpPaint();
 
-{ const _r = render; render = function () { _r.apply(this, arguments); rPf() } }
+{ const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint() } }
 rPf(); rBk(); wlScan(); setInterval(wlScan, 4000);
 if (!S.pf.n && !S.pf.ask) { S.pf.ask = 1; save(); pfOpen(1) }
 if (mig) save();
