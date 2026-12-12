@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chân Nhân Đạo</title><style>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Chân Nhân Đạo</title><style>
 :root{--cr:95,179,161;--c:#5fb3a1;--gd:#d9b860;--pn:#0b1319;--ln:#1d2b35}
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(ellipse at 50% 0,#0d1d26,#04060a 70%) fixed;color:#cdd8dc;font:15px/1.6 "Noto Serif","Times New Roman",Georgia,serif;min-height:100vh}
@@ -1575,9 +1575,10 @@ A.rv = () => {
    Một trình phát duy nhất (MU.P). Trang chính: iframe nằm trong #mpw (neo vào khu Nhạc tu hành, hoặc ghim góc 200×200 khi sang mục khác).
    Cửa sổ nổi: iframe được tạo lại trong #pv của PiP tại đúng vị trí đã lưu. Trạng thái nhạc lưu riêng ở khóa K + '.mu' (không đụng khóa chính). */
 const MK = K + '.mu';
-const YE = { 2: 'Liên kết video không hợp lệ.', 5: 'Trình phát YouTube gặp lỗi, hãy thử lại.', 100: 'Video đã bị xóa, đặt riêng tư hoặc không khả dụng.', 101: 'Chủ video không cho phép phát ngoài YouTube.', 150: 'Chủ video không cho phép phát ngoài YouTube.', 153: 'YouTube từ chối nhúng (thiếu referrer). Hãy mở ứng dụng qua https hoặc localhost.' };
+const YE = { 2: 'Liên kết video không hợp lệ (mã 2).', 5: 'Trình phát YouTube gặp lỗi HTML5 (mã 5), hãy thử lại.', 100: 'Video đã bị xóa, đặt riêng tư hoặc không khả dụng (mã 100).', 101: 'Chủ video không cho phép nhúng/phát ngoài YouTube (mã 101).', 150: 'Chủ video không cho phép nhúng/phát ngoài YouTube (mã 150).', 153: 'Lỗi 153: trình phát nhúng không gửi được thông tin định danh (HTTP Referer / API client) cho YouTube. Đây là lỗi cấu hình trình phát, không phải lỗi của video.' };
+const YE_SKIP = [100, 101, 150];   /* chỉ các lỗi thuộc về RIÊNG video này mới tự chuyển bài; 153 là lỗi cấu hình nên không chuyển */
 const ICO = { pl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', ps: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>', nx: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg>', pv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-9 7 9 7zM5 5h2v14H5z"/></svg>' };
-const MU = { q: [], i: 0, vol: 70, last: '', P: null, host: null, st: -2, title: '', msg: '', tok: 0, want: 0, stopped: 1, sk: -1, errN: 0, hold: 0, hx: 0, gt: 0, sig: '' };
+const MU = { q: [], i: 0, vol: 70, last: '', P: null, host: null, st: -2, title: '', msg: '', tok: 0, want: 0, stopped: 1, sk: -1, errN: 0, hold: 0, hx: 0, gt: 0, sig: '', noPip: 0, o: null, diag: null };
 try {
   const m = JSON.parse(localStorage.getItem(MK) || 'null');
   if (m && typeof m === 'object') {
@@ -1607,13 +1608,15 @@ function ytApi(w) {
   return w.__ytp = new Promise((ok, no) => {
     const pv = w.onYouTubeIframeAPIReady, s = w.document.createElement('script');
     w.onYouTubeIframeAPIReady = () => { try { pv && pv() } catch (e) {} ok(w.YT) };
-    s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { w.__ytp = 0; no(new Error('net')) };
+    s.referrerPolicy = 'strict-origin-when-cross-origin'; s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { w.__ytp = 0; no(new Error('net')) };
     w.document.head.appendChild(s);
     w.setTimeout(() => { if (!(w.YT && w.YT.Player)) { w.__ytp = 0; no(new Error('timeout')) } }, 15000);
   });
 }
-const mpWin = () => PW || window;
-const mpBox = () => { try { return PW ? PW.document.getElementById('pv') : $('#mpc') } catch (e) { return null } };
+/* noPip = YouTube từ chối nhúng trong tài liệu PiP (Error 153) → trình phát ở lại trang chính, cửa sổ nổi chỉ điều khiển. */
+const mpInPip = () => !!PW && !MU.noPip;
+const mpWin = () => mpInPip() ? PW : window;
+const mpBox = () => { try { return mpInPip() ? PW.document.getElementById('pv') : $('#mpc') } catch (e) { return null } };
 const mpT = () => { try { return MU.P && MU.P.getCurrentTime ? +MU.P.getCurrentTime() || 0 : 0 } catch (e) { return 0 } };
 const mpD = () => { try { return MU.P && MU.P.getDuration ? +MU.P.getDuration() || 0 : 0 } catch (e) { return 0 } };
 const mpIdx = () => { try { return MU.P.getPlaylistIndex() | 0 } catch (e) { return 0 } };
@@ -1630,15 +1633,33 @@ function mpKill(keep) {
   try { const b = $('#mpc'); if (b) b.innerHTML = ''; if (PW) { const q = PW.document.getElementById('pv'); if (q) { q.innerHTML = ''; q.classList.remove('on') } } } catch (e) {}
   if (!keep) mpAmb(0);
 }
+/* Tự tạo iframe thay vì để YT.Player tạo: YT.Player gắn widget_referrer = địa chỉ tài liệu chứa nó; tài liệu Document-PiP là about:blank nên YouTube
+   không nhận được định danh nào → Error 153. Ở đây đặt referrerpolicy (không bao giờ tắt Referer) rồi mới gán src; widget_referrer và origin luôn là địa chỉ THẬT của ứng dụng. */
+function mpFrame(w, ent) {
+  const q = new URLSearchParams({ enablejsapi: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 0 });
+  if (/^https?:$/.test(location.protocol)) { q.set('origin', location.origin); q.set('widget_referrer', location.href.split('#')[0]) }
+  let u = 'https://www.youtube.com/embed/';
+  if (ent.k === 'v') u += ent.id; else { u += 'videoseries'; q.set('list', ent.id) }
+  const f = w.document.createElement('iframe');
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); f.setAttribute('title', 'Trình phát YouTube'); f.setAttribute('frameborder', '0'); f.setAttribute('width', '100%'); f.setAttribute('height', '100%');
+  f.src = u + '?' + q.toString();
+  return f;
+}
+/* Chẩn đoán: gõ __mpDiag() trong Console để xem iframe đang được tạo ở tài liệu nào, referrer/policy ra sao. */
+function mpDiag(w, f) {
+  let r = '', h = ''; try { r = w.document.referrer; h = w.location.href } catch (e) {}
+  MU.diag = { host: w === window ? 'trang chính' : 'cửa sổ nổi (PiP)', docUrl: h, docReferrer: r, referrerPolicy: f.referrerPolicy, src: f.src };
+  try { console.info('[Nhạc] iframe YouTube', MU.diag) } catch (e) {}
+}
+window.__mpDiag = () => MU.diag;
 async function mpMount(ent, o) {
   const tok = ++MU.tok, w = mpWin(); o = o || {}; mpKill(1);
   try { await ytApi(w) } catch (e) { if (tok === MU.tok) { MU.msg = 'Không tải được YouTube IFrame API (kiểm tra mạng hoặc trình chặn quảng cáo).'; MU.want = 0; mpAmb(0); mpPaint() } return }
   const box = mpBox(); if (tok !== MU.tok || w !== mpWin() || !box) return;
-  box.innerHTML = '<div></div>'; box.classList.add('on');
-  const pv = { controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 0 };
-  if (/^https?:$/.test(location.protocol)) pv.origin = location.origin;
-  MU.host = w; MU.stopped = 1; MU.st = -2;
-  MU.P = new w.YT.Player(box.firstChild, { width: '100%', height: '100%', playerVars: pv, events: {
+  box.innerHTML = ''; const fr = mpFrame(w, ent); box.appendChild(fr); box.classList.add('on');   /* referrerpolicy + src đã đặt TRƯỚC khi iframe được chèn/tải */
+  MU.host = w; MU.o = o; MU.stopped = 1; MU.st = -2; mpDiag(w, fr);
+  MU.P = new w.YT.Player(fr, { events: {
     onReady: ev => { if (tok !== MU.tok) return; try { ev.target.setVolume(MU.vol) } catch (e) {} mpSrc(ent, o) },
     onStateChange: ev => { if (tok === MU.tok) mpState(ev.data) },
     onError: ev => { if (tok === MU.tok) mpErr(ev.data) } } });
@@ -1646,7 +1667,7 @@ async function mpMount(ent, o) {
 }
 function mpSrc(ent, o) {
   const P = MU.P; o = o || {}; if (!P) return;
-  MU.stopped = 0; MU.want = o.play ? 1 : 0; MU.msg = '';
+  MU.stopped = 0; MU.want = o.play ? 1 : 0; MU.msg = o.note || '';
   if (o.t) { MU.hold = Date.now() + 2500; MU.hx = o.t }
   try {
     if (ent.k === 'v') { const a = { videoId: ent.id, startSeconds: o.t || 0 }; o.play ? P.loadVideoById(a) : P.cueVideoById(a) }
@@ -1671,8 +1692,15 @@ function mpEnded() {
   try { MU.P.stopVideo() } catch (e) {} MU.stopped = 1; MU.want = 0; mpAmb(0);   /* hết danh sách: dừng hẳn, không tự phát bài ngẫu nhiên */
 }
 function mpErr(c) {
-  MU.want = 0; MU.msg = YE[c] || 'Không phát được video này (mã ' + c + ').'; mpAmb(0);
-  if (c !== 153 && mpNextOk() && ++MU.errN <= MU.q.length + 2) setTimeout(() => { if (!mpOn() && mpNextOk()) mpNext() }, 1600);
+  /* Error 153 trong PiP: tài liệu PiP không cung cấp định danh → dựng lại ngay ở trang chính (cùng video, cùng thời điểm); PiP chuyển sang chế độ điều khiển. */
+  if (c === 153 && MU.host && MU.host === PW && !MU.noPip) {
+    const e = MU.q[MU.i], o = MU.o || {}, t = mpT() || o.t || 0, pi = mpIdx() || o.pi || 0, play = o.play ? 1 : 0;
+    MU.noPip = 1; MU.want = 0; mpAmb(0);
+    setTimeout(() => { if (!e || MU.q[MU.i] !== e) return; mpKill(1); mpMount(e, { t, pi, play, note: 'Lỗi 153 trong cửa sổ nổi (tài liệu PiP không gửi được định danh cho YouTube). Nhạc đã chuyển về trang chính, cửa sổ nổi vẫn điều khiển được.' }) }, 0);
+    return;
+  }
+  MU.want = 0; MU.msg = YE[c] || 'YouTube báo lỗi mã ' + c + '. Hãy thử lại hoặc chọn bài khác.'; mpAmb(0);
+  if (YE_SKIP.includes(c) && mpNextOk() && ++MU.errN <= MU.q.length + 2) setTimeout(() => { if (!mpOn() && mpNextOk()) mpNext() }, 1600);
   mpPaint();
 }
 function mpTitle() {
@@ -1715,11 +1743,11 @@ function mpDel(i) {
 }
 /* Chuyển trình phát giữa trang chính và cửa sổ nổi: lưu vị trí/âm lượng/danh sách → hủy iframe cũ → tạo lại tại vị trí đã lưu (không bao giờ có hai iframe). */
 function mpMove() {
-  const e = MU.q[MU.i]; if (!MU.P || !e) return mpPaint();
+  const e = MU.q[MU.i]; if (!MU.P || !e || MU.noPip) return mpPaint();
   const s = mpSnap(); mpKill(1); mpMount(e, { t: s.t, pi: s.pi, play: s.play });
 }
 function mpPlace() {
-  const w = $('#mpw'), s = $('#mps'), inMain = !!MU.P && !PW;
+  const w = $('#mpw'), s = $('#mps'), inMain = !!MU.P && !mpInPip();
   w.hidden = !inMain; s.classList.toggle('on', inMain); if (!inMain) return;
   if ($('#dp').classList.contains('on')) { const r = s.getBoundingClientRect(); w.classList.remove('dk'); w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px' }
   else { w.style.cssText = ''; w.classList.add('dk') }
@@ -1747,7 +1775,7 @@ function mpPaint() {
     const o = g('mpo'); if (o) o.disabled = !live;
     const p = g('mpp'); if (p) { p.disabled = !pv; if (!p.firstChild) p.innerHTML = ICO.pv; p.title = 'Bài trước' }
     if (main) {
-      tx('me', MU.msg || (PW && MU.P ? 'Trình phát đang ở cửa sổ nổi.' : ''));
+      tx('me', MU.msg || (PW && MU.P ? (MU.noPip ? 'Cửa sổ nổi đang điều khiển trình phát (video vẫn chạy ở trang chính).' : 'Trình phát đang ở cửa sổ nổi.') : ''));
       const v = g('mvol'); if (v && dc.activeElement !== v) v.value = MU.vol;
       const sig = MU.q.map(x => x.id + x.t).join('|') + '#' + MU.i + (live ? 1 : 0), q = g('mq');
       if (q && sig !== MU.sig) { MU.sig = sig; q.innerHTML = MU.q.map((x, k) => '<div class="qr' + (k === MU.i ? ' on' : '') + '"><button class="qt" data-a="mpq" data-k="p" data-i="' + k + '">' + (k + 1) + '. ' + pfE(x.t || (x.k === 'l' ? 'Playlist ' + x.id.slice(0, 10) + '…' : 'youtu.be/' + x.id)) + '</button><button class="qx" data-a="mpq" data-k="x" data-i="' + k + '" aria-label="Xóa khỏi hàng đợi">✕</button></div>').join('') }
@@ -1780,6 +1808,7 @@ function pipEnd() {
   const s = MU.P ? mpSnap() : 0, e = MU.q[MU.i];
   try { if (PW) PW.clearInterval(PIt) } catch (x) {}
   PW = 0; PIt = 0;
+  if (MU.noPip && MU.host === window) return mpPaint();   /* trình phát vốn ở trang chính: giữ nguyên, không dựng lại */
   if (s && e) { mpKill(1); mpMount(e, { t: s.t, pi: s.pi, play: s.play }) }
   mpPaint();
 }
@@ -1803,7 +1832,7 @@ A.pip = async () => {
   if (PW) { try { PW.focus() } catch (e) {} return }
   try { PW = await documentPictureInPicture.requestWindow({ width: 320, height: 520 }) } catch (e) { PW = 0; return say('Không mở được cửa sổ nổi (trình duyệt từ chối hoặc cần bấm trực tiếp vào nút).', 1) }
   const d = PW.document; pipUpd.sg = ''; pipUpd.ak = '';
-  d.head.innerHTML = '<meta charset="utf-8"><title>Chân Nhân Đạo</title><style>' + PCSS + '</style>';
+  d.head.innerHTML = '<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Chân Nhân Đạo</title><style>' + PCSS + '</style>';
   d.body.innerHTML = '<section id="c1"><div id="n"><span id="pa"></span><b id="pn"></b><span id="ps"></span></div><div id="pt"></div><div id="pb"><i id="pi"></i></div><div id="pg"><span id="pc"></span><span id="px"></span></div><div id="pk"></div></section>' +
     '<section id="c2"><div id="mn"><span id="mt">Chưa chọn bài nhạc</span><button id="mpo" data-a="mpo">Tắt nhạc</button></div><div id="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div id="mc"><button id="mpt" data-a="mpt"></button><button id="mpn" data-a="mpn"></button></div><div id="pv"></div></section>';
   d.getElementById('pk').onclick = ev => {
