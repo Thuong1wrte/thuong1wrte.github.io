@@ -355,6 +355,16 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab="gu"]) #st2{display:none}
 /* Nội thị: kho tài nguyên đột phá + luyện khí */
 #nrs .nrg{margin:0 0 12px}#nrs .nrg:last-child{margin:0}#nrs .nrg>b{display:block;margin-bottom:2px;color:#e8c872;letter-spacing:.06em}#nrs .row:last-child{border-bottom:0}#nrs .row i{font-style:normal;margin-right:8px;color:#d9b860}#nrs .row small{color:#7f929a}#nrs .row em{font-style:normal;font-weight:600;color:#efe0ae;font-variant-numeric:tabular-nums}
+/* Prompt 2: nhiệm vụ hàng ngày (Động phủ) */
+.dqh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.dqh b{color:#e8c872;letter-spacing:.08em}.dqh small{color:#8fa3ab}
+.dqg{display:flex;align-items:center;gap:12px;margin:8px 0}.dqg span{min-width:96px;font-size:12px;color:#8fa3ab}.dqg span b{font-size:18px;color:#efe0ae;font-variant-numeric:tabular-nums}.dqg .bar{flex:1;margin:0}
+.dqk b{color:#efe0ae}.dqk small{display:block;color:#7f929a}.dqk em{font-style:normal;color:#8fdc9f;font-size:18px}.dqk.ok b{color:#8fdc9f;text-decoration:line-through}.dqk.late b{color:#c9645a}
+.dqm{margin:6px 0;color:#8fa3ab;font-size:13px;line-height:1.5}
+#dqs>summary{cursor:pointer;color:#e8c872;font-weight:600;letter-spacing:.06em}
+.dqc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dqc .b.on{border-color:#d9b860;color:#f6e7b4;background:rgba(217,184,96,.16)}.dqc .b i{font-style:normal;margin-left:5px;color:#8fa3ab}
+.dqr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.dqr input{flex:1 1 150px;min-width:0}.dqr input[data-f=d]{flex:2 1 200px}.dqr label{display:flex;align-items:center;gap:6px;font-size:13px;color:#8fa3ab}.dqr input[type=time]{flex:0 0 auto}
+#dqs input{min-height:36px;padding:6px 8px;border:1px solid var(--ln);border-radius:4px;background:#060a0e;color:#e8e2cc;font:inherit;font-size:14px}#dqs input:focus{outline:1px solid #d9b860}
+#dqe>.b.pri{margin-top:10px}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
 <button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
@@ -371,7 +381,7 @@ body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab=
 <path class="bd rim" d="M200 70L219 80L222 98L211 115L200 120L189 115L178 98L181 80Z"/><path class="bd rim" d="M181 84L183 66L200 58L217 66L219 84L211 76L200 72L189 76Z"/><path class="bd rim" d="M194 60L200 40L206 60Z"/><path class="rim" d="M190 62H210M187 97L196 99M204 99L213 97"/></svg><canvas id="qc" width="400" height="440" aria-hidden="true"></canvas></div>
 <div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
-<div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></section>
+<div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div><div class="p dqp" id="dq"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></section>
 <section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="nk"><h2>Nhật ký tu luyện</h2><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
@@ -648,7 +658,121 @@ function bcRecFix(x, tid) {
 }
 function bcHistFix(a) { const seen = new Set(); return (Array.isArray(a) ? a : []).map(x => bcRecFix(x)).filter(r => r && !seen.has(r.tid) && seen.add(r.tid)).slice(-100) }
 /*BCD-END*/
-const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef() });
+/*DQ:LOGIC*/
+/* ===== PROMPT 2: NHIỆM VỤ HÀNG NGÀY LẶP LẠI THEO TUẦN (S.dq, nằm trong khóa chanNhanDao.v1) =====
+   dq.sch[w] = [{ id, n, d, t }]  lịch theo thứ, w = Date.getDay() (0 = Chủ nhật … 6 = Thứ bảy); tối đa 4 việc/ngày; t = 'HH:MM' (mặc định 23:59, giờ địa phương).
+   dq.days['YYYY-MM-DD'] = { date, dow, total, done, missed, proc, procAt, pen, tasks: [{ id, n, d, t, due, st, at }] }
+     tasks là BẢN CHỤP của lịch lúc tạo ngày (sửa lịch sau đó không đổi chúng); id riêng cho từng lần thực hiện ('<ngày>#<số>-<mã>');
+     due = mốc hạn (ms); st = 'todo' | 'done' | 'missed'; at = thời điểm hoàn thành (ms). Ngày nghỉ: total = 0.
+     proc = 1 khi ngày đã được xử lý (đúng một lần), procAt = lúc xử lý. pen: Prompt 3 đặt 1 (CND_DQ.ack) sau khi đã xét Thiên Phạt cho ngày đó.
+   dq.hist = [{ id, date, dow, n, d, t, at }]  CHỈ nhiệm vụ đã hoàn thành (dành cho Prompt 4); nhiệm vụ bỏ lỡ không vào đây và không sang ngày sau.
+   dq.cur = ngày mới nhất đã có bản ghi; dq.rev tăng sau mỗi lần ghi để các tab nhận ra bản mới hơn (khóa phụ K + '.dqrev').
+   Mọi thay đổi đi qua dqCommit: đọc bản dq MỚI NHẤT đang lưu → áp dụng → chỉ ghi lại phần dq, nên nhiều tab không xử lý trùng một ngày. */
+const DQ_MAX = 4, DQ_KEEP = 400, DQ_D = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const DQ_RE = /^\d{4}-\d{2}-\d{2}$/, dqP = n => (n < 10 ? '0' : '') + n;
+const dqKey = d => d.getFullYear() + '-' + dqP(d.getMonth() + 1) + '-' + dqP(d.getDate());
+const dqTime = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '23:59';
+const dqDue = (k, t) => { const a = k.split('-').map(Number), b = t.split(':').map(Number); return new Date(a[0], a[1] - 1, a[2], b[0], b[1], 59, 999).getTime() };
+const dqStr = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+const dqId = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const dqDow = k => { const a = k.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]).getDay() };
+const dqdef = () => ({ rev: Date.now(), cur: '', sch: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, days: {}, hist: [] });
+function dqSum(y) { y.total = y.tasks.length; y.done = y.tasks.filter(x => x.st === 'done').length; y.missed = y.tasks.filter(x => x.st === 'missed').length; return y }
+function dqfix(d) {
+  const f = dqdef();
+  if (!d || typeof d !== 'object') return f;
+  if (isFinite(d.rev) && d.rev > 0) f.rev = +d.rev;
+  f.cur = DQ_RE.test(d.cur) ? d.cur : '';
+  for (let w = 0; w < 7; w++) {
+    const a = d.sch && Array.isArray(d.sch[w]) ? d.sch[w] : [];
+    f.sch[w] = a.filter(x => x && dqStr(x.n, 60)).slice(0, DQ_MAX).map(x => ({ id: dqStr(x.id, 40) || dqId(), n: dqStr(x.n, 60), d: dqStr(x.d, 200), t: dqTime(x.t) }));
+  }
+  if (d.days && typeof d.days === 'object') Object.keys(d.days).forEach(k => {
+    const y = d.days[k];
+    if (!DQ_RE.test(k) || !y || !Array.isArray(y.tasks)) return;
+    const ts = y.tasks.filter(x => x && dqStr(x.n, 60)).slice(0, DQ_MAX).map((x, i) => {
+      const t = dqTime(x.t), st = x.st === 'done' ? 'done' : (x.st === 'missed' || y.proc) ? 'missed' : 'todo';
+      return { id: dqStr(x.id, 60) || k + '#' + (i + 1), n: dqStr(x.n, 60), d: dqStr(x.d, 200), t, due: x.due > 0 ? +x.due : dqDue(k, t), st, at: st === 'done' && x.at > 0 ? +x.at : 0 };
+    });
+    f.days[k] = dqSum({ date: k, dow: dqDow(k), tasks: ts, proc: y.proc ? 1 : 0, procAt: y.proc && y.procAt > 0 ? +y.procAt : 0, pen: y.pen ? 1 : 0 });
+  });
+  if (Array.isArray(d.hist)) f.hist = d.hist.filter(x => x && x.id && DQ_RE.test(x.date) && x.at > 0).map(x => ({ id: dqStr(x.id, 60), date: x.date, dow: x.dow | 0, n: dqStr(x.n, 60), d: dqStr(x.d, 200), t: dqTime(x.t), at: +x.at })).slice(-5000);
+  return f;
+}
+/* Tạo bản ghi ngày từ lịch hiện hành (bản chụp: sau đó sửa lịch không đổi ngày này) */
+function dqMake(dq, k) {
+  const w = dqDow(k);
+  return dq.days[k] = dqSum({ date: k, dow: w, tasks: dq.sch[w].map((x, i) => ({ id: k + '#' + (i + 1) + '-' + x.id.slice(-6), n: x.n, d: x.d, t: x.t, due: dqDue(k, x.t), st: 'todo', at: 0 })), proc: 0, procAt: 0, pen: 0 });
+}
+/* Chốt ngày đã kết thúc: việc chưa xong = bỏ lỡ. Chỉ chạy được một lần cho mỗi ngày (proc). */
+function dqClose(y, now) {
+  if (y.proc) return false;
+  y.tasks.forEach(x => { if (x.st !== 'done') x.st = 'missed' });
+  dqSum(y); y.proc = 1; y.procAt = now; return true;
+}
+/* Đưa dq tới thời điểm now: lấp các ngày trình duyệt đã đóng, xử lý mọi ngày đã qua chưa xử lý, tạo ngày hôm nay. Trả về true nếu có đổi. */
+function dqStep(dq, now) {
+  const today = dqKey(new Date(now)); let ch = false;
+  if (dq.cur && dq.cur < today) {
+    const a = dq.cur.split('-').map(Number), d = new Date(a[0], a[1] - 1, a[2] + 1);
+    for (let n = 0; dqKey(d) < today && n < 400; n++, d.setDate(d.getDate() + 1)) { const k = dqKey(d); if (!dq.days[k]) { dqMake(dq, k); ch = true } }
+  }
+  Object.keys(dq.days).sort().forEach(k => { if (k < today && !dq.days[k].proc && dqClose(dq.days[k], now)) ch = true });
+  if (!dq.days[today]) { dqMake(dq, today); ch = true }
+  if (!dq.cur || dq.cur < today) { dq.cur = today; ch = true }
+  const ks = Object.keys(dq.days).sort(), old = ks.slice(0, Math.max(0, ks.length - DQ_KEEP)).filter(k => dq.days[k].proc);
+  old.forEach(k => { delete dq.days[k] }); if (old.length) ch = true;
+  return ch;
+}
+function dqRead() {
+  try { const raw = localStorage.getItem(K); if (raw) { const c = JSON.parse(raw); if (c && c.dq) { const d = dqfix(c.dq); if (d.rev >= S.dq.rev) return d } } } catch (e) {}
+  return dqfix(S.dq);
+}
+function dqAdopt() {
+  try { const m = +localStorage.getItem(K + '.dqrev'); if (m > S.dq.rev) { const d = dqRead(); if (d.rev > S.dq.rev) S.dq = d } } catch (e) {}
+}
+/* fn(dq) sửa bản mới nhất và trả true nếu có thay đổi. Kết quả: true = đã ghi, false = không đổi, null = không ghi được. */
+function dqCommit(fn) {
+  if (lock) return null;
+  const dq = dqRead();
+  if (!fn(dq)) { S.dq = dq; return false }
+  dq.rev = Math.max(dq.rev + 1, Date.now());
+  if (sErr !== 2) {
+    try {
+      const raw = localStorage.getItem(K); let c = raw ? JSON.parse(raw) : null;
+      if (!c || typeof c !== 'object') c = JSON.parse(JSON.stringify(S));
+      c.dq = dq; localStorage.setItem(K, JSON.stringify(c)); localStorage.setItem(K + '.dqrev', '' + dq.rev);
+    } catch (e) { say('Không lưu được nhiệm vụ vào trình duyệt nên thao tác đã bị hủy.', 1); return null }
+  }
+  S.dq = dq; return true;
+}
+const dqRun = now => dqCommit(dq => dqStep(dq, now || Date.now()));
+/* Hoàn thành một nhiệm vụ của HÔM NAY. Trả 'ok' hoặc câu báo lý do không được. Bấm lặp lại không tạo bản ghi trùng. */
+function dqDone(id, now) {
+  now = now || Date.now();
+  const k = dqKey(new Date(now)); let res = 'ok';
+  const r = dqCommit(dq => {
+    const ch = dqStep(dq, now), y = dq.days[k], x = y && y.tasks.find(q => q.id === id);
+    if (!x) { res = 'Nhiệm vụ này không thuộc về hôm nay.'; return ch }
+    if (x.st === 'done') { res = 'Nhiệm vụ này đã hoàn thành rồi.'; return ch }
+    if (x.st !== 'todo' || y.proc) { res = 'Nhiệm vụ này đã bị chốt là bỏ lỡ.'; return ch }
+    if (now > x.due) { res = 'Nhiệm vụ đã quá hạn (hạn ' + x.t + ').'; return ch }
+    x.st = 'done'; x.at = now; dqSum(y);
+    if (!dq.hist.some(h => h.id === x.id)) dq.hist.push({ id: x.id, date: y.date, dow: y.dow, n: x.n, d: x.d, t: x.t, at: now });
+    if (dq.hist.length > 5000) dq.hist.splice(0, dq.hist.length - 5000);
+    return true;
+  });
+  return r === null ? 'Chưa lưu được dữ liệu nên nhiệm vụ chưa được đánh dấu.' : res;
+}
+/* Sửa lịch: trước hết chốt các ngày đã/đang diễn ra bằng lịch cũ, nên lịch mới chỉ áp dụng cho những ngày chưa bắt đầu. fn(sch) trả false nếu không đổi gì. */
+function dqSch(fn, now) {
+  let ok = false;
+  dqCommit(dq => { const ch = dqStep(dq, now || Date.now()); ok = fn(dq.sch) !== false; return ch || ok });
+  return ok;
+}
+function dqAdd(w) { let r = 'ok'; dqSch(s => { if (s[w].length >= DQ_MAX) { r = 'max'; return false } s[w].push({ id: dqId(), n: 'Nhiệm vụ mới', d: '', t: '23:59' }) }); return r }
+/*DQ:END*/
+const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef(), dq: dqdef() });
 
 function fix0(d) {
   const f = def();
@@ -670,7 +794,7 @@ function fix0(d) {
   if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, CF.maxGu, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
   return f;
 }
-function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); return f; }
+function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); f.dq = dqfix(d && d.dq); f.dq.rev = Math.max(f.dq.rev, Date.now()); return f; }
 
 let S, lock = 0, bad = 0, sErr = 0, mig = 0;
 try {
@@ -684,6 +808,7 @@ const idx = () => S.r * 4 + S.s, nf = v => Math.floor(v).toLocaleString('vi-VN')
 function say(m, long) { const t = $('#ts'); t.textContent = m; t.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => t.classList.remove('on'), long ? 9000 : 3500) }
 function save() {
   if (lock) return false;
+  dqAdopt();
   if (S.se && S.se.tab) { if (S.se.tab !== TAB_ID) return false; if (!stillOwner()) { lostOwner(); return false } }
   try { localStorage.setItem(K, JSON.stringify(S)); bad = 0; return true }
   catch (e) { if (!bad) { bad = 1; say('Không thể lưu vào trình duyệt. Hãy dùng "Xuất dữ liệu JSON" để giữ bản sao.', 1) } return false }
@@ -2273,6 +2398,45 @@ A.skg = b => { GCH = +b.dataset.i; renderGuide() };
 A.skp = () => { if (GCH > 0) { GCH--; renderGuide() } };
 A.skf = () => { if (GCH < GD.length - 1) { GCH++; renderGuide() } };
 
+/* ===== PROMPT 2: giao diện nhiệm vụ hàng ngày (nằm trong tab Động phủ, không thêm tab chính) ===== */
+let dqH = '', dqE = '', dqSel = new Date().getDay(), dqDay = '', dqLast = 0;
+function dqEh() {
+  const W = [1, 2, 3, 4, 5, 6, 0], N = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], a = S.dq.sch[dqSel];
+  return '<div class="dqc">' + W.map(w => '<button class="b' + (w === dqSel ? ' on' : '') + '" data-a="dqw" data-w="' + w + '" aria-pressed="' + (w === dqSel) + '" title="' + DQ_D[w] + '">' + N[w] + '<i>' + S.dq.sch[w].length + '</i></button>').join('') + '</div>' +
+    '<p class="dqm"><b>' + DQ_D[dqSel] + '</b>: ' + (a.length ? a.length + '/' + DQ_MAX + ' nhiệm vụ.' : 'ngày nghỉ (chưa có nhiệm vụ).') + ' Lịch mới chỉ áp dụng cho những ngày chưa bắt đầu; hôm nay và các ngày đã qua giữ nguyên.</p>' +
+    a.map(x => '<div class="dqr" data-id="' + esc(x.id) + '"><input data-f="n" maxlength="60" value="' + esc(x.n) + '" aria-label="Tên nhiệm vụ"><input data-f="d" maxlength="200" value="' + esc(x.d) + '" placeholder="Mô tả (tùy chọn)" aria-label="Mô tả nhiệm vụ"><label>Hạn <input type="time" data-f="t" value="' + x.t + '" aria-label="Thời hạn hoàn thành"></label><button class="b" data-a="dqx" data-i="' + esc(x.id) + '">Xóa</button></div>').join('') +
+    '<button class="b pri" data-a="dqa"' + (a.length >= DQ_MAX ? ' disabled' : '') + '>Thêm nhiệm vụ</button>';
+}
+function dqUI() {
+  if (!$('#dq')) return;
+  if (!S.dq) S.dq = dqdef();
+  const now = Date.now(), key = dqKey(new Date(now));
+  if (key !== dqDay || (S.dq.cur !== key && now - dqLast > 5000)) { dqDay = key; dqLast = now; dqRun(now) } else dqAdopt();
+  const y = S.dq.days[key], T = y ? y.tasks : [], tot = T.length, dn = T.filter(x => x.st === 'done').length;
+  const hm = ms => { const d = new Date(ms); return dqP(d.getHours()) + ':' + dqP(d.getMinutes()) };
+  const none = Object.keys(S.dq.sch).every(w => !S.dq.sch[w].length);
+  const h = '<div class="dqh"><b>NHIỆM VỤ HÔM NAY</b><small>' + DQ_D[new Date(now).getDay()] + ' · ' + key.split('-').reverse().join('/') + '</small></div>' +
+    '<div class="dqg"><span>Tiến độ hôm nay<br><b>' + (tot ? dn + '/' + tot : 'Ngày nghỉ') + '</b></span>' + bar(tot ? dn / tot : 0) + '</div>' +
+    (tot ? T.map(x => { const late = x.st === 'todo' && now > x.due; return '<div class="row dqk' + (x.st === 'done' ? ' ok' : late ? ' late' : '') + '"><span><b>' + esc(x.n) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '<small>Hạn ' + x.t + ' · ' + (x.st === 'done' ? 'hoàn thành lúc ' + hm(x.at) : late ? 'quá hạn' : 'chưa hoàn thành') + '</small></span>' + (x.st === 'done' ? '<em>✔</em>' : '<button class="b" data-a="dqok" data-i="' + esc(x.id) + '"' + (late ? ' disabled' : '') + '>Hoàn thành</button>') + '</div>' }).join('')
+      : '<p class="dqm">Hôm nay là ngày nghỉ: không có nhiệm vụ, không bị tính bỏ lỡ và không có Thiên Phạt.' + (none ? ' Mở Lịch Thiên Đạo bên dưới để đặt nhiệm vụ cho từng thứ.' : '') + '</p>');
+  if (h !== dqH) { dqH = h; $('#dq').innerHTML = h }
+  const e = dqEh(); if (e !== dqE) { dqE = e; $('#dqe').innerHTML = e }
+}
+A.dqok = b => { const r = dqDone(b.dataset.i); say(r === 'ok' ? 'Đã hoàn thành nhiệm vụ.' : r); dqUI() };
+A.dqw = b => { dqSel = +b.dataset.w; dqUI() };
+A.dqa = () => { if (dqAdd(dqSel) === 'max') say('Mỗi ngày tối đa ' + DQ_MAX + ' nhiệm vụ.'); dqUI() };
+A.dqx = b => { const id = b.dataset.i; ask('Xóa nhiệm vụ này khỏi lịch? Hôm nay và các ngày đã qua không bị ảnh hưởng.', () => { dqSch(s => { s[dqSel] = s[dqSel].filter(x => x.id !== id) }); dqUI() }) };
+$('#dqe').addEventListener('change', e => {
+  const t = e.target, r = t.closest('.dqr'), f = t.dataset.f; if (!r || !f) return;
+  const id = r.dataset.id; let bad = 0;
+  dqSch(s => { const x = s[dqSel].find(q => q.id === id); if (!x) return false; if (f === 'n') { const v = dqStr(t.value, 60); if (!v) { bad = 1; return false } x.n = v } else if (f === 'd') x.d = dqStr(t.value, 200); else x.t = dqTime(t.value) });
+  const x = S.dq.sch[dqSel].find(q => q.id === id); if (x) t.value = f === 'n' ? x.n : f === 'd' ? x.d : x.t;
+  if (bad) say('Tên nhiệm vụ không được để trống.');
+  dqE = dqEh();
+});
+/* Cổng dữ liệu cho Prompt 3 (Thiên Phạt) và Prompt 4 (lịch sử): đọc days / hist; pending = ngày đã xử lý mà Thiên Phạt chưa xét; ack(ngày) đánh dấu đã xét. */
+window.CND_DQ = { day: k => S.dq.days[k] || null, days: () => S.dq.days, hist: () => S.dq.hist, pending: () => Object.keys(S.dq.days).sort().map(k => S.dq.days[k]).filter(y => y.proc && !y.pen), ack: k => dqCommit(dq => { const y = dq.days[k]; if (!y || !y.proc || y.pen) return false; y.pen = 1; return true }) };
+dqRun(); dqUI();
 tick(); rLog(); kick(); setInterval(tick, 500);
 if (sErr === 1) say('Dữ liệu cũ bị hỏng nên đã được sao lưu riêng; ứng dụng bắt đầu lại từ đầu.', 1);
 if (sErr === 2) say('Trình duyệt chặn LocalStorage: tiến độ sẽ không được lưu. Hãy xuất JSON thường xuyên.', 1);
@@ -2641,7 +2805,7 @@ $('#mvol').addEventListener('input', e => { MU.vol = +e.target.value; try { MU.P
 addEventListener('scroll', mpPlace, { passive: true }); addEventListener('resize', mpPlace);
 mpPaint();
 
-{ const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint() } }
+{ const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint(); dqUI() } }
 rPf(); rBk(); wlScan(); setInterval(wlScan, 4000);
 /* Thanh Chân nguyên / Tu vi ở đầu giao diện: đọc thẳng S.zy, S.xp. render() chạy ngay sau mọi thao tác đổi số và mỗi 500ms của tick hiện có,
    nên không thêm bộ đếm; chỉ chạm DOM khi giá trị đổi. Thanh đỏ mờ (u) trễ lại phía sau khi giá trị giảm. */
