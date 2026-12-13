@@ -212,7 +212,7 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 #mq{max-height:132px;overflow:auto;margin:2px 0 6px}.qr{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--ln)}.qr.on .qt{color:#5ef2d6}.qt{flex:1;min-width:0;text-align:left;background:none;border:0;color:#b9c7cc;font:inherit;font-size:13px;padding:5px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qx{background:none;border:0;color:#8fa3ab;cursor:pointer;padding:4px 8px}
 #mu .mv{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}#mu .mv label{display:flex;align-items:center;gap:8px;flex:1}#mu #mvol{padding:0;border:0;background:none;accent-color:#d9b860;min-width:80px;width:auto;height:auto}#mu .mv .b{margin:0;padding:5px 10px;font-size:12px}
 
-/* Thanh Chân nguyên + Tu vi ghim ở đầu giao diện (dùng chung mọi tab) */
+/* Thanh Chân nguyên + Tu vi ghim ở đầu giao diện (chỉ hiện ở mục Cổ trùng, xem quy tắc body[data-tab]) */
 #hbs{position:sticky;top:0;z-index:4;display:grid;gap:4px;margin:0 0 8px;padding:2px 0 6px;background:linear-gradient(#05090d 75%,#05090d00)}
 .hb{position:relative;height:22px;border:1px solid var(--ln);border-radius:4px;background:#060a0e;overflow:hidden;font-size:12px;line-height:20px}
 .hb u,.hb i{position:absolute;left:0;top:0;bottom:0;width:0}
@@ -351,8 +351,12 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 .bcst{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:13px}.bcst span{color:#8fa3ab}.bcst b{color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}
 .bch1{--c:150,165,172;margin:6px 0;border:1px solid #2a3740;border-left:3px solid rgb(var(--c));border-radius:6px;background:rgba(6,10,14,.5)}.bch1.run{--c:217,184,96}.bch1.lose{--c:201,100,90}.bch1>summary{cursor:pointer;padding:8px 10px;font-size:13.5px;color:#cdd8dc}.bch1>summary small{display:block;color:#7f929a;font-size:12px}.bch1>summary b{color:rgb(var(--c))}.bch1>.bcdl,.bch1>.bctw,.bch1>.bcnt{margin:0 10px 10px}
 .bcau{display:block;width:100%;margin:8px 0 0;min-height:40px}.bcau.on{border-color:#d9b860;color:#f6e7b4;background:rgba(217,184,96,.16);box-shadow:0 0 10px rgba(217,184,96,.3)}
+/* Chân nguyên + Tu vi chỉ hiện ở mục Cổ trùng: ẩn thanh ghim và khối chỉ số ở mọi mục khác (body[data-tab] do render/nav đặt) */
+body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab="gu"]) #st2{display:none}
+/* Nội thị: kho tài nguyên đột phá + luyện khí */
+#nrs .nrg{margin:0 0 12px}#nrs .nrg:last-child{margin:0}#nrs .nrg>b{display:block;margin-bottom:2px;color:#e8c872;letter-spacing:.06em}#nrs .row:last-child{border-bottom:0}#nrs .row i{font-style:normal;margin-right:8px;color:#d9b860}#nrs .row small{color:#7f929a}#nrs .row em{font-style:normal;font-weight:600;color:#efe0ae;font-variant-numeric:tabular-nums}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
-<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
+<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
 <div id="pfh" class="pfh"></div>
 <div id="hbs"><div class="hb" id="hbz" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="hb tv" id="hbx" role="img"><u></u><i></i><span><em></em><b></b></span></div></div>
@@ -368,8 +372,7 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 <div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
 <div class="p" id="st2"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></section>
-<section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><button class="b bt" data-a="bt">Đột phá</button></section>
-<section class="s" id="nv"><h2>Nhiệm vụ tu luyện</h2><div class="p"><input id="tn" placeholder="Tên nhiệm vụ" maxlength="80"> <input id="tmn" type="number" min="1" max="600" placeholder="Phút" style="width:80px"><button class="b" data-a="add">Thêm</button></div><div class="p"><div id="tp"></div><div class="bar"><i id="tb"></i></div><div id="tkl"></div></div></section>
+<section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="nk"><h2>Nhật ký tu luyện</h2><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
 <section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section><section class="s" id="fg"><h2>Lò Rèn Tiên Khí</h2><div class="fgn" id="fgn"><button class="b on" data-a="fgsub" data-v="lr">Lò Rèn</button><button class="b" data-a="fgsub" data-v="pt">Phường Thị</button></div><div class="fgp" id="fgp-lr"><button class="b" id="fgsk" data-a="fgskip" aria-pressed="false">Bỏ qua hoạt ảnh đập: tắt</button><div class="fgf" id="fgf"><b>爐 Lò Rèn</b><span class="fgH"></span><span class="fgFl"></span><span class="fgbar"><i></i></span></div><div class="p"><b>Chỉ số nhân vật</b><div class="fgv"><span>HP</span><b id="fgs-h"></b></div><div class="fgv"><span>ATK</span><b id="fgs-a"></b></div></div><div class="fgk" id="fgcs"></div><div class="p"><b>Lịch sử rèn</b><div id="fgHL"></div></div></div><div class="fgp" id="fgp-pt" hidden><div class="fgk" id="fgms"></div><div class="p"><b>Lịch sử giao dịch</b><div id="fgHT"></div></div></div></section><section class="s" id="bc"><h2>Bí Cảnh Thiên Địa</h2>
@@ -703,7 +706,7 @@ function stillOwner() {
 function lostOwner() {
   if (lostOwner.b) return; lostOwner.b = 1; wlDrop();
   try { const raw = localStorage.getItem(K); if (raw) S = fix(JSON.parse(raw)); else S.se = null } catch (e) { S.se = null }
-  ambOff(); lostOwner.b = 0; render(); rTk(); rLog();
+  ambOff(); lostOwner.b = 0; render(); rLog();
   say('Phiên nhập định đã được tab khác tiếp quản. Tab này ngừng ghi dữ liệu và đã đồng bộ lại.', 1);
 }
 function acquireLock() { const l = readLock(); if (l && l.id !== TAB_ID) return false; try { localStorage.setItem(LOCK_KEY, JSON.stringify({ id: TAB_ID, exp: Date.now() + LOCK_TTL })) } catch (e) {} wlHold(); return true }
@@ -814,7 +817,7 @@ function sync() {
   return el;
 }
 
-let ls = 0, lh = '', ll = '', rk = '', cb = null, lf = null, capT = 0, LAST = 0;
+let ls = 0, lh = '', ll = '', rk = '', nrk = '', cb = null, lf = null, capT = 0, LAST = 0;
 
 function tick() {
   const e = S.se;
@@ -873,7 +876,7 @@ function modal(h, nb) {
 function ask(m, f) { modal('<p>' + m + '</p><p><button class="b" data-a="yes">Đồng ý</button><button class="b" data-a="ok">Hủy</button></p>', 1); cb = f; const c = $('#md [data-a=ok]'); if (c) c.focus() }
 function flash(big) { if (RM) return; const f = $('#fl'); f.classList.remove('go'); f.classList.toggle('big', !!big); void f.offsetWidth; f.classList.add('go') }
 
-let ei = -1;
+
 
 /* Dùng chức năng khi đang nhập định: không dừng, không đặt lại phiên. Chỉ chặn khi phiên đang do tab khác giữ.
    sync() chốt Tu vi/Chân nguyên mới nhất theo mốc e.cr (chỉ cộng phần chưa tính) trước khi đọc hoặc trừ, nên không cộng trùng và không ghi đè. */
@@ -885,9 +888,9 @@ function sessGate() {
 const A = {
   nav(b) {
     $$('.s').forEach(x => x.classList.toggle('on', x.id === b.dataset.v));
+    document.body.dataset.tab = b.dataset.v;
     $$('nav button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-current', x === b ? 'page' : 'false') });
     if (b.dataset.v === 'nk') rLog();
-    if (b.dataset.v === 'nv') rTk();
     render(); kick();
   },
   start() {
@@ -1052,25 +1055,6 @@ const A = {
   },
   ok() { cb = null; $('#md').classList.remove('on'); if (lf && lf.focus) lf.focus() },
   yes() { const f = cb; A.ok(); if (f) f() },
-  add() {
-    const n = $('#tn').value.trim().slice(0, 80);
-    if (!n) return say('Hãy nhập tên nhiệm vụ.');
-    if (S.tk.length >= 300) return say('Đã đạt tối đa 300 nhiệm vụ.');
-    S.tk.push({ n, m: Math.min(600, Math.max(0, Math.round(+$('#tmn').value) || 0)), d: 0 });
-    $('#tn').value = $('#tmn').value = '';
-    save(); rTk();
-  },
-  tg(b) { const t = S.tk[+b.dataset.i]; if (t) { t.d = t.d ? 0 : Date.now(); save(); rTk() } },
-  ed(b) { ei = +b.dataset.i; rTk(); const f = $('#en'); if (f) f.focus() },
-  sv() {
-    const t = S.tk[ei], n = $('#en').value.trim().slice(0, 80);
-    if (!t) return;
-    if (!n) return say('Tên nhiệm vụ không được để trống.');
-    t.n = n; t.m = Math.min(600, Math.max(0, Math.round(+$('#em').value) || 0));
-    ei = -1; save(); rTk();
-  },
-  cx() { ei = -1; rTk() },
-  rm(b) { const i = +b.dataset.i; ask('Xóa nhiệm vụ này?', () => { ei = -1; S.tk.splice(i, 1); save(); rTk() }) },
   snd() { S.set.snd ^= 1; save(); render(); if (S.set.snd) tone(660, .3, .08) },
   amb() { S.set.amb ^= 1; S.set.amb ? ambOn() : ambOff(); save(); render() },
   ex() { if (S.se && ownsSession(S.se)) sync(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = pfFile(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) },
@@ -1078,7 +1062,7 @@ const A = {
   rs() {
     if (S.se && !ownsSession(S.se)) return say('Không thể xóa dữ liệu khi tab khác đang chạy phiên nhập định.');
     ask('Xóa toàn bộ dữ liệu tu luyện? Trình duyệt vẫn giữ một bản dự phòng gần nhất, nhưng nên xuất JSON trước.', () => {
-      stash(); ambOff(); releaseLock(); lock = 0; S = def(); save(); render(); rTk(); rLog();
+      stash(); ambOff(); releaseLock(); lock = 0; S = def(); save(); render(); rLog();
     });
   },
   gsel(b) { openFz(b.dataset.k, b) },
@@ -1092,6 +1076,7 @@ function render() {
   document.body.style.setProperty('--c', 'rgb(' + C[S.r] + ')');
   document.body.style.setProperty('--cr', '' + C[S.r]);
   document.body.classList.toggle('run', !!(e && e.run));
+  document.body.dataset.tab = ($('.s.on') || {}).id || '';
   {
     const cnLabel = ZN[S.r];
     const rt = '<span>' + lbl(i) + '</span><small>' + cnLabel + '</small>';
@@ -1115,21 +1100,16 @@ function render() {
   const ld = '<div class="ld">' + RN.map((q, k) => '<i class="' + (k < S.r ? 'dn' : k == S.r ? 'cu' : '') + '" style="--k:' + C[k] + '" title="' + q + ' chuyển">' + (k + 1) + '</i>').join('') + '</div>' +
     '<div class="pp">' + SN.map((q, k) => '<span class="' + (k < S.s ? 'dn' : k == S.s ? 'cu' : '') + '">' + q + '</span>').join('') + '</div>';
   if (ld !== ll) { ll = ld; $('#lad').innerHTML = ld }
+  {
+    const rs = '<div class="nrg"><b>Tài nguyên đột phá</b>' + RS.map(r => '<div class="row"><span><b>' + r.n + '</b><br><small>' + r.d + ' +' + r.b + '% tỷ lệ đột phá đại cảnh giới.</small></span><em>×' + nf(S.gu.res[r.id] || 0) + '</em></div>').join('') + '</div>' +
+      '<div class="nrg"><b>Tài nguyên luyện khí</b>' + Object.keys(FG.mt).map(k => '<div class="row"><span><i>' + FG.mt[k].g + '</i><b>' + FG.mt[k].n + '</b></span><em>×' + nf(S.fg[k] || 0) + '</em></div>').join('') + '</div>';
+    if (rs !== nrk) { nrk = rs; $('#nrs').innerHTML = rs }
+  }
   $('#bsn').textContent = 'Âm thanh hiệu ứng: ' + (S.set.snd ? 'bật' : 'tắt'); $('#bsn').classList.toggle('on', !!S.set.snd); $('#bam').classList.toggle('on', !!S.set.amb);
   $('#bam').textContent = 'Âm thanh môi trường: ' + (S.set.amb ? 'bật' : 'tắt');
   $('#bsn').setAttribute('aria-pressed', S.set.snd ? 'true' : 'false');
   $('#bam').setAttribute('aria-pressed', S.set.amb ? 'true' : 'false');
   $('#cv').setAttribute('aria-label', ap + ', ' + en + ' ' + Math.round(S.zy / c * 100) + '%');
-}
-
-function rTk() {
-  const t = S.tk, dn = t.filter(x => x.d).length;
-  $('#tp').textContent = 'Hoàn thành ' + dn + '/' + t.length + ' nhiệm vụ · dự kiến ' + t.reduce((a, x) => a + x.m, 0) + ' phút';
-  $('#tb').style.width = (t.length ? dn / t.length * 100 : 0) + '%';
-  $('#tkl').innerHTML = t.length ? t.map((x, i) => i === ei
-    ? '<div class="row"><input id="en" maxlength="80" value="' + esc(x.n) + '" aria-label="Tên nhiệm vụ"><input id="em" type="number" min="0" max="600" value="' + x.m + '" aria-label="Số phút dự kiến" style="width:80px"><button class="b" data-a="sv">Lưu</button><button class="b" data-a="cx">Hủy</button></div>'
-    : '<div class="row"><button class="b" data-a="tg" data-i="' + i + '" aria-pressed="' + (x.d ? 'true' : 'false') + '" aria-label="Đã hoàn thành: ' + esc(x.n) + '">' + (x.d ? '✓' : '○') + '</button><span class="' + (x.d ? 'd' : '') + '">' + esc(x.n) + (x.m ? ' · ' + x.m + ' phút' : '') + '</span><button class="b" data-a="ed" data-i="' + i + '">Sửa</button><button class="b" data-a="rm" data-i="' + i + '">Xóa</button></div>'
-  ).join('') : '<p>Chưa có nhiệm vụ. Hãy thêm một việc cần làm.</p>';
 }
 
 function rLog() {
@@ -1138,7 +1118,7 @@ function rLog() {
   const lo = f == 'a' ? 0 : +d0;
   const L = S.h.filter(x => x.t >= lo).reverse();
   const T = k => L.reduce((a, x) => a + x[k], 0);
-  $('#ls').innerHTML = '<p>Số phiên: <b>' + L.length + '</b> · Tổng thời gian: <b>' + Math.round(T('d') / 6e4) + ' phút</b></p><p>' + energyName() + ': <b>' + nf(T('z')) + '</b> · Tu vi: <b>' + T('x').toFixed(1) + '</b> · Nhiệm vụ đã xong: <b>' + S.tk.filter(x => x.d && x.d >= lo).length + '</b></p>';
+  $('#ls').innerHTML = '<p>Số phiên: <b>' + L.length + '</b> · Tổng thời gian: <b>' + Math.round(T('d') / 6e4) + ' phút</b></p><p>' + energyName() + ': <b>' + nf(T('z')) + '</b> · Tu vi: <b>' + T('x').toFixed(1) + '</b></p>';
   $('#lg').innerHTML = L.length ? L.slice(0, 100).map(x => '<div class="row"><span>' + new Date(x.t).toLocaleString('vi-VN') + '<br>' + Math.round(x.d / 6e4) + ' phút · ' + lbl(x.r * 4 + x.s) + '</span><span>+' + x.z + ' ' + energyName(x.r) + '<br>+' + x.x + ' tu vi</span></div>').join('') + (L.length > 100 ? '<p>Và ' + (L.length - 100) + ' phiên cũ hơn.</p>' : '') : '<p>Chưa có phiên nhập định nào trong khoảng này.</p>';
   $('#lb').innerHTML = S.bt.length ? S.bt.slice().reverse().map(x => {
     const label = x.type === 'xian' ? '✦ Thành Tiên · ' : x.ok === 0 ? '✗ Thất bại · ' : '✓ ';
@@ -1527,7 +1507,7 @@ function bcStale() {
   let d; try { const raw = localStorage.getItem(K); if (!raw) return false; d = fix(JSON.parse(raw)) } catch (e) { return false }
   const o = d.bc;
   if (o.active && o.tid === S.bc.tid && !o.settled) return false;
-  S = d; render(); rLog(); rTk();
+  S = d; render(); rLog();
   say('Chuyến này đã được xử lý ở một tab khác. Dữ liệu đã được đồng bộ lại, không cộng tài nguyên lần nữa.', 1);
   return true;
 }
@@ -1969,11 +1949,10 @@ addEventListener('storage', e => {
   if (S.se && ownsSession(S.se)) { say('Bỏ qua cập nhật từ tab khác vì tab này đang giữ phiên nhập định.', 1); return }
   try { S = fix(JSON.parse(e.newValue)) } catch (er) { return }
   ambOff();
-  render(); rTk(); rLog();
+  render(); rLog();
   say('Dữ liệu vừa được cập nhật từ một tab khác.');
 });
 $('#ft').onchange = rLog;
-$('#tn').onkeydown = e => { if (e.key === 'Enter') A.add() };
 $('#fi').onchange = e => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f) return;
@@ -2049,7 +2028,7 @@ $('#fi').onchange = e => {
     } });
   }
   ['#st', '#st2', '#lad', '#ho', '#ls', '#gr'].forEach(s => inst(s, '', 0));
-  inst('#gi', 'k', 1); inst('#tkl', '', 1); ['#lg', '#lb', '#lh', '#ha'].forEach(s => inst(s, 'h', 1));
+  inst('#gi', 'k', 1); ['#lg', '#lb', '#lh', '#ha'].forEach(s => inst(s, 'h', 1));
   inst('#rl', '', 0, (el, f) => { if (!f) { el.classList.remove('chg'); void el.offsetWidth; el.classList.add('chg') } });
   document.addEventListener('animationend', e => { if (e.animationName === 'cin') e.target.classList.remove('nw'); if (e.animationName === 'ck') e.target.classList.remove('pop') });
 
@@ -2097,8 +2076,7 @@ $('#fi').onchange = e => {
   }
   new MutationObserver(() => { if ($('#gz').hidden && PH) { const p = PH; PH = null; if (p.amt > 0) fly(p) } }).observe($('#gz'), { attributes: true, attributeFilter: ['hidden'] });
 
-  /* ---- Nhiệm vụ, thông báo, hộp thoại ---- */
-  { const g = A.tg; A.tg = function (b) { g.call(A, b); if (b.getAttribute('aria-pressed') === 'true') b.classList.add('pop') } }
+  /* ---- Thông báo, hộp thoại ---- */
   { const g = say; say = function (m, l) { g(m, l); $('#ts').className = 'on ' + (/thất bại|bị hỏng|chặn|Không thể|không lưu/i.test(m) ? 'er' : /Không đủ|Hãy |Nhập số|[Tt]ab khác|tối đa/.test(m) ? 'wn' : /Thu được|Đã nhập|cập nhật/.test(m) ? 'ok' : '') } }
   { const g = modal; modal = function (h, nb) { g(h, nb); const m = $('#md');
       m.querySelectorAll(':scope>div>*,:scope .xian>:not(h2)').forEach((c, i) => { c.style.animationDelay = Math.min(i, 8) * .08 + 's' });
@@ -2131,7 +2109,7 @@ const GD = (() => {
     '<b>Cổ trùng</b>: con trùng nhận được khi nhập định. Kích hoạt nó (tốn nguyên lực) để đi tìm tài nguyên.',
     `<b>Tài nguyên</b>: ${rsN()}. Chỉ dùng để tăng tỷ lệ thành công khi đột phá đại cảnh giới.`]) +
     h4('Vòng lặp phát triển') + ol(['Nhập định → nhận Tu vi, nguyên lực và cổ trùng.', 'Kết thúc phiên → dùng nguyên lực kích hoạt cổ trùng để kiếm tài nguyên.', 'Đủ Tu vi → đột phá. Từ Đỉnh phong lên chuyển kế cần thêm tài nguyên để tăng tỷ lệ.', 'Có hai cổ trùng giống nhau → hợp luyện thành cổ trùng chuyển cao hơn, kiếm tài nguyên tốt hơn.']) +
-    nt('Tài nguyên không tự sinh theo thời gian, không nhận qua nhiệm vụ. Cách duy nhất để có tài nguyên là kích hoạt cổ trùng.')],
+    nt('Tài nguyên không tự sinh theo thời gian. Cách duy nhất để có tài nguyên là kích hoạt cổ trùng.')],
 
   ['Hướng dẫn bắt đầu tu luyện', () => ol([
     'Mở mục <b>Động phủ</b> trên thanh điều hướng.',
@@ -2153,14 +2131,14 @@ const GD = (() => {
     'Ứng dụng không có tu luyện khi đóng trang. Chỉ nguyên lực tự hồi theo giờ thực (Chương 4).',
     'Mỗi lúc chỉ một tab trình duyệt giữ được phiên. Đang có phiên thì không đột phá, không kích hoạt hoặc hợp luyện cổ trùng được.'])],
 
-  ['Cảnh giới và đột phá', () => stg() + `<p>Có ${RN.length * SN.length} cảnh giới = ${RN.length} chuyển × ${SN.length} giai (${SN.join(' → ')}). Mục <b>Nội thị</b> hiện bậc thang cảnh giới của bạn.</p>` +
+  ['Cảnh giới và đột phá', () => stg() + `<p>Có ${RN.length * SN.length} cảnh giới = ${RN.length} chuyển × ${SN.length} giai (${SN.join(' → ')}). Mục <b>Nội thị</b> hiện bậc thang cảnh giới cùng số tài nguyên đột phá và tài nguyên luyện khí của bạn.</p>` +
     h4('Tu vi, nguyên lực và tài nguyên đột phá khác nhau thế nào?') + tb(['', 'Là gì', 'Nhận từ', 'Dùng để'], [
     ['Tu vi', 'Điểm kinh nghiệm', 'Nhập định', 'Bị trừ khi đột phá'],
     ['Chân nguyên / Tiên nguyên', 'Năng lượng có giới hạn', 'Nhập định, tự hồi', '<b>Kích hoạt cổ trùng.</b> Đột phá không trừ nguyên lực'],
     ['Tài nguyên', rsN(), 'Kích hoạt cổ trùng', 'Tùy chọn: tăng tỷ lệ đột phá đại cảnh giới']]) +
     h4('Tu vi cần để rời mỗi giai') + tb(['Chuyển'].concat(SN), RN.map((q, r) => [q].concat(SN.map((_, k) => r * 4 + k >= 35 ? '—' : nf(need(r * 4 + k)))))) +
     '<p>Mỗi giai cần ' + CF.xpMin + ' phút nhập định ở Nhất chuyển để đầy Tu vi (kể từ 0); càng lên cao càng chậm, số phút theo từng chuyển: ' + RN.map((q, r) => q + ' ' + +(CF.xpMin / CF.xm[r]).toFixed(2)).join(' · ') + '. Cổ trùng vẫn nhận 1 con mỗi ' + CF.cyc / 6e4 + ' phút. Đỉnh phong cần nhiều Tu vi hơn các giai trước.</p>' +
-    h4('Đột phá tiểu cảnh giới (trong một chuyển)') + `<p>Khi thanh Tu vi đầy, nút <b>Đột phá</b> (ở Động phủ và Nội thị) sáng lên. Bấm là thành công 100%, trừ đúng lượng Tu vi, không cần tài nguyên.</p>` +
+    h4('Đột phá tiểu cảnh giới (trong một chuyển)') + `<p>Khi thanh Tu vi (xem ở mục <b>Cổ trùng</b>) đầy, nút <b>Đột phá</b> (ở Động phủ và Nội thị) sáng lên. Bấm là thành công 100%, trừ đúng lượng Tu vi, không cần tài nguyên.</p>` +
     h4('Đột phá đại cảnh giới (Đỉnh phong → Sơ giai chuyển kế)') + ol([
     'Không cần kết thúc phiên: đột phá ngay khi đang nhập định, phiên vẫn tiếp tục chạy.',
     'Thanh Tu vi phải đầy, rồi bấm <b>Đột phá</b>: hộp thoại liệt kê các tài nguyên.',
@@ -2213,7 +2191,7 @@ const GD = (() => {
     h4('Dùng vào đâu?') + `<p>Chỉ dùng khi <b>đột phá đại cảnh giới</b> (từ Đỉnh phong lên chuyển kế). Mỗi loại bạn tích chọn sẽ tốn một lượng cố định (bảng dưới) và cộng thêm tỷ lệ thành công. Không có công dụng nào khác.</p>` +
     tb(['Đột phá lên', 'Số lượng mỗi loại'], CF.BTC.map((q, r) => [RN[r + 1] + ' chuyển', nf(q)])) +
     h4('Mối liên hệ') + ol(['Nhập định → nhận <b>cổ trùng</b> và <b>nguyên lực</b>.', 'Dùng <b>nguyên lực</b> kích hoạt <b>cổ trùng</b> → nhận <b>tài nguyên</b>.', 'Dùng <b>tài nguyên</b> khi đột phá đại cảnh giới → tỷ lệ thành công cao hơn.']) +
-    nt('Tài nguyên không tự sinh, không nhận qua nhiệm vụ và không mua được. Chỉ kích hoạt cổ trùng mới cho tài nguyên. Xem số lượng ở <b>Thiên tài địa bảo</b> (mục Cổ trùng) hoặc trong hộp thoại đột phá.')],
+    nt('Tài nguyên không tự sinh và không mua được. Chỉ kích hoạt cổ trùng mới cho tài nguyên. Xem số lượng ở <b>Thiên tài địa bảo</b> (mục Cổ trùng), mục <b>Nội thị</b> hoặc trong hộp thoại đột phá.')],
 
   ['Hợp luyện cổ trùng', () => {
     const g0 = GT.find(g => g.n === 'Nguyệt Quang Cổ') || GT[0];
@@ -2245,12 +2223,8 @@ const GD = (() => {
     'Cả hai trường hợp đều không tốn Chân nguyên hay Tiên nguyên.']) + '</div>';
   }],
 
-  ['Nhiệm vụ và nhật ký', () => h4('Nhiệm vụ') + ul([
-    'Mục <b>Nhiệm vụ</b> là danh sách việc cần làm của riêng bạn: nhập tên (tối đa 80 ký tự), số phút dự kiến, bấm <b>Thêm</b> (tối đa 300 nhiệm vụ).',
-    'Bấm nút tròn ○ để đánh dấu xong (✓); <b>Sửa</b>, <b>Xóa</b> để chỉnh. Phần đầu trang cho biết số nhiệm vụ đã xong và tổng phút dự kiến.',
-    '<b>Hoàn thành nhiệm vụ không nhận thưởng</b> (không cộng Tu vi, cổ trùng hay tài nguyên). Hãy dùng nó để lên kế hoạch cho các phiên nhập định.']) +
-    h4('Nhật ký tu luyện') + ul([
-    'Bộ lọc <b>Tất cả / Hôm nay / 7 ngày qua</b> và phần tóm tắt: số phiên, tổng phút, nguyên lực, Tu vi, nhiệm vụ đã xong.',
+  ['Nhật ký', () => h4('Nhật ký tu luyện') + ul([
+    'Bộ lọc <b>Tất cả / Hôm nay / 7 ngày qua</b> và phần tóm tắt: số phiên, tổng phút, nguyên lực, Tu vi.',
     'Danh sách phiên: ngày giờ, số phút, cảnh giới lúc đó, nguyên lực và Tu vi nhận được.',
     '<b>Lịch sử đột phá</b>: thành công, thất bại, Thành Tiên và tỷ lệ đã dùng.',
     '<b>Lịch sử kích hoạt cổ trùng</b>: cổ trùng, tài nguyên, hệ số, chi phí (lưu 30 lần gần nhất).']) +
@@ -2260,7 +2234,7 @@ const GD = (() => {
     h4('Bước 1: Bắt đầu tu luyện') + ol([`Mở <b>Động phủ</b>, bấm <b>Bắt đầu nhập định</b>.`, `Ở lại tới phút ${cm()}: thông báo cho biết bạn nhận cổ trùng đầu tiên. Giai đầu (${lbl(0)}) cần ${nf(need(0))} Tu vi, tức ${CF.xpMin} phút nhập định.`, `Nhập định ${CF.xpMin} phút là bạn có ${Math.min(CF.maxGu, Math.floor(CF.xpMin * 6e4 / CF.cyc))} cổ trùng và đủ Tu vi lên giai kế. Bấm <b>Kết thúc nhập định</b>.`]) +
     h4('Bước 2: Làm quen với cổ trùng') + ol(['Mở mục <b>Cổ trùng</b>, đọc từng thẻ trong Kho cổ trùng.', `Xem dòng "Tìm: ..." để biết cổ trùng cho tài nguyên nào. Mới nhận thì tất cả đều ${RN[0]} chuyển.`, 'Chọn thẻ muốn dùng, đọc Chi phí và xác suất.']) +
     h4('Bước 3: Tích lũy tài nguyên') + ol(['Bấm <b>Kích hoạt</b> trên thẻ đã chọn, xem kết quả (làm được cả khi đang nhập định).', 'Lặp lại tới khi nguyên lực không đủ chi phí, rồi nhập định tiếp để nạp lại và nhận thêm cổ trùng.', `Mục tiêu: gom tài nguyên cho lần đột phá đại cảnh giới đầu tiên (${lbl(3)} → ${lbl(4)}): mỗi loại muốn dùng cần ${CF.BTC[0]} cái.`]) +
-    h4('Bước 4: Chuẩn bị đột phá') + ol(['Kiểm tra thanh Tu vi (Động phủ hoặc Nội thị): đầy thì nút Đột phá sáng.', 'Nguyên lực không bị trừ khi đột phá, nhưng cần cho việc kiếm tài nguyên.', `Ở Đỉnh phong, kiểm tra số tài nguyên trong Thiên tài địa bảo so với mức cần (${btCost()} mỗi loại ở chuyển hiện tại).`]) +
+    h4('Bước 4: Chuẩn bị đột phá') + ol(['Kiểm tra thanh Tu vi (hiện ở mục Cổ trùng): đầy thì nút Đột phá ở Động phủ hoặc Nội thị sáng.', 'Nguyên lực không bị trừ khi đột phá, nhưng cần cho việc kiếm tài nguyên.', `Ở Đỉnh phong, kiểm tra số tài nguyên trong Thiên tài địa bảo so với mức cần (${btCost()} mỗi loại ở chuyển hiện tại).`]) +
     h4('Bước 5: Đột phá cảnh giới') + ol(['Bấm <b>Đột phá</b>. Giai thường: thành công ngay. Đỉnh phong: chọn tài nguyên, xem Tỷ lệ cuối, bấm <b>Bắt đầu đột phá</b>.', 'Kiểm tra cảnh giới mới ở Nội thị: giới hạn nguyên lực và tên nguyên lực có thể đã đổi.', 'Xem kết quả trong Nhật ký → Lịch sử đột phá.']) +
     h4('Bước 6: Phát triển lâu dài') + ul([`Nhập định đủ ${mx()} phút để nhận ${CF.maxGu} cổ trùng mỗi phiên.`, 'Gom các cặp cổ trùng giống nhau để hợp luyện lên chuyển cao.', 'Ưu tiên kích hoạt cổ trùng chuyển cao để có tỷ lệ tốt và sản lượng lớn.', 'Lặp lại: nhập định, kích hoạt, đột phá.'])],
 
@@ -2278,7 +2252,6 @@ const GD = (() => {
       q('Làm thế nào để bắt đầu phiên mới?', 'Bấm <b>Bắt đầu nhập định</b> ở Động phủ. Bộ đếm về 00:00.') +
       q('Tu vi hoặc nguyên lực không tăng dù đang nhập định?', 'Thanh Tu vi đầy thì dừng tăng (hãy đột phá); khiếu đầy thì nguyên lực dừng tăng (hãy kích hoạt cổ trùng để tiêu bớt).') +
       q('Có tu luyện khi đóng trang được không?', 'Không. Chỉ nguyên lực tự hồi theo giờ thực.') +
-      q('Hoàn thành nhiệm vụ có thưởng không?', 'Không, nhiệm vụ chỉ là danh sách việc cần làm.') +
       q('Báo "tab khác đang chạy phiên"?', `Chỉ một tab giữ được phiên. Hãy kết thúc phiên ở tab đó, hoặc chờ khóa hết hạn (${LOCK_TTL / 1000} giây) sau khi đóng tab.`) +
       q('Báo không lưu được vào trình duyệt?', 'Trình duyệt đang chặn hoặc hết chỗ lưu trữ. Dùng Xuất dữ liệu JSON thường xuyên để giữ bản sao.')
   }]
@@ -2300,7 +2273,7 @@ A.skg = b => { GCH = +b.dataset.i; renderGuide() };
 A.skp = () => { if (GCH > 0) { GCH--; renderGuide() } };
 A.skf = () => { if (GCH < GD.length - 1) { GCH++; renderGuide() } };
 
-tick(); rTk(); rLog(); kick(); setInterval(tick, 500);
+tick(); rLog(); kick(); setInterval(tick, 500);
 if (sErr === 1) say('Dữ liệu cũ bị hỏng nên đã được sao lưu riêng; ứng dụng bắt đầu lại từ đầu.', 1);
 if (sErr === 2) say('Trình duyệt chặn LocalStorage: tiến độ sẽ không được lưu. Hãy xuất JSON thường xuyên.', 1);
 if (lock) say('Dữ liệu cũ bị hỏng và không sao lưu được nên tạm thời chưa ghi đè. Hãy xuất hoặc xóa dữ liệu trong Thiết lập.', 1);
@@ -2369,7 +2342,7 @@ function applyData(d, rk) {
   ambOff(); lock = 0; S = n;
   if (!save()) { S = old; lock = oldLock; if (got && !(old.se && old.se.tab === TAB_ID)) releaseLock(); render(); say('Lưu dữ liệu mới thất bại. Dữ liệu cũ được giữ nguyên.', 1); return 0 }
   if (!S.se) releaseLock(); else heartbeatLock();
-  rPf.g = ''; render(); rTk(); rLog(); rBk(); return 1;
+  rPf.g = ''; render(); rLog(); rBk(); return 1;
 }
 function rBk() {
   let h = 'Chưa có bản dự phòng.';
