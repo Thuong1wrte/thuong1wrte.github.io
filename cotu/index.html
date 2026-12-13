@@ -211,10 +211,150 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 #me{display:block;min-height:1em;color:#e0a07a;font-size:12px;margin:4px 0}
 #mq{max-height:132px;overflow:auto;margin:2px 0 6px}.qr{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--ln)}.qr.on .qt{color:#5ef2d6}.qt{flex:1;min-width:0;text-align:left;background:none;border:0;color:#b9c7cc;font:inherit;font-size:13px;padding:5px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qx{background:none;border:0;color:#8fa3ab;cursor:pointer;padding:4px 8px}
 #mu .mv{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}#mu .mv label{display:flex;align-items:center;gap:8px;flex:1}#mu #mvol{padding:0;border:0;background:none;accent-color:#d9b860;min-width:80px;width:auto;height:auto}#mu .mv .b{margin:0;padding:5px 10px;font-size:12px}
+
+/* Thanh Chân nguyên + Tu vi ghim ở đầu giao diện (dùng chung mọi tab) */
+#hbs{position:sticky;top:0;z-index:4;display:grid;gap:4px;margin:0 0 8px;padding:2px 0 6px;background:linear-gradient(#05090d 75%,#05090d00)}
+.hb{position:relative;height:22px;border:1px solid var(--ln);border-radius:4px;background:#060a0e;overflow:hidden;font-size:12px;line-height:20px}
+.hb u,.hb i{position:absolute;left:0;top:0;bottom:0;width:0}
+.hb i{background:linear-gradient(90deg,rgba(var(--cr),.12),rgba(var(--cr),.7));transition:width .35s ease-out}
+.hb u{background:#c9645a;opacity:.8;transition:width .9s ease .35s}
+.hb.tv i{background:linear-gradient(90deg,rgba(217,184,96,.12),rgba(217,184,96,.75))}
+.hb span{position:relative;display:flex;justify-content:space-between;gap:8px;padding:0 8px;white-space:nowrap;color:#e8e2cc;text-shadow:0 1px 2px #000}
+.hb em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}.hb b{font-weight:600;font-variant-numeric:tabular-nums}
+.hb.dn{animation:hbd .6s ease-out}@keyframes hbd{30%{border-color:#c9645a;box-shadow:0 0 10px #c9645a}}
+@media(prefers-reduced-motion:reduce){.hb i,.hb u{transition:none}.hb.dn{animation:none}}
+
+.fgn{display:flex;gap:6px;margin-bottom:12px}.fgn .b{flex:1;margin:0}.fgn .b.on{background:rgba(217,184,96,.18);box-shadow:0 0 12px rgba(217,184,96,.25)}
+.fgf{position:relative;height:78px;margin:0 0 12px;border:1px solid #6b5a2a;border-radius:8px;background:linear-gradient(#0a1217,#05090c);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#e8c872;letter-spacing:.2em}
+.fgf::before{content:"";position:absolute;left:50%;bottom:-34px;width:200px;height:96px;margin-left:-100px;border-radius:50%;background:radial-gradient(#f3a23a,#b8421f 45%,#0000 70%);opacity:.45}
+.fgf b{position:relative;font-weight:400}
+.fgf.ok::before{animation:fgG .9s ease-out}.fgf.bad{animation:fgS .5s linear}.fgf.bad::before{animation:fgD .9s ease-out}.fgf.no::before{animation:fgL .6s ease-out}
+@keyframes fgG{0%,100%{opacity:.45;transform:scale(1)}40%{opacity:1;transform:scale(1.5)}}
+@keyframes fgD{0%{opacity:.45}30%{opacity:.9}100%{opacity:.12;transform:scale(.6)}}
+@keyframes fgL{0%,100%{opacity:.45}35%{opacity:.8}}
+@keyframes fgS{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.fgk{display:grid;gap:12px}@media(min-width:560px){.fgk{grid-template-columns:1fr 1fr}}
+.fgc{position:relative;overflow:hidden}.fgc h3,.fgk h3{margin:4px 0 8px;font-size:18px;font-weight:400;color:#e8c872}
+.fgc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+.fgc.ok::after{background:radial-gradient(circle at 50% 30%,rgba(255,230,140,.55),#0000 70%);animation:fgO .9s ease-out}
+.fgc.bad::after{background:radial-gradient(circle at 50% 30%,rgba(220,80,60,.4),#0000 70%);animation:fgO .9s ease-out}
+.fgc.no::after{background:radial-gradient(circle at 50% 30%,rgba(190,210,220,.28),#0000 70%);animation:fgO .6s ease-out}
+@keyframes fgO{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.fgi{width:64px;height:64px;margin:0 auto 6px;border:1px solid #6b5a2a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#e8c872;background:#0a1319}
+.fgc.ok .fgi{animation:fgI .9s ease-out}.fgc.bad .fgi{animation:fgB .9s ease-out}
+@keyframes fgI{40%{transform:scale(1.18);box-shadow:0 0 22px rgba(232,200,114,.8)}}@keyframes fgB{30%{opacity:.3}}
+.fgr{position:absolute;left:8px;right:8px;top:6px;text-align:center;font-weight:700;opacity:0;pointer-events:none;color:#f6e7b4;z-index:1}
+.fgc.bad .fgr{color:#e8907f}.fgc.no .fgr{color:#aebfc6}
+.fgc.ok .fgr,.fgc.bad .fgr,.fgc.no .fgr{animation:fgT 1.1s ease-out both}
+@keyframes fgT{0%{opacity:0;transform:translateY(10px)}20%,75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.fgv{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--ln);font-size:14px}.fgv span{color:#8fa3ab}.fgv b{color:#e8dcb0;font-weight:400}
+.fgm{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.fgm span{flex:1;min-width:64px;text-align:center;padding:3px 2px;border:1px solid var(--ln);border-radius:4px;font-size:12px;color:#8fa3ab}.fgm span.on{border-color:var(--gd);color:#f6e7b4;background:rgba(217,184,96,.12)}
+.fgl{color:#e8907f!important}
+.fgq{display:flex;justify-content:center;gap:4px;align-items:center;margin:8px 0}.fgq .b{margin:0;padding:8px 12px}.fgq input{width:84px;text-align:center}
+.fgt{font-size:13px;margin:4px 0 8px}
+#fgsk{width:100%;margin:0 0 10px}#fgsk.on{background:rgba(217,184,96,.18);box-shadow:0 0 12px rgba(217,184,96,.25)}
+.fgf{height:104px}.fgf::after{content:"";position:absolute;left:50%;bottom:10px;width:90px;height:12px;margin-left:-45px;border-radius:2px 2px 5px 5px;background:linear-gradient(#9aa5ad,#2a3238);box-shadow:0 0 10px #0009}
+.fgH{position:absolute;left:50%;top:-8px;width:8px;height:74px;margin-left:-4px;border-radius:3px;background:linear-gradient(90deg,#7a5530,#3a2514);transform-origin:50% 0;transform:rotate(-78deg);opacity:0;pointer-events:none;will-change:transform}
+.fgH::after{content:"";position:absolute;left:-17px;bottom:-4px;width:42px;height:20px;border-radius:3px;background:linear-gradient(#d3dadf,#59636c);box-shadow:0 0 8px #000a}
+.fgf.xhm .fgH{opacity:1;animation:fgW .42s cubic-bezier(.45,0,.85,.35) forwards}.fgf.xhm b{opacity:.3}
+@keyframes fgW{0%{transform:rotate(-78deg)}28%{transform:rotate(-92deg)}100%{transform:rotate(0)}}
+.fgFl{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 78%,#fff6c8,#ffb347 30%,#0000 68%)}
+.fgf.xhit .fgFl{animation:fgF .32s ease-out}@keyframes fgF{0%{opacity:.95}100%{opacity:0}}
+.fgf.xhit,.fgc.xhit{animation:fgS .26s linear}
+.fgbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#1a242a}.fgbar i{display:block;height:100%;background:linear-gradient(90deg,#b8421f,#f3a23a,#ffe39a);transform:scaleX(0);transform-origin:0 50%}
+.fgf.xhm .fgbar i{animation:fgPb .84s linear forwards}@keyframes fgPb{to{transform:scaleX(1)}}
+.fgsp{position:absolute;left:50%;bottom:20px;width:3px;height:3px;border-radius:50%;background:#ffd36a;box-shadow:0 0 6px #ff9a2e;pointer-events:none;animation:fgSp .55s ease-out forwards}@keyframes fgSp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.fgdu{position:absolute;left:50%;bottom:18px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(150,160,166,.35);pointer-events:none;text-decoration:none;animation:fgDu .8s ease-out forwards}@keyframes fgDu{to{transform:translate(var(--x),-26px) scale(2.2);opacity:0}}
+.fgf.xrs b{font-size:30px;letter-spacing:.05em;opacity:1}.fgf.bad.xrs b{color:#e8907f}.fgf.no.xrs b{color:#aebfc6}
+.fgc.xt2 .fgr{font-size:17px}.fgc.xt3 .fgr{font-size:20px;color:#ffe58a}.fgc.xt5 .fgr{font-size:24px;color:#ffd0ff;text-shadow:0 0 12px #b86bff}
+.fgc.xt3{--c:255,214,102}.fgc.xt5{--c:190,110,255}.fgc.xt2{--c:255,230,140}.fgc.xt2,.fgc.xt3,.fgc.xt5{animation:fgPu 1.2s ease-out}
+@keyframes fgPu{30%{box-shadow:0 0 28px 4px rgba(var(--c),.8)}100%{box-shadow:0 0 0 0 rgba(var(--c),0)}}
+.fgf.xsk,.fgc.xsk{animation:none!important}.fgf.xsk::before,.fgc.xsk::after,.fgc.xsk .fgi{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fgH,.fgFl,.fgbar i,.fgsp,.fgdu{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.fgf,.fgf::before,.fgc::after,.fgc .fgi{animation:none!important}.fgc.ok .fgr,.fgc.bad .fgr,.fgc.no .fgr{animation:none;opacity:1}}
+@media(max-width:700px){nav{overflow-x:auto;scrollbar-width:none}nav button{flex:1 0 auto;padding-left:9px;padding-right:9px;white-space:nowrap}}
+
+/* ===== BÍ CẢNH THIÊN ĐỊA · PROMPT 1/3 ===== */
+.bcs{position:relative;overflow:hidden;margin:4px 0 10px;border-radius:10px;text-align:center;border:1px solid rgba(217,184,96,.3);background:radial-gradient(ellipse at 50% 108%,rgba(var(--cr),.22),transparent 62%),radial-gradient(ellipse at 50% -10%,#12293a,#03060a 78%);box-shadow:0 0 0 1px #02050a,0 0 44px rgba(var(--cr),.14),inset 0 0 70px #000}
+.bcs::after{content:"";position:absolute;inset:6px;z-index:3;pointer-events:none;border:1px solid rgba(217,184,96,.12);background:linear-gradient(#d9b860,#d9b860) 0 0/14px 1px,linear-gradient(#d9b860,#d9b860) 0 0/1px 14px,linear-gradient(#d9b860,#d9b860) 100% 0/14px 1px,linear-gradient(#d9b860,#d9b860) 100% 0/1px 14px,linear-gradient(#d9b860,#d9b860) 0 100%/14px 1px,linear-gradient(#d9b860,#d9b860) 0 100%/1px 14px,linear-gradient(#d9b860,#d9b860) 100% 100%/14px 1px,linear-gradient(#d9b860,#d9b860) 100% 100%/1px 14px;background-repeat:no-repeat}
+.bcf{position:absolute;inset:-30% -20%;pointer-events:none;background:radial-gradient(30% 24% at 25% 65%,rgba(180,210,230,.11),transparent 70%),radial-gradient(34% 22% at 75% 40%,rgba(180,210,230,.08),transparent 70%);animation:bcd 26s ease-in-out infinite alternate}
+.bcf.b{background:radial-gradient(28% 22% at 62% 78%,rgba(var(--cr),.13),transparent 70%),radial-gradient(30% 20% at 18% 28%,rgba(150,170,210,.08),transparent 70%);animation-duration:38s;animation-direction:alternate-reverse}
+@keyframes bcd{to{transform:translate3d(8%,-4%,0) scale(1.12)}}
+.bcy{position:absolute;left:50%;top:-25%;width:80%;height:150%;margin-left:-40%;pointer-events:none;background:linear-gradient(180deg,rgba(255,244,200,.2),rgba(var(--cr),.07) 48%,transparent 82%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.6;animation:bcy 7s ease-in-out infinite alternate}
+@keyframes bcy{to{opacity:.28}}
+.bcl{position:absolute;left:var(--x);bottom:-8px;width:var(--w);height:var(--w);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,rgba(var(--cr),.95) 38%,transparent 72%);opacity:0;animation:bcu var(--d) linear var(--s) infinite}
+@keyframes bcu{0%{opacity:0;transform:translate3d(0,0,0)}14%{opacity:.95}78%{opacity:.5}100%{opacity:0;transform:translate3d(var(--dx),-190px,0)}}
+.bcn{position:relative;z-index:2;padding:10px 10px 8px}
+.bcs:not(.on) .bcn{padding:18px 10px 14px}
+.bcm{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}.bcm small{margin-bottom:3px;font-size:12px;letter-spacing:.3em;text-indent:.3em;color:#9fb3ba}.bcm small:empty{display:none}
+.bcr{position:relative;width:96px;height:96px;margin:0 auto;display:grid;place-items:center}
+.bcs:not(.on) .bcr{width:132px;height:132px}
+.bcg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bcg circle{fill:none;stroke:rgba(217,184,96,.55);stroke-width:1;stroke-dasharray:3 7;transform-origin:50px 50px;animation:sp 28s linear infinite}
+.bcg circle+circle{stroke:rgba(var(--cr),.75);stroke-dasharray:1 5;animation-duration:42s;animation-direction:reverse}
+.bcz{position:relative;font-size:38px;font-weight:600;line-height:1;background:linear-gradient(#f6e7b4,#c59a3a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(var(--cr),.55));font-variant-numeric:tabular-nums}
+.bcz.l4{font-size:30px}.bcz.l5{font-size:24px}.bcs:not(.on) .bcz{font-size:58px}
+.bcz.bump{animation:bcb .8s var(--e1)}@keyframes bcb{from{opacity:.25;transform:translateY(-10px) scale(1.2)}}
+.bcfl{position:relative;display:block;margin-top:4px;color:#9fb3ba;font-size:13px;letter-spacing:.16em}.bcfl:empty{display:none}
+#bci{padding:16px 14px}#bci p{margin:0 auto 10px;max-width:32em;font-size:14.5px;color:#b9c7cc}
+.bcsp{display:flex;justify-content:center;gap:18px;margin:12px 0 14px;font-size:14px}.bcsp span{color:#8fa3ab}.bcsp b{color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}
+.bcc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.bcc .hb{flex:1 1 160px;min-width:0}
+.bcat{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 8px;border:1px solid #6b5a2a;border-radius:999px;background:#0a1319;white-space:nowrap}
+.bcat i{font-style:normal;color:var(--gd);font-size:18px}.bcat span{font-size:12px;letter-spacing:.12em;color:#8fa3ab}.bcat b{color:#f6e7b4;font-weight:600;font-variant-numeric:tabular-nums}
+.hb.hp{height:26px;line-height:24px;font-size:13px}
+.hb.hp i{background:linear-gradient(90deg,#7d2f38,#d9645c);box-shadow:0 0 8px rgba(201,100,90,.5)}
+.hb.hp u{background:#f0c36a;opacity:.55}
+.bcnt{display:block;margin-top:6px;color:#7f929a;font-size:12px;line-height:1.45}
+.bch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.bch b{color:var(--gd);font-weight:600;letter-spacing:.04em}.bch small{color:#7f929a;font-size:12px}
+.bcph{font-size:12px;padding:1px 10px;border:1px solid rgba(var(--cr),.55);border-radius:999px;color:#bfe3da;white-space:nowrap}.bcph.cb{border-color:#c9645a;color:#e8907f}.bcph.lv{border-color:#d9b860;color:#e8c872}
+.bcv{position:relative;text-align:center;padding:2px 2px 0}
+.bcvi{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:6px auto 12px;border-radius:50%;font-size:34px;line-height:1;color:#fff;background:radial-gradient(circle,rgba(var(--k),.95),rgba(var(--k),.12) 72%);box-shadow:0 0 28px rgba(var(--k),.62),inset 0 0 16px rgba(255,255,255,.14)}
+.bcvi::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(var(--k),.4)}
+.bcv.t-none .bcvi{filter:grayscale(.8) brightness(.62);box-shadow:none}
+.bcv small{display:block;color:#8fa3ab;font-size:13px}
+.bcv h3{margin:0 0 4px;font-size:18px;font-weight:600;color:#efe0ae;letter-spacing:.04em}
+.bcv.t-monster h3{color:#e8907f}
+.bcv p{margin:4px auto 0;max-width:30em;font-size:13.5px;line-height:1.5;color:#aebfc6}
+#bcev{min-height:224px;display:flex;flex-direction:column;justify-content:center}
+.bcvq{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:2px 0 4px}.bcvq b{font-size:20px;font-weight:600;color:#f6e7b4}.bcvq em{font-style:normal;font-size:28px;line-height:1;color:rgb(var(--k));text-shadow:0 0 14px rgba(var(--k),.7);font-variant-numeric:tabular-nums}
+.bcv p.bcvn{margin-top:6px;font-size:12.5px;color:#7fc8b8}
+.bcv.bn .bcvi{animation:bcp .75s var(--e1) both}
+.bcv.bn>:not(.bcvi){animation:up .5s .22s var(--e1) both}
+@keyframes bcp{from{opacity:0;transform:scale(.35)}60%{transform:scale(1.1)}to{opacity:1;transform:none}}
+.bcfy{position:absolute;left:100%;top:-2px;margin-left:6px;font-size:22px;font-weight:600;white-space:nowrap;opacity:0;color:#fff3c4;text-shadow:0 0 12px rgb(var(--k));pointer-events:none;animation:bcf 1.5s .35s ease-out both}
+@keyframes bcf{from{opacity:0;transform:translateY(14px) scale(.7)}25%{opacity:1}to{opacity:0;transform:translateY(-26px) scale(1.15)}}
+.bcw{margin-top:12px;padding:12px;border:1px dashed rgba(201,100,90,.6);border-radius:8px;background:repeating-linear-gradient(135deg,rgba(201,100,90,.06) 0 8px,transparent 8px 16px);text-align:center}
+.bcw>b{color:#e8907f;letter-spacing:.06em}.bcw p{margin:4px 0 0;font-size:13px;color:#aebfc6}
+.bcb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}.bcb:empty{display:none}
+.bcb .b{flex:1 1 150px;max-width:260px;margin:0;min-height:46px}
+.bcwt{width:100%;margin:0;text-align:center;font-size:13px;line-height:1.5;color:#aebfc6}
+.bcmo{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:8px}.bcmo>i{flex:none;width:46px;height:46px;line-height:44px;text-align:center;font-style:normal;font-size:28px;border:1px solid rgba(201,100,90,.7);border-radius:50%;background:#0a1319;color:#e8907f}.bcmo>div:nth-child(2){flex:1;min-width:0}.bcmo b{color:#e8907f}.bcmo small{display:block;color:#8fa3ab;font-size:12.5px}
+.hb.hp.mo i{background:linear-gradient(90deg,#6a3a1a,#e0904a);box-shadow:0 0 8px rgba(224,144,74,.45)}
+#bcwl{margin-top:10px;min-height:44px}.bcw .bcl0{margin:0;font-size:12px;letter-spacing:.12em;color:#8fa3ab}.bcw .bcl1{margin:3px 0 0;border-radius:4px}.bcw .bcl1.g b{color:#f0c36a}.bcw .bcl1.r b{color:#e8907f}
+.bcw .bcl1.hit{animation:bch .7s ease-out}@keyframes bch{from{background:rgba(201,100,90,.35);transform:translateX(-4px)}40%{transform:translateX(3px)}}
+.bcw .bcres{margin:8px 0 0;padding:6px 8px;border-radius:6px;font-weight:600;letter-spacing:.04em;color:#f3ecd2}.bcres.win{background:rgba(70,150,110,.3);border:1px solid #4a9a78}.bcres.lose{background:rgba(201,100,90,.28);border:1px solid #c9645a}.bcres.run{background:rgba(217,184,96,.22);border:1px solid #d9b860}
+#bcwa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#bcwa[hidden]{display:none}#bcwa .b{flex:1 1 130px;margin:0;min-height:46px}
+@media(prefers-reduced-motion:reduce){.bcw .bcl1.hit{animation:none}}
+.bcgl{margin:8px 0 0;font-size:13px;color:#8fa3ab}
+.bck{display:grid;gap:8px;margin:6px 0 4px}.bck.q4{grid-template-columns:repeat(4,1fr)}.bck.q2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:340px){.bck.q4{grid-template-columns:repeat(2,1fr)}}
+.bck1{text-align:center;padding:8px 4px 6px;border:1px solid rgba(var(--k),.28);border-radius:6px;background:radial-gradient(circle at 50% 0,rgba(var(--k),.1),rgba(6,10,14,.9) 70%);opacity:.62}
+.bck1.has{opacity:1;border-color:rgba(var(--k),.7);box-shadow:0 0 14px rgba(var(--k),.24)}
+.bck1 i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;font-style:normal;font-size:17px;color:#fff;background:radial-gradient(circle,rgba(var(--k),.85),rgba(var(--k),.1) 72%)}
+.bck1 b{display:block;min-height:2.5em;font-weight:400;font-size:12px;line-height:1.25;color:#cdd8dc}
+.bck1 span{display:block;font-size:17px;color:#efe0ae;font-variant-numeric:tabular-nums}
+.bck1.up{animation:bcpu 1.1s ease-out}@keyframes bcpu{30%{transform:scale(1.08);box-shadow:0 0 24px rgba(var(--k),.85)}}
+@media(prefers-reduced-motion:reduce){.bcf,.bcy,.bcl,.bcg circle,.bcz.bump,.bcv.bn .bcvi,.bcv.bn>*,.bcfy,.bck1.up{animation:none!important}.bcl{display:none}}
+.bcsum{text-align:center;--c:150,165,172}.bcsum.run{--c:217,184,96}.bcsum.lose{--c:201,100,90}.bcsum h3{margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:.08em;color:rgb(var(--c))}
+.bcdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0;text-align:left}.bcdl>div{padding:5px 8px;border:1px solid #243038;border-radius:6px;background:rgba(6,10,14,.6)}.bcdl dt{font-size:11.5px;color:#7f929a}.bcdl dd{margin:0;font-size:14px;color:#efe0ae;word-break:break-all;font-variant-numeric:tabular-nums}
+.bctw{overflow-x:auto;margin:8px 0}.bct{width:100%;border-collapse:collapse;font-size:13px}.bct th,.bct td{padding:5px 8px;border-bottom:1px solid #243038;text-align:right}.bct th:first-child,.bct td:first-child{text-align:left}.bct th{color:#8fa3ab;font-weight:400}.bct td{color:#cdd8dc;font-variant-numeric:tabular-nums}.bct tr.tot td{color:#efe0ae;font-weight:600}
+.bcst{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:13px}.bcst span{color:#8fa3ab}.bcst b{color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}
+.bch1{--c:150,165,172;margin:6px 0;border:1px solid #2a3740;border-left:3px solid rgb(var(--c));border-radius:6px;background:rgba(6,10,14,.5)}.bch1.run{--c:217,184,96}.bch1.lose{--c:201,100,90}.bch1>summary{cursor:pointer;padding:8px 10px;font-size:13.5px;color:#cdd8dc}.bch1>summary small{display:block;color:#7f929a;font-size:12px}.bch1>summary b{color:rgb(var(--c))}.bch1>.bcdl,.bch1>.bctw,.bch1>.bcnt{margin:0 10px 10px}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
-<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
+<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
 <div id="pfh" class="pfh"></div>
+<div id="hbs"><div class="hb" id="hbz" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="hb tv" id="hbx" role="img"><u></u><i></i><span><em></em><b></b></span></div></div>
 <section class="s on" id="dp"><h2 id="rl"></h2>
 <div id="stage"><canvas id="cv" width="400" height="440" role="img" aria-label="Không khiếu"></canvas>
 <svg id="fig" viewBox="0 0 400 440" role="img" aria-label="Cổ Sư đả tọa nhập định"><defs><linearGradient id="bd" x2="0" y2="1"><stop offset="0" stop-color="#0d1c27" stop-opacity=".72"/><stop offset="1" stop-color="#04080c" stop-opacity=".5"/></linearGradient><radialGradient id="hg"><stop offset="0" class="tc" stop-opacity=".85"/><stop offset="1" class="tc" stop-opacity="0"/></radialGradient></defs>
@@ -231,7 +371,16 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 <section class="s" id="nv"><h2>Nhiệm vụ tu luyện</h2><div class="p"><input id="tn" placeholder="Tên nhiệm vụ" maxlength="80"> <input id="tmn" type="number" min="1" max="600" placeholder="Phút" style="width:80px"><button class="b" data-a="add">Thêm</button></div><div class="p"><div id="tp"></div><div class="bar"><i id="tb"></i></div><div id="tkl"></div></div></section>
 <section class="s" id="nk"><h2>Nhật ký tu luyện</h2><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
-<section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
+<section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section><section class="s" id="fg"><h2>Lò Rèn Tiên Khí</h2><div class="fgn" id="fgn"><button class="b on" data-a="fgsub" data-v="lr">Lò Rèn</button><button class="b" data-a="fgsub" data-v="pt">Phường Thị</button></div><div class="fgp" id="fgp-lr"><button class="b" id="fgsk" data-a="fgskip" aria-pressed="false">Bỏ qua hoạt ảnh đập: tắt</button><div class="fgf" id="fgf"><b>爐 Lò Rèn</b><span class="fgH"></span><span class="fgFl"></span><span class="fgbar"><i></i></span></div><div class="p"><b>Chỉ số nhân vật</b><div class="fgv"><span>HP</span><b id="fgs-h"></b></div><div class="fgv"><span>ATK</span><b id="fgs-a"></b></div></div><div class="fgk" id="fgcs"></div><div class="p"><b>Lịch sử rèn</b><div id="fgHL"></div></div></div><div class="fgp" id="fgp-pt" hidden><div class="fgk" id="fgms"></div><div class="p"><b>Lịch sử giao dịch</b><div id="fgHT"></div></div></div></section><section class="s" id="bc"><h2>Bí Cảnh Thiên Địa</h2>
+<div class="bcs" id="bcs"><i class="bcf"></i><i class="bcf b"></i><i class="bcy"></i><div class="bcn" aria-live="polite"><div class="bcr"><svg class="bcg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="40"/></svg><div class="bcm"><small id="bcsm"></small><b class="bcz" id="bcz"></b></div></div><span class="bcfl" id="bcfl"></span></div></div>
+<div class="p c" id="bci"></div>
+<div class="p" id="bcx" hidden></div>
+<div id="bca" hidden>
+<div class="p" id="bcp"><div class="bcc"><div class="hb hp" id="bchp" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="bcat" title="Sức tấn công thực tế"><i>劍</i><span>ATK</span><b id="bcatk"></b></div></div></div>
+<div class="p" id="bce"><div class="bch"><b id="bceh">Cơ duyên tầng này</b><span class="bcph" id="bcph"></span></div><div id="bcev"></div><div class="bcw" id="bcw" hidden><b>Khu vực chiến đấu</b><div id="bcwm"></div><div id="bcwl"></div><div id="bcwa"></div></div></div>
+<div class="bcb" id="bcb"></div>
+<div class="p" id="bck"><div class="bch"><b>Kho thu thập</b><small>chỉ của chuyến này</small></div><div id="bckg"></div><small class="bcnt">Tài nguyên ở đây chỉ vào kho chính khi kết thúc chuyến thám hiểm.</small></div>
+</div><div class="p" id="bch2"><div class="bch"><b>LỊCH SỬ KHÁM PHÁ</b><small>thống kê trong 100 chuyến gần nhất</small></div><div id="bchs"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
 <div id="pfm"></div><div id="mpw" hidden><div id="mpc"></div></div>
 <script>
 'use strict';
@@ -264,8 +413,9 @@ const CF = {
   base: i => Math.max(12, Math.round(90 - 2.2 * i)),
   pen: .35,
   rate: r => 1 + .6 * (r - 1),
-  medSec: 1800, /* nhập định bấy nhiêu giây thì đầy khiếu: nguyên lực/giây = giới hạn ÷ medSec */
-  xpMin: 50, /* nhập định bấy nhiêu phút thì đầy thanh Tu vi của một giai: Tu vi/phút = need ÷ xpMin */
+  medSec: 6000, /* Chân nguyên: 100 phút (6000 giây) từ 0 đến đầy ở MỌI chuyển, không phụ thuộc hệ số Tu vi: nguyên lực/giây = giới hạn ÷ medSec (dùng cho cả nhập định lẫn tự hồi) */
+  xpMin: 100, /* Nhất chuyển: nhập định bấy nhiêu phút thì đầy thanh Tu vi của một giai. Tu vi/phút = need ÷ xpMin × xm[chuyển] */
+  xm: [1, .95, .9, .85, .8, .75, .65, .55, .5], /* hệ số tốc độ Tu vi theo chuyển (thấp nhất 50%). CHỈ áp dụng cho Tu vi, không áp dụng cho Chân nguyên hay Cổ trùng */
 };
 
 const cap = r => CF.CAP[Math.max(0, Math.min(8, r | 0))];
@@ -275,7 +425,7 @@ const guName = r => r >= 6 ? 'Tiên cổ' : 'Cổ trùng';
 
 const lbl = i => RN[i >> 2] + ' chuyển ' + SN[i & 3];
 const need = i => Math.round(60 * Math.pow(1.22, i) * (i % 4 == 3 ? 1.5 : 1));
-const xr = i => need(i) / CF.xpMin;
+const xm = i => CF.xm[Math.max(0, Math.min(8, i >> 2))], xr = i => need(i) / CF.xpMin * xm(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = ms => { ms = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(ms / 60)).padStart(2, '0') + ':' + String(ms % 60).padStart(2, '0') };
 const bar = p => '<div class="bar"><i style="width:' + Math.min(100, p * 100).toFixed(1) + '%"></i></div>';
@@ -320,7 +470,180 @@ function gfix(g) {
   return f;
 }
 
-const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx() });
+/*FGD*/
+const FG = {
+  it: { ar: { n: 'Áo Giáp', g: '甲', m: 'hq', s: 'HP', b: 100, p: 10 }, ki: { n: 'Kiếm', g: '劍', m: 'tk', s: 'ATK', b: 10, p: 1 } },
+  mt: { hq: { n: 'Huyền Thiết', g: '玄' }, tk: { n: 'Tinh Kim', g: '金' } },
+  sh: { hq: ['lt', 'tt'], tk: ['nt', 'dt'] }, PR: 2
+};
+const fgCost = l => Math.floor(l / 5) + 1;
+const fgBand = l => [l - l % 5, l - l % 5 + 4];
+const fgVal = (k, l) => FG.it[k].b + l * FG.it[k].p;
+function fgStats(s) {
+  const i = (s.r | 0) * 4 + (s.s | 0), L = s.fg.lv, bh = 500 + i * 100, ba = 50 + i * 5, eh = fgVal('ar', L.ar), ea = fgVal('ki', L.ki);
+  return { bh, ba, eh, ea, hp: eh, atk: ea };
+}
+function fgSt(s) { s.fg.st = fgStats(s) }
+function fgdef() { const f = { lv: { ar: 0, ki: 0 }, hq: 0, tk: 0, hist: [], tx: [] }; f.st = fgStats({ r: 0, s: 0, fg: f }); return f }
+function fgfix(g) {
+  const f = fgdef();
+  if (!g || typeof g !== 'object') return f;
+  const ni = (v, m) => isFinite(v) && v > 0 ? Math.min(m, Math.floor(+v)) : 0;
+  if (g.lv && typeof g.lv === 'object') { f.lv.ar = ni(g.lv.ar, 1e9); f.lv.ki = ni(g.lv.ki, 1e9) }
+  f.hq = ni(g.hq, 1e9); f.tk = ni(g.tk, 1e9);
+  if (Array.isArray(g.hist)) f.hist = g.hist.filter(x => x && isFinite(x.t) && FG.it[x.k] && ['s', 'f', 'n'].includes(x.o)).slice(-100).map(x => ({ t: +x.t, k: x.k, o: x.o, d: ni(x.d, 99), a: ni(x.a, 1e9), b: ni(x.b, 1e9), c: ni(x.c, 1e9) }));
+  if (Array.isArray(g.tx)) f.tx = g.tx.filter(x => x && isFinite(x.t) && FG.mt[x.m] && ni(x.q, 1e9) > 0).slice(-100).map(x => ({ t: +x.t, m: x.m, q: ni(x.q, 1e9) }));
+  return f;
+}
+/*FGD-END*/
+/*BCD*/
+/* ============ BÍ CẢNH THIÊN ĐỊA · DỮ LIỆU & LUẬT SỰ KIỆN (PROMPT 1/3) ============
+   Nguồn dữ liệu DUY NHẤT của chuyến thám hiểm là S.bc. Nó nằm trong S nên tự đi theo khóa chanNhanDao.v1, xuất/nhập JSON, bản dự phòng và đồng bộ giữa các tab.
+   S.bc = {
+     active:  0|1                chuyến thám hiểm có đang hoạt động
+     tid:     số                 mã chuyến (mốc thời gian lúc tiến vào); mã sự kiện = tid + ':' + tầng
+     floor:   số ≥ 1             tầng hiện tại (không giới hạn trên)
+     phase:   'idle' | 'explore' | 'combat' | 'leaving'     (leaving = đã bấm RỜI BÍ CẢNH, chờ PROMPT 3 kết thúc chuyến)
+     event:   null | { id, floor, type:'none'|'monster'|'breakthrough'|'forge', done:0|1,
+                       res + qty (qty ∈ 1|2|3|5)        chỉ với breakthrough / forge
+                       monster:{ id, n, i }             chỉ với monster; done=0 cho tới khi PROMPT 2 giải quyết xong }
+     playerHP, playerMaxHP, playerATK     chốt lúc tiến vào (HP tối đa và ATK thực tế, gồm Áo Giáp / Kiếm); PROMPT 2 cập nhật playerHP
+     collectedResources: { lt, nt, tt, dt, hq, tk }   kho THU THẬP riêng của chuyến. KHÔNG cộng vào kho chính trước khi kết thúc chuyến (PROMPT 3).
+                          lt nt tt dt ↔ S.gu.res[id] · hq tk ↔ S.fg[id]  (bcDest(id) cho biết đích)
+     defeatedMonsters, failedEscapes      số đếm của chuyến (PROMPT 2 dùng)
+     turns                                số lượt đã đánh (mỗi TẤN CÔNG / BỎ CHẠY = 1 lượt)                                   [PROMPT 2]
+     endReason: '' | 'defeat' | 'run_success'   chuyến bị chặn: phase='leaving' chờ PROMPT 3 quyết toán (không cộng/xóa kho)   [PROMPT 2]
+     lastAction: null | { e: mã sự kiện, t: lượt, k: 'atk'|'kill'|'run_fail'|'run_ok', dm: sát thương gây ra, dp: sát thương nhận, x: 1 nếu bị đánh bại }
+                          chỉ để hiển thị lại kết quả lượt gần nhất sau khi tải lại trang; xóa khi sang tầng mới      [PROMPT 2]
+     event.monster thêm { hp, maxHP, atk }: maxHP = 50 + 10·⌊(n−1)/2⌋, atk = 5 + ⌊(n−1)/2⌋ (n = tầng); hp = 0 khi done = 1  [PROMPT 2]
+   }
+   Điểm mở rộng: bcEv() (chuẩn hóa sự kiện/yêu thú — thêm trường chiến đấu ở đây), bcCharHP() (HP hiện tại của nhân vật), bcGrant() (cộng vào kho thu thập). */
+const BC = {
+  EV: [['none', 25], ['monster', 25], ['breakthrough', 25], ['forge', 25]],   /* xác suất (%) sự kiện mỗi tầng, cộng đúng 100 */
+  QB: [[1, 40], [2, 30], [3, 20], [5, 10]],                                    /* số lượng nguyên liệu đột phá: [số lượng, %] */
+  QF: [[1, 60], [2, 20], [3, 15], [5, 5]],                                     /* số lượng nguyên liệu rèn: [số lượng, %] */
+  HEAL: 10,                                                                    /* HP hồi CỐ ĐỊNH mỗi khi LÊN MỘT TẦNG (bcNext): không vượt HP tối đa, HP đầy thì không hồi. Thắng yêu thú KHÔNG hồi HP. */
+  CAP: 1e6,                                                                    /* trần mỗi loại trong kho thu thập (bằng trần kho chính S.gu.res) */
+  RES: RS.map(r => r.id).concat(Object.keys(FG.mt)),                           /* lt nt tt dt (đột phá, có sẵn) + hq tk (rèn, có sẵn) — không tạo tài nguyên mới */
+  COL: { lt: '126,214,140', nt: '110,168,255', tt: '181,123,255', dt: '230,138,90', hq: '140,154,190', tk: '240,206,110' },
+  MON: [
+    { id: 'lang', n: 'Huyết Lang', i: '狼' }, { id: 'xa', n: 'Hắc Lân Xà', i: '蛇' }, { id: 'ho', n: 'Xích Viêm Hổ', i: '虎' },
+    { id: 'hung', n: 'Thiết Giáp Hùng', i: '熊' }, { id: 'nha', n: 'Âm Hồn Nha', i: '鴉' }, { id: 'thiem', n: 'Độc Giác Thiềm', i: '蟾' },
+    { id: 'dieu', n: 'Phong Dực Điêu', i: '雕' }, { id: 'quy', n: 'Huyền Giáp Quy', i: '龜' }, { id: 'ngo', n: 'Ngô Công Vương', i: '蜈' },
+    { id: 'vien', n: 'Liệt Thạch Viên', i: '猿' }
+  ]
+};
+const BCQ = [1, 2, 3, 5];
+const bcName = id => BC.RES.includes(id) ? (RI[id] ? RI[id].n : FG.mt[id].n) : String(id);
+const bcDest = id => !BC.RES.includes(id) ? '' : RS.some(r => r.id === id) ? 'gu' : 'fg';
+function bcdef() {
+  const r = {}; BC.RES.forEach(id => { r[id] = 0 });
+  return { active: 0, tid: 0, floor: 0, phase: 'idle', event: null, playerHP: 0, playerMaxHP: 0, playerATK: 0, collectedResources: r, defeatedMonsters: 0, failedEscapes: 0, turns: 0, endReason: '', lastAction: null, settled: 0, settlement: null, hist: [] };
+}
+/* Chỉ số yêu thú theo tầng n (PROMPT 2): HP = 50 + ⌊(n−1)/2⌋×10, ATK = 5 + ⌊(n−1)/2⌋. Không phụ thuộc cảnh giới hay trang bị. */
+const bcMonStat = f => { const t = Math.floor((Math.max(1, f) - 1) / 2); return { maxHP: 50 + t * 10, hp: 50 + t * 10, atk: 5 + t } };
+/* Chuẩn hóa một sự kiện đọc từ LocalStorage / JSON nhập. Sự kiện hỏng → tầng trống (không phát thưởng, không đổ ngẫu nhiên lại). PROMPT 2: giữ thêm các trường chiến đấu của yêu thú ở đây. */
+function bcEv(e, floor, tid) {
+  const gone = { id: tid + ':' + floor, floor, type: 'none', done: 1 };
+  if (!e || typeof e !== 'object') return gone;
+  const o = { id: typeof e.id === 'string' && e.id ? e.id.slice(0, 60) : gone.id, floor, type: e.type, done: e.done ? 1 : 0 };
+  if (e.type === 'none') o.done = 1;
+  else if (e.type === 'breakthrough' || e.type === 'forge') {
+    if (bcDest(e.res) !== (e.type === 'breakthrough' ? 'gu' : 'fg') || !BCQ.includes(+e.qty)) return gone;
+    o.res = e.res; o.qty = +e.qty; o.done = 1;
+  } else if (e.type === 'monster') {
+    const m = e.monster;
+    if (!m || typeof m !== 'object') return gone;
+    const k = BC.MON.find(x => x.id === m.id);
+    o.monster = { id: String(m.id).slice(0, 24), n: k ? k.n : String(m.n || '').slice(0, 40), i: k ? k.i : String(m.i || '').slice(0, 4) };
+    if (!o.monster.n) return gone;
+    /* Chỉ số chiến đấu: dữ liệu cũ (PROMPT 1, chưa có hp/maxHP/atk) lấy theo công thức của tầng; hp hỏng → đầy máu; không bao giờ âm; đã diệt thì hp = 0. */
+    const s = bcMonStat(floor), q = v => { v = Math.floor(+v); return isFinite(v) && v > 0 ? Math.min(1e9, v) : 0 };
+    const mx = q(m.maxHP) || s.maxHP, hv = typeof m.hp === 'string' && m.hp.trim() !== '' ? +m.hp : m.hp;
+    o.monster.maxHP = mx; o.monster.hp = o.done ? 0 : Number.isFinite(hv) ? Math.min(mx, Math.max(1, Math.floor(hv))) : mx; o.monster.atk = q(m.atk) || s.atk;   /* cùng thứ tự khóa với bcMonStat */
+  } else return gone;
+  return o;
+}
+/* Chuẩn hóa S.bc. f = trạng thái đang dựng (để lấy HP/ATK thực tế dự phòng khi dữ liệu thiếu). Không chuyến nào hoạt động → trạng thái nghỉ. */
+function bcfix(b, f) {
+  const o = bcdef();
+  o.hist = bcHistFix(b && b.hist);   /* lịch sử giữ cả khi không có chuyến nào hoạt động */
+  if (!b || typeof b !== 'object' || !(b.active === 1 || b.active === true)) return o;
+  const nn = v => (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && isFinite(v) ? +v : NaN;
+  const ni = (v, m) => { const x = nn(v); return x > 0 ? Math.min(m, Math.floor(x)) : 0 };
+  const st = f && f.fg && f.fg.st, hp = nn(b.playerHP), cr = b.collectedResources && typeof b.collectedResources === 'object' ? b.collectedResources : {};
+  o.active = 1;
+  o.tid = ni(b.tid, 1e15) || Date.now();
+  o.floor = Math.max(1, ni(b.floor, 1e9));
+  o.playerMaxHP = Math.max(1, ni(b.playerMaxHP, 1e9) || (st ? st.hp : 1));
+  o.playerHP = hp >= 0 ? Math.min(o.playerMaxHP, Math.floor(hp)) : o.playerMaxHP;
+  o.playerATK = ni(b.playerATK, 1e9) || (st ? st.atk : 0);
+  BC.RES.forEach(id => { o.collectedResources[id] = ni(cr[id], BC.CAP) });
+  o.defeatedMonsters = ni(b.defeatedMonsters, 1e9);
+  o.failedEscapes = ni(b.failedEscapes, 1e9);
+  o.event = bcEv(b.event, o.floor, o.tid);
+  o.turns = ni(b.turns, 1e9);
+  o.endReason = o.playerHP <= 0 || b.endReason === 'defeat' ? 'defeat' : b.endReason === 'run_success' ? 'run_success' : b.endReason === 'leave' || b.phase === 'leaving' ? 'leave' : '';   /* PROMPT 3: 'leaving' cũ không lý do = đã bấm RỜI BÍ CẢNH */
+  /* Đã quyết toán nếu cờ settled còn, hoặc tid đã nằm trong lịch sử (chống nhận trùng khi nhập lại JSON cũ). Không có lý do kết thúc thì không bao giờ coi là đã quyết toán. */
+  const hr = o.hist.find(x => x.tid === o.tid), sr = bcRecFix(b.settlement, o.tid);
+  if (o.endReason && (b.settled === 1 || b.settled === true || hr)) { o.settled = 1; o.settlement = hr || (sr && sr.tid === o.tid ? sr : null) || bcCalc(o, o.endReason); o.endReason = o.settlement.rs }
+  const la = b.lastAction;
+  if (la && typeof la === 'object' && ['atk', 'kill', 'run_fail', 'run_ok'].includes(la.k) && la.e === o.event.id)
+    o.lastAction = { e: la.e, t: ni(la.t, 1e9), k: la.k, dm: ni(la.dm, 1e9), dp: ni(la.dp, 1e9), x: la.x ? 1 : 0 };
+  o.phase = o.settled ? 'ended' : o.endReason ? 'leaving' : o.event.type === 'monster' && !o.event.done ? 'combat' : 'explore';
+  return o;
+}
+/* Chọn theo bảng trọng số [[giá trị, %], …] (cộng 100) bằng bộ ngẫu nhiên chuẩn của Lò Rèn (fgRnd, không lệch). */
+function bcPick(t) { let r = fgRnd(100); for (const [v, w] of t) { if (r < w) return v; r -= w } return t[t.length - 1][0] }
+/* Tạo MỘT sự kiện cho tầng. Chưa ghi gì vào trạng thái. */
+function bcRoll(tid, floor) {
+  const type = bcPick(BC.EV), ev = { id: tid + ':' + floor, floor, type, done: 1 };
+  if (type === 'monster') { const m = BC.MON[fgRnd(BC.MON.length)]; ev.monster = Object.assign({ id: m.id, n: m.n, i: m.i }, bcMonStat(floor)); ev.done = 0 }
+  else if (type === 'breakthrough') { ev.res = RS[fgRnd(RS.length)].id; ev.qty = bcPick(BC.QB) }
+  else if (type === 'forge') { const k = Object.keys(FG.mt); ev.res = k[fgRnd(k.length)]; ev.qty = bcPick(BC.QF) }
+  return ev;
+}
+/* Cộng vào kho THU THẬP của chuyến (không bao giờ đụng S.gu.res / S.fg). Chỉ nhận mã hợp lệ và số lượng nguyên dương; trả về số thực cộng. */
+function bcGrant(b, id, qty) {
+  qty = Math.floor(+qty);
+  if (!BC.RES.includes(id) || !(qty > 0)) return 0;
+  const cur = b.collectedResources[id] | 0, nx = Math.min(BC.CAP, cur + qty);
+  b.collectedResources[id] = nx;
+  return nx - cur;
+}
+/* Vào tầng b.floor: tạo ĐÚNG MỘT sự kiện, ghi thưởng (nếu có) ĐÚNG MỘT lần, đặt phase. Chỉ bcEnter() và bcNext() được gọi hàm này. */
+function bcArrive(b) {
+  const ev = bcRoll(b.tid, b.floor);
+  b.event = ev; b.lastAction = null;
+  if (ev.res) bcGrant(b, ev.res, ev.qty);
+  b.phase = ev.type === 'monster' ? 'combat' : 'explore';
+  return ev;
+}
+/* HP hiện tại của nhân vật. Ứng dụng chưa có HP hiện tại bền vững (chỉ có HP tối đa từ cảnh giới + Áo Giáp) nên nhân vật coi như đầy HP khi vào bí cảnh. PROMPT 2/3 nếu thêm HP bền vững thì chỉ cần sửa hàm này. */
+const bcCharHP = () => fgStats(S).hp;
+/* ---- PROMPT 3/3: QUYẾT TOÁN & LỊCH SỬ ----
+   S.bc thêm: settled 0|1 · settlement (bản ghi quyết toán của chuyến) · hist [≤100 bản ghi, cũ → mới, không trùng tid]
+   endReason thêm 'leave' (rời tự nguyện). phase thêm 'ended' (đã quyết toán, đang xem tổng kết; QUAY VỀ → S.bc = bcdef() giữ hist).
+   Bản ghi: { tid, st: bắt đầu, en: kết thúc, mf: tầng cao nhất, ex: số tầng đã khám phá, mk: yêu thú đã diệt, fe: bỏ chạy thất bại, tn: số lượt, rs: lý do, pc: % giữ lại,
+              c / g / l: { mã tài nguyên: số lượng } thu thập / nhận / mất }  với g + l = c. */
+const BCPC = { leave: 100, run_success: 75, defeat: 20 };
+const bcSum = o => BC.RES.reduce((t, id) => t + (o[id] | 0), 0);
+function bcCalc(b, reason) {
+  const pc = BCPC[reason], r = { tid: b.tid, st: b.tid, en: 0, mf: b.floor, ex: b.floor, mk: b.defeatedMonsters, fe: b.failedEscapes, tn: b.turns, rs: reason, pc, c: {}, g: {}, l: {} };
+  BC.RES.forEach(id => { const c = b.collectedResources[id] | 0, g = Math.floor(c * pc / 100); r.c[id] = c; r.g[id] = g; r.l[id] = c - g });   /* số nguyên: làm tròn xuống, không lệch số thực */
+  return r;
+}
+function bcRecFix(x, tid) {
+  if (!x || typeof x !== 'object' || !(BCPC[x.rs] > 0)) return null;
+  const ni = (v, m) => { v = Math.floor(+v); return isFinite(v) && v > 0 ? Math.min(m || 1e9, v) : 0 };
+  const r = { tid: ni(x.tid, 1e15) || tid || 0, st: ni(x.st, 1e15), en: ni(x.en, 1e15), mf: Math.max(1, ni(x.mf)), ex: ni(x.ex), mk: ni(x.mk), fe: ni(x.fe), tn: ni(x.tn), rs: x.rs, pc: BCPC[x.rs], c: {}, g: {}, l: {} };
+  const c = x.c && typeof x.c === 'object' ? x.c : {}, g = x.g && typeof x.g === 'object' ? x.g : {};
+  BC.RES.forEach(id => { r.c[id] = ni(c[id], BC.CAP); r.g[id] = Math.min(r.c[id], ni(g[id], BC.CAP)); r.l[id] = r.c[id] - r.g[id] });
+  return r.tid ? r : null;
+}
+function bcHistFix(a) { const seen = new Set(); return (Array.isArray(a) ? a : []).map(x => bcRecFix(x)).filter(r => r && !seen.has(r.tid) && seen.add(r.tid)).slice(-100) }
+/*BCD-END*/
+const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef() });
 
 function fix0(d) {
   const f = def();
@@ -342,7 +665,7 @@ function fix0(d) {
   if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, CF.maxGu, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
   return f;
 }
-function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); return f; }
+function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); return f; }
 
 let S, lock = 0, bad = 0, sErr = 0, mig = 0;
 try {
@@ -399,6 +722,19 @@ function tone(f, d, v, ty, t0) {
   try { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (t0 || 0); o.type = ty || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(c.destination); o.onended = () => { try { o.disconnect(); g.disconnect() } catch (e) {} }; o.start(t); o.stop(t + d) } catch (e) {}
 }
 const sfx = { bell() { tone(440, 3, .25); tone(1318, 2, .07); tone(660, 2.5, .1) }, done() { tone(523, 1.5, .15); tone(659, 1.5, .15, 'sine', .25); tone(784, 2.5, .15, 'sine', .5) }, deep() { tone(55, 4, .4); tone(82, 4, .25, 'triangle'); tone(110, 3, .2, 'sine', .3) } };
+/* Âm thanh Lò Rèn + Phường Thị: dùng chung tone() và S.set.snd; không tạo AudioContext riêng */
+Object.assign(sfx, {
+  fgPrep() { tone(196, .2, .07, 'triangle'); tone(294, .22, .05, 'sine', .09) },
+  fgHit() { tone(62, .4, .4); tone(130, .28, .22, 'triangle'); tone(1700, .14, .07, 'square'); tone(2500, .09, .04, 'square', .012) },
+  fgBad() { tone(247, .35, .13, 'sawtooth'); tone(165, .45, .13, 'sawtooth', .13); tone(82, .8, .2, 'triangle', .28) },
+  fgNo() { tone(392, .16, .05); tone(349, .2, .04, 'sine', .1) },
+  fgWin(d) { const n = [523, 659, 784, 1047, 1319, 1568], k = d >= 5 ? 6 : d >= 3 ? 5 : d >= 2 ? 4 : 3; for (let i = 0; i < k; i++) tone(n[i], d > 1 ? 1 : .5, .1 + Math.min(d, 5) * .015, 'sine', i * .09); if (d >= 2) tone(130, .5, .18 + d * .02, 'triangle'); if (d >= 3) tone(2093, 1, .06, 'sine', .35); if (d >= 5) { tone(65, 1.4, .3); tone(3136, 1.2, .05, 'sine', .45) } },
+  mkOpen() { tone(880, .12, .05); tone(1175, .16, .04, 'sine', .07) },
+  mkOk() { tone(988, .1, .07, 'square'); tone(1319, .12, .07, 'square', .08); tone(1760, .35, .06, 'sine', .17); tone(2349, .3, .03, 'sine', .27) },
+  mkNo() { tone(190, .22, .1, 'square'); tone(130, .3, .1, 'square', .14) }
+});
+let SFXN = '', SFXT = 0;
+function fgSnd(n, a) { const t = Date.now(); if (n === SFXN && t - SFXT < 140) return; SFXN = n; SFXT = t; try { sfx[n](a) } catch (e) {} }
 function ambStart() {
   if (!ambWant || amb || !S.set.amb || !(S.se && S.se.run) || MPLAY) return; const c = au(); if (!c) return;
   try {
@@ -419,7 +755,7 @@ function ambOff() {
   if (amb) { const a = amb; amb = null; try { a.g.gain.cancelScheduledValues(AC.currentTime); a.g.gain.setTargetAtTime(0, AC.currentTime, .15) } catch (e) {} setTimeout(() => { a.os.forEach(o => { try { o.stop(); o.disconnect() } catch (e) {} }); try { a.f.disconnect(); a.g.disconnect() } catch (e) {} }, 700) }
 }
 
-function regenRate(r) { return cap(r) / (CF.REGEN.base / (1 + r * CF.REGEN.speedup)) }
+function regenRate(r) { return cap(r) / CF.medSec }
 function regenEnergy() {
   if (S.se && S.se.run) return;
   const now = Date.now();
@@ -537,6 +873,13 @@ function flash(big) { if (RM) return; const f = $('#fl'); f.classList.remove('go
 
 let ei = -1;
 
+/* Dùng chức năng khi đang nhập định: không dừng, không đặt lại phiên. Chỉ chặn khi phiên đang do tab khác giữ.
+   sync() chốt Tu vi/Chân nguyên mới nhất theo mốc e.cr (chỉ cộng phần chưa tính) trước khi đọc hoặc trừ, nên không cộng trùng và không ghi đè. */
+function sessGate() {
+  const e = S.se; if (!e) return true;
+  if (!tryTakeOver(e)) { say('Tab khác đang giữ phiên nhập định. Hãy thao tác ở tab đó.'); return false }
+  sync(); return true;
+}
 const A = {
   nav(b) {
     $$('.s').forEach(x => x.classList.toggle('on', x.id === b.dataset.v));
@@ -595,7 +938,7 @@ const A = {
     else finish(0);
   },
   bt() {
-    if (S.se) return say('Hãy kết thúc phiên nhập định trước khi đột phá.');
+    if (!sessGate()) return;
     const i = idx();
     if (i >= 35 || S.xp < need(i)) return;
     au();
@@ -623,7 +966,7 @@ const A = {
     bUp();
   },
   bgo() {
-    if (S.se) return;
+    if (!sessGate()) return;
     const { i, c, p } = bp(), n = need(i);
     if (i >= 35 || S.xp < n) return;
     const q = btCost();
@@ -683,8 +1026,8 @@ const A = {
   },
   fx() { FX = !FX; try { localStorage.setItem(K + '.fx', FX ? '1' : '0') } catch (e) {} $('#bfx').textContent = 'Hoạt cảnh: ' + (FX ? 'Bật' : 'Tắt') },
   hunt(b) {
-    if (S.se) return say('Hãy kết thúc phiên nhập định trước khi kích hoạt cổ trùng.');
     if (BZ) return;
+    if (!sessGate()) return;
     const k = b.dataset.k;
     const n = hv(k);
     if (n < 1) return;
@@ -807,6 +1150,446 @@ function rLog() {
   $('#lh').innerHTML = rows(30); $('#ha').innerHTML = rows(15);
 }
 
+/*FGU*/
+/* ============ LÒ RÈN TIÊN KHÍ & PHƯỜNG THỊ ============ */
+const FGB = { ar: 0, ki: 0 };
+let FGL = 0;
+function fgRnd(n) { try { const a = new Uint32Array(1), lim = 4294967296 - 4294967296 % n; let x; do { crypto.getRandomValues(a); x = a[0] } while (x >= lim); return x % n } catch (e) { return Math.floor(Math.random() * n) } }
+// Hai tầng: a ∈ [0,100) chọn nhóm 50/30/20; b ∈ [0,100) chọn mức trong nhóm 50/30/15/5.
+function fgRoll(lv, a, b) {
+  const o = a < 50 ? 's' : a < 80 ? 'f' : 'n', d = b < 50 ? 1 : b < 80 ? 2 : b < 95 ? 3 : 5;
+  if (o === 'n') return { o, d: 0, nl: lv };
+  return { o, d, nl: o === 's' ? lv + d : Math.max(0, lv - d) };
+}
+const fgCard = k => {
+  const it = FG.it[k], m = FG.mt[it.m];
+  return '<div class="p fgc" id="fgc-' + k + '"><div class="fgr" id="fgr-' + k + '" aria-hidden="true"></div><div class="fgi">' + it.g + '</div><h3 class="c">' + it.n + ' <span id="fgl-' + k + '"></span></h3>' +
+    '<div class="fgv"><span>' + it.s + ' hiện tại</span><b id="fgv-' + k + '"></b></div><div class="fgv"><span>' + it.s + ' nếu lên +1</span><b id="fgn-' + k + '"></b></div>' +
+    '<div class="fgv"><span>Lượt rèn kế tiếp tốn</span><b id="fgk-' + k + '"></b></div><div class="fgv"><span>' + m.n + ' đang có</span><b id="fgh-' + k + '"></b></div>' +
+    '<div class="fgm" id="fgm-' + k + '"></div>' +
+    '<div class="c"><button class="b pri" id="fgb-' + k + '" data-a="fgforge" data-k="' + k + '">Rèn ' + it.n + '</button></div></div>';
+};
+const fgStall = m => {
+  const n = FG.mt[m].n, s = FG.sh[m];
+  return '<div class="p"><div class="fgi">' + FG.mt[m].g + '</div><h3 class="c">Gian hàng ' + n + '</h3>' +
+    '<div class="fgv"><span>' + n + ' đang có</span><b id="fgo-' + m + '"></b></div><div class="fgv"><span>Giá 1 ' + n + '</span><b>' + FG.PR + ' ' + RI[s[0]].n + ' + ' + FG.PR + ' ' + RI[s[1]].n + '</b></div>' +
+    '<div class="fgq"><button class="b" data-a="fgqm" data-m="' + m + '" aria-label="Giảm">−</button><input id="fgq-' + m + '" data-fq="' + m + '" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Số lượng ' + n + '"><button class="b" data-a="fgqp" data-m="' + m + '" aria-label="Tăng">+</button><button class="b" data-a="fgqx" data-m="' + m + '">Tối đa</button></div>' +
+    '<p class="fgt c" id="fgt-' + m + '"></p><div class="c"><button class="b pri" data-a="fgbuy" data-m="' + m + '">Trao Đổi</button></div></div>';
+};
+function fgQty(m) { const v = +$('#fgq-' + m).value; return Number.isInteger(v) && v >= 1 && v <= 99999 ? v : 0 }
+function fgNeed(m, q) { return FG.sh[m].map(id => ({ id, n: RI[id].n, need: q * FG.PR, have: S.gu.res[id] | 0 })) }
+function fgT(m) {
+  const q = fgQty(m), o = $('#fgo-' + m), e = $('#fgt-' + m);
+  o.textContent = nf(S.fg[m]);
+  e.innerHTML = q ? 'Tổng: ' + fgNeed(m, q).map(x => '<span class="' + (x.have < x.need ? 'fgl' : '') + '">' + nf(x.need) + ' ' + x.n + ' (có ' + nf(x.have) + ')</span>').join(' + ') + ' → nhận ' + nf(q) + ' ' + FG.mt[m].n : '<span class="fgl">Nhập số lượng nguyên từ 1 trở lên.</span>';
+}
+function fgR() {
+  fgSt(S);
+  const F = S.fg, T = F.st, t = (id, v) => { const e = $('#' + id); if (e && e.textContent !== v) e.textContent = v };
+  ['ar', 'ki'].forEach(k => {
+    const it = FG.it[k], lv = F.lv[k], c = fgCost(lv), b1 = fgBand(lv), b2 = fgBand(b1[1] + 1), b3 = fgBand(b2[1] + 1);
+    t('fgl-' + k, '+' + nf(lv)); t('fgv-' + k, nf(fgVal(k, lv)) + ' ' + it.s); t('fgn-' + k, nf(fgVal(k, lv + 1)) + ' ' + it.s);
+    t('fgk-' + k, nf(c) + ' ' + FG.mt[it.m].n); t('fgh-' + k, nf(F[it.m]));
+    $('#fgh-' + k).classList.toggle('fgl', F[it.m] < c);
+    $('#fgb-' + k).disabled = !!FGB[k];
+    const bs = [b1, b2, b3].map((b, i) => '<span' + (i ? '' : ' class="on"') + '>+' + nf(b[0]) + '–' + nf(b[1]) + ' · ' + nf(fgCost(b[0])) + '</span>').join(''), cm = $('#fgm-' + k);
+    if (cm.dataset.h !== bs) { cm.dataset.h = bs; cm.innerHTML = bs }
+  });
+  t('fgs-h', nf(T.hp));
+  t('fgs-a', nf(T.atk));
+  const row = (a, b, c) => '<div class="row"><span>' + a + '</span><span>' + b + '</span><span>' + c + '</span></div>', OT = { s: x => '✓ Thành công +' + x.d, f: x => '✗ Thất bại -' + x.d, n: () => '· Không biến động' };
+  $('#fgHL').innerHTML = F.hist.slice(-8).reverse().map(x => row(new Date(x.t).toLocaleString('vi-VN'), FG.it[x.k].n + ' +' + x.a + ' → +' + x.b, OT[x.o](x) + ' · -' + nf(x.c) + ' ' + FG.mt[FG.it[x.k].m].n)).join('') || '<p>Chưa rèn lần nào.</p>';
+  $('#fgHT').innerHTML = F.tx.slice(-8).reverse().map(x => row(new Date(x.t).toLocaleString('vi-VN'), '+' + nf(x.q) + ' ' + FG.mt[x.m].n, '-' + FG.sh[x.m].map(id => nf(x.q * FG.PR) + ' ' + RI[id].n).join(', -'))).join('') || '<p>Chưa có giao dịch.</p>';
+  fgT('hq'); fgT('tk');
+}
+function fgForge(k) {
+  if (FGB.ar || FGB.ki || Date.now() - FGT < 250) return; FGT = Date.now();
+  const it = FG.it[k], F = S.fg, lv = F.lv[k], c = fgCost(lv), mn = FG.mt[it.m].n;
+  if (F[it.m] < c) return fgSnd('mkNo'), say('Không đủ ' + mn + ': cần ' + nf(c) + ', đang có ' + nf(F[it.m]) + '. Hãy trao đổi thêm tại Phường Thị.', 1);
+  const bk = JSON.stringify(F), r = fgRoll(lv, fgRnd(100), fgRnd(100));
+  F[it.m] -= c; F.lv[k] = r.nl;
+  F.hist.push({ t: Date.now(), k, o: r.o, d: r.d, a: lv, b: r.nl, c });
+  if (F.hist.length > 100) F.hist.splice(0, F.hist.length - 100);
+  fgSt(S);
+  if (!save()) { S.fg = JSON.parse(bk); fgSt(S); fgR(); return say('Chưa lưu được dữ liệu nên lượt rèn bị hủy, nguyên liệu không bị trừ.', 1) }
+  fgFx(k, r, lv);
+}
+function fgBuy(m) {
+  const q = fgQty(m);
+  if (!q) return say('Số lượng phải là số nguyên từ 1 trở lên.');
+  const ls = fgNeed(m, q), lack = ls.filter(x => x.have < x.need);
+  if (lack.length) return fgSnd('mkNo'), say('Không đủ tài nguyên, còn thiếu: ' + lack.map(x => nf(x.need - x.have) + ' ' + x.n).join(', ') + '.', 1);
+  ask('Đổi <b>' + nf(q) + ' ' + FG.mt[m].n + '</b>?<br>Tiêu hao: ' + ls.map(x => nf(x.need) + ' ' + x.n).join(' + ') + '.', () => fgDo(m, q));
+}
+function fgDo(m, q) {
+  if (Date.now() - FGL < 500) return;
+  FGL = Date.now();
+  const ls = fgNeed(m, q);
+  if (!(q >= 1) || ls.some(x => x.have < x.need)) return fgSnd('mkNo'), say('Tài nguyên đã thay đổi, không còn đủ để giao dịch.', 1);
+  const bk = JSON.stringify({ r: S.gu.res, f: S.fg });
+  ls.forEach(x => { S.gu.res[x.id] = x.have - x.need });
+  S.fg[m] += q; S.fg.tx.push({ t: Date.now(), m, q });
+  if (S.fg.tx.length > 100) S.fg.tx.splice(0, S.fg.tx.length - 100);
+  if (!save()) { const o = JSON.parse(bk); Object.assign(S.gu.res, o.r); S.fg = o.f; fgSt(S); fgR(); return say('Chưa lưu được dữ liệu nên giao dịch bị hủy, tài nguyên không bị trừ.', 1) }
+  fgR(); say('Đã đổi ' + nf(q) + ' ' + FG.mt[m].n + '.'); fgSnd('mkOk');
+}
+$('#fgcs').innerHTML = fgCard('ar') + fgCard('ki');
+$('#fgms').innerHTML = fgStall('hq') + fgStall('tk');
+Object.assign(A, {
+  fgsub(b) { $$('.fgp').forEach(x => { x.hidden = x.id !== 'fgp-' + b.dataset.v }); $$('#fgn button').forEach(x => x.classList.toggle('on', x === b)); fgR() },
+  fgforge(b) { fgForge(b.dataset.k) },
+  fgbuy(b) { fgBuy(b.dataset.m) },
+  fgqm(b) { const m = b.dataset.m; $('#fgq-' + m).value = Math.max(1, (fgQty(m) || 1) - 1); fgT(m) },
+  fgqp(b) { const m = b.dataset.m; $('#fgq-' + m).value = Math.min(99999, (fgQty(m) || 0) + 1); fgT(m) },
+  fgqx(b) { const m = b.dataset.m; $('#fgq-' + m).value = Math.max(1, Math.min(99999, ...FG.sh[m].map(id => Math.floor((S.gu.res[id] | 0) / FG.PR)))); fgT(m) }
+});
+/* Hoạt ảnh đập: logic (trừ nguyên liệu, tung xác suất, lưu) đã chạy xong ở fgForge trước khi vào đây; phần này chỉ trình diễn. */
+let FGSK = 0, FGT = 0, FGI = 0;
+try { FGSK = localStorage.getItem('chanNhanDao.fgSkip') === '1' ? 1 : 0 } catch (e) {}
+function fgSkUI() { const b = $('#fgsk'); if (!b) return; b.textContent = 'Bỏ qua hoạt ảnh đập: ' + (FGSK ? 'bật' : 'tắt'); b.classList.toggle('on', !!FGSK); b.setAttribute('aria-pressed', FGSK ? 'true' : 'false') }
+function fgSpark(f) {
+  const fr = document.createDocumentFragment();
+  for (let i = 0; i < 9; i++) { const e = document.createElement('i'), a = Math.PI * (1.08 + .84 * i / 8), v = 28 + Math.random() * 34; e.className = 'fgsp'; e.style.setProperty('--x', Math.cos(a) * v + 'px'); e.style.setProperty('--y', Math.sin(a) * v + 'px'); fr.appendChild(e) }
+  for (let i = 0; i < 3; i++) { const e = document.createElement('u'); e.className = 'fgdu'; e.style.setProperty('--x', (i - 1) * 26 + 'px'); fr.appendChild(e) }
+  f.appendChild(fr);
+}
+function fgFx(k, r, lv) {
+  const id = ++FGI, cl = { s: 'ok', f: 'bad', n: 'no' }[r.o], c = $('#fgc-' + k), f = $('#fgf'), fb = f.querySelector('b'), bt = $('#fgb-' + k), dv = r.nl - lv, quick = FGSK || RM, tc = r.o === 's' && r.d > 1 ? 'xt' + r.d : '';
+  const t = r.o === 's' ? 'Cường hóa thành công +' + r.d : r.o === 'f' ? 'Cường hóa thất bại -' + r.d + (r.d > lv ? ' (chỉ giảm đến +0)' : '') : 'Rèn luyện không có biến động';
+  const clr = () => { [c, f].forEach(e => e.classList.remove('ok', 'bad', 'no', 'xt2', 'xt3', 'xt5', 'xrs', 'xsk', 'xhm', 'xhit')); f.querySelectorAll('.fgsp,.fgdu').forEach(x => x.remove()); fb.textContent = '爐 Lò Rèn' };
+  const reveal = () => {
+    if (id !== FGI) return; clr(); $('#fgr-' + k).textContent = t; fb.textContent = dv > 0 ? '+' + dv : dv < 0 ? '−' + -dv : '0';
+    [c, f].forEach(e => { void e.offsetWidth; e.classList.add(cl, 'xrs'); if (tc) e.classList.add(tc); if (quick) e.classList.add('xsk') });
+    fgR(); fgSnd(r.o === 's' ? 'fgWin' : r.o === 'f' ? 'fgBad' : 'fgNo', r.d);
+    setTimeout(() => { if (id !== FGI) return; clr(); FGB[k] = 0; fgR() }, quick ? 900 : 1100);
+  };
+  if (quick) return reveal();
+  FGB[k] = 1; bt.disabled = true; clr(); void f.offsetWidth; f.classList.add('xhm'); fgSnd('fgPrep');
+  setTimeout(() => { if (id !== FGI) return; f.classList.add('xhit'); c.classList.add('xhit'); fgSnd('fgHit'); fgSpark(f); setTimeout(() => c.classList.remove('xhit'), 280) }, 420);
+  setTimeout(reveal, 840);
+  setTimeout(() => { if (id === FGI && FGB[k]) { clr(); FGB[k] = 0; fgR() } }, 3000);
+}
+Object.assign(A, { fgskip() { FGSK ^= 1; try { localStorage.setItem('chanNhanDao.fgSkip', String(FGSK)) } catch (e) {} fgSkUI() } });
+{ const sb = A.fgsub; A.fgsub = function (b) { const was = !$('#fgp-pt').hidden; sb.call(this, b); if (b.dataset.v === 'pt' && !was) fgSnd('mkOpen') } }
+fgSkUI();
+{ const nv = A.nav; A.nav = function (b) { nv.call(this, b); if (b.dataset.v === 'fg') fgR() } }
+document.addEventListener('input', e => { const m = e.target.dataset && e.target.dataset.fq; if (m) fgT(m) });
+/*FGU-END*/
+/*BCU*/
+/* ============ BÍ CẢNH THIÊN ĐỊA · GIAO DIỆN & HÀNH ĐỘNG (PROMPT 1/3) ============
+   TÊN HÀM để PROMPT 2/3 tiếp tục (dữ liệu và luật sự kiện nằm ở khối BCD phía trên):
+   · Sự kiện:       bcPick(bảng) · bcRoll(tid, tầng) · bcArrive(b)   ← vào tầng b.floor: tạo ĐÚNG MỘT sự kiện, ghi thưởng ĐÚNG MỘT lần
+   · Tiến tầng:     bcEnter() [A.bcgo] · bcNext(eid) [A.bcnext] · bcLeave(eid) [A.bcleave — tạm: phase='leaving'] · bcBack() [A.bcback]
+   · Kho thu thập:  bcGrant(b, id, qty) · bcName(id) · bcDest(id) ('gu' → S.gu.res[id], 'fg' → S.fg[id])
+   · Giao dịch an toàn: bcTx(fn, thôngBáoLỗi) chạy fn(S.bc) rồi save(); lưu hỏng thì trả S.bc về nguyên trạng
+   · Giao diện:     bcUI() (render() gọi mỗi nhịp; mỗi vùng chỉ vẽ lại khi dữ liệu của vùng đó đổi) · bcStage · bcChar · bcEvent · bcActs · bcStash · bcEvHtml
+   Vùng chờ chiến đấu (KHÔNG xóa): #bcw, bên trong có #bcwp (dòng chữ giữ chỗ — PROMPT 2 xóa/thay) #bcwm (yêu thú) #bcwl (nhật ký) #bcwa (nút hành động) để PROMPT 2 đổ nội dung.
+   bcUI chỉ bật/tắt #bcw theo phase, không ghi đè nội dung bên trong. Không có timer nào: hiệu ứng là CSS thuần. */
+const BCH = (() => { const e = $('#bchp'); return { e, i: e.querySelector('i'), u: e.querySelector('u'), n: e.querySelector('em'), v: e.querySelector('b'), k: '', p: 0 } })();
+let BCFX = '', BCL = 0;   /* BCFX: mã sự kiện vừa tới, chỉ để phát hiệu ứng nhận vật phẩm một lần · BCL: mốc chống bấm đúp */
+const BCS = {};           /* khóa của nội dung đã vẽ ở từng vùng */
+const BCP = { explore: ['Đang khám phá', ''], combat: ['Đang chiến đấu', 'cb'], leaving: ['Chờ kết thúc', 'lv'], ended: ['Đã kết thúc', 'lv'] };
+function bcPaint(id, key, html) { if (BCS[id] === key) return false; BCS[id] = key; $('#' + id).innerHTML = html; return true }
+function bcT(id, v) { const e = $('#' + id); if (e.textContent !== v) e.textContent = v }
+const bcCanAct = b => !!(b.active && b.phase === 'explore' && b.event && b.event.done);
+/* PROMPT 2: còn đánh được không (đang combat, chuyến chưa bị chặn, cả hai bên còn sống, đúng sự kiện) */
+const bcCanFight = (b, eid) => !!(b.active && b.phase === 'combat' && !b.endReason && b.playerHP > 0 && b.event && b.event.type === 'monster' && !b.event.done && b.event.monster.hp > 0 && (!eid || eid === b.event.id));
+function bcTx(fn, fail, wide) {   /* wide (PROMPT 3): hoàn tác cả kho chính S.gu.res / S.fg.hq / S.fg.tk khi lưu hỏng */
+  const bk = JSON.stringify(S.bc), bw = wide ? JSON.stringify([S.gu.res, S.fg.hq, S.fg.tk]) : '';
+  fn(S.bc);
+  if (save()) return true;
+  S.bc = JSON.parse(bk);
+  if (wide) { const w = JSON.parse(bw); Object.keys(S.gu.res).forEach(k => { delete S.gu.res[k] }); Object.assign(S.gu.res, w[0]); S.fg.hq = w[1]; S.fg.tk = w[2] }
+  say(fail, 1);
+  return false;
+}
+function bcSnd(ev, first) {
+  if (first) sfx.bell();
+  if (ev.type === 'monster') { tone(98, 1.2, .2, 'sawtooth'); tone(73, 1.6, .14, 'triangle', .12) }
+  else if (ev.res) { tone(784, .9, .12); tone(1046, 1.2, .09, 'sine', .12) }
+}
+function bcEnter() {
+  if (S.bc.active) return say('Đang có một chuyến thám hiểm chưa kết thúc.');
+  if (Date.now() - BCL < 400) return;
+  if (!sessGate()) return;
+  BCL = Date.now();
+  const st = fgStats(S);
+  let ev = null;
+  if (!bcTx(b => {
+    Object.assign(b, bcdef(), { hist: b.hist, active: 1, tid: Math.max(Date.now(), b.hist.reduce((m, x) => Math.max(m, x.tid), 0) + 1), floor: 1, playerMaxHP: st.hp, playerATK: st.atk });
+    b.playerHP = Math.max(0, Math.min(b.playerMaxHP, bcCharHP()));
+    ev = bcArrive(b);
+  }, 'Chưa lưu được dữ liệu nên chưa thể tiến vào bí cảnh.')) return;
+  BCFX = ev.id; bcUI(); bcSnd(ev, 1);
+}
+function bcNext(eid) {
+  const b = S.bc;
+  if (!bcCanAct(b) || (eid && eid !== b.event.id)) return bcUI();
+  if (Date.now() - BCL < 400) return;
+  if (!sessGate()) return;
+  BCL = Date.now();
+  let ev = null;
+  let hl = 0;   /* HP thực hồi khi lên tầng (PROMPT 2) */
+  if (!bcTx(n => { n.floor += 1; hl = bcFloorHeal(n); ev = bcArrive(n) }, 'Chưa lưu được dữ liệu nên chưa thể sang tầng kế tiếp. Tài nguyên và HP không bị thay đổi.')) return;
+  BCFX = ev.id; bcUI(); bcSnd(ev, 0);
+  if (hl) say('Lên tầng ' + nf(S.bc.floor) + ': hồi +' + nf(hl) + ' HP');
+}
+/* Tạm thời (PROMPT 1): chỉ chuyển sang trạng thái chờ kết thúc. KHÔNG chuyển tài nguyên, KHÔNG xóa chuyến. PROMPT 3 thay phần thân bằng việc kết thúc chuyến thật. */
+function bcLeave(eid) {
+  const b = S.bc;
+  if (!bcCanAct(b) || (eid && eid !== b.event.id)) return bcUI();
+  bcSettle('leave');   /* PROMPT 3: rời tự nguyện kết thúc chuyến và quyết toán 100% qua hàm trung tâm */
+}
+function bcBack() {
+  if (S.bc.phase !== 'leaving' || S.bc.endReason) return;   /* bị đánh bại / bỏ chạy thành công: chuyến đã khép, không quay lại khám phá */
+  if (!sessGate()) return;
+  if (bcTx(n => { n.phase = 'explore' }, 'Chưa lưu được dữ liệu nên chưa thể quay lại khám phá.')) bcUI();
+}
+
+const bcGlyph = id => RG[id] || (FG.mt[id] ? FG.mt[id].g : '?');
+const bcUse = id => { const it = Object.values(FG.it).find(x => x.m === id); return it ? it.n : '' };
+function bcEvHtml(ev, fresh) {
+  const bn = fresh ? ' bn' : '';
+  if (ev.type === 'none') return '<div class="bcv t-none' + bn + '" style="--k:140,150,160"><div class="bcvi">空</div><h3>Không nhận được gì</h3><p>Tầng này không có cơ duyên, không phát hiện tài nguyên hay yêu thú.</p></div>';
+  if (ev.type === 'monster') {
+    const m = ev.monster;
+    return '<div class="bcv t-monster' + bn + '" style="--k:201,100,90"><div class="bcvi">' + esc(m.i) + '</div><h3>Gặp yêu thú</h3><div class="bcvq"><b>' + esc(m.n) + '</b></div><small>Xuất hiện ở tầng ' + nf(ev.floor) + '</small><p>' + (ev.done ? esc(m.n) + ' đã bị tiêu diệt, đường phía trước đã thông.' : 'Phát hiện yêu thú! ' + esc(m.n) + ' đang chắn đường phía trước.') + '</p></div>';
+  }
+  const bt = ev.type === 'breakthrough', d = bt ? RI[ev.res].d + ' Tăng ' + RI[ev.res].b + '% tỷ lệ đột phá đại cảnh giới.' : 'Dùng để rèn ' + bcUse(ev.res) + ' ở Lò Rèn Tiên Khí.';
+  return '<div class="bcv t-' + ev.type + bn + '" style="--k:' + BC.COL[ev.res] + '"><div class="bcvi">' + bcGlyph(ev.res) + (fresh ? '<span class="bcfy">+' + ev.qty + '</span>' : '') + '</div>' +
+    '<h3>' + (bt ? 'Nhận nguyên liệu đột phá' : 'Nhận nguyên liệu rèn') + '</h3><div class="bcvq"><b>' + esc(bcName(ev.res)) + '</b><em>×' + ev.qty + '</em></div><p>' + d + '</p><p class="bcvn">Đã cho vào kho thu thập của chuyến đi.</p></div>';
+}
+function bcStashHtml(b, fx) {
+  const grp = (ids, cls, t) => '<p class="bcgl">' + t + '</p><div class="bck ' + cls + '">' + ids.map(id => {
+    const n = b.collectedResources[id] | 0;
+    return '<div class="bck1' + (n ? ' has' : '') + (fx === id ? ' up' : '') + '" style="--k:' + BC.COL[id] + '"><i>' + bcGlyph(id) + '</i><b>' + esc(bcName(id)) + '</b><span>×' + nf(n) + '</span></div>';
+  }).join('') + '</div>';
+  return grp(RS.map(r => r.id), 'q4', 'Nguyên liệu đột phá') + grp(Object.keys(FG.mt), 'q2', 'Nguyên liệu rèn');
+}
+function bcActsHtml(b) {
+  if (bcCanAct(b)) { const e = ' data-e="' + esc(b.event.id) + '"'; return '<button class="b pri" data-a="bcnext"' + e + '>ĐI TIẾP</button><button class="b" data-a="bcleave"' + e + '>RỜI BÍ CẢNH</button>' }
+  if (b.endReason || b.settled) return '';   /* PROMPT 3: màn hình tổng kết #bcx thay thế */
+  return '';
+}
+function bcIntroHtml(st) {
+  return '<p>Bí cảnh thượng cổ ẩn sau lớp sương mù dày đặc, chưa ai biết nó sâu đến đâu. Mỗi tầng là một cơ duyên: có thể trống không, có thể gặp yêu thú, cũng có thể nhặt được nguyên liệu quý.</p>' +
+    '<p>Nguyên liệu nhặt được nằm trong kho thu thập riêng của chuyến đi và chỉ vào kho chính khi kết thúc chuyến thám hiểm.</p>' +
+    '<div class="bcsp"><span>HP tối đa <b>' + nf(st.hp) + '</b></span><span>ATK <b>' + nf(st.atk) + '</b></span></div>' +
+    '<small class="bcnt" style="margin:-8px 0 14px">Chỉ số gồm Áo Giáp và Kiếm, được chốt lúc tiến vào bí cảnh.</small>' +
+    '<button class="b pri" data-a="bcgo">TIẾN VÀO BÍ CẢNH</button>';
+}
+function bcStage(b) {
+  const on = !!b.active, z = $('#bcz'), prev = z.textContent, txt = on ? String(b.floor) : '境', len = String(b.floor).length;
+  $('#bcs').classList.toggle('on', on);
+  const cls = 'bcz' + (on && len > 4 ? ' l5' : on && len > 3 ? ' l4' : '');
+  if (z.dataset.c !== cls) { z.dataset.c = cls; z.className = cls }
+  if (prev !== txt) {
+    z.textContent = txt;
+    if (on && prev && prev !== '境' && BCFX && !RM) { z.classList.remove('bump'); void z.offsetWidth; z.classList.add('bump') }
+  }
+  bcT('bcsm', on ? 'Tầng' : '');
+  bcT('bcfl', on ? '' : 'Bí cảnh thượng cổ');
+}
+function bcChar(b) {
+  bcT('bcatk', nf(b.playerATK));
+  hbSet(BCH, 'HP', nf(b.playerHP) + ' / ' + nf(b.playerMaxHP), b.playerMaxHP ? b.playerHP / b.playerMaxHP : 0);
+}
+function bcEvent(b) {
+  const ev = b.event, fresh = BCFX === ev.id && !(ev.monster && ev.done), p = BCP[b.phase] || BCP.explore, e = $('#bcph'), c = 'bcph' + (p[1] ? ' ' + p[1] : '');
+  bcPaint('bcev', [ev.id, ev.type, ev.done, ev.res, ev.qty, ev.monster && ev.monster.id].join('|') + (fresh ? '!' : ''), bcEvHtml(ev, fresh));   /* khóa không gồm HP yêu thú: mỗi đòn đánh không vẽ lại thẻ sự kiện */
+  bcT('bceh', 'Cơ duyên tầng ' + nf(ev.floor));
+  $('#bcw').hidden = !bcShowW(b);
+  bcT('bcph', p[0]);
+  if (e.className !== c) e.className = c;
+}
+function bcActs(b) {
+  const el = $('#bcb'), had = el.contains(document.activeElement);
+  if (bcPaint('bcb', b.phase + b.endReason + '|' + (b.event ? b.event.id + b.event.done : ''), bcActsHtml(b)) && had) { const f = el.querySelector('button'); if (f) f.focus() }
+}
+function bcStash(b) {
+  const ev = b.event, fx = ev && BCFX === ev.id && ev.res ? ev.res : '';
+  bcPaint('bckg', JSON.stringify(b.collectedResources) + '|' + fx, bcStashHtml(b, fx));
+}
+function bcUI() {
+  if (!$('#bc').classList.contains('on')) { BCFX = ''; return }
+  const b = S.bc, st = fgStats(S), g = JSON.stringify([b, BCFX, b.active ? 0 : st.hp + ':' + st.atk], (k, v) => k === 'hist' ? v.length + ':' + (v.length ? v[v.length - 1].tid : 0) : v);
+  if (g === bcUI.g) return;
+  bcUI.g = g;
+  bcStage(b);
+  const sum = !!(b.active && b.endReason);
+  $('#bci').hidden = !!b.active; $('#bca').hidden = !b.active || sum; $('#bcx').hidden = !sum;
+  bcHist(b);
+  if (sum) { bcPaint('bcx', JSON.stringify([b.tid, b.endReason, b.settled, b.collectedResources]), bcSumHtml(b)); return }
+  if (!b.active) { bcPaint('bci', st.hp + ':' + st.atk, bcIntroHtml(st)); return }
+  bcPaint('bci', 'off', '');
+  bcChar(b); bcEvent(b); bcFight(b); bcActs(b); bcStash(b);
+}
+/* ============ PROMPT 2/3 · YÊU THÚ & CHIẾN ĐẤU THEO LƯỢT ============
+   Hàm mới: bcMonStat(tầng) (khối BCD) · bcCanFight · bcTurn(n, act) · bcDo(act, eid) [A.bcatk / A.bcrun] · bcLock · bcFight(b) · bcLogHtml(b) · bcShowW(b) · bcFloorHeal(n) [gọi trong bcNext]
+   Hàm đã sửa: bcdef · bcEv · bcfix · bcRoll · bcArrive (khối BCD) · bcBack · bcNext · bcEvHtml · bcActsHtml · bcActs · bcEvent · bcUI.
+   Mọi thay đổi nằm trong S.bc (qua bcTx). Không timer chiến đấu: chỉ bấm tay. Một lượt = một lần bcTx đồng bộ. BCK.t khóa nút ~0,45 giây chống bấm dồn. */
+const BCK = { t: 0 }; let BCM = null, BCHIT = '', BCWON = 0;   /* BCHIT: lượt vừa đánh, chỉ để nháy một lần (tải lại trang thì không nháy) */
+/* Lên tầng mới (chỉ bcNext gọi, cùng giao dịch với việc đổi tầng): hồi BC.HEAL HP cố định, không vượt HP tối đa; HP đã đầy thì không hồi. Trả về số HP thực hồi.
+   Thắng yêu thú, bỏ chạy, vào tầng 1, nhận tài nguyên, tải lại trang: KHÔNG hồi. */
+function bcFloorHeal(n) { const h = n.playerHP; if (h >= n.playerMaxHP) return 0; n.playerHP = Math.min(n.playerMaxHP, h + BC.HEAL); return n.playerHP - h }
+const bcBusy = () => Date.now() < BCK.t;
+const bcShowW = b => !!(b.event && b.event.type === 'monster' && (b.phase === 'combat' || (b.lastAction && b.lastAction.e === b.event.id)));
+/* Một lượt, gọi trong bcTx. act: 'atk' | 'run'. Chạy: 50% thoát (không bị phản công), 50% thất bại (mất lượt, bị phản công 1 lần).
+   Đánh: nhân vật đánh trước bằng ATK thực tế; yêu thú chết → KHÔNG phản công và KHÔNG hồi HP (HP chỉ hồi khi lên tầng, xem bcFloorHeal); còn sống → phản công đúng 1 lần.
+   Kết thúc chuyến chỉ đặt phase='leaving' + endReason ('defeat' | 'run_success'); KHÔNG chạm kho thu thập / kho chính (PROMPT 3 quyết toán). */
+function bcTurn(n, act) {
+  const ev = n.event, m = ev.monster, la = { e: ev.id, t: ++n.turns, k: 'atk', dm: 0, dp: 0, x: 0 };
+  n.lastAction = la;
+  if (act === 'run') {
+    if (fgRnd(2) === 0) { la.k = 'run_ok'; n.phase = 'leaving'; n.endReason = 'run_success'; return }
+    la.k = 'run_fail'; n.failedEscapes += 1;
+  } else {
+    la.dm = n.playerATK; m.hp = Math.max(0, m.hp - la.dm);
+    if (m.hp <= 0) { ev.done = 1; n.defeatedMonsters += 1; n.phase = 'explore'; la.k = 'kill'; return }   /* thắng: không hồi HP */
+  }
+  la.dp = m.atk; n.playerHP = Math.max(0, n.playerHP - la.dp);
+  if (n.playerHP <= 0) { la.x = 1; n.phase = 'leaving'; n.endReason = 'defeat' }
+}
+function bcDo(act, eid) {
+  if (bcBusy()) return;
+  const b = S.bc;
+  if (!bcCanFight(b, eid)) return bcUI();
+  if (!sessGate()) return;
+  BCK.t = Date.now() + 450; bcLock();
+  if (!bcTx(n => bcTurn(n, act), 'Chưa lưu được dữ liệu nên lượt này không được tính. Máu hai bên không đổi.')) return;
+  BCHIT = S.bc.lastAction.k + S.bc.lastAction.t; bcUI();
+  if (S.bc.endReason) bcSettle(S.bc.endReason);   /* PROMPT 3: bỏ chạy thành công / bị đánh bại → quyết toán ngay; nếu lưu hỏng, chuyến nằm ở trạng thái chờ và có nút QUYẾT TOÁN */
+}
+function bcLock() {
+  const on = bcBusy();
+  $('#bcwa').querySelectorAll('button').forEach(x => { x.disabled = on });
+  if (on) { clearTimeout(bcLock.t); bcLock.t = setTimeout(bcLock, BCK.t - Date.now() + 20) }
+}
+function bcLogHtml(b) {
+  const a = b.lastAction, hit = a && BCHIT === a.k + a.t ? ' hit' : '';
+  if (!a) return '<p class="bcl1">Yêu thú chắn đường! Nhấn TẤN CÔNG, hoặc BỎ CHẠY (50% thành công; thất bại thì mất lượt và bị phản công).</p>';
+  let h = '<p class="bcl0">Lượt ' + nf(a.t) + '</p>';
+  if (a.k === 'run_fail') h += '<p class="bcl1">Bỏ chạy thất bại! Bạn không kịp ra đòn.</p>';
+  if (a.dm) h += '<p class="bcl1 g' + hit + '">Bạn gây <b>' + nf(a.dm) + '</b> sát thương lên yêu thú.</p>';
+  if (a.dp) h += '<p class="bcl1 r' + hit + '">Yêu thú phản công, bạn nhận <b>' + nf(a.dp) + '</b> sát thương.</p>';
+  if (a.k === 'kill') h += '<p class="bcres win">CHIẾN THẮNG · Yêu thú đã bị tiêu diệt</p>';
+  if (a.x) h += '<p class="bcres lose">THẤT BẠI · Nhân vật đã bị đánh bại</p>';
+  if (a.k === 'run_ok') h += '<p class="bcres run">BỎ CHẠY THÀNH CÔNG · Bạn đã thoát khỏi yêu thú</p>';
+  return h;
+}
+/* Vẽ khu vực chiến đấu #bcw. Khung và thanh HP dựng MỘT lần rồi chỉ đổi số/độ rộng (để thanh chạy mượt); nhật ký vẽ lại theo khóa dữ liệu. */
+function bcFight(b) {
+  if (!bcShowW(b)) return;
+  const ev = b.event, m = ev.monster, fight = b.phase === 'combat' && !b.endReason;
+  if (!BCWON) {
+    BCWON = 1;
+    $('#bcwm').innerHTML = '<div class="bcmo"><i id="bcmi"></i><div><b>Yêu Thú Bí Cảnh</b><small id="bcmn"></small></div><div class="bcat" title="Sức tấn công của yêu thú"><i>爪</i><span>ATK</span><b id="bcmk"></b></div></div><div class="hb hp mo" id="bcmh" role="img"><u></u><i></i><span><em></em><b></b></span></div>';
+    const e = $('#bcmh'); BCM = { e, i: e.querySelector('i'), u: e.querySelector('u'), n: e.querySelector('em'), v: e.querySelector('b'), k: '', p: 0 };
+    $('#bcwa').innerHTML = '<button class="b pri" data-a="bcatk">TẤN CÔNG</button><button class="b" data-a="bcrun">BỎ CHẠY</button>';
+  }
+  bcT('bcmi', m.i); bcT('bcmn', m.n + ' · Tầng ' + nf(ev.floor)); bcT('bcmk', nf(m.atk));
+  hbSet(BCM, 'HP', nf(m.hp) + ' / ' + nf(m.maxHP), m.maxHP ? m.hp / m.maxHP : 0);
+  bcPaint('bcwl', JSON.stringify([b.lastAction, b.phase, b.endReason]), bcLogHtml(b));
+  const wa = $('#bcwa'); wa.hidden = !fight;
+  if (fight) for (const x of wa.children) x.dataset.e = ev.id;
+  bcLock();
+}
+Object.assign(A, {
+  bcgo() { bcEnter() },
+  bcnext(b) { bcNext(b && b.dataset ? b.dataset.e : '') },
+  bcleave(b) { bcLeave(b && b.dataset ? b.dataset.e : '') },
+  bcback() { bcBack() },
+  bcatk(b) { bcDo('atk', b && b.dataset ? b.dataset.e : '') },
+  bcrun(b) { bcDo('run', b && b.dataset ? b.dataset.e : '') },
+  bcsettle() { bcSettle(S.bc.endReason) },
+  bcclose() { bcClose() }
+});
+/* ============ PROMPT 3/3 · QUYẾT TOÁN, TỔNG KẾT, LỊCH SỬ ============
+   Hàm mới: bcSettle(reason) [hàm quyết toán DUY NHẤT] · bcMutex · bcStale · bcClose [A.bcclose] · bcCalc · bcSum · bcRecFix · bcHistFix (khối BCD) · bcDt · bcInfo · bcTbl · bcSumHtml · bcHist · bcHistHtml
+   Hàm đã sửa: bcdef · bcfix · bcTx (tham số wide) · bcEnter (giữ hist, tid duy nhất) · bcLeave · bcDo · bcActsHtml · bcUI. */
+const BCLK = K + '.bcs';   /* khóa ngắn hạn giữa các tab khi quyết toán */
+function bcMutex() {
+  try {
+    const c = JSON.parse(localStorage.getItem(BCLK) || 'null');
+    if (c && c.exp > Date.now() && c.id !== TAB_ID) return false;
+    localStorage.setItem(BCLK, JSON.stringify({ id: TAB_ID, exp: Date.now() + 4000 }));
+    const v = JSON.parse(localStorage.getItem(BCLK)); return !!v && v.id === TAB_ID;
+  } catch (e) { return true }
+}
+/* Tab khác đã xử lý chuyến này (đã quyết toán / quay về / nhập dữ liệu khác)? Nếu có: nạp lại bản lưu mới nhất và KHÔNG quyết toán nữa. */
+function bcStale() {
+  let d; try { const raw = localStorage.getItem(K); if (!raw) return false; d = fix(JSON.parse(raw)) } catch (e) { return false }
+  const o = d.bc;
+  if (o.active && o.tid === S.bc.tid && !o.settled) return false;
+  S = d; render(); rLog(); rTk();
+  say('Chuyến này đã được xử lý ở một tab khác. Dữ liệu đã được đồng bộ lại, không cộng tài nguyên lần nữa.', 1);
+  return true;
+}
+/* QUYẾT TOÁN: mọi cách kết thúc ('leave' | 'run_success' | 'defeat') chỉ gọi hàm này. MỘT giao dịch bcTx(wide): cộng kho chính (cộng dồn, không ghi đè, trần BC.CAP) + endReason + phase + settled + settlement + lịch sử.
+   Số nhận = ⌊thu thập × tỷ lệ⌋; phần mất không vào kho nào. Chống trùng: settled, tid trong lịch sử, cờ chạy lại, đối chiếu bản lưu mới nhất, khóa ngắn hạn giữa các tab. Lưu hỏng → hoàn tác tất cả, chuyến vẫn chờ. */
+function bcSettle(reason) {
+  const b = S.bc;
+  if (bcSettle.k) return false;
+  if (!b.active || b.settled || !(BCPC[reason] > 0) || (b.endReason ? b.endReason !== reason : !(reason === 'leave' && bcCanAct(b)))) { bcUI(); return false }
+  if (!sessGate()) return false;
+  bcSettle.k = 1;
+  try {
+    if (!bcMutex()) { say('Tab khác đang quyết toán chuyến này. Hãy thử lại sau giây lát.'); return false }
+    if (bcStale()) return false;
+    const rec = bcCalc(b, reason);
+    if (!bcTx(n => {
+      rec.en = Date.now();
+      BC.RES.forEach(id => {
+        const g = rec.g[id]; if (!g) return;
+        const h = bcDest(id) === 'gu' ? S.gu.res : S.fg, cur = h[id] | 0, nx = Math.min(BC.CAP, cur + g);
+        h[id] = nx; rec.g[id] = nx - cur; rec.l[id] = rec.c[id] - rec.g[id];
+      });
+      n.endReason = reason; n.phase = 'ended'; n.settled = 1; n.settlement = rec;
+      n.hist = n.hist.filter(x => x.tid !== rec.tid).concat([rec]).slice(-100);
+    }, 'Chưa lưu được dữ liệu nên chưa thể quyết toán. Tài nguyên thu thập vẫn được giữ nguyên, hãy thử lại.', 1)) return false;
+    BCFX = ''; render(); bcUI();
+    sfx[reason === 'defeat' ? 'fgBad' : 'done']();
+    say('Đã quyết toán: nhận ' + nf(bcSum(rec.g)) + ', mất ' + nf(bcSum(rec.l)) + ' đơn vị tài nguyên.', 1);
+    return true;
+  } finally {
+    bcSettle.k = 0;
+    try { const c = JSON.parse(localStorage.getItem(BCLK)); if (c && c.id === TAB_ID) localStorage.removeItem(BCLK) } catch (e) {}
+  }
+}
+/* QUAY VỀ: chỉ đóng chuyến ĐÃ quyết toán (S.bc về trạng thái nghỉ, lịch sử giữ nguyên). KHÔNG tạo chuyến mới. */
+function bcClose() {
+  if (!S.bc.active || !S.bc.settled) return bcUI();
+  if (!sessGate()) return;
+  if (bcTx(n => { const h = n.hist; Object.assign(n, bcdef(), { hist: h }) }, 'Chưa lưu được dữ liệu nên chưa thể quay về.')) bcUI();
+}
+const bcDt = ms => ms ? new Date(ms).toLocaleString('vi-VN') : '—';
+const BCT = { leave: ['KẾT THÚC KHÁM PHÁ', 'Rời Bí Cảnh', ''], run_success: ['THOÁT KHỎI BÍ CẢNH', 'Bỏ chạy thành công', 'run'], defeat: ['THÂN TỬ ĐẠO TIÊU', 'Bị đánh bại', 'lose'] };
+function bcInfo(r, pend) {
+  const kv = [['Mã chuyến', r.tid], ['Bắt đầu', bcDt(r.st)], ['Kết thúc', pend ? 'Chưa quyết toán' : bcDt(r.en)], ['Tầng cao nhất', nf(r.mf)], ['Số tầng đã khám phá', nf(r.ex)], ['Yêu thú đã diệt', nf(r.mk)], ['Bỏ chạy thất bại', nf(r.fe)], ['Lý do kết thúc', BCT[r.rs][1]], ['Tỷ lệ giữ lại', r.pc + '%'], ['Tổng thu thập', nf(bcSum(r.c))], ['Tổng ' + (pend ? 'sẽ nhận' : 'nhận được'), nf(bcSum(r.g))], ['Tổng ' + (pend ? 'sẽ mất' : 'bị mất'), nf(bcSum(r.l))]];
+  return '<dl class="bcdl">' + kv.map(x => '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl>';
+}
+function bcTbl(r, pend) {
+  const ids = BC.RES.filter(id => r.c[id]);
+  if (!ids.length) return '<p class="bcnt">Chuyến này không thu thập được tài nguyên nào.</p>';
+  const row = (n, c, g, l, cl) => '<tr' + (cl ? ' class="' + cl + '"' : '') + '><td>' + n + '</td><td>' + nf(c) + '</td><td>' + nf(g) + '</td><td>' + nf(l) + '</td></tr>';
+  return '<div class="bctw"><table class="bct"><thead><tr><th>Tài nguyên</th><th>Đã thu thập</th><th>' + (pend ? 'Sẽ nhận' : 'Được nhận') + '</th><th>' + (pend ? 'Sẽ mất' : 'Bị mất') + '</th></tr></thead><tbody>' + ids.map(id => row(esc(bcName(id)), r.c[id], r.g[id], r.l[id])).join('') + row('Tổng', bcSum(r.c), bcSum(r.g), bcSum(r.l), 'tot') + '</tbody></table></div>';
+}
+function bcSumHtml(b) {
+  const pend = !b.settled, r = pend ? bcCalc(b, b.endReason) : b.settlement, T = BCT[r.rs];
+  return '<div class="bcsum ' + T[2] + '"><h3>' + T[0] + '</h3>' + (pend ? '<p class="bcwt">Chuyến đã kết thúc nhưng chưa quyết toán. Tài nguyên vẫn nằm trong kho thu thập, chưa chuyển về kho chính.</p>' : '') + bcInfo(r, pend) + bcTbl(r, pend) + '<div class="bcb">' + (pend ? '<button class="b pri" data-a="bcsettle">QUYẾT TOÁN</button>' : '<button class="b pri" data-a="bcclose">QUAY VỀ</button>') + '</div></div>';
+}
+function bcHistHtml(h) {
+  const t = { f: 0, m: 0, c: 0 }; h.forEach(r => { t.f = Math.max(t.f, r.mf); t.m += r.mk; t.c += bcSum(r.c) });
+  const st = '<div class="bcst"><span>Số chuyến <b>' + nf(h.length) + '</b></span><span>Tầng cao nhất <b>' + nf(t.f) + '</b></span><span>Yêu thú đã diệt <b>' + nf(t.m) + '</b></span><span>Tài nguyên đã thu thập <b>' + nf(t.c) + '</b></span></div>';
+  if (!h.length) return st + '<p class="bcnt">Chưa có chuyến thám hiểm nào kết thúc.</p>';
+  return st + h.slice().reverse().map(r => { const T = BCT[r.rs]; return '<details class="bch1 ' + T[2] + '"><summary><b>' + T[1] + '</b> · tầng ' + nf(r.mf) + ' · nhận ' + nf(bcSum(r.g)) + ' / ' + nf(bcSum(r.c)) + '<small>' + bcDt(r.en) + '</small></summary>' + bcInfo(r) + bcTbl(r) + '</details>' }).join('');
+}
+function bcHist(b) { const h = b.hist; bcPaint('bchs', h.length + ':' + (h.length ? h[h.length - 1].tid : 0), bcHistHtml(h)) }
+{ const _r = render; render = function () { _r.apply(this, arguments); bcUI() } }
+/* Linh khí bay lên trong cảnh bí cảnh: [vị trí %, thời gian s, trễ s, cỡ px, lệch ngang px]; chỉ là CSS, dừng hẳn khi tab ẩn. */
+$('#bcs').insertAdjacentHTML('afterbegin', [[7, 11, -2, 3, 8], [16, 14, -9, 4, -10], [27, 10, -5, 3, 12], [38, 13, -1, 5, -6], [49, 12, -7, 3, 9], [58, 15, -11, 4, -12], [69, 10, -3, 3, 7], [80, 13, -8, 5, -9], [91, 11, -6, 3, 10]]
+  .map(a => '<span class="bcl" aria-hidden="true" style="--x:' + a[0] + '%;--d:' + a[1] + 's;--s:' + a[2] + 's;--w:' + a[3] + 'px;--dx:' + a[4] + 'px"></span>').join(''));
+/*BCU-END*/
 /* ============ GACHA — HOẠT CẢNH KÍCH HOẠT (chỉ hiển thị; kết quả đã chốt & lưu trước khi chạy) ============ */
 let FX = 1, GZ = null;
 try { FX = localStorage.getItem(K + '.fx') !== '0' } catch (e) {}
@@ -1099,7 +1882,7 @@ function gUI() {
     .sort((a, b) => gl(b).r - gl(a).r || gl(a).g.n.localeCompare(gl(b).g.n));
   const sel = hv(SEL) >= 2 && gl(SEL).r < 9 ? SEL : '';
   SEL = sel;
-  const sg = JSON.stringify([ks.map(k => k + hv(k)), sel, RS.map(r => S.gu.res[r.id] || 0), f, Math.floor(S.zy), S.r]);
+  const sg = JSON.stringify([ks.map(k => k + hv(k)), sel, RS.map(r => S.gu.res[r.id] || 0), f, ks.map(k => S.zy >= huntCost(gl(k).r) ? 1 : 0).join(''), S.r]);
   if (sg === gs) return;
   gs = sg;
   const en = energyName();
@@ -1108,8 +1891,8 @@ function gUI() {
     const cost = huntCost(r);
     const probs = huntProbs(r);
     const res = RI[g.res];
-    const canHunt = S.zy >= cost && !S.se && !BZ;
-    const canFuse = n >= 2 && r < 9 && !S.se && !BZ;
+    const canHunt = S.zy >= cost && !BZ;
+    const canFuse = n >= 2 && r < 9 && !BZ;
     return '<div class="gc' + (r > 5 ? ' hi' : '') + '" style="--k:' + C[r - 1] + ';--g:' + (4 + r * 3) + 'px">' +
       '<span class="gn">×' + n + '</span>' +
       '<i class="gi">' + g.i + '</i>' +
@@ -1303,7 +2086,7 @@ const GD = (() => {
   const tw = () => sum(GT.map(g => g.w)), rar = g => g.w >= 3 ? 'phổ thông' : g.w == 2 ? 'hiếm' : 'cực hiếm';
   const avg = r => { const p = huntProbs(r); return (p.x1 + 2 * p.x2 + 3 * p.x3 + 5 * p.x5) / 100 * huntYield(r) };
   const rsN = () => RS.map(r => r.n).join(', '), rsB = () => sum(RS.map(r => r.b));
-  const rfill = r => Math.round(CF.REGEN.base / (1 + r * CF.REGEN.speedup) / 60);
+  const rfill = r => Math.round(CF.medSec / 60);
   const me = () => '<b>' + lbl(idx()) + '</b> · ' + energyName() + ' ' + nf(S.zy) + '/' + nf(cap(S.r)) + ' · Tu vi ' + nf(S.xp) + '/' + (idx() >= 35 ? 'cực hạn' : nf(need(idx()))) + ' · ' + RS.map(r => r.n + ' ×' + (S.gu.res[r.id] || 0)).join(', ') + ' · ' + Object.values(S.gu.inv).reduce((a, b) => a + b, 0) + ' cổ trùng';
   const bigRows = () => CF.BTC.map((q, r) => { const i = r * 4 + 3; return [lbl(i) + ' → ' + lbl(i + 1), nf(need(i)), CF.base(i) + '%', q, Math.min(100, CF.base(i) + rsB()) + '%'] });
   const stg = () => '<p class="me">Hiện tại của bạn: ' + me() + '</p>';
@@ -1346,10 +2129,10 @@ const GD = (() => {
     ['Chân nguyên / Tiên nguyên', 'Năng lượng có giới hạn', 'Nhập định, tự hồi', '<b>Kích hoạt cổ trùng.</b> Đột phá không trừ nguyên lực'],
     ['Tài nguyên', rsN(), 'Kích hoạt cổ trùng', 'Tùy chọn: tăng tỷ lệ đột phá đại cảnh giới']]) +
     h4('Tu vi cần để rời mỗi giai') + tb(['Chuyển'].concat(SN), RN.map((q, r) => [q].concat(SN.map((_, k) => r * 4 + k >= 35 ? '—' : nf(need(r * 4 + k)))))) +
-    `<p>Mỗi giai cần đúng ${CF.xpMin} phút nhập định để đầy Tu vi (kể từ 0). Đỉnh phong cần nhiều Tu vi hơn các giai trước.</p>` +
+    '<p>Mỗi giai cần ' + CF.xpMin + ' phút nhập định ở Nhất chuyển để đầy Tu vi (kể từ 0); càng lên cao càng chậm, số phút theo từng chuyển: ' + RN.map((q, r) => q + ' ' + +(CF.xpMin / CF.xm[r]).toFixed(2)).join(' · ') + '. Cổ trùng vẫn nhận 1 con mỗi ' + CF.cyc / 6e4 + ' phút. Đỉnh phong cần nhiều Tu vi hơn các giai trước.</p>' +
     h4('Đột phá tiểu cảnh giới (trong một chuyển)') + `<p>Khi thanh Tu vi đầy, nút <b>Đột phá</b> (ở Động phủ và Nội thị) sáng lên. Bấm là thành công 100%, trừ đúng lượng Tu vi, không cần tài nguyên.</p>` +
     h4('Đột phá đại cảnh giới (Đỉnh phong → Sơ giai chuyển kế)') + ol([
-    'Kết thúc phiên nhập định (đang nhập định không đột phá được).',
+    'Không cần kết thúc phiên: đột phá ngay khi đang nhập định, phiên vẫn tiếp tục chạy.',
     'Thanh Tu vi phải đầy, rồi bấm <b>Đột phá</b>: hộp thoại liệt kê các tài nguyên.',
     `Tích vào loại tài nguyên muốn dùng (mỗi loại cần <b>đủ ${btCost()}</b> cái ở chuyển hiện tại, ô thiếu sẽ bị khóa). Mỗi loại cộng thêm tỷ lệ: ${RS.map(r => r.n + ' +' + r.b + '%').join(', ')}.`,
     'Xem <b>Tỷ lệ cuối</b> rồi bấm <b>Bắt đầu đột phá</b>. Không chọn tài nguyên nào vẫn đột phá được, với tỷ lệ cơ bản.']) +
@@ -1358,7 +2141,7 @@ const GD = (() => {
     '<b>Thành công</b>: trừ Tu vi, lên Sơ giai chuyển kế, giới hạn nguyên lực tăng. Từ Ngũ lên Lục chuyển là <b>Thành Tiên</b>: Không khiếu thành Tiên khiếu, Chân nguyên thành Tiên nguyên (giữ nguyên phần trăm đang chứa) và cổ trùng Lục chuyển trở lên gọi là Tiên cổ.',
     `<b>Thất bại</b>: vẫn ở Đỉnh phong, mất ${Math.round(CF.pen * 100)}% Tu vi cần để đột phá (bù lại bằng khoảng ${Math.round(CF.pen * CF.xpMin)} phút nhập định).`,
     'Tài nguyên đã tích chọn bị tiêu hao <b>dù thành công hay thất bại</b>.']) +
-    h4('Khi nào chưa đột phá được?') + ul(['Thanh Tu vi chưa đầy: nút Đột phá bị khóa.', 'Đang có phiên nhập định: ứng dụng nhắc kết thúc phiên trước.', `Đã ở ${lbl(RN.length * SN.length - 1)}: cực hạn, không còn cảnh giới kế.`])],
+    h4('Khi nào chưa đột phá được?') + ul(['Thanh Tu vi chưa đầy: nút Đột phá bị khóa.', 'Phiên nhập định đang do tab khác giữ: hãy thao tác ở tab đó.', `Đã ở ${lbl(RN.length * SN.length - 1)}: cực hạn, không còn cảnh giới kế.`])],
 
   ['Chân nguyên và Tiên nguyên', () => stg() + tb(['Chuyển', 'Tên nguyên lực', 'Giới hạn chứa', 'Hồi mỗi giây', 'Tự hồi đầy từ 0'], RN.map((q, r) => [q, ZN[r], nf(cap(r)), regenRate(r).toFixed(2), rfill(r) + ' phút'])) +
     h4('Chân nguyên và Tiên nguyên khác nhau thế nào?') + `<p>Cùng một vai trò (năng lượng để kích hoạt cổ trùng), khác ở tên và quy mô. ${RN.slice(0, 5).join(', ')} chuyển dùng <b>Chân nguyên</b> trong Không khiếu. Khi đột phá lên Lục chuyển (Thành Tiên), Không khiếu thành Tiên khiếu và nguyên lực thành <b>Tiên nguyên</b> với giới hạn lớn hơn nhiều.</p>` +
@@ -1381,7 +2164,7 @@ const GD = (() => {
     nt('Kích hoạt không làm mất cổ trùng: bạn chỉ tốn nguyên lực. Ứng dụng không có chức năng xóa hay bán cổ trùng.')],
 
   ['Kích hoạt cổ trùng và Gacha', () => ol([
-    'Kết thúc phiên nhập định (đang có phiên, kể cả tạm dừng, thì không kích hoạt được).',
+    'Kích hoạt được ngay khi đang nhập định; phiên vẫn tiếp tục chạy.',
     'Vào mục <b>Cổ trùng</b>, chọn thẻ cổ trùng muốn dùng và đọc <b>Chi phí</b>.',
     `So với nguyên lực hiện có (${energyName()} ${nf(S.zy)}/${nf(cap(S.r))}); nút <b>Kích hoạt</b> chỉ sáng khi đủ.`,
     'Bấm <b>Kích hoạt</b>. Nguyên lực bị trừ ngay, hoạt cảnh chạy (có nút <b>Bỏ qua</b>; nút <b>Hoạt cảnh: Bật/Tắt</b> ở mục Cổ trùng để tắt hẳn).',
@@ -1411,7 +2194,7 @@ const GD = (() => {
     'Hai cổ trùng khác loại không hợp được với nhau.',
     'Hai cổ trùng khác chuyển không hợp được với nhau.',
     `Cổ trùng ${RN[8]} chuyển là cao nhất, không hợp luyện thêm được.`,
-    'Không có phiên nhập định đang chạy (hãy kết thúc phiên trước).',
+    'Hợp luyện được ngay khi đang nhập định; phiên vẫn tiếp tục chạy.',
     'Không có tab khác đang giữ quyền phiên nhập định.']) +
     h4('Quy trình hợp luyện') + ol([
     '<b>Chọn cổ trùng.</b> Vào mục <b>Cổ trùng</b>, tìm thẻ cổ trùng đủ điều kiện trong <b>Kho cổ trùng</b> và bấm nút <b>Hợp thể</b>.',
@@ -1444,18 +2227,18 @@ const GD = (() => {
     nt('Dùng nhật ký để xem mình nhập định đều đặn chưa, đột phá thất bại ở đâu và kích hoạt cổ trùng nào lời nhất. Ở <b>Thiết lập</b> có Xuất/Nhập dữ liệu JSON để sao lưu.')],
 
   ['Lộ trình dành cho người mới', () => stg() +
-    h4('Bước 1: Bắt đầu tu luyện') + ol([`Mở <b>Động phủ</b>, bấm <b>Bắt đầu nhập định</b>.`, `Ở lại tới phút ${cm()}: thông báo cho biết bạn nhận cổ trùng đầu tiên. Giai đầu (${lbl(0)}) cần ${nf(need(0))} Tu vi, tức ${CF.xpMin} phút nhập định.`, `Nhập định ${CF.xpMin} phút là bạn có 2 cổ trùng và đủ Tu vi lên giai kế. Bấm <b>Kết thúc nhập định</b>.`]) +
+    h4('Bước 1: Bắt đầu tu luyện') + ol([`Mở <b>Động phủ</b>, bấm <b>Bắt đầu nhập định</b>.`, `Ở lại tới phút ${cm()}: thông báo cho biết bạn nhận cổ trùng đầu tiên. Giai đầu (${lbl(0)}) cần ${nf(need(0))} Tu vi, tức ${CF.xpMin} phút nhập định.`, `Nhập định ${CF.xpMin} phút là bạn có ${Math.min(CF.maxGu, Math.floor(CF.xpMin * 6e4 / CF.cyc))} cổ trùng và đủ Tu vi lên giai kế. Bấm <b>Kết thúc nhập định</b>.`]) +
     h4('Bước 2: Làm quen với cổ trùng') + ol(['Mở mục <b>Cổ trùng</b>, đọc từng thẻ trong Kho cổ trùng.', `Xem dòng "Tìm: ..." để biết cổ trùng cho tài nguyên nào. Mới nhận thì tất cả đều ${RN[0]} chuyển.`, 'Chọn thẻ muốn dùng, đọc Chi phí và xác suất.']) +
-    h4('Bước 3: Tích lũy tài nguyên') + ol(['Bấm <b>Kích hoạt</b> trên thẻ đã chọn, xem kết quả (nhớ phải đang không có phiên).', 'Lặp lại tới khi nguyên lực không đủ chi phí, rồi nhập định tiếp để nạp lại và nhận thêm cổ trùng.', `Mục tiêu: gom tài nguyên cho lần đột phá đại cảnh giới đầu tiên (${lbl(3)} → ${lbl(4)}): mỗi loại muốn dùng cần ${CF.BTC[0]} cái.`]) +
+    h4('Bước 3: Tích lũy tài nguyên') + ol(['Bấm <b>Kích hoạt</b> trên thẻ đã chọn, xem kết quả (làm được cả khi đang nhập định).', 'Lặp lại tới khi nguyên lực không đủ chi phí, rồi nhập định tiếp để nạp lại và nhận thêm cổ trùng.', `Mục tiêu: gom tài nguyên cho lần đột phá đại cảnh giới đầu tiên (${lbl(3)} → ${lbl(4)}): mỗi loại muốn dùng cần ${CF.BTC[0]} cái.`]) +
     h4('Bước 4: Chuẩn bị đột phá') + ol(['Kiểm tra thanh Tu vi (Động phủ hoặc Nội thị): đầy thì nút Đột phá sáng.', 'Nguyên lực không bị trừ khi đột phá, nhưng cần cho việc kiếm tài nguyên.', `Ở Đỉnh phong, kiểm tra số tài nguyên trong Thiên tài địa bảo so với mức cần (${btCost()} mỗi loại ở chuyển hiện tại).`]) +
     h4('Bước 5: Đột phá cảnh giới') + ol(['Bấm <b>Đột phá</b>. Giai thường: thành công ngay. Đỉnh phong: chọn tài nguyên, xem Tỷ lệ cuối, bấm <b>Bắt đầu đột phá</b>.', 'Kiểm tra cảnh giới mới ở Nội thị: giới hạn nguyên lực và tên nguyên lực có thể đã đổi.', 'Xem kết quả trong Nhật ký → Lịch sử đột phá.']) +
     h4('Bước 6: Phát triển lâu dài') + ul([`Nhập định đủ ${mx()} phút để nhận ${CF.maxGu} cổ trùng mỗi phiên.`, 'Gom các cặp cổ trùng giống nhau để hợp luyện lên chuyển cao.', 'Ưu tiên kích hoạt cổ trùng chuyển cao để có tỷ lệ tốt và sản lượng lớn.', 'Lặp lại: nhập định, kích hoạt, đột phá.'])],
 
   ['Câu hỏi thường gặp và lỗi người mới', () => {
     const q = (a, b) => '<details><summary>' + a + '</summary><div>' + b + '</div></details>';
-    return q('Vì sao không thể kích hoạt cổ trùng?', 'Ba nguyên nhân thường gặp: (1) đang có phiên nhập định, kể cả tạm dừng, hãy <b>Kết thúc nhập định</b>; (2) không đủ nguyên lực; (3) chưa có cổ trùng nào trong kho.') +
+    return q('Vì sao không thể kích hoạt cổ trùng?', 'Ba nguyên nhân thường gặp: (1) phiên nhập định đang do tab khác giữ, hãy thao tác ở tab đó; (2) không đủ nguyên lực; (3) chưa có cổ trùng nào trong kho.') +
       q('Vì sao không đủ nguyên lực?', `Chi phí tăng theo chuyển cổ trùng (Chương 4). Nạp lại bằng cách nhập định (đầy sau ${CF.medSec / 60} phút) hoặc chờ tự hồi (${rfill(S.r)} phút để đầy từ 0 ở chuyển hiện tại).`) +
-      q('Vì sao không thể đột phá?', 'Thanh Tu vi chưa đầy, hoặc đang có phiên nhập định. Ở Đỉnh phong, ô tài nguyên bị khóa nếu thiếu số lượng, nhưng vẫn đột phá được với tỷ lệ cơ bản.') +
+      q('Vì sao không thể đột phá?', 'Thanh Tu vi chưa đầy, hoặc phiên nhập định đang do tab khác giữ. Ở Đỉnh phong, ô tài nguyên bị khóa nếu thiếu số lượng, nhưng vẫn đột phá được với tỷ lệ cơ bản.') +
       q('Vì sao nhập định mà không nhận thêm cổ trùng?', `Cổ trùng chỉ trao tại mốc ${cm()} phút, ${cm() * 2} phút… Thời gian tạm dừng không tính; một phiên tối đa ${CF.maxGu} con. Nếu vừa tải lại trang, phiên đang Tạm dừng: bấm Tiếp tục.`) +
       q('Vì sao Gacha thất bại?', 'Đây là xác suất, có thể thất bại dù chi phí đã trả (Chương 6). Cổ trùng chuyển cao có tỷ lệ thất bại thấp hơn.') +
       q('Vì sao hợp luyện thất bại?', 'Hợp luyện cũng là xác suất (Chương 8); thất bại mất 1 con trong 2 con.') +
@@ -1857,6 +2640,25 @@ mpPaint();
 
 { const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint() } }
 rPf(); rBk(); wlScan(); setInterval(wlScan, 4000);
+/* Thanh Chân nguyên / Tu vi ở đầu giao diện: đọc thẳng S.zy, S.xp. render() chạy ngay sau mọi thao tác đổi số và mỗi 500ms của tick hiện có,
+   nên không thêm bộ đếm; chỉ chạm DOM khi giá trị đổi. Thanh đỏ mờ (u) trễ lại phía sau khi giá trị giảm. */
+const HB = [$('#hbz'), $('#hbx')].map(e => ({ e, i: e.querySelector('i'), u: e.querySelector('u'), n: e.querySelector('em'), v: e.querySelector('b'), k: '', p: 0 }));
+function hbSet(o, name, txt, p) {
+  p = Math.max(0, Math.min(1, p)) || 0;
+  const k = name + '|' + txt + '|' + p.toFixed(4); if (o.k === k) return;
+  if (o.k && p < o.p - 1e-4 && !RM) { o.e.classList.remove('dn'); void o.e.offsetWidth; o.e.classList.add('dn') }
+  if (o.n.textContent !== name) o.n.textContent = name;
+  o.v.textContent = txt; o.e.setAttribute('aria-label', name + ': ' + txt);
+  const w = (p * 100).toFixed(2) + '%'; o.i.style.width = w; o.u.style.width = w; o.k = k; o.p = p;
+}
+function hbUpd() {
+  const i = idx(), c = cap(S.r), n = need(i), mx = i >= 35;
+  hbSet(HB[0], energyName(), nf(S.zy) + ' / ' + nf(c), S.zy / c);
+  hbSet(HB[1], 'Tu vi', nf(S.xp) + ' / ' + (mx ? 'cực hạn' : nf(n)), mx ? 1 : S.xp / n);
+}
+{ const _h = render; render = function () { _h.apply(this, arguments); hbUpd() } }
+hbUpd();
+
 if (!S.pf.n && !S.pf.ask) { S.pf.ask = 1; save(); pfOpen(1) }
 if (mig) save();
 
@@ -1877,7 +2679,7 @@ function fzSvg(t, xian) {
 }
 function openFz(k, op) {
   if (BZ || FZ) return;
-  if (S.se) return say('Hãy kết thúc phiên nhập định trước khi hợp luyện.');
+  if (!sessGate()) return;
   if (lockHeldByOther()) return say('Một tab khác đang giữ phiên nhập định. Không thể hợp luyện lúc này.');
   if (!k || hv(k) < 2) return say('Cần ít nhất 2 cổ trùng cùng loại và cùng chuyển.');
   const { g, r } = gl(k); if (r > 8) return say('Cửu chuyển không thể hợp luyện.');
@@ -1903,7 +2705,7 @@ function fzGo() {
   const z = FZ; if (!z || z.ph !== 'pre' || BZ) return;
   z.ph = 'tx';   /* khóa giao dịch ngay, trước mọi bước khác: chặn nhấn lặp và chạy lồng nhau */
   const { k, g, r, nk } = z, b = $('#fz [data-z=go]'); if (b) b.disabled = true;
-  if (S.se || lockHeldByOther() || hv(k) < 2 || r > 8) { z.ph = 'res'; fzClose(); return say('Không thể hợp luyện lúc này.') }
+  if ((S.se && !ownsSession(S.se)) || lockHeldByOther() || hv(k) < 2 || r > 8) { z.ph = 'res'; fzClose(); return say('Không thể hợp luyện lúc này.') }
   BZ = 1; z.bz = 1;
   const inv = S.gu.inv, pf = S.pf, snap = { inv, pf, k, nk, ik: hasOwn(inv, k), vk: inv[k], hn: hasOwn(inv, nk), vn: inv[nk], hf: hasOwn(pf, 'nf'), nf: pf.nf };
   const ok = Math.random() * 100 < CF.fuse[r - 1];   /* tính xác suất đúng một lần */
