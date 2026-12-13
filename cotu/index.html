@@ -2960,4 +2960,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); FZ.ph === 'run' ? fzEnd() : fzClose() }
   else if (e.key === 'Tab') { const bs = [...$('#fz').querySelectorAll('button:not(:disabled)')]; if (!bs.length) return; const f = bs[0], l = bs[bs.length - 1]; if (e.shiftKey && document.activeElement === f) { e.preventDefault(); l.focus() } else if (!e.shiftKey && document.activeElement === l) { e.preventDefault(); f.focus() } }
 });
-</script></body></html>
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.error("SW đăng ký lỗi:", err);
+      });
+    });
+  }
+</script>
+</body></html>
