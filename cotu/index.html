@@ -350,6 +350,7 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 .bctw{overflow-x:auto;margin:8px 0}.bct{width:100%;border-collapse:collapse;font-size:13px}.bct th,.bct td{padding:5px 8px;border-bottom:1px solid #243038;text-align:right}.bct th:first-child,.bct td:first-child{text-align:left}.bct th{color:#8fa3ab;font-weight:400}.bct td{color:#cdd8dc;font-variant-numeric:tabular-nums}.bct tr.tot td{color:#efe0ae;font-weight:600}
 .bcst{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:13px}.bcst span{color:#8fa3ab}.bcst b{color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}
 .bch1{--c:150,165,172;margin:6px 0;border:1px solid #2a3740;border-left:3px solid rgb(var(--c));border-radius:6px;background:rgba(6,10,14,.5)}.bch1.run{--c:217,184,96}.bch1.lose{--c:201,100,90}.bch1>summary{cursor:pointer;padding:8px 10px;font-size:13.5px;color:#cdd8dc}.bch1>summary small{display:block;color:#7f929a;font-size:12px}.bch1>summary b{color:rgb(var(--c))}.bch1>.bcdl,.bch1>.bctw,.bch1>.bcnt{margin:0 10px 10px}
+.bcau{display:block;width:100%;margin:8px 0 0;min-height:40px}.bcau.on{border-color:#d9b860;color:#f6e7b4;background:rgba(217,184,96,.16);box-shadow:0 0 10px rgba(217,184,96,.3)}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
 <button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nv">Nhiệm vụ</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
@@ -376,7 +377,7 @@ body.run .pl.tv .bar i::after{content:"";position:absolute;top:0;bottom:0;right:
 <div class="p c" id="bci"></div>
 <div class="p" id="bcx" hidden></div>
 <div id="bca" hidden>
-<div class="p" id="bcp"><div class="bcc"><div class="hb hp" id="bchp" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="bcat" title="Sức tấn công thực tế"><i>劍</i><span>ATK</span><b id="bcatk"></b></div></div></div>
+<div class="p" id="bcp"><div class="bcc"><div class="hb hp" id="bchp" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="bcat" title="Sức tấn công thực tế"><i>劍</i><span>ATK</span><b id="bcatk"></b></div></div><button class="b bcau" id="bcau" data-a="bcauto" aria-pressed="false"></button></div>
 <div class="p" id="bce"><div class="bch"><b id="bceh">Cơ duyên tầng này</b><span class="bcph" id="bcph"></span></div><div id="bcev"></div><div class="bcw" id="bcw" hidden><b>Khu vực chiến đấu</b><div id="bcwm"></div><div id="bcwl"></div><div id="bcwa"></div></div></div>
 <div class="bcb" id="bcb"></div>
 <div class="p" id="bck"><div class="bch"><b>Kho thu thập</b><small>chỉ của chuyến này</small></div><div id="bckg"></div><small class="bcnt">Tài nguyên ở đây chỉ vào kho chính khi kết thúc chuyến thám hiểm.</small></div>
@@ -538,7 +539,7 @@ const bcName = id => BC.RES.includes(id) ? (RI[id] ? RI[id].n : FG.mt[id].n) : S
 const bcDest = id => !BC.RES.includes(id) ? '' : RS.some(r => r.id === id) ? 'gu' : 'fg';
 function bcdef() {
   const r = {}; BC.RES.forEach(id => { r[id] = 0 });
-  return { active: 0, tid: 0, floor: 0, phase: 'idle', event: null, playerHP: 0, playerMaxHP: 0, playerATK: 0, collectedResources: r, defeatedMonsters: 0, failedEscapes: 0, turns: 0, endReason: '', lastAction: null, settled: 0, settlement: null, hist: [] };
+  return { active: 0, tid: 0, floor: 0, phase: 'idle', event: null, playerHP: 0, playerMaxHP: 0, playerATK: 0, collectedResources: r, defeatedMonsters: 0, failedEscapes: 0, turns: 0, endReason: '', lastAction: null, settled: 0, settlement: null, hist: [], auto: 0 };
 }
 /* Chỉ số yêu thú theo tầng n (PROMPT 2): HP = 50 + ⌊(n−1)/2⌋×10, ATK = 5 + ⌊(n−1)/2⌋. Không phụ thuộc cảnh giới hay trang bị. */
 const bcMonStat = f => { const t = Math.floor((Math.max(1, f) - 1) / 2); return { maxHP: 50 + t * 10, hp: 50 + t * 10, atk: 5 + t } };
@@ -568,6 +569,7 @@ function bcEv(e, floor, tid) {
 function bcfix(b, f) {
   const o = bcdef();
   o.hist = bcHistFix(b && b.hist);   /* lịch sử giữ cả khi không có chuyến nào hoạt động */
+  o.auto = b && (b.auto === 1 || b.auto === true) ? 1 : 0;   /* chế độ AUTO TẤN CÔNG, giữ qua các chuyến */
   if (!b || typeof b !== 'object' || !(b.active === 1 || b.active === true)) return o;
   const nn = v => (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && isFinite(v) ? +v : NaN;
   const ni = (v, m) => { const x = nn(v); return x > 0 ? Math.min(m, Math.floor(x)) : 0 };
@@ -1316,7 +1318,7 @@ function bcEnter() {
   const st = fgStats(S);
   let ev = null;
   if (!bcTx(b => {
-    Object.assign(b, bcdef(), { hist: b.hist, active: 1, tid: Math.max(Date.now(), b.hist.reduce((m, x) => Math.max(m, x.tid), 0) + 1), floor: 1, playerMaxHP: st.hp, playerATK: st.atk });
+    Object.assign(b, bcdef(), { hist: b.hist, auto: b.auto, active: 1, tid: Math.max(Date.now(), b.hist.reduce((m, x) => Math.max(m, x.tid), 0) + 1), floor: 1, playerMaxHP: st.hp, playerATK: st.atk });
     b.playerHP = Math.max(0, Math.min(b.playerMaxHP, bcCharHP()));
     ev = bcArrive(b);
   }, 'Chưa lưu được dữ liệu nên chưa thể tiến vào bí cảnh.')) return;
@@ -1392,6 +1394,8 @@ function bcStage(b) {
 }
 function bcChar(b) {
   bcT('bcatk', nf(b.playerATK));
+  const au = $('#bcau'), at = 'Tự động tấn công: ' + (b.auto ? 'BẬT' : 'TẮT');
+  if (au.textContent !== at) { au.textContent = at; au.setAttribute('aria-pressed', b.auto ? 'true' : 'false'); au.classList.toggle('on', !!b.auto) }
   hbSet(BCH, 'HP', nf(b.playerHP) + ' / ' + nf(b.playerMaxHP), b.playerMaxHP ? b.playerHP / b.playerMaxHP : 0);
 }
 function bcEvent(b) {
@@ -1412,6 +1416,7 @@ function bcStash(b) {
 }
 function bcUI() {
   if (!$('#bc').classList.contains('on')) { BCFX = ''; return }
+  bcAutoKick();
   const b = S.bc, st = fgStats(S), g = JSON.stringify([b, BCFX, b.active ? 0 : st.hp + ':' + st.atk], (k, v) => k === 'hist' ? v.length + ':' + (v.length ? v[v.length - 1].tid : 0) : v);
   if (g === bcUI.g) return;
   bcUI.g = g;
@@ -1427,7 +1432,7 @@ function bcUI() {
 /* ============ PROMPT 2/3 · YÊU THÚ & CHIẾN ĐẤU THEO LƯỢT ============
    Hàm mới: bcMonStat(tầng) (khối BCD) · bcCanFight · bcTurn(n, act) · bcDo(act, eid) [A.bcatk / A.bcrun] · bcLock · bcFight(b) · bcLogHtml(b) · bcShowW(b) · bcFloorHeal(n) [gọi trong bcNext]
    Hàm đã sửa: bcdef · bcEv · bcfix · bcRoll · bcArrive (khối BCD) · bcBack · bcNext · bcEvHtml · bcActsHtml · bcActs · bcEvent · bcUI.
-   Mọi thay đổi nằm trong S.bc (qua bcTx). Không timer chiến đấu: chỉ bấm tay. Một lượt = một lần bcTx đồng bộ. BCK.t khóa nút ~0,45 giây chống bấm dồn. */
+   Mọi thay đổi nằm trong S.bc (qua bcTx). Chỉ bấm tay, trừ chế độ AUTO TẤN CÔNG (bcAutoTick, cuối khối). Một lượt = một lần bcTx đồng bộ. BCK.t khóa nút ~0,45 giây chống bấm dồn. */
 const BCK = { t: 0 }; let BCM = null, BCHIT = '', BCWON = 0;   /* BCHIT: lượt vừa đánh, chỉ để nháy một lần (tải lại trang thì không nháy) */
 /* Lên tầng mới (chỉ bcNext gọi, cùng giao dịch với việc đổi tầng): hồi BC.HEAL HP cố định, không vượt HP tối đa; HP đã đầy thì không hồi. Trả về số HP thực hồi.
    Thắng yêu thú, bỏ chạy, vào tầng 1, nhận tài nguyên, tải lại trang: KHÔNG hồi. */
@@ -1500,7 +1505,8 @@ Object.assign(A, {
   bcleave(b) { bcLeave(b && b.dataset ? b.dataset.e : '') },
   bcback() { bcBack() },
   bcatk(b) { bcDo('atk', b && b.dataset ? b.dataset.e : '') },
-  bcrun(b) { bcDo('run', b && b.dataset ? b.dataset.e : '') },
+  bcrun(b) { bcAuto(0); bcDo('run', b && b.dataset ? b.dataset.e : '') },   /* bỏ chạy bằng tay = người chơi muốn thoát → tắt AUTO */
+  bcauto() { bcAuto() },
   bcsettle() { bcSettle(S.bc.endReason) },
   bcclose() { bcClose() }
 });
@@ -1560,7 +1566,7 @@ function bcSettle(reason) {
 function bcClose() {
   if (!S.bc.active || !S.bc.settled) return bcUI();
   if (!sessGate()) return;
-  if (bcTx(n => { const h = n.hist; Object.assign(n, bcdef(), { hist: h }) }, 'Chưa lưu được dữ liệu nên chưa thể quay về.')) bcUI();
+  if (bcTx(n => { const h = n.hist; Object.assign(n, bcdef(), { hist: h, auto: n.auto }) }, 'Chưa lưu được dữ liệu nên chưa thể quay về.')) bcUI();
 }
 const bcDt = ms => ms ? new Date(ms).toLocaleString('vi-VN') : '—';
 const BCT = { leave: ['KẾT THÚC KHÁM PHÁ', 'Rời Bí Cảnh', ''], run_success: ['THOÁT KHỎI BÍ CẢNH', 'Bỏ chạy thành công', 'run'], defeat: ['THÂN TỬ ĐẠO TIÊU', 'Bị đánh bại', 'lose'] };
@@ -1585,6 +1591,30 @@ function bcHistHtml(h) {
   return st + h.slice().reverse().map(r => { const T = BCT[r.rs]; return '<details class="bch1 ' + T[2] + '"><summary><b>' + T[1] + '</b> · tầng ' + nf(r.mf) + ' · nhận ' + nf(bcSum(r.g)) + ' / ' + nf(bcSum(r.c)) + '<small>' + bcDt(r.en) + '</small></summary>' + bcInfo(r) + bcTbl(r) + '</details>' }).join('');
 }
 function bcHist(b) { const h = b.hist; bcPaint('bchs', h.length + ':' + (h.length ? h[h.length - 1].tid : 0), bcHistHtml(h)) }
+/* ============ AUTO TẤN CÔNG (nút bật/tắt, S.bc.auto 0|1) ============
+   Bật: khi đang ở trận (phase 'combat') tự gọi bcDo('atk') mỗi ~0,65 giây, tức đúng đường đi của nút TẤN CÔNG (cùng công thức, cùng khóa chống bấm dồn, cùng lưu an toàn,
+   thua thì tự quyết toán) cho tới khi yêu thú hoặc nhân vật chết. Không tự BỎ CHẠY, không tự ĐI TIẾP. Bỏ chạy bằng tay thì tắt AUTO.
+   Chỉ chạy khi tab Bí Cảnh đang hiện và trang đang mở (không đánh khi người chơi đang ở chỗ khác). bcUI() gọi bcAutoKick() nên vào tầng mới / tải lại trang / bật nút đều tự khởi động. */
+function bcAutoKick() {
+  const b = S.bc;
+  if (b.auto && !bcAutoTick.t && Date.now() >= (bcAutoTick.h || 0) && bcCanFight(b)) bcAutoTick.t = setTimeout(bcAutoTick, 650);
+}
+function bcAutoTick() {
+  bcAutoTick.t = 0;
+  const b = S.bc;
+  if (!b.auto || !bcCanFight(b) || document.hidden || !$('#bc').classList.contains('on')) return;
+  if (bcBusy()) { bcAutoTick.t = setTimeout(bcAutoTick, BCK.t - Date.now() + 30); return }
+  const n = b.turns;
+  bcDo('atk', b.event.id);
+  if (S.bc.turns === n) bcAutoTick.h = Date.now() + 5000;   /* không đánh được (tab khác giữ phiên, lưu hỏng): nghỉ 5 giây, không dồn thông báo */
+}
+function bcAuto(on) {
+  const b = S.bc;
+  on = on === undefined ? !b.auto : !!on;
+  if (!b.active || b.endReason || on === !!b.auto) return;
+  if (!sessGate()) return;
+  if (bcTx(n => { n.auto = on ? 1 : 0 }, 'Chưa lưu được dữ liệu nên chưa đổi được chế độ tự động tấn công.')) { bcAutoTick.h = 0; bcUI(); say('Tự động tấn công: ' + (on ? 'BẬT' : 'TẮT')) }
+}
 { const _r = render; render = function () { _r.apply(this, arguments); bcUI() } }
 /* Linh khí bay lên trong cảnh bí cảnh: [vị trí %, thời gian s, trễ s, cỡ px, lệch ngang px]; chỉ là CSS, dừng hẳn khi tab ẩn. */
 $('#bcs').insertAdjacentHTML('afterbegin', [[7, 11, -2, 3, 8], [16, 14, -9, 4, -10], [27, 10, -5, 3, 12], [38, 13, -1, 5, -6], [49, 12, -7, 3, 9], [58, 15, -11, 4, -12], [69, 10, -3, 3, 7], [80, 13, -8, 5, -9], [91, 11, -6, 3, 10]]
