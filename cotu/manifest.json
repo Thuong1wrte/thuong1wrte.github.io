@@ -1,0 +1,21 @@
+{
+  "name": "Cổ Tu",
+  "short_name": "Cổ Tu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071117",
+  "theme_color": "#071117",
+  "icons": [
+    {
+      "src": "./cotu192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./cotu512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
