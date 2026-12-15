@@ -3390,6 +3390,7 @@ function pfSave() { if (!save()) say('Chưa lưu được hồ sơ (tab khác đ
 function rPf() { stkRoll(); const g = S.pf.n + '|' + S.pf.a + '|' + S.r + '|' + S.s + '|' + stkSig(); if (rPf.g === g) return; rPf.g = g; $('#pfh').innerHTML = '<button class="pfc" data-a="pf">' + avh(S.pf.a, 38) + '<span class="pfn"><b>' + pfE(pfName()) + '</b><small>' + RN[S.r] + ' chuyển · ' + SN[S.s] + '</small></span>' + stkHtml() + '</button>' }
 const pfT = ms => Math.floor(ms / 36e5) + ' giờ ' + Math.floor(ms / 6e4) % 60 + ' phút', pfR = (a, b, k) => '<p' + (k ? ' class="' + k + '"' : '') + '><span>' + a + '</span><b>' + b + '</b></p>', pfC = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), z = v => String(v).padStart(2, '0'); return z(Math.floor(t / 3600)) + ':' + z(Math.floor(t / 60) % 60) + ':' + z(t % 60) };
 // ===== TU ĐẠO NIÊN LỊCH =====
+
 function pfDaoLich() {
     const KEY = K + '.daoStart';
     let start = 0;
@@ -3397,7 +3398,6 @@ function pfDaoLich() {
     try {
         start = Number(localStorage.getItem(KEY)) || 0;
 
-        // Nếu chưa có mốc riêng, lấy lần nhập định sớm nhất trong lịch sử.
         if (!start && Array.isArray(S.h)) {
             const times = S.h
                 .map(x => Number(x.t))
@@ -3409,7 +3409,12 @@ function pfDaoLich() {
             }
         }
 
-        if (!start) return 'Chưa có ghi chép nhập định';
+        if (!start) {
+            return {
+                start: 'Chưa xác định',
+                elapsed: 'Chưa có ghi chép nhập định'
+            };
+        }
 
         const elapsed = Math.max(0, Date.now() - start);
 
@@ -3417,11 +3422,20 @@ function pfDaoLich() {
         const hours = Math.floor(elapsed % 86400000 / 3600000);
         const minutes = Math.floor(elapsed % 3600000 / 60000);
 
-        return `${days} ngày ${hours} giờ ${minutes} phút`;
+        return {
+            start: new Date(start).toLocaleDateString('vi-VN'),
+            elapsed: `${days} ngày ${hours} giờ ${minutes} phút`
+        };
+
     } catch (e) {
-        return 'Không thể xác định';
+        return {
+            start: 'Không thể xác định',
+            elapsed: 'Không thể xác định'
+        };
     }
 }
+
+
   function pfFill() {
   const now = Date.now(), i = idx(), n = need(i), top = i >= 35, p = top ? 100 : Math.min(100, S.xp / n * 100), c = cap(S.r), z = Math.min(100, S.zy / c * 100), pp = S.pf;
   const H = S.h, tot = H.reduce((a, x) => a + x.d, 0), xs = H.reduce((a, x) => a + (x.x || 0), 0), B = S.bt, bo = B.filter(x => x.ok).length, nt = B.length >= 300 ? ' (300 lần gần nhất)' : '';
@@ -3445,7 +3459,8 @@ function pfDaoLich() {
     (bc && bc.active ? pfR('Bí Cảnh Thiên Địa', 'tầng ' + nf(bc.floor) + ' · HP ' + nf(bc.playerHP) + ' / ' + nf(bc.playerMaxHP)) : '') +
     '<h3>THÀNH TÍCH TU LUYỆN</h3>' + pfR('Số phiên nhập định', H.length) + pfR('Tổng thời gian', pfT(tot)) + pfR('Trung bình mỗi phiên', H.length ? Math.round(tot / H.length / 6e4) + ' phút' : 'chưa có dữ liệu') + pfR('Tu vi nhận qua nhập định', nf(xs)) +
     pfR('Cổ trùng nhận qua mốc', pp.ng + ' (từ khi có hồ sơ)') + pfR('Lần kích hoạt cổ trùng', pp.na + ' (từ khi có hồ sơ)') + pfR('Lần hợp luyện', pp.nf + ' (từ khi có hồ sơ)') +
-    pfR('Đột phá thành công', bo + nt) + pfR('Đột phá thất bại', (B.length - bo) + nt) +  '<h3>TU ĐẠO NIÊN LỊCH</h3>' + pfR('Thời gian tu đạo', pfDaoLich());
+    pfR('Đột phá thành công', bo + nt) + pfR('Đột phá thất bại', (B.length - bo) + nt) +  '<h3>TU ĐẠO NIÊN LỊCH</h3>' + pfR('Ngày bắt đầu tu đạo', pfDaoLich().start) +
+pfR('Thời gian tu đạo', pfDaoLich().elapsed);
 }
 let PMI = 0;
 function pfOpen(edit) {
