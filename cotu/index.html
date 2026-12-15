@@ -406,8 +406,13 @@ body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab=
 .nq-f{--nc:#8fdc9f}.nq-p{--nc:#e8c872}.nq-x{--nc:#c9645a}.nq-r{--nc:#6f8fa3}.nq-n{--nc:#8fa3ab}
 .nt1{--nc:#c8a25a}.nt2{--nc:#6fa8ff}.nt3{--nc:#e0584a}.nt4{--nc:#b06cff;background:linear-gradient(90deg,rgba(176,108,255,.14),#0000)}
 .nb1{--nc:#b9d98a}.nb2{--nc:#e8c872}.nb3{--nc:#ffd27a}.nb4{--nc:#fff0b8;background:linear-gradient(90deg,rgba(255,217,120,.16),#0000)}
+.tcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tcc{display:block;text-align:left;background:rgba(7,13,18,.7);border:1px solid var(--ln);border-radius:6px;padding:10px;color:#8fa3ab;font:inherit;cursor:pointer}.tcc b{display:block;color:#efe0ae;font-weight:600}.tcc small{display:block;margin-top:2px}
+.tcc.un{border-color:rgba(217,184,96,.55)}.tcc.lk b{color:#7f929a}.tcc.on{background:rgba(217,184,96,.1);box-shadow:0 0 12px rgba(217,184,96,.25)}
+#tc .row em{font-style:normal;color:#efe0ae;font-weight:600;font-variant-numeric:tabular-nums}#tc .row small{color:#7f929a;font-weight:400}.tcn{margin:6px 0 0;color:#7f929a;font-size:12px}
+.bcdt{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border:1px solid rgba(217,184,96,.55);border-radius:8px;background:linear-gradient(90deg,rgba(217,184,96,.16),rgba(7,13,18,.78));color:#efe0ae}.bcdt[hidden]{display:none}.bcdt>span:first-child{flex:1;min-width:160px}.bcdt small{display:block;color:#a9b8be;font-size:12px}.dtn{display:inline-flex;flex-direction:column;align-items:center}.dtn b{font-size:18px;font-variant-numeric:tabular-nums}.bcdn{margin:0 0 10px;color:#efe0ae;font-size:13px}.bcdn b{font-weight:600}
 </style></head><body><div id="app"><nav><h1>Chân Nhân Đạo</h1>
-<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
+<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="tc">Tiên Cổ Lâu</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button></nav>
 <main>
 <div id="pfh" class="pfh"></div>
 <div id="hbs"><div class="hb" id="hbz" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="hb tv" id="hbx" role="img"><u></u><i></i><span><em></em><b></b></span></div></div>
@@ -424,7 +429,7 @@ body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab=
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
 <div class="p" id="st2"></div><div class="p tvx" id="tv1"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div><div class="p dqp" id="dq"></div><div class="p rwp" id="rw"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"><b id="mvl"></b></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></section>
 <section class="s" id="nt"><h2>Nội thị</h2><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><div class="p tvx" id="tv2"></div><button class="b bt" data-a="bt">Đột phá</button></section>
-<section class="s" id="nk"><h2>Nhật ký</h2><div class="nkt" id="nkt" role="group" aria-label="Các mục Nhật ký"><button class="b on" aria-pressed="true" data-a="nkS" data-s="ov">Tổng quan</button><button class="b" aria-pressed="false" data-a="nkS" data-s="q">Nhiệm vụ</button><button class="b" aria-pressed="false" data-a="nkS" data-s="tp">Thiên Phạt</button><button class="b" aria-pressed="false" data-a="nkS" data-s="rw">Thiên Đạo Ban Thưởng</button></div><div class="nkp on" id="nk-ov"><div id="nk-ov-s"></div><h3 class="nkh">Nhật ký tu luyện</h3><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></div><div class="nkp" id="nk-q"></div><div class="nkp" id="nk-tp"></div><div class="nkp" id="nk-rw"></div></section>
+<section class="s" id="tc"><h2>Tiên Cổ Lâu</h2><div class="p" id="tcg"></div><div class="p" id="tcd"></div><div class="p" id="tck"></div><div class="p" id="tcl"></div></section><section class="s" id="nk"><h2>Nhật ký</h2><div class="nkt" id="nkt" role="group" aria-label="Các mục Nhật ký"><button class="b on" aria-pressed="true" data-a="nkS" data-s="ov">Tổng quan</button><button class="b" aria-pressed="false" data-a="nkS" data-s="q">Nhiệm vụ</button><button class="b" aria-pressed="false" data-a="nkS" data-s="tp">Thiên Phạt</button><button class="b" aria-pressed="false" data-a="nkS" data-s="rw">Thiên Đạo Ban Thưởng</button></div><div class="nkp on" id="nk-ov"><div id="nk-ov-s"></div><h3 class="nkh">Nhật ký tu luyện</h3><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></div><div class="nkp" id="nk-q"></div><div class="nkp" id="nk-tp"></div><div class="nkp" id="nk-rw"></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="bk"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
 <section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section><section class="s" id="fg"><h2>Lò Rèn Tiên Khí</h2><div class="fgn" id="fgn"><button class="b on" data-a="fgsub" data-v="lr">Lò Rèn</button><button class="b" data-a="fgsub" data-v="pt">Phường Thị</button></div><div class="fgp" id="fgp-lr"><button class="b" id="fgsk" data-a="fgskip" aria-pressed="false">Bỏ qua hoạt ảnh đập: tắt</button><div class="fgf" id="fgf"><b>爐 Lò Rèn</b><span class="fgH"></span><span class="fgFl"></span><span class="fgbar"><i></i></span></div><div class="p"><b>Chỉ số nhân vật</b><div class="fgv"><span>HP</span><b id="fgs-h"></b></div><div class="fgv"><span>ATK</span><b id="fgs-a"></b></div></div><div class="fgk" id="fgcs"></div><div class="p"><b>Lịch sử rèn</b><div id="fgHL"></div></div></div><div class="fgp" id="fgp-pt" hidden><div class="fgk" id="fgms"></div><div class="p"><b>Lịch sử giao dịch</b><div id="fgHT"></div></div></div></section><section class="s" id="bc"><h2>Bí Cảnh Thiên Địa</h2>
 <div class="bcs" id="bcs"><i class="bcf"></i><i class="bcf b"></i><i class="bcy"></i><div class="bcn" aria-live="polite"><div class="bcr"><svg class="bcg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="40"/></svg><div class="bcm"><small id="bcsm"></small><b class="bcz" id="bcz"></b></div></div><span class="bcfl" id="bcfl"></span></div></div>
@@ -432,6 +437,7 @@ body:not([data-tab="gu"]) #hbs,body:not([data-tab="gu"]) #st,body:not([data-tab=
 <div class="p" id="bcx" hidden></div>
 <div id="bca" hidden>
 <div class="p" id="bcp"><div class="bcc"><div class="hb hp" id="bchp" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="bcat" title="Sức tấn công thực tế"><i>劍</i><span>ATK</span><b id="bcatk"></b></div></div><button class="b bcau" id="bcau" data-a="bcauto" aria-pressed="false"></button></div>
+<div class="bcdt" id="bcdt" hidden></div>
 <div class="p" id="bce"><div class="bch"><b id="bceh">Cơ duyên tầng này</b><span class="bcph" id="bcph"></span></div><div id="bcev"></div><div class="bcw" id="bcw" hidden><b>Khu vực chiến đấu</b><div id="bcwm"></div><div id="bcwl"></div><div id="bcwa"></div></div></div>
 <div class="bcb" id="bcb"></div>
 <div class="p" id="bck"><div class="bch"><b>Kho thu thập</b><small>chỉ của chuyến này</small></div><div id="bckg"></div><small class="bcnt">Tài nguyên ở đây chỉ vào kho chính khi kết thúc chuyến thám hiểm.</small></div>
@@ -449,9 +455,9 @@ const ZN = ['Thanh Đồng Chân Nguyên', 'Xích Thiết Chân Nguyên', 'Bạc
 const C = [[95,179,161],[217,83,79],[223,230,238],[245,197,66],[181,123,255],[94,242,214],[110,168,255],[255,138,216],[255,243,176]];
 
 const CF = {
-  cyc: 25 * 60 * 1000,
+  get cyc() { return xtOn() ? TC.XT.CYC : 25 * 60 * 1000 },   /* Xuân Thu Thiền (nội tại): 20 phút thay vì 25; vẫn là MỘT bộ đếm (gAward + S.se.acc) */
   max: 200 * 60 * 1000, /* giới hạn thời gian duy nhất của một phiên: 200 phút (= maxGu × cyc) */
-  maxGu: 8,
+  get maxGu() { return xtOn() ? TC.XT.MAXGU : 8 },
   CAP: [100, 150, 220, 320, 460, 650, 900, 1250, 1700],
   REGEN: { base: 3600, speedup: 0.2 },
   HUNT: {
@@ -570,7 +576,7 @@ function fgfix(g) {
      defeatedMonsters, failedEscapes      số đếm của chuyến (PROMPT 2 dùng)
      turns                                số lượt đã đánh (mỗi TẤN CÔNG / BỎ CHẠY = 1 lượt)                                   [PROMPT 2]
      endReason: '' | 'defeat' | 'run_success'   chuyến bị chặn: phase='leaving' chờ PROMPT 3 quyết toán (không cộng/xóa kho)   [PROMPT 2]
-     lastAction: null | { e: mã sự kiện, t: lượt, k: 'atk'|'kill'|'run_fail'|'run_ok', dm: sát thương gây ra, dp: sát thương nhận, x: 1 nếu bị đánh bại }
+     lastAction: null | { e: mã sự kiện, t: lượt, k: 'atk'|'kill'|'run_fail'|'run_ok', dm: sát thương gây ra, dp: sát thương nhận, x: 1 nếu bị đánh bại, dr/dq: loại + số lượng tài nguyên rơi khi diệt yêu thú ('' / 0 nếu không rơi) }
                           chỉ để hiển thị lại kết quả lượt gần nhất sau khi tải lại trang; xóa khi sang tầng mới      [PROMPT 2]
      event.monster thêm { hp, maxHP, atk }: maxHP = 50 + 10·⌊(n−1)/2⌋, atk = 5 + ⌊(n−1)/2⌋ (n = tầng); hp = 0 khi done = 1  [PROMPT 2]
    }
@@ -579,8 +585,8 @@ const BC = {
   EV: [['none', 25], ['monster', 25], ['breakthrough', 25], ['forge', 25]],   /* xác suất (%) sự kiện mỗi tầng, cộng đúng 100 */
   QB: [[1, 40], [2, 30], [3, 20], [5, 10]],                                    /* số lượng nguyên liệu đột phá: [số lượng, %] */
   QF: [[1, 60], [2, 20], [3, 15], [5, 5]],                                     /* số lượng nguyên liệu rèn: [số lượng, %] */
-  HEAL: 10,                                                                    /* HP hồi CỐ ĐỊNH mỗi khi LÊN MỘT TẦNG (bcNext): không vượt HP tối đa, HP đầy thì không hồi. Thắng yêu thú KHÔNG hồi HP. */
   CAP: 1e6,                                                                    /* trần mỗi loại trong kho thu thập (bằng trần kho chính S.gu.res) */
+  DROP: 40,                                                                    /* % rơi tài nguyên khi ĐÁNH BẠI yêu thú (bcMonDrop): CỐ ĐỊNH ở mọi tầng, không tăng theo tầng. Hệ số tầng chỉ đổi SỐ LƯỢNG (getResourceMultiplier) */
   RES: RS.map(r => r.id).concat(Object.keys(FG.mt)),                           /* lt nt tt dt (đột phá, có sẵn) + hq tk (rèn, có sẵn) — không tạo tài nguyên mới */
   COL: { lt: '126,214,140', nt: '110,168,255', tt: '181,123,255', dt: '230,138,90', hq: '140,154,190', tk: '240,206,110' },
   MON: [
@@ -595,7 +601,7 @@ const bcName = id => BC.RES.includes(id) ? (RI[id] ? RI[id].n : FG.mt[id].n) : S
 const bcDest = id => !BC.RES.includes(id) ? '' : RS.some(r => r.id === id) ? 'gu' : 'fg';
 function bcdef() {
   const r = {}; BC.RES.forEach(id => { r[id] = 0 });
-  return { active: 0, tid: 0, floor: 0, phase: 'idle', event: null, playerHP: 0, playerMaxHP: 0, playerATK: 0, collectedResources: r, defeatedMonsters: 0, failedEscapes: 0, turns: 0, endReason: '', lastAction: null, settled: 0, settlement: null, hist: [], auto: 0 };
+  return { active: 0, tid: 0, floor: 0, phase: 'idle', event: null, playerHP: 0, playerMaxHP: 0, playerATK: 0, collectedResources: r, defeatedMonsters: 0, failedEscapes: 0, turns: 0, endReason: '', lastAction: null, top: 0, xu: 0, settled: 0, settlement: null, hist: [], auto: 0 };
 }
 /* Chỉ số yêu thú theo tầng n (PROMPT 2): HP = 50 + ⌊(n−1)/2⌋×10, ATK = 5 + ⌊(n−1)/2⌋. Không phụ thuộc cảnh giới hay trang bị. */
 const bcMonStat = f => { const t = Math.floor((Math.max(1, f) - 1) / 2); return { maxHP: 50 + t * 10, hp: 50 + t * 10, atk: 5 + t } };
@@ -604,7 +610,7 @@ function bcEv(e, floor, tid) {
   const gone = { id: tid + ':' + floor, floor, type: 'none', done: 1 };
   if (!e || typeof e !== 'object') return gone;
   const o = { id: typeof e.id === 'string' && e.id ? e.id.slice(0, 60) : gone.id, floor, type: e.type, done: e.done ? 1 : 0 };
-  if (e.type === 'none') o.done = 1;
+  if (e.type === 'none') { o.done = 1; if (e.xt) o.xt = 1 }
   else if (e.type === 'breakthrough' || e.type === 'forge') {
     if (bcDest(e.res) !== (e.type === 'breakthrough' ? 'gu' : 'fg') || !BCQ.includes(+e.qty)) return gone;
     o.res = e.res; o.qty = +e.qty; o.done = 1;
@@ -633,6 +639,7 @@ function bcfix(b, f) {
   o.active = 1;
   o.tid = ni(b.tid, 1e15) || Date.now();
   o.floor = Math.max(1, ni(b.floor, 1e9));
+  o.top = ni(b.top, 1e9); o.xu = b.xu ? 1 : 0;   /* top: tầng cao nhất của chuyến (không giảm khi lùi tầng) · xu: chuyến này đã dùng Nghịch Lưu Hồi Sinh */
   o.playerMaxHP = Math.max(1, ni(b.playerMaxHP, 1e9) || (st ? st.hp : 1));
   o.playerHP = hp >= 0 ? Math.min(o.playerMaxHP, Math.floor(hp)) : o.playerMaxHP;
   o.playerATK = ni(b.playerATK, 1e9) || (st ? st.atk : 0);
@@ -646,8 +653,10 @@ function bcfix(b, f) {
   const hr = o.hist.find(x => x.tid === o.tid), sr = bcRecFix(b.settlement, o.tid);
   if (o.endReason && (b.settled === 1 || b.settled === true || hr)) { o.settled = 1; o.settlement = hr || (sr && sr.tid === o.tid ? sr : null) || bcCalc(o, o.endReason); o.endReason = o.settlement.rs }
   const la = b.lastAction;
-  if (la && typeof la === 'object' && ['atk', 'kill', 'run_fail', 'run_ok'].includes(la.k) && la.e === o.event.id)
-    o.lastAction = { e: la.e, t: ni(la.t, 1e9), k: la.k, dm: ni(la.dm, 1e9), dp: ni(la.dp, 1e9), x: la.x ? 1 : 0 };
+  if (la && typeof la === 'object' && ['atk', 'kill', 'run_fail', 'run_ok'].includes(la.k) && la.e === o.event.id) {
+    const dn = la.k === 'kill' && BC.RES.includes(la.dr) ? ni(la.dq, BC.CAP) : 0;   /* tài nguyên rơi khi diệt yêu thú: chỉ để hiển thị lại sau khi tải lại trang */
+    o.lastAction = { e: la.e, t: ni(la.t, 1e9), k: la.k, dm: ni(la.dm, 1e9), dp: ni(la.dp, 1e9), x: la.x ? 1 : 0, dr: dn ? la.dr : '', dq: dn };
+  }
   o.phase = o.settled ? 'ended' : o.endReason ? 'leaving' : o.event.type === 'monster' && !o.event.done ? 'combat' : 'explore';
   return o;
 }
@@ -665,9 +674,25 @@ function bcRoll(tid, floor) {
 function bcGrant(b, id, qty) {
   qty = Math.floor(+qty);
   if (!BC.RES.includes(id) || !(qty > 0)) return 0;
+  qty *= dtMul(b);   /* Thiên Địa Song Sinh: nhân đôi tài nguyên thường trong toàn bộ chuyến; sau hệ số theo tầng, trước trần kho; không đổi lần tung xác suất */
   const cur = b.collectedResources[id] | 0, nx = Math.min(BC.CAP, cur + qty);
   b.collectedResources[id] = nx;
   return nx - cur;
+}
+/* ---- RƠI TÀI NGUYÊN KHI ĐÁNH BẠI YÊU THÚ ----
+   Hệ số SỐ LƯỢNG theo mốc 50 tầng (chỉ đổi số lượng, KHÔNG đổi xác suất BC.DROP): 1–49 ×1 · 50–99 ×1.5 · 100–149 ×2 · 150–199 ×2.5 · 200–249 ×3 · 250–299 ×3.5 · … */
+function getResourceMultiplier(floor) {
+  return 1 + 0.5 * Math.floor(floor / 50);
+}
+/* Gọi ĐÚNG MỘT lần, chỉ từ nhánh 'kill' của bcTurn (nằm trong bcTx: lưu hỏng thì hoàn tác cả đòn đánh lẫn phần thưởng; yêu thú đã diệt thì bcCanFight chặn nên không bao giờ tung lại,
+   tải lại trang cũng không tung lại vì kết quả đã nằm trong S.bc). BC.DROP % rơi, phần còn lại không rơi. Rơi → một loại ngẫu nhiên trong BC.RES, số lượng theo tầng của yêu thú,
+   cộng vào kho THU THẬP của chuyến (bcGrant), không đụng kho chính. Kết quả ghi vào la.dr / la.dq chỉ để hiển thị. */
+function bcMonDrop(n, la, floor) {
+  if (fgRnd(100) >= BC.DROP) return;
+  const id = BC.RES[fgRnd(BC.RES.length)], baseQty = 1;
+  const dropQty = Math.max(1, Math.round(baseQty * getResourceMultiplier(floor)));
+  const got = bcGrant(n, id, dropQty);
+  if (got > 0) { la.dr = id; la.dq = got }
 }
 /* Vào tầng b.floor: tạo ĐÚNG MỘT sự kiện, ghi thưởng (nếu có) ĐÚNG MỘT lần, đặt phase. Chỉ bcEnter() và bcNext() được gọi hàm này. */
 function bcArrive(b) {
@@ -687,14 +712,14 @@ const bcCharHP = () => fgStats(S).hp;
 const BCPC = { leave: 100, run_success: 75, defeat: 20 };
 const bcSum = o => BC.RES.reduce((t, id) => t + (o[id] | 0), 0);
 function bcCalc(b, reason) {
-  const pc = BCPC[reason], r = { tid: b.tid, st: b.tid, en: 0, mf: b.floor, ex: b.floor, mk: b.defeatedMonsters, fe: b.failedEscapes, tn: b.turns, rs: reason, pc, c: {}, g: {}, l: {} };
+  const pc = bcPc(reason), r = { tid: b.tid, st: b.tid, en: 0, mf: Math.max(b.floor, b.top | 0), ex: Math.max(b.floor, b.top | 0), mk: b.defeatedMonsters, fe: b.failedEscapes, tn: b.turns, rs: reason, pc, c: {}, g: {}, l: {} };
   BC.RES.forEach(id => { const c = b.collectedResources[id] | 0, g = Math.floor(c * pc / 100); r.c[id] = c; r.g[id] = g; r.l[id] = c - g });   /* số nguyên: làm tròn xuống, không lệch số thực */
   return r;
 }
 function bcRecFix(x, tid) {
   if (!x || typeof x !== 'object' || !(BCPC[x.rs] > 0)) return null;
   const ni = (v, m) => { v = Math.floor(+v); return isFinite(v) && v > 0 ? Math.min(m || 1e9, v) : 0 };
-  const r = { tid: ni(x.tid, 1e15) || tid || 0, st: ni(x.st, 1e15), en: ni(x.en, 1e15), mf: Math.max(1, ni(x.mf)), ex: ni(x.ex), mk: ni(x.mk), fe: ni(x.fe), tn: ni(x.tn), rs: x.rs, pc: BCPC[x.rs], c: {}, g: {}, l: {} };
+  const r = { tid: ni(x.tid, 1e15) || tid || 0, st: ni(x.st, 1e15), en: ni(x.en, 1e15), mf: Math.max(1, ni(x.mf)), ex: ni(x.ex), mk: ni(x.mk), fe: ni(x.fe), tn: ni(x.tn), rs: x.rs, pc: x.rs === 'run_success' && +x.pc === TC.DT.KEEP ? TC.DT.KEEP : BCPC[x.rs], c: {}, g: {}, l: {} };
   const c = x.c && typeof x.c === 'object' ? x.c : {}, g = x.g && typeof x.g === 'object' ? x.g : {};
   BC.RES.forEach(id => { r.c[id] = ni(c[id], BC.CAP); r.g[id] = Math.min(r.c[id], ni(g[id], BC.CAP)); r.l[id] = r.c[id] - r.g[id] });
   return r.tid ? r : null;
@@ -1130,7 +1155,141 @@ function stkHtml() {
   return '<span class="stk' + (v.lit ? ' on' : '') + (p ? ' pop' : '') + '" title="' + tt + '" aria-label="' + tt + '"><span class="stkn">' + v.n + '</span><svg class="stkf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>' + (p ? '<span class="stkt" role="status">' + STKM + '</span>' : '') + '</span>';
 }
 /*STK-END*/
-const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef(), dq: dqdef(), tp: tpdef(), reward: rwdef(), streak: stkdef() });
+/* ============ TIÊN CỔ LÂU · PROMPT 1/4: NỀN TẢNG (S.tc nằm trong khóa chanNhanDao.v1) ============
+   S.tc = { cf: { xt | dt | tt: { un: 0|1 đã mở khóa (vĩnh viễn), at: thời điểm mở khóa, fl: tầng cao nhất lúc mở khóa, x: {} chỗ dành cho kỹ năng ở Prompt 2-4 } },
+            st: Tiên Nguyên Thạch (vật phẩm tiêu hao), mv: Mảnh Vỡ Tiên Nguyên (nguyên liệu ghép), led: [{ id, t, k: 'recv'|'fuse'|'use', ds, dm, st, mv, n }] ≤ 300, id duy nhất }
+   KHÔNG có biến "tầng" riêng: tầng cao nhất đã đạt luôn được TÍNH từ S.bc (tcBest): tầng của chuyến đang chạy (chỉ tăng trong một chuyến) và mf của các bản ghi lịch sử.
+   Cờ mở khóa chỉ bật, không bao giờ tắt. Mọi thay đổi kho đi qua tcApply() (một giao dịch + lịch sử + save() hoặc hoàn tác). Điểm mở rộng: TC.RATE, tcApply(), S.tc.cf[id].x. */
+const TC = {
+  IDS: ['xt', 'dt', 'tt'],
+  N: { xt: 'Xuân Thu Thiền', dt: 'Định Tiên Du', tt: 'Trí Tuệ Cổ' },
+  AT: { xt: 100, dt: 200, tt: 300 },   /* mốc tầng Bí Cảnh */
+  RATE: { m: 50, s: 1 },   /* CẤU HÌNH TẬP TRUNG tỷ lệ ghép (đã chốt): 50 Mảnh Vỡ → 1 Tiên Nguyên Thạch, thành công 100% (cố định, không tung xác suất). Đặt null để tắt chức năng ghép. */
+  MV_PCT: 50, MV_QTY: 1,   /* nguồn nhận Mảnh Vỡ: mỗi yêu thú bị diệt trong Bí Cảnh có MV_PCT% (độc lập) nhận đúng MV_QTY mảnh; không nhân theo tầng/hệ số/buff */
+  CAP: 1e9, LED: 300,
+  XT: { CYC: 20 * 60 * 1000, MAXGU: 10, REV_PCT: 50, COST: 1 },   /* Xuân Thu Thiền: 1 Cổ Trùng/20 phút, tối đa 10 trong 200 phút · Nghịch Lưu Hồi Sinh: hồi 50% HP, chuẩn bị tốn 1 Tiên Nguyên Thạch */
+  DT: { RUN: 70, KEEP: 100, COST: 2, TRIPS: 3, MUL: 2 },   /* Định Tiên Du: Độn Không (bỏ chạy thành công 70%, giữ 100%) · Thiên Địa Song Sinh (chuẩn bị 2 Thạch, 3 chuyến, ×2) */
+  LB: { recv: 'Nhận', fuse: 'Ghép', use: 'Tiêu hao' }
+};
+const tcBest = b => Math.max(b && b.active ? Math.max(b.floor | 0, b.top | 0) : 0, ...(b && Array.isArray(b.hist) ? b.hist.map(r => r.mf | 0) : []));
+/* Xuân Thu Thiền: xtOn = đã mở khóa (cờ vĩnh viễn) · xtRv = trạng thái chuẩn bị Nghịch Lưu Hồi Sinh lưu ở S.tc.cf.xt.x.rv: 0 chưa chuẩn bị | 1 đã chuẩn bị | 2 đã sử dụng */
+function xtOn() { try { return !!S.tc.cf.xt.un } catch (e) { return false } }
+const xtRv = s => { try { return ((s || S).tc.cf.xt.x.rv) | 0 } catch (e) { return 0 } };
+
+/* ============ ĐỊNH TIÊN DU (PROMPT 3/5) ============
+   Mở khóa vĩnh viễn ở tầng 200 (TC.AT.dt, cờ S.tc.cf.dt.un).
+
+   NỘI TẠI · ĐỘN KHÔNG (chỉ khi đã mở khóa)
+   - Tỷ lệ bỏ chạy thành công được ĐẶT thành đúng TC.DT.RUN% (70), KHÔNG cộng vào tỷ lệ cũ (50%). Chưa mở khóa: giữ nguyên fgRnd(2) === 0 như P2.
+   - Bỏ chạy thành công giữ lại TC.DT.KEEP% (100) tài nguyên thu thập (chưa mở khóa: BCPC.run_success = 75).
+   - Bỏ chạy thất bại, bị đánh bại, rời Bí Cảnh: giữ nguyên quy tắc cũ.
+
+   KỸ NĂNG · THIÊN ĐỊA SONG SINH
+   - Chuẩn bị tốn TC.DT.COST (2) Tiên Nguyên Thạch (một giao dịch tcApply). Ba chuyến Bí Cảnh TIẾP THEO được nhân đôi tài nguyên THƯỜNG trong TOÀN BỘ chuyến, kể cả thưởng ở tầng 1.
+   - Nhân đôi ở MỘT điểm duy nhất: bcGrant() (mọi tài nguyên thường vào kho thu thập đều đi qua đây: thưởng sự kiện của tầng + rơi từ yêu thú).
+     KHÔNG nhân: Mảnh Vỡ Tiên Nguyên / Tiên Nguyên Thạch (S.tc), Chân Nguyên, HP, ATK, XP, tu vi. Không đổi xác suất rơi, không đổi hệ số theo tầng.
+   - Chỉ MỘT nơi trừ lượt: bcSettle(), trong CÙNG giao dịch bcTx với quyết toán, đúng một lần cho mỗi mã chuyến (tid).
+     Mọi cách kết thúc (rời Bí Cảnh, bỏ chạy thành công, bị đánh bại) đều đi qua bcSettle nên đều tính đúng một lượt. Lưu hỏng -> bcTx hoàn tác cả S.bc lẫn S.tc.
+   - Còn lượt -> tự sẵn sàng cho chuyến kế (không tốn thêm Thạch). Hết ba chuyến -> kết thúc, muốn dùng tiếp phải chuẩn bị lại.
+   - Tải lại trang, render, đổi tab, lên tầng KHÔNG trừ lượt (không có bộ đếm theo lượt hành động nào cả).
+
+   TRẠNG THÁI S.tc.cf.dt.x = { sk, left, tid, fl }
+     sk 0 chưa chuẩn bị · 1 đã chuẩn bị, chờ chuyến tiếp theo · 2 đang hiệu lực ở chuyến tid (left gồm cả chuyến này) · 3 đã kết thúc (hết ba chuyến)
+     left: số chuyến còn lại (1..3) · tid: mã chuyến đang được nhân đôi · fl: tầng bắt đầu hiệu lực (luôn 1)
+   dtNorm() chuẩn hóa khi tải / nhập JSON / nhận bản từ tab khác. Nó KHÔNG đọc biến toàn cục S: lúc đó S có thể là bản cũ hoặc chưa tồn tại. */
+let DTC = 0;   /* hạn của bước xác nhận chuẩn bị (khai báo ở đây để dtKey/dtHtml dùng được ở mọi thời điểm) */
+function dtOn(s) { try { return !!(s || S).tc.cf.dt.un } catch (e) { return false } }
+function dtX(s) { try { return (s || S).tc.cf.dt.x } catch (e) { return null } }
+function dtSt(s) { const x = dtX(s), k = x ? x.sk | 0 : 0; return k >= 1 && k <= 3 ? k : 0 }
+function dtLeft(s) { const x = dtX(s), k = dtSt(s); return k === 1 || k === 2 ? Math.max(0, Math.min(TC.DT.TRIPS, x.left | 0)) : 0 }
+/* Chuẩn hóa trạng thái kỹ năng từ dữ liệu đọc ra. x: S.tc.cf.dt.x thô · b: S.bc ĐÃ chuẩn hóa của CÙNG bản dữ liệu (bcfix chạy trước tcfix). */
+function dtNorm(x, b) {
+  const num = (v, m) => { v = Math.floor(+v); return Number.isFinite(v) && v > 0 ? Math.min(m, v) : 0 };
+  const z = sk => ({ sk, left: 0, tid: 0, fl: 0 });
+  const sk = num(x && x.sk, 3), left = num(x && x.left, TC.DT.TRIPS), tid = num(x && x.tid, 1e15), fl = num(x && x.fl, 1e9);
+  if (sk === 3) return z(3);
+  if (sk === 1) return left > 0 ? { sk: 1, left, tid: 0, fl: 0 } : z(3);
+  if (sk !== 2) return z(0);
+  if (left < 1) return z(3);
+  if (!tid) return { sk: 1, left, tid: 0, fl: 0 };
+  const live = !!(b && b.active && b.tid === tid), hist = !!(b && Array.isArray(b.hist) && b.hist.some(r => r.tid === tid));
+  if (live && !b.settled) return { sk: 2, left, tid, fl: fl || 1 };   /* chuyến đang chạy (kể cả đã kết thúc, chờ quyết toán): chưa trừ lượt */
+  if (live || hist) return left > 1 ? { sk: 1, left: left - 1, tid: 0, fl: 0 } : z(3);   /* chuyến đã quyết toán mà lượt chưa trừ (dữ liệu cũ/lỗi): trừ đúng một lượt */
+  return { sk: 1, left, tid: 0, fl: 0 };   /* chuyến biến mất, không có bản ghi quyết toán: không tính lượt */
+}
+function dtKey() {
+  const x = dtX() || {};
+  return [dtOn() ? 1 : 0, dtSt(), dtLeft(), x.tid || 0, S.bc.active ? S.bc.tid : 0, S.bc.active && !S.bc.settled ? 1 : 0, DTC > Date.now() ? 1 : 0].join('|');
+}
+/* Độn Không: tỷ lệ bỏ chạy thành công ĐẶT thành 70% (không cộng dồn); chưa mở khóa: 50% như P2 (cùng một lần gọi fgRnd(2)). */
+const bcRunPct = () => dtOn() ? TC.DT.RUN : 50;
+function bcRunOk() { return dtOn() ? fgRnd(100) < TC.DT.RUN : fgRnd(2) === 0 }
+/* Tỷ lệ giữ lại khi kết thúc: bỏ chạy thành công giữ 100% khi đã mở khóa Độn Không, mọi trường hợp khác theo BCPC. */
+function bcPc(reason) { return reason === 'run_success' && dtOn() ? TC.DT.KEEP : BCPC[reason] }
+/* Hệ số nhân của chuyến b: TC.DT.MUL chỉ khi kỹ năng đang hiệu lực ĐÚNG cho chuyến này (khớp tid), ngược lại 1. */
+function dtMul(b) {
+  const x = dtX();
+  return x && x.sk === 2 && x.tid && b && b.active && !b.endReason && !b.settled && b.tid === x.tid ? TC.DT.MUL : 1;
+}
+/* Số lượng hiển thị của thẻ thưởng tầng = số lượng thực nhận (đã nhân đôi nếu có). */
+const bcQ = ev => ev.qty * dtMul(S.bc);
+/* Chỉ bcEnter() gọi, bên trong bcTx, SAU khi chuyến đã có tid và TRƯỚC bcArrive (để thưởng tầng 1 cũng được nhân đôi). */
+function dtEnter(b) {
+  const x = dtX();
+  if (!x || !dtOn() || x.sk !== 1 || !((x.left | 0) > 0)) return;
+  x.sk = 2; x.tid = b.tid; x.fl = b.floor;
+}
+/* Trước khi vào Bí Cảnh: bản lưu mới nhất khác tab này (tab khác đã chuẩn bị / đã vào chuyến) -> nhận bản đó, không vào, nên một lần chuẩn bị không thể dùng ở hai tab. */
+function dtStaleEnter() {
+  let d; try { const raw = localStorage.getItem(K); if (!raw) return false; d = fix(JSON.parse(raw)) } catch (e) { return false }
+  if (dtSt() !== 1 && dtSt(d) !== 1) return false;
+  if (!d.bc.active && dtSt(d) === dtSt() && dtLeft(d) === dtLeft()) return false;
+  S = d; render(); rLog();
+  say('Dữ liệu vừa được cập nhật từ tab khác. Hãy kiểm tra lại trước khi vào Bí Cảnh.', 1);
+  return true;
+}
+/* Trước mỗi lượt đánh trong chuyến đang được nhân đôi: bản lưu khác tab này -> nhận bản đó, lượt chưa tính. KHÔNG trừ lượt ở đây. */
+function dtStale() {
+  if (dtSt() !== 2) return false;
+  let d; try { const raw = localStorage.getItem(K); if (!raw) return false; d = fix(JSON.parse(raw)) } catch (e) { return false }
+  if (d.bc.tid === S.bc.tid && d.bc.turns === S.bc.turns && dtSt(d) === 2 && dtLeft(d) === dtLeft()) return false;
+  S = d; render(); rLog();
+  say('Dữ liệu đã được đồng bộ từ tab khác. Hành động này chưa được tính.', 1);
+  return true;
+}
+/* Màn giới thiệu Bí Cảnh (chưa vào chuyến). */
+function dtIntro() {
+  let h = '';
+  if (dtOn()) h += '<p class="bcdn"><b>Độn Không</b> · Bỏ chạy thành công ' + TC.DT.RUN + '% · giữ lại ' + TC.DT.KEEP + '% tài nguyên thu thập.</p>';
+  if (dtSt() === 1) h += '<p class="bcdn"><b>Thiên Địa Song Sinh</b> đã chuẩn bị: chuyến tiếp theo được nhân đôi tài nguyên thường · còn ' + dtLeft() + '/' + TC.DT.TRIPS + ' chuyến.</p>';
+  return h;
+}
+/* Dải trạng thái trong chuyến đang được nhân đôi (#bcdt). */
+function bcDtUI(b) {
+  const el = $('#bcdt'), on = dtSt() === 2 && dtMul(b) > 1, left = dtLeft(), nth = TC.DT.TRIPS - left + 1;
+  el.hidden = !on;
+  bcPaint('bcdt', on ? 'on|' + left + '|' + b.tid : 'off', on
+    ? '<span><b>Thiên Địa Song Sinh</b><small>Tài nguyên thường ×' + TC.DT.MUL + ' · chuyến ' + nth + '/' + TC.DT.TRIPS + '</small></span><span class="dtn"><b>' + left + '</b><small>lượt còn lại</small></span>'
+    : '');
+}
+function tcdef() { const cf = {}; TC.IDS.forEach(id => { cf[id] = { un: 0, at: 0, fl: 0, x: {} } }); return { cf, st: 0, mv: 0, led: [] } }
+function tcX(x) { try { const s = JSON.stringify(x); return x && typeof x === 'object' && !Array.isArray(x) && s.length <= 4000 ? JSON.parse(s) : {} } catch (e) { return {} } }
+function tcfix(d, f) {
+  const o = tcdef(), ni = (v, m) => { v = Math.floor(+v); return isFinite(v) && v > 0 ? Math.min(m, v) : 0 }, iz = v => { v = Math.trunc(+v); return isFinite(v) ? Math.max(-TC.CAP, Math.min(TC.CAP, v)) : 0 };
+  d = d && typeof d === 'object' ? d : {};
+  const best = tcBest(f && f.bc), cf = d.cf && typeof d.cf === 'object' ? d.cf : {};
+  o.st = ni(d.st, TC.CAP); o.mv = ni(d.mv, TC.CAP);
+  TC.IDS.forEach(id => {
+    const c = cf[id] && typeof cf[id] === 'object' ? cf[id] : {}, r = o.cf[id];
+    if (c.un === 1 || c.un === true) { r.un = 1; r.at = ni(c.at, 1e15); r.fl = ni(c.fl, 1e9); r.x = tcX(c.x); if (id === 'xt') r.x.rv = r.x.rv === 1 || r.x.rv === 2 ? r.x.rv : 0 }
+    else if (best >= TC.AT[id]) { r.un = 1; r.at = Date.now(); r.fl = best }   /* dữ liệu cũ đã đạt mốc thì mở khóa luôn */
+    if (id === 'dt' && r.un) r.x = dtNorm(r.x, f && f.bc);   /* Định Tiên Du: chuẩn hóa theo CHÍNH bản dữ liệu đang dựng (f.bc đã chuẩn hóa), không đọc S */
+  });
+  const seen = new Set();
+  o.led = (Array.isArray(d.led) ? d.led : []).map(x => x && typeof x === 'object' && TC.LB[x.k] && typeof x.id === 'string' && x.id ? { id: x.id.slice(0, 80), t: ni(x.t, 1e15), k: x.k, ds: iz(x.ds), dm: iz(x.dm), st: ni(x.st, TC.CAP), mv: ni(x.mv, TC.CAP), n: String(x.n || '').slice(0, 80) } : null).filter(r => r && !seen.has(r.id) && seen.add(r.id)).slice(-TC.LED);
+  return o;
+}
+const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef(), dq: dqdef(), tp: tpdef(), reward: rwdef(), streak: stkdef(), tc: tcdef() });
 
 function fix0(d) {
   const f = def();
@@ -1147,12 +1306,12 @@ function fix0(d) {
   if (d.set) { const mg = !(+d.set.audioPrefsVersion >= 1); f.set.snd = mg ? 1 : (d.set.snd ? 1 : 0); f.set.amb = mg ? 1 : (d.set.amb ? 1 : 0); f.set.mins = n(d.set.mins, 1, 600, 25) | 0 }
   if (d.se && d.se.dur > 0) {
     const dr = CF.max, c = Math.min(n(d.se.cr, 0, 1e9, 0), dr), a = Math.min(dr, Math.max(c, n(d.se.acc, 0, 1e9, 0)));
-    f.se = { dur: dr, acc: a, cr: c, run: 0, last: 0, gz: +d.se.gz || 0, gx: +d.se.gx || 0, t0: +d.se.t0 || Date.now(), tab: d.se.tab ? String(d.se.tab) : '', gn: n(d.se.gn, 0, CF.maxGu, 0) | 0, gl: Array.isArray(d.se.gl) ? d.se.gl.filter(x => GI[x]).slice(0, CF.maxGu) : [] }
+    f.se = { dur: dr, acc: a, cr: c, run: 0, last: 0, gz: +d.se.gz || 0, gx: +d.se.gx || 0, t0: +d.se.t0 || Date.now(), tab: d.se.tab ? String(d.se.tab) : '', gn: n(d.se.gn, 0, TC.XT.MAXGU, 0) | 0, gl: Array.isArray(d.se.gl) ? d.se.gl.filter(x => GI[x]).slice(0, TC.XT.MAXGU) : [] }
   }
-  if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, CF.maxGu, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
+  if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, TC.XT.MAXGU, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
   return f;
 }
-function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); f.dq = dqfix(d && d.dq); f.tp = tpfix(d && d.tp); f.reward = rwfix(d && d.reward); f.streak = stkfix(d && d.streak); f.dq.rev = Math.max(f.dq.rev, Date.now()); return f; }
+function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); f.dq = dqfix(d && d.dq); f.tp = tpfix(d && d.tp); f.reward = rwfix(d && d.reward); f.streak = stkfix(d && d.streak); f.tc = tcfix(d && d.tc, f); f.dq.rev = Math.max(f.dq.rev, Date.now()); return f; }
 
 let S, lock = 0, bad = 0, sErr = 0, mig = 0;
 try {
@@ -1945,15 +2104,19 @@ function bcEnter() {
   if (S.bc.active) return say('Đang có một chuyến thám hiểm chưa kết thúc.');
   if (Date.now() - BCL < 400) return;
   if (!sessGate()) return;
+  if (dtStaleEnter()) return;
   BCL = Date.now();
   const st = fgStats(S);
   let ev = null;
   if (!bcTx(b => {
     Object.assign(b, bcdef(), { hist: b.hist, auto: b.auto, active: 1, tid: Math.max(Date.now(), b.hist.reduce((m, x) => Math.max(m, x.tid), 0) + 1), floor: 1, playerMaxHP: st.hp, playerATK: st.atk });
     b.playerHP = Math.max(0, Math.min(b.playerMaxHP, bcCharHP()));
+    if (xtRv() === 2) S.tc.cf.xt.x.rv = 0;   /* lần dùng của chuyến trước đã hết: chuyến mới phải chuẩn bị lại (bcTx hoàn tác cả S.tc nếu lưu hỏng) */
+    dtEnter(b);   /* Thiên Địa Song Sinh: kích hoạt cho ĐÚNG chuyến mới này, trước khi nhận thưởng tầng 1 */
     ev = bcArrive(b);
   }, 'Chưa lưu được dữ liệu nên chưa thể tiến vào bí cảnh.')) return;
   BCFX = ev.id; bcUI(); bcSnd(ev, 1);
+  if (dtSt() === 2) say('Thiên Địa Song Sinh kích hoạt: tài nguyên thường trong chuyến này được nhân đôi.', 1);
 }
 function bcNext(eid) {
   const b = S.bc;
@@ -1983,14 +2146,15 @@ const bcGlyph = id => RG[id] || (FG.mt[id] ? FG.mt[id].g : '?');
 const bcUse = id => { const it = Object.values(FG.it).find(x => x.m === id); return it ? it.n : '' };
 function bcEvHtml(ev, fresh) {
   const bn = fresh ? ' bn' : '';
+  if (ev.type === 'none' && ev.xt) return '<div class="bcv t-none' + bn + '" style="--k:217,184,96"><div class="bcvi">逆</div><h3>Nghịch Lưu Hồi Sinh</h3><p>Xuân Thu Thiền đã kích hoạt: hồi sinh với ' + TC.XT.REV_PCT + '% HP tối đa và lùi về tầng ' + nf(ev.floor) + '. Toàn bộ tài nguyên thu thập vẫn được giữ nguyên. Bấm ĐI TIẾP để tiếp tục.</p></div>';
   if (ev.type === 'none') return '<div class="bcv t-none' + bn + '" style="--k:140,150,160"><div class="bcvi">空</div><h3>Không nhận được gì</h3><p>Tầng này không có cơ duyên, không phát hiện tài nguyên hay yêu thú.</p></div>';
   if (ev.type === 'monster') {
     const m = ev.monster;
     return '<div class="bcv t-monster' + bn + '" style="--k:201,100,90"><div class="bcvi">' + esc(m.i) + '</div><h3>Gặp yêu thú</h3><div class="bcvq"><b>' + esc(m.n) + '</b></div><small>Xuất hiện ở tầng ' + nf(ev.floor) + '</small><p>' + (ev.done ? esc(m.n) + ' đã bị tiêu diệt, đường phía trước đã thông.' : 'Phát hiện yêu thú! ' + esc(m.n) + ' đang chắn đường phía trước.') + '</p></div>';
   }
   const bt = ev.type === 'breakthrough', d = bt ? RI[ev.res].d + ' Tăng ' + RI[ev.res].b + '% tỷ lệ đột phá đại cảnh giới.' : 'Dùng để rèn ' + bcUse(ev.res) + ' ở Lò Rèn Tiên Khí.';
-  return '<div class="bcv t-' + ev.type + bn + '" style="--k:' + BC.COL[ev.res] + '"><div class="bcvi">' + bcGlyph(ev.res) + (fresh ? '<span class="bcfy">+' + ev.qty + '</span>' : '') + '</div>' +
-    '<h3>' + (bt ? 'Nhận nguyên liệu đột phá' : 'Nhận nguyên liệu rèn') + '</h3><div class="bcvq"><b>' + esc(bcName(ev.res)) + '</b><em>×' + ev.qty + '</em></div><p>' + d + '</p><p class="bcvn">Đã cho vào kho thu thập của chuyến đi.</p></div>';
+  return '<div class="bcv t-' + ev.type + bn + '" style="--k:' + BC.COL[ev.res] + '"><div class="bcvi">' + bcGlyph(ev.res) + (fresh ? '<span class="bcfy">+' + bcQ(ev) + '</span>' : '') + '</div>' +
+    '<h3>' + (bt ? 'Nhận nguyên liệu đột phá' : 'Nhận nguyên liệu rèn') + '</h3><div class="bcvq"><b>' + esc(bcName(ev.res)) + '</b><em>×' + bcQ(ev) + '</em></div><p>' + d + '</p><p class="bcvn">Đã cho vào kho thu thập của chuyến đi.' + (dtMul(S.bc) > 1 ? ' Đã nhân đôi nhờ Thiên Địa Song Sinh.' : '') + '</p></div>';
 }
 function bcStashHtml(b, fx) {
   const grp = (ids, cls, t) => '<p class="bcgl">' + t + '</p><div class="bck ' + cls + '">' + ids.map(id => {
@@ -2009,7 +2173,7 @@ function bcIntroHtml(st) {
     '<p>Nguyên liệu nhặt được nằm trong kho thu thập riêng của chuyến đi và chỉ vào kho chính khi kết thúc chuyến thám hiểm.</p>' +
     '<div class="bcsp"><span>HP tối đa <b>' + nf(st.hp) + '</b></span><span>ATK <b>' + nf(st.atk) + '</b></span></div>' +
     '<small class="bcnt" style="margin:-8px 0 14px">Chỉ số gồm Áo Giáp và Kiếm, được chốt lúc tiến vào bí cảnh.</small>' +
-    '<button class="b pri" data-a="bcgo">TIẾN VÀO BÍ CẢNH</button>';
+    dtIntro() + '<button class="b pri" data-a="bcgo">TIẾN VÀO BÍ CẢNH</button>';
 }
 function bcStage(b) {
   const on = !!b.active, z = $('#bcz'), prev = z.textContent, txt = on ? String(b.floor) : '境', len = String(b.floor).length;
@@ -2048,7 +2212,7 @@ function bcStash(b) {
 function bcUI() {
   if (!$('#bc').classList.contains('on')) { BCFX = ''; return }
   bcAutoKick();
-  const b = S.bc, st = fgStats(S), g = JSON.stringify([b, BCFX, b.active ? 0 : st.hp + ':' + st.atk], (k, v) => k === 'hist' ? v.length + ':' + (v.length ? v[v.length - 1].tid : 0) : v);
+  const b = S.bc, st = fgStats(S), g = JSON.stringify([b, BCFX, b.active ? 0 : st.hp + ':' + st.atk, dtKey()], (k, v) => k === 'hist' ? v.length + ':' + (v.length ? v[v.length - 1].tid : 0) : v);
   if (g === bcUI.g) return;
   bcUI.g = g;
   bcStage(b);
@@ -2056,44 +2220,51 @@ function bcUI() {
   $('#bci').hidden = !!b.active; $('#bca').hidden = !b.active || sum; $('#bcx').hidden = !sum;
   bcHist(b);
   if (sum) { bcPaint('bcx', JSON.stringify([b.tid, b.endReason, b.settled, b.collectedResources]), bcSumHtml(b)); return }
-  if (!b.active) { bcPaint('bci', st.hp + ':' + st.atk, bcIntroHtml(st)); return }
+  if (!b.active) { bcPaint('bci', st.hp + ':' + st.atk + ':' + dtKey(), bcIntroHtml(st)); return }
   bcPaint('bci', 'off', '');
-  bcChar(b); bcEvent(b); bcFight(b); bcActs(b); bcStash(b);
+  bcChar(b); bcEvent(b); bcFight(b); bcActs(b); bcStash(b); bcDtUI(b);
 }
 /* ============ PROMPT 2/3 · YÊU THÚ & CHIẾN ĐẤU THEO LƯỢT ============
    Hàm mới: bcMonStat(tầng) (khối BCD) · bcCanFight · bcTurn(n, act) · bcDo(act, eid) [A.bcatk / A.bcrun] · bcLock · bcFight(b) · bcLogHtml(b) · bcShowW(b) · bcFloorHeal(n) [gọi trong bcNext]
    Hàm đã sửa: bcdef · bcEv · bcfix · bcRoll · bcArrive (khối BCD) · bcBack · bcNext · bcEvHtml · bcActsHtml · bcActs · bcEvent · bcUI.
    Mọi thay đổi nằm trong S.bc (qua bcTx). Chỉ bấm tay, trừ chế độ AUTO TẤN CÔNG (bcAutoTick, cuối khối). Một lượt = một lần bcTx đồng bộ. BCK.t khóa nút ~0,45 giây chống bấm dồn. */
 const BCK = { t: 0 }; let BCM = null, BCHIT = '', BCWON = 0;   /* BCHIT: lượt vừa đánh, chỉ để nháy một lần (tải lại trang thì không nháy) */
-/* Lên tầng mới (chỉ bcNext gọi, cùng giao dịch với việc đổi tầng): hồi BC.HEAL HP cố định, không vượt HP tối đa; HP đã đầy thì không hồi. Trả về số HP thực hồi.
-   Thắng yêu thú, bỏ chạy, vào tầng 1, nhận tài nguyên, tải lại trang: KHÔNG hồi. */
-function bcFloorHeal(n) { const h = n.playerHP; if (h >= n.playerMaxHP) return 0; n.playerHP = Math.min(n.playerMaxHP, h + BC.HEAL); return n.playerHP - h }
+/* Lượng HP hồi khi LÊN tầng `floor` (floor = TẦNG MỚI vừa tiến tới): 1–49 +20 · 50–99 +30 · 100–149 +40 · 150–199 +50 · 200–249 +60 · 250–299 +70 · 300–349 +80 · … (tăng 10 sau mỗi mốc 50 tầng). */
+function getFloorHeal(floor) {
+  return 20 + 10 * Math.floor(floor / 50);
+}
+/* Lên tầng mới (chỉ bcNext gọi, cùng giao dịch bcTx với việc đổi tầng, gọi SAU khi n.floor đã tăng nên n.floor là tầng mới): hồi getFloorHeal(n.floor) HP, không vượt HP tối đa;
+   HP đã đầy thì không hồi. Trả về số HP THỰC hồi (dùng cho thông báo). Thắng yêu thú, bỏ chạy, bị đánh bại, vào tầng 1, nhận tài nguyên, tải lại trang: KHÔNG hồi. */
+function bcFloorHeal(n) { const h = n.playerHP; if (h >= n.playerMaxHP) return 0; n.playerHP = Math.min(n.playerMaxHP, h + getFloorHeal(n.floor)); return n.playerHP - h }
 const bcBusy = () => Date.now() < BCK.t;
 const bcShowW = b => !!(b.event && b.event.type === 'monster' && (b.phase === 'combat' || (b.lastAction && b.lastAction.e === b.event.id)));
 /* Một lượt, gọi trong bcTx. act: 'atk' | 'run'. Chạy: 50% thoát (không bị phản công), 50% thất bại (mất lượt, bị phản công 1 lần).
    Đánh: nhân vật đánh trước bằng ATK thực tế; yêu thú chết → KHÔNG phản công và KHÔNG hồi HP (HP chỉ hồi khi lên tầng, xem bcFloorHeal); còn sống → phản công đúng 1 lần.
-   Kết thúc chuyến chỉ đặt phase='leaving' + endReason ('defeat' | 'run_success'); KHÔNG chạm kho thu thập / kho chính (PROMPT 3 quyết toán). */
+   Kết thúc chuyến chỉ đặt phase='leaving' + endReason ('defeat' | 'run_success'); KHÔNG chạm kho chính (PROMPT 3 quyết toán). Kho thu thập chỉ được cộng ở nhánh yêu thú chết (bcMonDrop). */
 function bcTurn(n, act) {
-  const ev = n.event, m = ev.monster, la = { e: ev.id, t: ++n.turns, k: 'atk', dm: 0, dp: 0, x: 0 };
+  const ev = n.event, m = ev.monster, la = { e: ev.id, t: ++n.turns, k: 'atk', dm: 0, dp: 0, x: 0, dr: '', dq: 0 };
   n.lastAction = la;
   if (act === 'run') {
-    if (fgRnd(2) === 0) { la.k = 'run_ok'; n.phase = 'leaving'; n.endReason = 'run_success'; return }
+    if (bcRunOk()) { la.k = 'run_ok'; n.phase = 'leaving'; n.endReason = 'run_success'; return }   /* Độn Không: đúng 70% (chưa mở khóa: 50% như cũ) */
     la.k = 'run_fail'; n.failedEscapes += 1;
   } else {
     la.dm = n.playerATK; m.hp = Math.max(0, m.hp - la.dm);
-    if (m.hp <= 0) { ev.done = 1; n.defeatedMonsters += 1; n.phase = 'explore'; la.k = 'kill'; return }   /* thắng: không hồi HP */
+    if (m.hp <= 0) { ev.done = 1; n.defeatedMonsters += 1; n.phase = 'explore'; la.k = 'kill'; bcMonDrop(n, la, ev.floor); tcMonShard(ev); return }   /* thắng: không hồi HP; rơi tài nguyên đúng một lần */
   }
   la.dp = m.atk; n.playerHP = Math.max(0, n.playerHP - la.dp);
-  if (n.playerHP <= 0) { la.x = 1; n.phase = 'leaving'; n.endReason = 'defeat' }
+  if (n.playerHP <= 0) { if (xtRevive(n)) return; la.x = 1; n.phase = 'leaving'; n.endReason = 'defeat' }   /* Xuân Thu Thiền: hồi sinh xử lý TRƯỚC khi đặt endReason nên bcSettle('defeat') không bao giờ chạy */
 }
 function bcDo(act, eid) {
   if (bcBusy()) return;
   const b = S.bc;
   if (!bcCanFight(b, eid)) return bcUI();
   if (!sessGate()) return;
-  BCK.t = Date.now() + 450; bcLock();
+  if (xtStale()) return;
+  if (dtStale()) return;
+  BCK.t = Date.now() + 450; bcLock(); XTJ = 0;
   if (!bcTx(n => bcTurn(n, act), 'Chưa lưu được dữ liệu nên lượt này không được tính. Máu hai bên không đổi.')) return;
   BCHIT = S.bc.lastAction.k + S.bc.lastAction.t; bcUI();
+  if (XTJ) { XTJ = 0; say('Nghịch Lưu Hồi Sinh: hồi ' + TC.XT.REV_PCT + '% HP, lùi về tầng ' + nf(S.bc.floor) + '. Tài nguyên thu thập được giữ nguyên.', 1) }
   if (S.bc.endReason) bcSettle(S.bc.endReason);   /* PROMPT 3: bỏ chạy thành công / bị đánh bại → quyết toán ngay; nếu lưu hỏng, chuyến nằm ở trạng thái chờ và có nút QUYẾT TOÁN */
 }
 function bcLock() {
@@ -2103,12 +2274,12 @@ function bcLock() {
 }
 function bcLogHtml(b) {
   const a = b.lastAction, hit = a && BCHIT === a.k + a.t ? ' hit' : '';
-  if (!a) return '<p class="bcl1">Yêu thú chắn đường! Nhấn TẤN CÔNG, hoặc BỎ CHẠY (50% thành công; thất bại thì mất lượt và bị phản công).</p>';
+  if (!a) return '<p class="bcl1">Yêu thú chắn đường! Nhấn TẤN CÔNG, hoặc BỎ CHẠY (' + bcRunPct() + '% thành công; thất bại thì mất lượt và bị phản công).</p>';
   let h = '<p class="bcl0">Lượt ' + nf(a.t) + '</p>';
   if (a.k === 'run_fail') h += '<p class="bcl1">Bỏ chạy thất bại! Bạn không kịp ra đòn.</p>';
   if (a.dm) h += '<p class="bcl1 g' + hit + '">Bạn gây <b>' + nf(a.dm) + '</b> sát thương lên yêu thú.</p>';
   if (a.dp) h += '<p class="bcl1 r' + hit + '">Yêu thú phản công, bạn nhận <b>' + nf(a.dp) + '</b> sát thương.</p>';
-  if (a.k === 'kill') h += '<p class="bcres win">CHIẾN THẮNG · Yêu thú đã bị tiêu diệt</p>';
+  if (a.k === 'kill') h += '<p class="bcres win">CHIẾN THẮNG · Yêu thú đã bị tiêu diệt</p>' + (a.dq > 0 ? '<p class="bcl1 g">Nhận được <b>' + esc(bcName(a.dr)) + ' ×' + nf(a.dq) + '</b> (đã cho vào kho thu thập).</p>' : '<p class="bcl1">Không nhận được tài nguyên.</p>') + tcKillLine(a.e);
   if (a.x) h += '<p class="bcres lose">THẤT BẠI · Nhân vật đã bị đánh bại</p>';
   if (a.k === 'run_ok') h += '<p class="bcres run">BỎ CHẠY THÀNH CÔNG · Bạn đã thoát khỏi yêu thú</p>';
   return h;
@@ -2125,7 +2296,7 @@ function bcFight(b) {
   }
   bcT('bcmi', m.i); bcT('bcmn', m.n + ' · Tầng ' + nf(ev.floor)); bcT('bcmk', nf(m.atk));
   hbSet(BCM, 'HP', nf(m.hp) + ' / ' + nf(m.maxHP), m.maxHP ? m.hp / m.maxHP : 0);
-  bcPaint('bcwl', JSON.stringify([b.lastAction, b.phase, b.endReason]), bcLogHtml(b));
+  bcPaint('bcwl', JSON.stringify([b.lastAction, b.phase, b.endReason, bcRunPct()]), bcLogHtml(b));
   const wa = $('#bcwa'); wa.hidden = !fight;
   if (fight) for (const x of wa.children) x.dataset.e = ev.id;
   bcLock();
@@ -2183,6 +2354,12 @@ function bcSettle(reason) {
       });
       n.endReason = reason; n.phase = 'ended'; n.settled = 1; n.settlement = rec;
       n.hist = n.hist.filter(x => x.tid !== rec.tid).concat([rec]).slice(-100);
+      /* Thiên Địa Song Sinh: nơi DUY NHẤT trừ lượt. Cùng giao dịch với quyết toán (lưu hỏng thì hoàn tác cả hai); điều kiện sk === 2 && tid khớp nên mỗi chuyến chỉ trừ một lần. */
+      const dx = dtX();
+      if (dx && dx.sk === 2 && dx.tid === rec.tid) {
+        dx.left = Math.max(0, (dx.left | 0) - 1); dx.tid = 0; dx.fl = 0;
+        dx.sk = dx.left > 0 ? 1 : 3;   /* còn lượt: tự sẵn sàng cho chuyến kế · hết ba chuyến: kết thúc */
+      }
     }, 'Chưa lưu được dữ liệu nên chưa thể quyết toán. Tài nguyên thu thập vẫn được giữ nguyên, hãy thử lại.', 1)) return false;
     BCFX = ''; render(); bcUI();
     sfx[reason === 'defeat' ? 'fgBad' : 'done']();
@@ -2581,6 +2758,207 @@ $('#md').addEventListener('change', bUp);
 { const r0 = render; render = function () { r0(); gUI() } }
 $('#gf').innerHTML = '<option value="0">Tất cả số chuyển</option>' + RN.map((q, k) => '<option value="' + (k + 1) + '">' + q + ' chuyển</option>').join('');
 $('#gf').onchange = () => { gs = ''; gUI() };
+
+/* ============ TIÊN CỔ LÂU · giao diện & giao dịch (PROMPT 1/4) ============ */
+let TCSEL = 'xt', TCK = '', TCT = 0, TCB = 0, TCL = 0, TCN = 0, TCP = 0;
+const tcRate = () => { const r = TC.RATE; return r && Number.isInteger(r.m) && Number.isInteger(r.s) && r.m >= 1 && r.s >= 1 ? r : null };
+const tcMax = () => { const r = tcRate(); return r ? Math.max(0, Math.min(Math.floor(S.tc.mv / r.m), Math.floor((TC.CAP - S.tc.st) / r.s))) : 0 };
+/* Giao dịch duy nhất của kho: cộng/trừ cùng lúc, không âm, không vượt trần, ghi lịch sử, lưu thất bại thì hoàn tác nguyên trạng. k: recv | fuse | use */
+function tcApply(k, ds, dm, note, mut) {
+  const t = S.tc, ns = t.st + ds, nm = t.mv + dm;
+  if (!TC.LB[k] || !Number.isInteger(ds) || !Number.isInteger(dm) || ns < 0 || nm < 0 || ns > TC.CAP || nm > TC.CAP) return false;
+  const bk = JSON.stringify(t), now = Date.now();
+  t.st = ns; t.mv = nm; if (mut) mut(t);   /* mut: đổi thêm trạng thái trong CÙNG giao dịch (cùng một lần save/hoàn tác) */
+  t.led.push({ id: TAB_ID.slice(0, 8) + ':' + now + ':' + (++TCN), t: now, k, ds, dm, st: ns, mv: nm, n: note || '' });
+  if (t.led.length > TC.LED) t.led.splice(0, t.led.length - TC.LED);
+  if (save()) return true;
+  S.tc = JSON.parse(bk); say('Chưa lưu được dữ liệu nên giao dịch chưa được thực hiện. Số lượng không thay đổi.', 1);
+  return false;
+}
+/* Mở khóa theo tầng Bí Cảnh cao nhất đã đạt; chạy ngầm mỗi nhịp render (tối đa 1,5 giây/lần), chỉ bật cờ, không bao giờ tắt */
+function tcAuto() {
+  if (Date.now() - TCT < 1500) return; TCT = Date.now();
+  if (!TCP) {   /* một lần mỗi lần tải: dữ liệu cũ vừa được bổ sung S.tc (hoặc mở khóa theo tiến trình cũ) thì ghi xuống ngay */
+    TCP = 1;
+    try { const raw = JSON.parse(localStorage.getItem(K)); if (raw && typeof raw === 'object' && (!raw.tc || !raw.tc.cf || TC.IDS.some(i => S.tc.cf[i].un && !(raw.tc.cf[i] && raw.tc.cf[i].un)))) save() } catch (e) {}
+  }
+  const b = tcBest(S.bc), nw = TC.IDS.filter(i => !S.tc.cf[i].un && b >= TC.AT[i]);
+  if (!nw.length) return;
+  const bk = JSON.stringify(S.tc), now = Date.now();
+  nw.forEach(i => { Object.assign(S.tc.cf[i], { un: 1, at: now, fl: b }) });
+  if (save()) say(nw.map(i => TC.N[i]).join(', ') + ' đã mở khóa tại Tiên Cổ Lâu.', 1); else S.tc = JSON.parse(bk);
+}
+function tcUI() {
+  if (document.body.dataset.tab !== 'tc') return;
+  const t = S.tc, b = tcBest(S.bc), r = tcRate(), mx = tcMax(), L = t.led, id = TCSEL, c = t.cf[id];
+  const key = [id, b, t.st, t.mv, L.length, L.length ? L[L.length - 1].id : '', TC.IDS.map(i => t.cf[i].un).join(''), r ? r.m + '/' + r.s : '-', mx, xtKey(), dtKey()].join('|');
+  if (key === TCK) return; TCK = key;
+  const dt = x => new Date(x).toLocaleString('vi-VN'), sg = v => (v > 0 ? '+' : '−') + nf(Math.abs(v));
+  $('#tcg').innerHTML = '<div class="bch"><b>Ba Tiên Cổ</b><small>Tầng Bí Cảnh cao nhất đã đạt: ' + nf(b) + '</small></div><div class="tcg">' + TC.IDS.map(i => { const u = t.cf[i].un; return '<button class="tcc ' + (u ? 'un' : 'lk') + (i === id ? ' on' : '') + '" data-a="tcsel" data-v="' + i + '" aria-pressed="' + (i === id) + '"><b>' + TC.N[i] + '</b><small>' + (u ? 'Đã mở khóa' : 'Chưa mở khóa · cần tầng ' + TC.AT[i]) + '</small></button>' }).join('') + '</div>';
+  $('#tcd').innerHTML = '<div class="bch"><b>' + TC.N[id] + '</b><small>' + (c.un ? 'Đã mở khóa vĩnh viễn' : 'Chưa mở khóa') + '</small></div>' +
+    '<div class="row"><span>Mốc mở khóa</span><em>Tầng ' + TC.AT[id] + ' Bí Cảnh Thiên Địa</em></div>' +
+    (c.un ? '<div class="row"><span>Mở khóa lúc</span><em>' + (c.at ? dt(c.at) : 'không rõ') + (c.fl ? ' · tầng ' + nf(c.fl) : '') + '</em></div>' : '<div class="row"><span>Tiến độ</span><em>Cao nhất ' + nf(b) + ' / ' + TC.AT[id] + '</em></div>') +
+    (id === 'xt' ? xtHtml(c) : id === 'dt' ? dtHtml(c) : '<div class="row"><span>Mô tả</span><em>' + (c.un ? 'Chưa có thiết kế được xác nhận' : 'Hiện sau khi mở khóa') + '</em></div>' +
+    '<div class="row"><span>Nội tại</span><em>Chưa triển khai</em></div><div class="row"><span>Kỹ năng kích hoạt</span><em>Chưa triển khai</em></div>');
+  $('#tck').innerHTML = '<div class="bch"><b>Kho Tiên Cổ Lâu</b><small>vật phẩm, không phải năng lượng tu luyện</small></div>' +
+    '<div class="row"><span>Tiên Nguyên Thạch</span><em>×' + nf(t.st) + '</em></div><div class="row"><span>Mảnh Vỡ Tiên Nguyên</span><em>×' + nf(t.mv) + '</em></div>' +
+    '<div class="row"><span>Tỷ lệ ghép</span><em>' + (r ? nf(r.m) + ' Mảnh Vỡ → ' + nf(r.s) + ' Tiên Nguyên Thạch · thành công 100%' : 'Chưa cấu hình') + '</em></div>' +
+    '<div class="row"><span>Có thể ghép</span><em>' + (r ? nf(mx) + ' lần' : '—') + '</em></div>' +
+    '<div><button class="b" data-a="tcfuse" data-n="1"' + (mx < 1 ? ' disabled' : '') + '>Ghép 1 lần</button><button class="b" data-a="tcfuse" data-n="max"' + (mx < 1 ? ' disabled' : '') + '>Ghép tối đa</button></div>' +
+    (r ? '' : '<p class="tcn">Chưa có tỷ lệ ghép được xác nhận nên chức năng ghép đang tắt.</p>') + '<p class="tcn">Nguồn nhận: diệt yêu thú trong Bí Cảnh Thiên Địa, mỗi con ' + TC.MV_PCT + '% nhận ' + TC.MV_QTY + ' Mảnh Vỡ Tiên Nguyên.</p>';
+  $('#tcl').innerHTML = '<div class="bch"><b>Lịch sử giao dịch</b><small>' + (L.length ? nf(L.length) + ' giao dịch · hiện 30 gần nhất' : '') + '</small></div>' +
+    (L.length ? L.slice(-30).reverse().map(x => '<div class="row"><span>' + TC.LB[x.k] + ' · ' + dt(x.t) + (x.n ? '<br><small>' + x.n + '</small>' : '') + '</span><em>' + [x.ds ? sg(x.ds) + ' Thạch' : '', x.dm ? sg(x.dm) + ' Mảnh' : ''].filter(Boolean).join(' · ') + '</em></div>').join('') : '<p class="tcn">Chưa có giao dịch nào.</p>');
+}
+Object.assign(A, {
+  tcsel(b) { if (TC.IDS.includes(b.dataset.v)) { TCSEL = b.dataset.v; TCK = ''; tcUI() } },
+  tcfuse(b) {
+    if (TCB || Date.now() - TCL < 600) return;   /* chống nhấn liên tục */
+    TCB = 1;
+    try {
+      const r = tcRate();
+      if (!r) return say('Chưa có tỷ lệ ghép được xác nhận nên chưa thể ghép.', 1);
+      if (!sessGate()) return;
+      try {   /* tab khác đã đổi kho: nhận bản mới nhất và yêu cầu xem lại số lượng, không ghép trên số cũ */
+        const raw = JSON.parse(localStorage.getItem(K)), n = tcfix(raw && raw.tc, S);
+        if (n.st !== S.tc.st || n.mv !== S.tc.mv || n.led.length !== S.tc.led.length) { S.tc = n; return say('Kho vừa được cập nhật từ tab khác. Hãy kiểm tra lại số lượng rồi ghép.', 1) }
+      } catch (e) {}
+      const n = b.dataset.n === 'max' ? tcMax() : 1;
+      if (n < 1 || n > tcMax()) return say('Không đủ Mảnh Vỡ Tiên Nguyên để ghép.', 1);
+      if (tcApply('fuse', n * r.s, -n * r.m, nf(n * r.m) + ' Mảnh Vỡ → ' + nf(n * r.s) + ' Tiên Nguyên Thạch')) say('Đã ghép ' + nf(n * r.s) + ' Tiên Nguyên Thạch.');
+    } finally { TCB = 0; TCL = Date.now(); TCK = ''; tcUI() }
+  }
+});
+let XTJ = 0, XTC = 0;   /* XTJ: vừa hồi sinh trong lượt này (để báo) · XTC: hạn của bước xác nhận chuẩn bị */
+/* ============ XUÂN THU THIỀN (PROMPT 2/5) ============
+   Nội tại: CF.cyc / CF.maxGu đọc cờ S.tc.cf.xt.un → 20 phút/Cổ Trùng, tối đa 10 trong 200 phút. KHÔNG có bộ đếm thứ hai: gAward vẫn tính từ S.se.acc và S.se.gn.
+   Kỹ năng Nghịch Lưu Hồi Sinh: S.tc.cf.xt.x.rv (0/1/2) + S.bc.xu (đã dùng trong chuyến) + S.bc.top (tầng cao nhất của chuyến). */
+const xtKey = () => [xtRv(), XTC > Date.now() ? 1 : 0, S.bc.active ? (S.bc.settled ? 2 : 1) : 0].join('');
+function xtCan() {
+  if (!xtOn()) return 'Chưa mở khóa Xuân Thu Thiền.';
+  if (xtRv() === 1) return 'Đã chuẩn bị rồi.';
+  if (S.bc.active && !S.bc.settled) return 'Đang có chuyến Bí Cảnh. Hãy chuẩn bị trước khi vào.';
+  if (S.tc.st < TC.XT.COST) return 'Không đủ Tiên Nguyên Thạch.';
+  return '';
+}
+/* Gọi từ bcTurn BÊN TRONG bcTx. Hồi REV_PCT% HP tối đa, lùi đúng 1 tầng (tối thiểu tầng 1), tầng lùi về là tầng trống đã xong (ĐI TIẾP tung sự kiện mới cho tầng vừa chết); KHÔNG chạm collectedResources / hist / chỉ số quái. Lưu hỏng → bcTx hoàn tác cả S.bc lẫn S.tc. */
+function xtRevive(n) {
+  if (!n.active || n.xu || n.endReason || !xtOn() || xtRv() !== 1) return false;
+  n.top = Math.max(n.top | 0, n.floor);
+  n.floor = Math.max(1, n.floor - 1);
+  n.playerHP = Math.max(1, Math.ceil(n.playerMaxHP * TC.XT.REV_PCT / 100));
+  n.event = { id: n.tid + ':' + n.floor + ':xt', floor: n.floor, type: 'none', done: 1, xt: 1 };
+  n.phase = 'explore'; n.xu = 1;
+  S.tc.cf.xt.x.rv = 2; XTJ = 1;
+  return true;
+}
+/* Trước mỗi lượt đánh khi đang có hồi sinh chuẩn bị: bản lưu mới nhất khác bản trong tab này (tab khác đã đánh / đã dùng) → nạp lại, không tính lượt, nên không thể tiêu thụ một lần chuẩn bị ở hai tab. */
+function xtStale() {
+  if (xtRv() !== 1) return false;
+  let d; try { const raw = localStorage.getItem(K); if (!raw) return false; d = fix(JSON.parse(raw)) } catch (e) { return false }
+  if (d.bc.tid === S.bc.tid && d.bc.turns === S.bc.turns && (d.bc.xu | 0) === (S.bc.xu | 0) && xtRv(d) === 1) return false;
+  S = d; render(); rLog();
+  say('Dữ liệu đã được đồng bộ từ tab khác; lượt này chưa được tính.', 1);
+  return true;
+}
+function xtHtml(c) {
+  const rv = xtRv(), cf = XTC > Date.now(), why = xtCan(), mn = TC.XT.CYC / 6e4, st = rv === 1 ? 'Đã chuẩn bị' : rv === 2 ? 'Đã sử dụng' : 'Chưa chuẩn bị';
+  return '<div class="row"><span>Mô tả</span><em>' + (c.un ? 'Thuận dòng xuân thu, nghịch chuyển sinh tử' : 'Hiện sau khi mở khóa') + '</em></div>' +
+    '<div class="row"><span>Nội tại · tăng tốc nhận Cổ Trùng</span><em>' + (c.un ? 'Đang hoạt động (vĩnh viễn)' : 'Chưa mở khóa') + '</em></div>' +
+    '<div class="row"><span>Thời gian nhận 1 Cổ Trùng</span><em>' + CF.cyc / 6e4 + ' phút' + (c.un ? '' : ' → ' + mn + ' phút khi mở khóa') + '</em></div>' +
+    '<div class="row"><span>Giới hạn mỗi chu kỳ ' + CF.max / 6e4 + ' phút</span><em>' + CF.maxGu + ' Cổ Trùng' + (c.un ? '' : ' → ' + TC.XT.MAXGU + ' khi mở khóa') + '</em></div>' +
+    '<p class="tcn">Tự động, không tốn Tiên Nguyên Thạch. Giữ nguyên loại và xác suất nhận Cổ Trùng.</p>' +
+    '<div class="row"><span>Kỹ năng · Nghịch Lưu Hồi Sinh</span><em>' + st + '</em></div>' +
+    '<div class="row"><span>Chi phí chuẩn bị</span><em>' + TC.XT.COST + ' Tiên Nguyên Thạch</em></div>' +
+    '<p class="tcn">Khi tử vong trong Bí Cảnh: hồi sinh với ' + TC.XT.REV_PCT + '% HP tối đa, lùi đúng 1 tầng, giữ nguyên tài nguyên đã thu thập và tiếp tục chuyến. Mỗi chuyến dùng tối đa 1 lần; dùng xong phải chuẩn bị lại ở đây. Chỉ chuẩn bị được khi không có chuyến Bí Cảnh đang diễn ra; Tiên Nguyên Thạch đã tiêu không được hoàn lại.</p>' +
+    (cf ? '<div><button class="b" data-a="xtok">Xác nhận tiêu hao ' + TC.XT.COST + ' Tiên Nguyên Thạch</button><button class="b" data-a="xtno">Hủy</button></div>'
+        : '<div><button class="b" data-a="xtask"' + (why ? ' disabled' : '') + '>Chuẩn bị (' + TC.XT.COST + ' Tiên Nguyên Thạch)</button></div>' + (why ? '<p class="tcn">' + why + '</p>' : ''));
+}
+Object.assign(A, {
+  xtask() { const w = xtCan(); if (w) return say(w, 1); XTC = Date.now() + 8000; TCK = ''; tcUI() },
+  xtno() { XTC = 0; TCK = ''; tcUI() },
+  xtok() {
+    if (TCB || Date.now() - TCL < 600) return;   /* chống nhấn liên tục */
+    TCB = 1;
+    try {
+      if (!(XTC > Date.now())) return;   /* bắt buộc đi qua bước xác nhận */
+      XTC = 0;
+      const w = xtCan(); if (w) return say(w, 1);
+      if (!sessGate()) return;
+      try {   /* tab khác đã đổi kho / trạng thái: nạp bản mới và yêu cầu xem lại, không tiêu hao trên số cũ */
+        const raw = localStorage.getItem(K), d = raw ? fix(JSON.parse(raw)) : null;
+        if (d && (d.tc.st !== S.tc.st || d.tc.led.length !== S.tc.led.length || xtRv(d) !== xtRv() || !!(d.bc.active && !d.bc.settled) !== !!(S.bc.active && !S.bc.settled))) { S = d; render(); return say('Dữ liệu vừa được cập nhật từ tab khác. Hãy kiểm tra lại rồi chuẩn bị.', 1) }
+      } catch (e) {}
+      if (tcApply('use', -TC.XT.COST, 0, 'Chuẩn bị Nghịch Lưu Hồi Sinh', x => { x.cf.xt.x.rv = 1 })) say('Đã chuẩn bị Nghịch Lưu Hồi Sinh cho chuyến Bí Cảnh tới.');
+    } finally { TCB = 0; TCL = Date.now(); TCK = ''; tcUI() }
+  }
+});
+/* ============ ĐỊNH TIÊN DU · GIAO DIỆN & CHUẨN BỊ KỸ NĂNG (PROMPT 3/5) ============ */
+function dtCan() {
+  if (!dtOn()) return 'Chưa mở khóa Định Tiên Du.';
+  const k = dtSt();
+  if (k === 1) return 'Thiên Địa Song Sinh đã được chuẩn bị.';
+  if (k === 2) return 'Thiên Địa Song Sinh đang hoạt động.';
+  if (S.bc.active && !S.bc.settled) return 'Đang có chuyến Bí Cảnh. Hãy chuẩn bị khi chuyến đã kết thúc.';
+  if (S.tc.st < TC.DT.COST) return 'Không đủ Tiên Nguyên Thạch.';
+  return '';
+}
+function dtHtml(c) {
+  const k = dtSt(), left = dtLeft(), cf = DTC > Date.now(), why = dtCan(), T = TC.DT, on = !!c.un;
+  const row = (a, b) => '<div class="row"><span>' + a + '</span><em>' + b + '</em></div>';
+  const ST = ['Chưa chuẩn bị', 'Đã chuẩn bị · chờ chuyến Bí Cảnh tiếp theo', 'Đang hoạt động trong chuyến hiện tại', 'Đã kết thúc · cần chuẩn bị lại'];
+  return row('Mô tả', on ? 'Độn Không · Thiên Địa Song Sinh' : 'Hiện sau khi mở khóa') +
+    row('Nội tại · Độn Không', on ? 'Đang hoạt động (vĩnh viễn)' : 'Chưa mở khóa') +
+    row('Tỷ lệ bỏ chạy thành công', T.RUN + '%' + (on ? '' : ' khi mở khóa (hiện tại 50%)')) +
+    row('Tài nguyên giữ lại khi bỏ chạy thành công', T.KEEP + '%' + (on ? '' : ' khi mở khóa (hiện tại ' + BCPC.run_success + '%)')) +
+    '<p class="tcn">Độn Không đặt tỷ lệ bỏ chạy thành công thành đúng ' + T.RUN + '%, không cộng thêm vào tỷ lệ cũ. Khi bỏ chạy thành công, bạn giữ lại ' + T.KEEP + '% tài nguyên đã thu thập trong chuyến. Bỏ chạy thất bại, bị đánh bại hoặc rời Bí Cảnh vẫn theo quy tắc cũ.</p>' +
+    row('Kỹ năng · Thiên Địa Song Sinh', ST[k]) +
+    row('Chi phí chuẩn bị', T.COST + ' Tiên Nguyên Thạch') +
+    row('Số chuyến còn lại', left + ' / ' + T.TRIPS) +
+    '<p class="tcn">Chuẩn bị một lần: ' + T.TRIPS + ' chuyến Bí Cảnh tiếp theo nhận gấp đôi tài nguyên thường trong toàn bộ chuyến, tính từ lúc vào tầng 1 đến khi chuyến kết thúc, không giới hạn số lượt hành động. Mỗi chuyến chỉ trừ một lượt khi quyết toán, dù kết thúc vì lý do nào. Còn lượt thì kỹ năng tự sẵn sàng cho chuyến kế tiếp mà không tốn thêm Tiên Nguyên Thạch; hết ' + T.TRIPS + ' chuyến phải chuẩn bị lại. Chỉ chuẩn bị được khi không có chuyến Bí Cảnh đang diễn ra; Tiên Nguyên Thạch đã tiêu không được hoàn lại.</p>' +
+    '<p class="tcn">Không nhân đôi Mảnh Vỡ Tiên Nguyên, Tiên Nguyên Thạch, Chân Nguyên, HP, ATK, XP, tu vi hay chỉ số nhân vật. Tải lại trang, đổi tab, lên tầng không làm giảm số chuyến.</p>' +
+    (cf
+      ? '<div><button class="b" data-a="dtok">Xác nhận tiêu hao ' + T.COST + ' Tiên Nguyên Thạch</button><button class="b" data-a="dtno">Hủy</button></div>'
+      : '<div><button class="b" data-a="dtask"' + (why ? ' disabled' : '') + '>Chuẩn bị (' + T.COST + ' Tiên Nguyên Thạch)</button></div>' + (why ? '<p class="tcn">' + why + '</p>' : ''));
+}
+Object.assign(A, {
+  dtask() { const w = dtCan(); if (w) return say(w, 1); DTC = Date.now() + 8000; TCK = ''; tcUI() },
+  dtno() { DTC = 0; TCK = ''; tcUI() },
+  dtok() {
+    if (TCB || Date.now() - TCL < 600) return;   /* chống nhấn liên tục */
+    TCB = 1;
+    try {
+      if (!(DTC > Date.now())) return;   /* bắt buộc đi qua bước xác nhận */
+      DTC = 0;
+      const w = dtCan(); if (w) return say(w, 1);
+      if (!sessGate()) return;
+      try {   /* tab khác đã đổi kho / trạng thái: nạp bản mới và yêu cầu xem lại, không tiêu hao trên số cũ */
+        const raw = localStorage.getItem(K), d = raw ? fix(JSON.parse(raw)) : null;
+        if (d && (d.tc.st !== S.tc.st || d.tc.led.length !== S.tc.led.length || dtSt(d) !== dtSt() || dtLeft(d) !== dtLeft() || !!(d.bc.active && !d.bc.settled) !== !!(S.bc.active && !S.bc.settled))) { S = d; render(); return say('Dữ liệu vừa được cập nhật từ tab khác. Hãy kiểm tra lại rồi chuẩn bị.', 1) }
+      } catch (e) {}
+      if (tcApply('use', -TC.DT.COST, 0, 'Chuẩn bị Thiên Địa Song Sinh', t => { t.cf.dt.x = { sk: 1, left: TC.DT.TRIPS, tid: 0, fl: 0 } })) say('Đã chuẩn bị Thiên Địa Song Sinh cho ' + TC.DT.TRIPS + ' chuyến Bí Cảnh tiếp theo.', 1);
+    } finally { TCB = 0; TCL = Date.now(); TCK = ''; tcUI() }
+  }
+});
+/* NGUỒN NHẬN MẢNH VỠ TỪ BÍ CẢNH (PROMPT 1/4): gọi ĐÚNG MỘT lần, từ nhánh 'kill' của bcTurn, bên trong bcTx (lưu hỏng thì hoàn tác cả đòn giết lẫn Mảnh Vỡ; yêu thú đã chết thì bcCanFight chặn nên không tung lại).
+   TC.MV_PCT% độc lập, đúng TC.MV_QTY mảnh: KHÔNG nhân theo tầng, KHÔNG qua getResourceMultiplier / bcGrant / kho thu thập / buff, và dùng lần tung riêng (không dùng chung với bcMonDrop). Mảnh vào thẳng kho Tiên Cổ Lâu, không bị trừ khi quyết toán.
+   Chống trùng: mỗi yêu thú một id lịch sử 'bc:' + id sự kiện; kiểm tra cả bản lưu mới nhất (tab khác đã ghi thì nhận lại bản đó và không tung nữa). */
+let TCGOT = 0;
+function tcMonShard(ev) {
+  const id = 'bc:' + ev.id;
+  try { const raw = JSON.parse(localStorage.getItem(K)); if (raw && raw.tc && Array.isArray(raw.tc.led) && raw.tc.led.some(x => x && x.id === id)) { S.tc = tcfix(raw.tc, S); return } } catch (e) {}
+  const t = S.tc, m = ev.monster;
+  if (t.led.some(x => x.id === id) || t.mv + TC.MV_QTY > TC.CAP || fgRnd(100) >= TC.MV_PCT) return;
+  t.mv += TC.MV_QTY; TCGOT = 1;
+  t.led.push({ id, t: Date.now(), k: 'recv', ds: 0, dm: TC.MV_QTY, st: t.st, mv: t.mv, n: 'Yêu thú tầng ' + ev.floor + (m && typeof m.n === 'string' ? ' · ' + m.n : '') });
+  if (t.led.length > TC.LED) t.led.splice(0, t.led.length - TC.LED);
+}
+const tcKillLine = e => S.tc.led.some(x => x.id === 'bc:' + e) ? '<p class="bcl1 g">Nhận được <b>Mảnh Vỡ Tiên Nguyên ×' + TC.MV_QTY + '</b> (vào kho Tiên Cổ Lâu).</p>' : '';
+{ const t0 = bcTx; bcTx = function (fn, fail, wide) {   /* bcTx hoàn tác S.bc khi lưu hỏng; bọc thêm để hoàn tác cả S.tc */
+  const bk = JSON.stringify(S.tc); TCGOT = 0;
+  const ok = t0.call(this, fn, fail, wide);
+  if (!ok) S.tc = JSON.parse(bk); else if (TCGOT) say('Nhận ' + TC.MV_QTY + ' Mảnh Vỡ Tiên Nguyên (vào kho Tiên Cổ Lâu).');
+  TCGOT = 0; return ok } }
+{ const r0 = render; render = function () { r0(); tcAuto(); tcUI() } }
 
 document.addEventListener('click', e => {
   if (e.target.id === 'md') return A.ok();
