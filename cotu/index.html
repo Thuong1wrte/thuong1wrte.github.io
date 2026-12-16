@@ -572,6 +572,27 @@ html.uxlow #stage .wisdom-script,html.uxlow #stage #ic-dt :is(.dt-left,.dt-right
 /* V21: luminous character contours only */
 #stage #fig rect[mask="url(#approvedModelMask)"]{fill:rgb(var(--cr));filter:drop-shadow(0 0 1.4px rgba(var(--cr),.45)) drop-shadow(0 0 3.5px rgba(var(--cr),.18))!important;opacity:1!important}
 html.uxlow #stage #fig rect[mask="url(#approvedModelMask)"]{filter:drop-shadow(0 0 1px rgba(var(--cr),.55))!important}
+
+/* V31 desktop workspace: layout only, no gameplay changes */
+@media(min-width:1000px){
+ #app{align-items:flex-start} main{max-width:1800px;padding:12px 18px 24px} nav{width:166px}
+ #dp.on{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:12px;align-items:start}
+ #dp>#rl,#dp>#uxdp,#dp>.c{grid-column:1/-1;margin-bottom:0}
+ #dp .lap-work{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;padding:10px;margin:0;align-items:stretch}
+ #dp .lap-scene{width:100%} #dp #stage{width:min(100%, 570px, 58vh);max-width:none;margin:auto}
+ #dp .lap-timer{display:grid;grid-template-columns:145px minmax(0,1fr);gap:4px 10px;align-items:center}
+ #dp #tw{grid-row:1/6;width:140px;max-width:none} #dp #tm{font-size:32px} #dp .lap-timer .b{padding:6px 9px;margin:2px;font-size:13px}
+ #dp .lap-timer .bar{margin:0} #dp .lap-timer p{margin:0} #dp .lap-details{display:block;min-width:0} #dp .lap-details .p{margin-bottom:10px}
+ .uxfocus #dp.on{grid-template-columns:1fr} .uxfocus #dp .lap-work{width:100%;max-width:950px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr;align-items:center} .uxfocus #dp .lap-timer{display:block} .uxfocus #dp #stage{width:min(100%,600px,72vh)} .uxfocus #dp #tw{width:200px}
+ #fgp-lr:not([hidden]){display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.5fr);gap:10px 14px;align-items:start}
+ #fgp-lr>#fgsk{grid-column:1/-1;margin:0} #fgp-lr>#fgf{grid-column:1;grid-row:2;position:sticky;top:12px;height:clamp(180px,32vh,300px);margin:0}
+ #fgp-lr>#fgcs{grid-column:2;grid-row:2/4;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #fgp-lr>.p{grid-column:1;margin:0} #fgp-lr>.p:last-child{grid-column:1/-1}
+ #bc #bcs{margin:0 0 8px} #bc .bcs.on .bcn{padding:5px} #bc .bcs.on .bcr{width:65px;height:65px} #bc .bcs.on .bcz{font-size:29px}
+ #bca:not([hidden]){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr);gap:8px 12px;align-items:start}
+ #bca>#bcp{grid-column:1/-1;margin:0;padding:8px} #bca>#bcdt{grid-column:1/-1;margin:0} #bca>#bce{grid-column:1;grid-row:3/5;margin:0;padding:10px} #bca>#bcb{grid-column:2;grid-row:3;margin:0} #bca>#bck{grid-column:2;grid-row:4;margin:0;padding:10px;position:sticky;top:10px}
+ #bc #bcev{min-height:0} #bc .bcvi{width:48px;height:48px;font-size:26px;margin:4px auto 7px} #bc .bcw{margin-top:6px;padding:8px} #bc #bcwl{min-height:0;margin-top:5px} #bc #bcwa{margin-top:5px} #bc .bcb .b,#bc #bcwa .b{min-height:36px;padding:6px 10px} #bc .bcau{min-height:32px;margin-top:4px} #bc #bch2{margin-top:12px} #bc .bck1{padding:5px 3px} #bc .bck1 i{width:28px;height:28px;font-size:15px} #bc .bck1 b{min-height:0}
+}
+@media(min-width:1000px) and (max-width:1250px){#fgp-lr>#fgcs{grid-template-columns:minmax(0,1fr)} #dp #stage{width:min(100%,500px,55vh)} nav{width:145px}}
 </style><style id="immortal-companions-style">
 #stage .immortal-companions{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 #stage .immortal-companions [hidden]{display:none!important}
@@ -680,6 +701,8 @@ html.uxlow #stage #ic-dt :is(.dt-left,.dt-right,.dt-grain){animation:none!import
 #wisdomDiffuse stop{stop-color:rgb(var(--cr))}
 html.uxlow #stage #ic-tt .wisdom-script{animation:none!important;opacity:0}
 @media(prefers-reduced-motion:reduce){#stage #ic-tt .wisdom-script{animation:none!important;opacity:0}}
+</style><style>
+#cloudPanel{position:sticky;top:0;z-index:99999;padding:8px 16px;background:linear-gradient(110deg,#081219f5,#101d24f5);border-bottom:1px solid var(--ln);font:inherit;color:#cdd8dc}#cloudPanel [hidden]{display:none!important}#cloudPanel .cloud-shell{display:flex;align-items:center;gap:16px;max-width:1400px;margin:auto}#cloudPanel .cloud-emblem{width:42px;flex:none;color:var(--gd);filter:drop-shadow(0 0 8px #d9b86044)}#cloudPanel svg{display:block}#cloudPanel .cloud-heading{flex:1;min-width:0}#cloudPanel small{color:var(--gd);font-size:10px;letter-spacing:.2em}#cloudPanel h2{font-size:24px;margin:4px 0;text-shadow:none}#cloudPanel #cloudStatus{font-size:13px;color:#a6c9c1;overflow-wrap:anywhere}#cloudPanel #cloudAccount{font-size:14px;color:var(--gd);overflow-wrap:anywhere}#cloudPanel .cloud-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#cloudPanel .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:13px;min-height:40px;border-color:#53615c;color:#b9c9ce}#cloudPanel .cloud-primary{border-color:#a98b48;color:#f0d99d;background:#d9b86012}#cloudPanel .cloud-intro{color:#91a6ad;font-size:14px}#cloudPanel[data-signed=yes] h2,#cloudPanel[data-signed=yes] .cloud-intro{display:none}#cloudPanel[data-signed=no]{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(ellipse at 50% 25%,#18352f55,transparent 60%),#03080de8;backdrop-filter:blur(10px)}#cloudPanel[data-signed=no] .cloud-shell{width:min(100%,420px);display:flex;flex-direction:column;text-align:center;padding:34px 26px;gap:22px;border:1px solid #77643b;border-radius:16px;background:linear-gradient(150deg,#14252c,#080e15);box-shadow:0 20px 80px #0009,0 0 50px #5fb3a115}#cloudPanel[data-signed=no] .cloud-emblem{width:90px}#cloudPanel[data-signed=no] .cloud-actions{width:100%;flex-direction:column}#cloudPanel[data-signed=no] .b{width:100%;min-height:48px}#cloudPanel[data-signed=no] #cloudStatus{margin-top:12px}#cloudPanel .cloud-note{font-size:12px}#cloudPanel[data-mode=blocked] #cloudStatus{color:#e9b18b}@media(max-width:700px){#cloudPanel[data-signed=yes] .cloud-shell{flex-wrap:wrap;gap:6px}#cloudPanel[data-signed=yes] .cloud-actions{width:100%}#cloudPanel[data-signed=yes] .b{flex:1;font-size:12px;padding:6px}#cloudPanel[data-signed=yes] .cloud-emblem{width:30px}}
 </style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
 <button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="tc">Tiên Cổ Lâu</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-expanded="false" aria-controls="uxmenu">Khác ☰</button></nav><div id="uxmenu" hidden></div>
 <main>
@@ -1064,7 +1087,7 @@ function dqAdopt() {
   try { const m = +localStorage.getItem(K + '.dqrev'); if (m > S.dq.rev) { const d = dqRead(); if (d.rev > S.dq.rev) S.dq = d } } catch (e) {}
 }
 /* fn(dq) sửa bản mới nhất và trả true nếu có thay đổi. Kết quả: true = đã ghi, false = không đổi, null = không ghi được. */
-function dqCommit(fn) {
+function dqCommit(fn) { if(window.cloudAllowed && !window.cloudAllowed()) return false;
   if (lock || lockHeldByOther()) return null;
   const dq = dqRead();
   if (!fn(dq)) { S.dq = dq; return false }
@@ -1751,6 +1774,7 @@ function sync(at) {
 let ls = 0, lh = '', ll = '', rk = '', nrk = '', cb = null, lf = null, capT = 0, LAST = 0, tvl = '';
 
 function tick() {
+  if(window.cloudAllowed && !window.cloudAllowed()) return;
   tick.last = Date.now();
   dayGate();
   const e = S.se;
@@ -3066,7 +3090,7 @@ function tcApply(k, ds, dm, note, mut) {
   return false;
 }
 /* Mở khóa theo tầng Bí Cảnh cao nhất đã đạt; chạy ngầm mỗi nhịp render (tối đa 1,5 giây/lần), chỉ bật cờ, không bao giờ tắt */
-function tcAuto() {
+function tcAuto() { if(window.cloudAllowed && !window.cloudAllowed()) return false;
   if (Date.now() - TCT < 1500) return; TCT = Date.now();
   if (!TCP) {   /* một lần mỗi lần tải: dữ liệu cũ vừa được bổ sung S.tc (hoặc mở khóa theo tiến trình cũ) thì ghi xuống ngay */
     TCP = 1;
@@ -3556,7 +3580,7 @@ function tpHtml(e) {
   return '<div class="tpe"><b>' + esc(e.nm) + '</b><small>' + esc(e.lvn) + ' · ' + u(e.n) + ' nhiệm vụ bỏ lỡ ngày ' + tpD(e.miss) + '</small>' + (P.length ? P.map(x => '<p>' + x + '</p>').join('') : '<p>Không hiệu ứng nào được kích hoạt.</p>') + '</div>';
 }
 function tpFlush() { if (tpReady && tpQ.length && !$('#md').classList.contains('on')) modal(RUNE + '<h2 class="fail">Thiên Phạt giáng xuống</h2><div class="tpl">' + tpQ.splice(0).map(tpHtml).join('') + '</div>') }
-function tpTick() { const now = Date.now(); if (tpDay !== dqDay || (tpNext && now >= tpNext)) { tpDay = dqDay; tpNext = 0; tpRun(now) } else tpFin(now); tpFlush() }
+function tpTick() { if(window.cloudAllowed && !window.cloudAllowed()) return false; const now = Date.now(); if (tpDay !== dqDay || (tpNext && now >= tpNext)) { tpDay = dqDay; tpNext = 0; tpRun(now) } else tpFin(now); tpFlush() }
 /* Cổng dữ liệu cho Prompt 3 (Thiên Phạt) và Prompt 4 (lịch sử): đọc days / hist; pending = ngày đã xử lý mà Thiên Phạt chưa xét; ack(ngày) đánh dấu đã xét. */
 window.CND_DQ = { day: k => S.dq.days[k] || null, days: () => S.dq.days, hist: () => S.dq.hist, pending: () => Object.keys(S.dq.days).sort().map(k => S.dq.days[k]).filter(y => y.proc && !y.pen), ack: k => dqCommit(dq => { const y = dq.days[k]; if (!y || !y.proc || y.pen) return false; y.pen = 1; return true }) };
 /* Cổng đọc dữ liệu thưởng cho Prompt 4: state() = trạng thái hiện tại, history() = các bản ghi granted/reset/pending/void (xem khối RW). */
@@ -4221,7 +4245,7 @@ document.addEventListener('keydown', e => {
   }
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", () => {
-      fetch("./sw.js", {method: "HEAD"}).then(r => { if (r.ok) return navigator.serviceWorker.register("./sw.js"); }).catch((err) => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
         console.error("SW đăng ký lỗi:", err);
       });
     });
@@ -4234,4 +4258,41 @@ document.addEventListener('keydown', e => {
  function companions(){xt.toggleAttribute('hidden',!xtOn());dt.toggleAttribute('hidden',!dtOn());tt.toggleAttribute('hidden',!ttOn());tt.classList.toggle('active',ttOn()&&ttSt()===1);}
  const previous=render;render=function(){const result=previous.apply(this,arguments);companions();return result;};companions();
 })();
-</script></body></html>
+</script><script type="module">
+const panel=document.createElement('section');panel.id='cloudPanel';panel.dataset.signed='no';panel.innerHTML=`<div class="cloud-shell"><div class="cloud-emblem" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" stroke="currentColor" opacity=".25"/><circle cx="40" cy="40" r="28" stroke="currentColor" stroke-dasharray="2 6"/><path d="M40 12 64 40 40 68 16 40Z M40 22 55 40 40 58 25 40Z" stroke="currentColor"/><circle cx="40" cy="40" r="5" fill="currentColor"/></svg></div><div class="cloud-heading"><small>CỔ TU · VÂN ĐOAN</small><h2>Đồng bộ đạo đồ</h2><p class="cloud-intro">Một đạo đồ, vạn dặm tương thông.</p><p id="cloudAccount" hidden></p><p id="cloudStatus" role="status" aria-live="polite">Đang kết nối…</p></div><div class="cloud-actions"><button class="b cloud-primary" id="cloudLogin" disabled><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5a12 12 0 0 1-18-6.3H6.1v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.9 28.1a12 12 0 0 1 0-8.2v-5.2H6.1a20 20 0 0 0 0 18.6z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9A19.2 19.2 0 0 0 24 4 20 20 0 0 0 6.1 14.7l6.8 5.2A12 12 0 0 1 24 12z"/></svg>Đăng nhập Google</button><button class="b cloud-primary" id="cloudTake" hidden>Tiếp quản</button><button class="b" id="cloudOut" hidden>Đăng xuất</button><button class="b cloud-export" id="cloudExport">Xuất JSON dự phòng</button></div><p class="cloud-intro cloud-note">Dùng cùng tài khoản Google trên các thiết bị để tiếp tục tu luyện.</p></div>`;document.body.prepend(panel);
+const status=t=>panel.querySelector('#cloudStatus').textContent=t;
+function accountUI(u){panel.dataset.signed=u?'yes':'no';const account=panel.querySelector('#cloudAccount');account.hidden=!u;account.textContent=u?(u.displayName||u.email||'Đã đăng nhập'):'';panel.querySelector('#cloudLogin').hidden=!!u;panel.querySelector('#cloudTake').hidden=!u;panel.querySelector('#cloudOut').hidden=!u;}
+
+const token=crypto.randomUUID(), originalSave=save;
+let mode='waiting',uid=null,root=null,remote=null,connected=false,ready=false,busy=false,rev=0,last='',epoch=0,unsub=null,auth,db,ref,runTransaction,onValue,signInWithPopup,GoogleAuthProvider,signOut;
+const metaKey=K+'.v35.owner', pendingKey=()=>K+'.cloudPending.'+uid;
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function raw(){return JSON.stringify(S)}
+function pending(){return uid?read(pendingKey()):null}
+function checkpoint(){if(uid)localStorage.setItem(pendingKey(),JSON.stringify({rev,data:raw()}))}
+function remember(){localStorage.setItem(metaKey,JSON.stringify({uid,rev,last,token,account:panel.querySelector('#cloudAccount').textContent}))}
+function preserve(data){localStorage.setItem(K+'.cloudRecovery.'+Date.now(),data)}
+const allowed=()=>mode==='owner';window.cloudAllowed=allowed;
+function gate(m){mode=m;panel.dataset.mode=m;panel.querySelector('#cloudTake').disabled=m==='owner';for(const el of document.body.children)if(el!==panel&&!['SCRIPT','STYLE'].includes(el.tagName))el.inert=!allowed();if(!allowed()){releaseLock();ambOff();clearTimeout(capT);try{if(PW)PW.close()}catch(e){}}}
+function adopt(data,own){const d=JSON.parse(data);if(!d||typeof d.r!=='number')throw Error('Save invalid');S=fix(d);if(S.se&&d.se){S.se.run=d.se.run?1:0;S.se.last=+d.se.last||Date.now();S.se.tab=own?TAB_ID:'cloud-remote'}if(own){if(S.se&&!acquireLock())throw Error('Tab khác đang giữ khóa');localStorage.setItem(K,raw())}rLog();render()}
+function fail(e){gate('blocked');status('Đã khóa để bảo vệ save: '+(e.message||e))}
+let queued;function queue(){clearTimeout(queued);queued=setTimeout(()=>void push(),350)}
+save=function(){if(!allowed())return false;const ok=originalSave();save.uxAt=originalSave.uxAt;if(ok){try{checkpoint();queue()}catch(e){status('Không lưu được bản đồng bộ · xuất JSON')}}return ok};
+function clearPending(data){if(pending()?.data===data)localStorage.removeItem(pendingKey())}
+async function push(){if(!allowed()||!connected||!ready||busy||!root)return;const data=raw(), expected=rev, gen=epoch;if(data===last){clearPending(data);return}busy=true;try{const result=await runTransaction(root,v=>v&&v.owner===token&&v.rev===expected?{...v,data,rev:expected+1,updated:Date.now()}:undefined,{applyLocally:false});if(gen!==epoch)return;if(!result.committed){checkpoint();fail(Error('Xung đột · bấm Tiếp quản để chọn save'));return}rev=expected+1;last=data;remember();clearPending(data);if(raw()!==data){checkpoint();queue()}status('Đang chơi · đã đồng bộ')}catch(e){status('Chưa đồng bộ · giữ local')}finally{busy=false}}
+async function take(auto=false){if(!connected||!ready||!root||busy||lockHeldByOther())return;busy=true;const gen=epoch;try{if(allowed())checkpoint();const p=pending(), v=remote, expected=v?.rev;let data=v?.data||raw();if(p){if(!v||p.rev===expected){data=p.data}else{if(auto){fail(Error('Có hai tiến trình · bấm Tiếp quản để chọn'));return}preserve(p.data);preserve(v.data);const choice=prompt('Hai save khác nhau. Nhập LOCAL để giữ tiến trình máy này, CLOUD để dùng tiến trình mạng. Hủy để giữ nguyên.');if(choice==='LOCAL')data=p.data;else if(choice==='CLOUD')data=v.data;else return}}else if(v&&!auto&&!confirm('Tiếp quản save cloud? Tiến trình chưa gửi từ máy khác có thể xung đột.'))return;gate('waiting');const result=await runTransaction(root,x=>((x?.rev)===expected)?{...(x||{}),owner:token,rev:(expected||0)+1,data,updated:Date.now()}:undefined,{applyLocally:false});if(gen!==epoch)return;if(!result.committed)throw Error('Save đã thay đổi, thử lại');remote=result.snapshot.val();rev=remote.rev;last=remote.data;adopt(last,true);localStorage.removeItem(pendingKey());remember();gate('owner');checkpoint();queue();status('Đang chơi · đã tiếp quản')}catch(e){fail(e)}finally{busy=false}}
+let backupDay='';async function backup(){if(!allowed()||!connected||!ready||busy||!root)return;const day=new Date().toISOString().slice(0,10);if(day===backupDay)return;busy=true;try{const result=await runTransaction(root,v=>{if(!v||v.owner!==token||v.rev!==rev)return;const b={...(v.backups||{})};for(const k of Object.keys(b))if(Date.parse(k)<Date.parse(day)-9*86400000)delete b[k];if(!b[day])b[day]={data:v.data,rev:v.rev};return {...v,backups:b}},{applyLocally:false});if(result.committed)backupDay=day}finally{busy=false}}
+panel.querySelector('#cloudTake').onclick=()=>take();
+panel.querySelector('#cloudExport').onclick=()=>{const data=pending()?.data||raw();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='co-tu-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+panel.querySelector('#cloudLogin').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){status(e.message)}};
+panel.querySelector('#cloudOut').onclick=async()=>{if(!auth||!connected)return status('Cần mạng để đăng xuất');await push();if(pending()&&!confirm('Còn save local. Đăng xuất?'))return;gate('waiting');localStorage.removeItem(metaKey);await signOut(auth)};
+const cached=read(metaKey);gate('waiting');if(cached?.uid&&!lockHeldByOther()){try{uid=cached.uid;rev=cached.rev;last=cached.last;const p=pending();adopt(p?.data||localStorage.getItem(K)||last,true);accountUI({displayName:cached.account});gate('owner');status('Local · đang xác minh kết nối')}catch(e){fail(e)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&allowed()){try{checkpoint()}catch(e){}void push()}});
+try{const base='https://www.gstatic.com/firebasejs/13.5.1/';const [app,a,d]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')]);const f=app.initializeApp({apiKey:'AIzaSyCoVPcfx1ZvkDT31OsuTFs92h3MrThLNag',authDomain:'co-tu-20610.firebaseapp.com',projectId:'co-tu-20610',storageBucket:'co-tu-20610.firebasestorage.app',messagingSenderId:'228571120985',appId:'1:228571120985:web:90682d75bfd3f3536c7848',databaseURL:'https://co-tu-20610-default-rtdb.asia-southeast1.firebasedatabase.app'});auth=a.getAuth(f);db=d.getDatabase(f);({ref,runTransaction,onValue}=d);({signInWithPopup,GoogleAuthProvider,signOut}=a);
+function reconcile(){if(!connected||!ready||busy||!allowed())return;if(remote?.owner===token&&remote.rev===rev){void push();return}if(remote?.rev===rev){void take(true);return}checkpoint();fail(Error('Cloud đã thay đổi · chọn save khi Tiếp quản'))}
+onValue(ref(db,'.info/connected'),s=>{connected=s.val()===true;if(!connected&&allowed())status('Ngoại tuyến · lưu local');else reconcile()});
+a.onAuthStateChanged(auth,u=>{epoch++;if(unsub)unsub();ready=false;remote=null;root=null;backupDay='';if(!u||uid&&uid!==u.uid){gate('waiting');localStorage.removeItem(metaKey)}uid=u?.uid;accountUI(u);panel.querySelector('#cloudLogin').disabled=false;if(!u){status('Đăng nhập Google để chơi');return}root=ref(db,'users/'+uid+'/cloud');unsub=onValue(root,s=>{remote=s.val();ready=true;if(busy)return;if(allowed()){reconcile();return}if(mode==='blocked')return;if(pending()){gate('blocked');status('Có save local · bấm Tiếp quản');return}if(remote){try{adopt(remote.data,false);gate('viewer');status('Đang xem · bấm Tiếp quản')}catch(e){fail(e)}}else status('Chưa có save cloud · bấm Tiếp quản')},fail)});
+setInterval(()=>{if(allowed()){reconcile();void backup().catch(()=>{})}else if(mode==='viewer')render()},15000);
+}catch(e){status(allowed()?'Ngoại tuyến · lưu local':'Cần mạng để đăng nhập lần đầu')}
+</script>
+</body></html>
