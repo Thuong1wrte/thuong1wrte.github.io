@@ -741,8 +741,73 @@ html:not(.uxlow) .fzs .fb{filter:drop-shadow(0 0 8px rgba(var(--k),.8))}
 html:not(.uxlow) .forge-scene{filter:drop-shadow(0 8px 12px #0008)}
 html:not(.uxlow) .bcs{background-image:radial-gradient(ellipse at 50% 85%,rgba(var(--cr),.13),transparent 70%)}
 @media(prefers-reduced-motion:reduce){html:not(.uxlow) #stage::before{animation:none!important}}
-</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
-<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="tc">Tiên Cổ Lâu</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-label="Danh sách tab" aria-expanded="false" aria-controls="uxmenu"><span aria-hidden="true">☰</span></button></nav><div id="uxmenu" hidden></div>
+</style><style>.tkmap{overflow:auto;max-height:65vh;background:radial-gradient(ellipse,#45685c 0%,#172f35 55%,#0b1822 100%);border:1px solid #8c9870;border-radius:14px;margin:12px 0;padding:10px}.tkcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}#farmui .b{margin:4px}#farmui select{max-width:100%;margin:4px}html.uxlow .tkmap{background:#17251e;box-shadow:none}</style>
+<style>.tkstage{position:relative;overflow:hidden;border-radius:16px;margin:10px 0;border:1px solid #987b50;background:#122a31}#farmui .tkmap{position:relative;height:clamp(300px,57vh,680px);padding:0;margin:0;overflow:hidden;background:none;border:none;touch-action:none;user-select:none;cursor:grab}.tkmap:active{cursor:grabbing}.tkmap svg{display:block}#tktools{display:flex;align-items:center;justify-content:center}#tktools button{min-width:44px;min-height:44px}#tkpct{width:54px;text-align:center;color:#eed39a}.tkmap g[role]:hover>path:nth-child(2){stroke:#ffe494;stroke-width:2}</style><style>.tkrow{display:flex;gap:12px;flex-wrap:wrap}.tkstage{flex:1 1 400px;min-width:0}.tkstage>svg{filter:saturate(.48) brightness(.7)}.tkinfo{flex:1 1 290px;max-height:clamp(300px,57vh,680px);overflow:auto;background:#0e1c20;padding:14px;border:1px solid #887655;border-radius:12px;margin:10px 0;box-sizing:border-box}.tkinfo h3,.tkchoice b{color:#e2c48b}.tkinfo h3{margin:5px 0 12px}.tkinfo progress{width:100%;accent-color:#82b9a1}.tkchoice{display:flex;align-items:center;width:100%;padding:8px 0;border:0;border-top:1px solid #354544;background:transparent;color:#bbc9bf;text-align:left;line-height:1.6;cursor:pointer}.tkchoice svg{width:55px;flex:none;margin-right:8px}.tkchoice:disabled{opacity:.65;cursor:default}.tkchoice:enabled:hover{background:#203831}.tkmap g[role]:focus{outline:none}.tkmap g[role]:focus-visible>path:nth-child(2){stroke:#ffdf88;stroke-opacity:1}#farmui .tkmap g[role]:hover>path:nth-child(2){stroke-opacity:1;stroke-width:1;vector-effect:non-scaling-stroke}@media(max-width:760px){.tkinfo{margin:0;max-height:42vh}.tkrow:has(.tkinfo) .tkmap{height:34vh!important}}</style><style>.tkchoice[aria-pressed=true]{background:#25423b;outline:1px solid #d3af6d}
+@keyframes tkwind{to{transform:skewX(5deg)}}@keyframes tkwave{to{transform:scaleX(.9);opacity:.77}}@media(prefers-reduced-motion:no-preference){html:not(.uxlow) :is(.tkfield0,.tkfield1){animation:tkwind 2.7s ease-in-out infinite alternate}html:not(.uxlow) .tkfield2{animation:tkwave 2s ease-in-out infinite alternate}html:not(.uxlow) .tkfield3 path:last-child{animation:tkwind 1.6s ease-in-out infinite alternate}}@keyframes tkspin{to{transform:rotate(360deg)}}@keyframes tkrise{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}@keyframes tkburn{to{opacity:.4;transform:scaleY(.84)}}@keyframes tkgrow{0%{transform:translateY(5px) scale(.12);opacity:0}68%{transform:translateY(-3px) scale(1.07)}100%{transform:none}}@keyframes tkpop{from{transform:scale(.15);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes tkfly{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:no-preference){html:not(.uxlow) .tkorbit{animation:tkspin 22s linear infinite}html:not(.uxlow) .tkmist{animation:tkrise 3.4s ease infinite}html:not(.uxlow) .tkfire{animation:tkburn 1.1s ease-in-out infinite alternate}.tkbuild{animation:tkgrow .8s both}.tkshock{animation:tkpop .9s both}.tkspark{animation:tkfly 1.1s both}}
+@media(prefers-reduced-motion:reduce){.tkspark,.tkshock{display:none}}
+</style><style>.tkstock,.tktabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tkstock span{padding:5px 10px;background:#18292a;border-radius:5px;color:#abc3ba}.tkstock b{color:#e8ca8e}.tktabs button{flex:1}.tkchoice svg{width:74px}.tkinfo{scrollbar-width:thin}.tkchoice span{line-height:1.5}</style><style>.tkdrop{cursor:pointer}.tkdrop:hover use,.tkdrop:focus-visible use{transform:scale(1.18)}.tkdrop:focus-visible{outline:1px solid #ffda87}</style><style>nav [data-v="farm"]{white-space:normal;line-height:1.3;height:auto;min-height:44px}</style><style>
+.sky52{display:none}
+@media(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html:not(.uxlow) #farm.on .sky52{display:inline}
+#farm .tkstage>svg:has(.sky52){filter:saturate(.82) brightness(.88)}
+.sky52 .flight52{animation:flight52 52s linear infinite}
+.sky52 .star52{animation:stars52 4s ease-in-out infinite alternate}
+.sky52 .haze52{animation:haze52 35s ease-in-out infinite alternate}
+.sky52 .fly52{animation:fire52 8s ease-in-out infinite}
+}
+@keyframes flight52{from{transform:translate(-250px,18px)}to{transform:translate(760px,-38px)}}
+@keyframes stars52{from{opacity:.22}to{opacity:.93}}
+@keyframes haze52{from{transform:translate(-86px,0);opacity:.45}to{transform:translate(66px,-13px);opacity:.97}}
+@keyframes fire52{0%{opacity:0}30%{opacity:1;transform:translate(12px,-25px)}68%{opacity:.62;transform:translate(-9px,-58px)}100%{opacity:0;transform:translate(8px,-92px)}}
+</style>
+<style>
+#farmui{container-type:inline-size;min-width:0}
+#farmui .tkrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;margin:8px 0}
+#farmui .tkstage,#farmui .tkinfo{margin:0;min-width:0}
+#farmui .tkinfo{max-height:43dvh;scroll-padding-top:60px;padding:0 12px 12px}
+#farmui .tkhead{position:sticky;top:0;z-index:2;background:#0e1c20;padding:8px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #304844;gap:6px}
+#farmui .tkhead h3{margin:0;font-size:17px}
+#farmui .tkmap{height:clamp(270px,49dvh,640px)}
+#farmui .tkrow:has(.tkinfo) .tkmap{height:clamp(175px,32dvh,360px)!important}
+#farmui .tkinfo .b,#farmui select,#farmui #tktools .b,#skn button,#sk .b{min-height:44px}
+#farmui .tkinfo .b,#farmui #tktools .b{margin:2px;padding:6px 10px;white-space:normal}
+#farmui .tktabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#farmui .tktabs .b{padding:5px 2px;font-size:13px;line-height:1.35}
+#farmui .tkchoice{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#farmui #tktools{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+#farmui #tkpct{width:48px}
+#farmui .tkstock{gap:4px}
+#farmui .tkstock span{font-size:13px;padding:4px 7px}
+#farmui .tkstock b{font-variant-numeric:tabular-nums}
+#farmui .tkbar{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#farmui .tkbar button{min-height:44px}
+#farmui .tkdanger{color:#e8a79b}
+#sk .sb,#skc{min-width:0;min-height:0}
+#skc .tklookup{background:#101f25;border:1px solid #39544d;padding:12px;border-radius:10px;margin:14px auto}
+#skc .tklookup select{min-height:44px;max-width:100%;font-size:16px;color:#d4eddc;background:#12252b}
+#skc .tklookup th,#skc .tklookup td{font-variant-numeric:tabular-nums;padding:5px;text-align:center}
+#skc .tklookup td:last-child{color:#f3d08e}
+@container (min-width:740px){
+ #farmui .tkrow:has(.tkinfo){grid-template-columns:minmax(0,1fr) clamp(310px,32cqw,390px)}
+ #farmui .tkrow .tkmap,#farmui .tkrow:has(.tkinfo) .tkmap{height:clamp(330px,57dvh,740px)!important}
+ #farmui .tkinfo{max-height:clamp(330px,57dvh,740px)}
+ #farmui #tktools{justify-content:flex-start}
+ #farmui #tktools .tkall{margin-left:auto}
+}
+@container (max-width:480px){
+ #farmui>.p{padding:8px}
+ #farmui .tkstock{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+ #farmui .tkstock span{flex:none}
+ #farmui #tktools{gap:0}
+ #farmui #tktools .b{min-width:44px;padding:4px 6px;font-size:13px}
+ #farmui .tkchoice svg{width:52px}
+ #farmui .tkinfo select{font-size:16px}
+}
+@media(max-width:700px){#skc{padding:10px 12px 24px}#skn{max-width:100%;box-sizing:border-box}#skc h3{font-size:18px}#skc .tklookup{padding:8px}#skc .tklookup table{font-size:13px}}
+</style>
+<style>#farmui #tktools .tkall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,350px);gap:4px}#farmui #tktools .tkall button{margin:0;line-height:1.25;min-height:44px}#farmui .tkall button:last-child{background:#103831;border-color:#398574;color:#a2f0cc}</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
+<button class="on" data-a="nav" data-v="dp">Động phủ</button><button data-a="nav" data-v="nt">Nội thị</button><button data-a="nav" data-v="gu">Cổ trùng</button><button data-a="nav" data-v="fg">Lò Rèn Tiên Khí</button><button data-a="nav" data-v="bc">Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="farm">Phúc Địa Động Thiên</button><button data-a="nav" data-v="tc">Tiên Cổ Lâu</button><button data-a="nav" data-v="nk">Nhật ký</button><button data-a="nav" data-v="cfg">Thiết lập</button><button data-a="sk">Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-label="Danh sách tab" aria-expanded="false" aria-controls="uxmenu"><span aria-hidden="true">☰</span></button></nav><div id="uxmenu" hidden></div>
 <main>
 <div id="cnd-clock"><span>Giờ địa phương</span><time id="cnd-clock-value">--:--:--</time></div><div id="pfh" class="pfh"></div><div id="uxsave" class="uxsave" role="status"></div>
 <div id="hbs"><div class="hb" id="hbz" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="hb tv" id="hbx" role="img"><u></u><i></i><span><em></em><b></b></span></div></div>
@@ -755,7 +820,7 @@ html:not(.uxlow) .bcs{background-image:radial-gradient(ellipse at 50% 85%,rgba(v
 <section class="s" id="nt"><h2>Nội thị</h2><div id="uxnt" class="uxstats"></div><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><div class="p tvx" id="tv2"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="tc"><h2>Tiên Cổ Lâu</h2><div class="p" id="tcg"></div><div class="p" id="tcd"></div><div class="p" id="tck"></div><div class="p" id="tcl"></div></section><section class="s" id="nk"><h2>Nhật ký</h2><div class="nkt" id="nkt" role="group" aria-label="Các mục Nhật ký"><button class="b on" aria-pressed="true" data-a="nkS" data-s="ov">Tổng quan</button><button class="b" aria-pressed="false" data-a="nkS" data-s="q">Nhiệm vụ</button><button class="b" aria-pressed="false" data-a="nkS" data-s="tp">Thiên Phạt</button><button class="b" aria-pressed="false" data-a="nkS" data-s="rw">Thiên Đạo Ban Thưởng</button></div><div class="nkp on" id="nk-ov"><div id="nk-ov-s"></div><h3 class="nkh">Nhật ký tu luyện</h3><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></div><div class="nkp" id="nk-q"></div><div class="nkp" id="nk-tp"></div><div class="nkp" id="nk-rw"></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><b>Trải nghiệm</b><div class="uxcontrols"><button class="b" id="uxlow" aria-pressed="false">Chế độ Khoai Tây</button><button class="b" id="uxprivate" aria-pressed="false">Ẩn nhiệm vụ cá nhân</button></div></div><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="backup-status" role="status"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
-<section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div class="uxcontrols"><input id="uxsearch" type="search" placeholder="Tìm tên cổ trùng…" aria-label="Tìm cổ trùng"><select id="uxsort" aria-label="Sắp xếp"><option value="rank">Số chuyển</option><option value="qty">Số lượng</option><option value="name">Tên</option></select><select id="uxres" aria-label="Lọc tài nguyên"><option value="">Mọi tài nguyên</option></select><button class="b" id="uxcompact" aria-pressed="false">Kho thu gọn</button></div><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section><section class="s" id="fg"><h2>Lò Rèn Tiên Khí</h2><div class="fgn" id="fgn"><button class="b on" data-a="fgsub" data-v="lr">Lò Rèn</button><button class="b" data-a="fgsub" data-v="pt">Phường Thị</button></div><div class="fgp" id="fgp-lr"><button class="b" id="fgsk" data-a="fgskip" aria-pressed="false">Bỏ qua hoạt ảnh đập: tắt</button><div class="fgf" id="fgf"><b>爐 Lò Rèn</b><svg class="forge-scene" viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="forgeSteel" x2="0" y2="1"><stop stop-color="#8c9ba2"/><stop offset=".45" stop-color="#39464e"/><stop offset="1" stop-color="#151e25"/></linearGradient><linearGradient id="forgeHot" x2="0" y2="1"><stop stop-color="#ffe1a1"/><stop offset=".4" stop-color="#d98a39"/><stop offset="1" stop-color="#773521"/></linearGradient><radialGradient id="forgeGlow"><stop stop-color="#bd6b28" stop-opacity=".24"/><stop offset="1" stop-color="#bd6b28" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="145" rx="125" ry="55" fill="url(#forgeGlow)"/><path d="M48 180H312M85 187H275" stroke="#293139" fill="none"/><path d="M149 158H211L222 177H138Z" fill="#242b30" stroke="#596064"/><path d="M108 130H251L234 144H208L199 160H161L152 144H125L99 137Z" fill="url(#forgeSteel)" stroke="#718087" stroke-linejoin="round"/><path d="M108 130H251L239 135H119Z" fill="#a0a9a8" opacity=".65"/><path d="M156 120H204L210 125L204 130H156L150 125Z" fill="url(#forgeHot)" stroke="#e6ae65"/><path d="M159 122H201" stroke="#ffe0a2" opacity=".8"/><g class="forge-hammer"><path d="M280 107H205" stroke="#39251a" stroke-width="10" stroke-linecap="round"/><path d="M280 104H205" stroke="#96734d" stroke-width="3" stroke-linecap="round"/><path d="M158 94H202L208 100V114L202 120H158L152 114V100Z" fill="url(#forgeSteel)" stroke="#a1a9ab" stroke-width="1.2"/><path d="M158 97H202M158 116H202" stroke="#b3bcbf" opacity=".6"/><path d="M164 99V115M196 99V115" stroke="#222e35"/></g><g class="forge-impact" fill="none" stroke="#e7ac62"><ellipse cx="180" cy="120" rx="26" ry="5"/><path d="M180 116L180 99M167 116L153 104M193 116L207 104M160 120L139 115M200 120L221 115" stroke-linecap="round"/></g></svg><span class="fgFl"></span><span class="fgbar"><i></i></span></div><div class="p"><b>Chỉ số nhân vật</b><div class="fgv"><span>HP</span><b id="fgs-h"></b></div><div class="fgv"><span>ATK</span><b id="fgs-a"></b></div></div><div class="fgk" id="fgcs"></div><div class="p"><b>Lịch sử rèn</b><div id="fgHL"></div></div></div><div class="fgp" id="fgp-pt" hidden><div class="fgk" id="fgms"></div><div class="p"><b>Lịch sử giao dịch</b><div id="fgHT"></div></div></div></section><section class="s" id="bc"><h2>Bí Cảnh Thiên Địa</h2>
+<section class="s" id="farm"><h2>Phúc Địa Động Thiên</h2><div id="farmui"></div></section><section class="s" id="gu"><h2>Cổ trùng</h2><div class="p"><b>Kho cổ trùng</b> <select id="gf" aria-label="Lọc theo số chuyển"></select><div class="uxcontrols"><input id="uxsearch" type="search" placeholder="Tìm tên cổ trùng…" aria-label="Tìm cổ trùng"><select id="uxsort" aria-label="Sắp xếp"><option value="rank">Số chuyển</option><option value="qty">Số lượng</option><option value="name">Tên</option></select><select id="uxres" aria-label="Lọc tài nguyên"><option value="">Mọi tài nguyên</option></select><button class="b" id="uxcompact" aria-pressed="false">Kho thu gọn</button></div><div id="gi" class="gg"></div></div><div class="p"><b>Lịch sử kích hoạt gần đây</b> <button class="b" id="bfx" data-a="fx"></button><div id="ha"></div></div><div class="p"><b>Thiên tài địa bảo</b><div id="gr"></div></div></section><section class="s" id="fg"><h2>Lò Rèn Tiên Khí</h2><div class="fgn" id="fgn"><button class="b on" data-a="fgsub" data-v="lr">Lò Rèn</button><button class="b" data-a="fgsub" data-v="pt">Phường Thị</button></div><div class="fgp" id="fgp-lr"><button class="b" id="fgsk" data-a="fgskip" aria-pressed="false">Bỏ qua hoạt ảnh đập: tắt</button><div class="fgf" id="fgf"><b>爐 Lò Rèn</b><svg class="forge-scene" viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="forgeSteel" x2="0" y2="1"><stop stop-color="#8c9ba2"/><stop offset=".45" stop-color="#39464e"/><stop offset="1" stop-color="#151e25"/></linearGradient><linearGradient id="forgeHot" x2="0" y2="1"><stop stop-color="#ffe1a1"/><stop offset=".4" stop-color="#d98a39"/><stop offset="1" stop-color="#773521"/></linearGradient><radialGradient id="forgeGlow"><stop stop-color="#bd6b28" stop-opacity=".24"/><stop offset="1" stop-color="#bd6b28" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="145" rx="125" ry="55" fill="url(#forgeGlow)"/><path d="M48 180H312M85 187H275" stroke="#293139" fill="none"/><path d="M149 158H211L222 177H138Z" fill="#242b30" stroke="#596064"/><path d="M108 130H251L234 144H208L199 160H161L152 144H125L99 137Z" fill="url(#forgeSteel)" stroke="#718087" stroke-linejoin="round"/><path d="M108 130H251L239 135H119Z" fill="#a0a9a8" opacity=".65"/><path d="M156 120H204L210 125L204 130H156L150 125Z" fill="url(#forgeHot)" stroke="#e6ae65"/><path d="M159 122H201" stroke="#ffe0a2" opacity=".8"/><g class="forge-hammer"><path d="M280 107H205" stroke="#39251a" stroke-width="10" stroke-linecap="round"/><path d="M280 104H205" stroke="#96734d" stroke-width="3" stroke-linecap="round"/><path d="M158 94H202L208 100V114L202 120H158L152 114V100Z" fill="url(#forgeSteel)" stroke="#a1a9ab" stroke-width="1.2"/><path d="M158 97H202M158 116H202" stroke="#b3bcbf" opacity=".6"/><path d="M164 99V115M196 99V115" stroke="#222e35"/></g><g class="forge-impact" fill="none" stroke="#e7ac62"><ellipse cx="180" cy="120" rx="26" ry="5"/><path d="M180 116L180 99M167 116L153 104M193 116L207 104M160 120L139 115M200 120L221 115" stroke-linecap="round"/></g></svg><span class="fgFl"></span><span class="fgbar"><i></i></span></div><div class="p"><b>Chỉ số nhân vật</b><div class="fgv"><span>HP</span><b id="fgs-h"></b></div><div class="fgv"><span>ATK</span><b id="fgs-a"></b></div></div><div class="fgk" id="fgcs"></div><div class="p"><b>Lịch sử rèn</b><div id="fgHL"></div></div></div><div class="fgp" id="fgp-pt" hidden><div class="fgk" id="fgms"></div><div class="p"><b>Lịch sử giao dịch</b><div id="fgHT"></div></div></div></section><section class="s" id="bc"><h2>Bí Cảnh Thiên Địa</h2>
 <div class="bcs" id="bcs"><i class="bcf"></i><i class="bcf b"></i><i class="bcy"></i><div class="bcn" aria-live="polite"><div class="bcr"><svg class="bcg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="40"/></svg><div class="bcm"><small id="bcsm"></small><b class="bcz" id="bcz"></b></div></div><span class="bcfl" id="bcfl"></span></div></div>
 <div class="p c" id="bci"></div>
 <div class="p" id="bcx" hidden></div>
@@ -770,8 +835,9 @@ html:not(.uxlow) .bcs{background-image:radial-gradient(ellipse at 50% 85%,rgba(v
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-window.cloudAllowed = () => false;
-const K = 'chanNhanDao.v1', LOCK_KEY = K + '.lock', LOCK_TTL = 45000;
+const cotuPreview = location.protocol === 'file:' || window.self !== window.top || new URLSearchParams(location.search).get('preview')==='1';
+window.cloudAllowed = () => cotuPreview;
+const K = cotuPreview ? 'cotu.garden.preview.v48' : 'chanNhanDao.v1', LOCK_KEY = K + '.lock', LOCK_TTL = 45000;
 const TAB_ID = (() => { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID() } catch (e) {} return 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2) })();
 const RN = ['Nhất', 'Nhị', 'Tam', 'Tứ', 'Ngũ', 'Lục', 'Thất', 'Bát', 'Cửu'];
 const SN = ['Sơ giai', 'Trung giai', 'Cao giai', 'Đỉnh phong'];
@@ -804,13 +870,14 @@ const CF = {
   xm: [1, .95, .9, .85, .8, .75, .65, .55, .5], /* hệ số tốc độ Tu vi theo chuyển (thấp nhất 50%). CHỈ áp dụng cho Tu vi, không áp dụng cho Chân nguyên hay Cổ trùng */
 };
 
-const cap = r => CF.CAP[Math.max(0, Math.min(8, r | 0))];
+const baseCap = r => CF.CAP[Math.max(0, Math.min(8, r | 0))];
 const energyName = r => ZN[Math.max(0, Math.min(8, (r === undefined ? S.r : r) | 0))];
 const apertureName = () => S.r >= 5 ? 'Tiên khiếu' : 'Không khiếu';
 const guName = r => r >= 6 ? 'Tiên cổ' : 'Cổ trùng';
 
 const lbl = i => RN[i >> 2] + ' chuyển ' + SN[i & 3];
-const need = i => Math.round(60 * Math.pow(1.22, i) * (i % 4 == 3 ? 1.5 : 1));
+const cap = (r, st = S) => Math.round(baseCap(r)*(1+tkFactor(st,0)));
+const need = i => Math.round((1-.3*tkFactor(S,0))*60 * Math.pow(1.22, i) * (i % 4 == 3 ? 1.5 : 1));
 const xm = i => CF.xm[Math.max(0, Math.min(8, i >> 2))], xr = i => need(i) / CF.xpMin * xm(i);
 /* Buff/debuff tu luyện: NGUỒN DUY NHẤT. b = buff (+0…1), d = debuff (−0….9). Chân nguyên CHỈ chịu buff: R×(1+b). Tu vi chịu cả hai: (1+b)×(1−d). d do Thiên Phạt (S.tp.ev), b do Thiên Đạo Ban Thưởng (S.reward.buff); hai giá trị CHỈ được đưa vào MOD bởi tpSync() qua CND_MOD.set() và b luôn = 0 khi d > 0. Đổi giá trị chỉ qua CND_MOD.set() (setMod) để chốt tiến độ cũ trước. */
 const MOD = { b: 0, d: 0, c: 0, t: 0 }, cnMul = () => (1 + MOD.b) * (1 + MOD.c), tvMul = () => (1 + MOD.b) * (1 + MOD.t) * (1 - MOD.d);
@@ -865,12 +932,12 @@ const FG = {
   mt: { hq: { n: 'Huyền Thiết', g: '玄' }, tk: { n: 'Tinh Kim', g: '金' } },
   sh: { hq: ['lt', 'tt'], tk: ['nt', 'dt'] }, PR: 2
 };
-const fgCost = l => Math.floor(l / 5) + 1;
+const fgCost = l => Math.max(1,Math.ceil((Math.floor(l / 5) + 1)*(1-.4*tkFactor(S,2))));
 const fgBand = l => [l - l % 5, l - l % 5 + 4];
 const fgVal = (k, l) => FG.it[k].b + l * FG.it[k].p;
 function fgStats(s) {
   const i = (s.r | 0) * 4 + (s.s | 0), L = s.fg.lv, bh = 500 + i * 100, ba = 50 + i * 5, eh = fgVal('ar', L.ar), ea = fgVal('ki', L.ki);
-  return { bh, ba, eh, ea, hp: eh, atk: ea };
+  return { bh, ba, eh, ea, hp: Math.round(eh*(1+tkFactor(s,1))), atk: Math.round(ea*(1+tkFactor(s,1))) };
 }
 function fgSt(s) { s.fg.st = fgStats(s) }
 function fgdef() { const f = { lv: { ar: 0, ki: 0 }, hq: 0, tk: 0, hist: [], tx: [] }; f.st = fgStats({ r: 0, s: 0, fg: f }); return f }
@@ -1000,7 +1067,7 @@ function bcRoll(tid, floor) {
 function bcGrant(b, id, qty) {
   qty = Math.floor(+qty);
   if (!BC.RES.includes(id) || !(qty > 0)) return 0;
-  qty *= dtMul(b);   /* Thiên Địa Song Sinh: nhân đôi tài nguyên thường trong toàn bộ chuyến; sau hệ số theo tầng, trước trần kho; không đổi lần tung xác suất */
+  qty = Math.floor(qty * dtMul(b)*(1+tkFactor(S,3)));   /* Thiên Địa Song Sinh: nhân đôi tài nguyên thường trong toàn bộ chuyến; sau hệ số theo tầng, trước trần kho; không đổi lần tung xác suất */
   const cur = b.collectedResources[id] | 0, nx = Math.min(BC.CAP, cur + qty);
   b.collectedResources[id] = nx;
   return nx - cur;
@@ -1550,8 +1617,8 @@ function dtKey() {
   return [dtOn() ? 1 : 0, dtSt(), dtLeft(), x.tid || 0, S.bc.active ? S.bc.tid : 0, S.bc.active && !S.bc.settled ? 1 : 0, DTC > Date.now() ? 1 : 0].join('|');
 }
 /* Độn Không: tỷ lệ bỏ chạy thành công ĐẶT thành 70% (không cộng dồn); chưa mở khóa: 50% như P2 (cùng một lần gọi fgRnd(2)). */
-const bcRunPct = () => dtOn() ? TC.DT.RUN : 50;
-function bcRunOk() { return dtOn() ? fgRnd(100) < TC.DT.RUN : fgRnd(2) === 0 }
+const bcRunPct = () => Math.min(100,(dtOn()?TC.DT.RUN:50)+30*tkFactor(S,3));
+function bcRunOk() { return Math.random()*100 < bcRunPct() }
 /* Tỷ lệ giữ lại khi kết thúc: bỏ chạy thành công giữ 100% khi đã mở khóa Độn Không, mọi trường hợp khác theo BCPC. */
 function bcPc(reason) { return reason === 'run_success' && dtOn() ? TC.DT.KEEP : BCPC[reason] }
 /* Hệ số nhân của chuyến b: TC.DT.MUL chỉ khi kỹ năng đang hiệu lực ĐÚNG cho chuyến này (khớp tid), ngược lại 1. */
@@ -1560,7 +1627,7 @@ function dtMul(b) {
   return x && x.sk === 2 && x.tid && b && b.active && !b.endReason && !b.settled && b.tid === x.tid ? TC.DT.MUL : 1;
 }
 /* Số lượng hiển thị của thẻ thưởng tầng = số lượng thực nhận (đã nhân đôi nếu có). */
-const bcQ = ev => ev.qty * dtMul(S.bc);
+const bcQ = ev => Math.floor(ev.qty * dtMul(S.bc)*(1+tkFactor(S,3)));
 /* Chỉ bcEnter() gọi, bên trong bcTx, SAU khi chuyến đã có tid và TRƯỚC bcArrive (để thưởng tầng 1 cũng được nhân đôi). */
 function dtEnter(b) {
   const x = dtX();
@@ -1617,7 +1684,334 @@ function tcfix(d, f) {
   o.led = (Array.isArray(d.led) ? d.led : []).map(x => x && typeof x === 'object' && TC.LB[x.k] && typeof x.id === 'string' && x.id ? { id: x.id.slice(0, 80), t: ni(x.t, 1e15), k: x.k, ds: iz(x.ds), dm: iz(x.dm), st: ni(x.st, TC.CAP), mv: ni(x.mv, TC.CAP), n: String(x.n || '').slice(0, 80) } : null).filter(r => r && !seen.has(r.id) && seen.add(r.id)).slice(-TC.LED);
   return o;
 }
-const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef(), dq: dqdef(), tp: tpdef(), reward: rwdef(), streak: stkdef(), tc: tcdef() });
+const TKF={ranks:['Phổ thông','Chuẩn đại sư','Đại sư','Chuẩn tông sư','Tông sư','Chuẩn đại tông sư','Đại tông sư','Chuẩn vô thượng đại tông sư','Vô thượng đại tông sư'],threshold:[0,100,500,2000,5000,15000,40000,100000,250000],factor:[0,.05,.12,.22,.35,.5,.65,.8,1],schools:['Trí','Lực','Luyện','Vũ','Trụ','Thực'],colors:['#c6a0ff','#ef8b80','#efb66b','#80c5ff','#8ee2ac','#e6d486'],types:['Vườn hoa','Vườn cây','Hồ cá','Chuồng thú','Linh tuyền','Đại Trận 3×3'],cost:[10,20,30,50,80,120],energy:[5,8,10,15,20,25],rate:[2,3,5,8,0,0],sizes:[0,5,7,9,11,14,16,18,20]};
+function tkRank(d){return TKF.threshold.reduce((a,t,i)=>d>=t?i:a,0)}
+function tkFactor(st,i){return TKF.factor[tkRank(st?.farm?.dao?.[i]||0)]}
+function tkFix(d,r){let f={dao:Array.from({length:6},(_,i)=>Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Number(d?.dao?.[i])||0))),tiles:{}};for(const [k,v] of Object.entries(d?.tiles||{})){if(!/^\d+,\d+$/.test(k)||!v)continue;let [x,y]=k.split(',').map(Number);if(x>=20||y>=20||!Number.isInteger(v.t)||v.t<0||v.t>14)continue;f.tiles[k]={paid:Number.isSafeInteger(v.paid)&&v.paid>=0&&v.paid<=4000?v.paid:null,estimated:v.estimated===true,t:v.t,s:Math.max(0,Math.min(5,v.s|0)),l:Math.max(1,Math.min(10,v.l|0)),q:Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,+v.q||0)),at:Math.min(Date.now(),Math.max(1,+v.at||Date.now())),care:Math.min(Date.now()+28800000,Math.max(0,+v.care||0))}}f.half=d?.half===1?1:0;f.carry=Array.from({length:6},(_,i)=>Math.max(0,Math.min(99,d?.carry?.[i]|0)));return tkRestore(f,d,r)}
+let tkCategory=0,tkPlan=-1,tkSchool=0,tkPulse='';
+TKF.types.splice(5,1,'Vạn Tượng Đại Trận','Tàng Đạo Các','Thời Quang Đài','Tiên Nguyên Tuyền','Dược Điền','Nguyên Thạch Quật','Thiên Tinh Đài','Địa Tủy Động','Huyền Thiết Trường','Tinh Kim Phường');
+TKF.cost.splice(5,1,120,144,180,240,36,48,64,80,96,112);
+TKF.energy.splice(5,1,25,25,30,35,8,10,12,14,16,18);
+const tkItems=['st','lt','nt','tt','dt','hq','tk'],tkNames=['Tiên Nguyên Thạch','Linh Thảo','Nguyên Thạch','Thiên Tinh','Địa Tủy','Huyền Thiết','Tinh Kim'],tkYields=[1/48,4,3,2,1,.5,.5],tkUnlock=[1,1,2,3,99,3,5,1,4,1,2,2,3,3,3],tkSets=[[0,1,2,3],[8,9,10,11,12,13,14],[7,5,6]];
+function tkHallSlots(r){return tkSets[2].filter(t=>r>=tkUnlock[t]).length}
+const tkLimits=TKF.sizes.map(n=>[Math.ceil(n*n*45/100),Math.min(Math.floor(n/2)**2,Math.ceil(n*n/8))]);
+function tkQuota(f=S.farm,r=S.r){
+ const counts=[0,0,0],byType=Array(15).fill(0),max=[...tkLimits[r],tkHallSlots(r)];
+ let used=0;
+ for(const b of Object.values(f.tiles)){const w=tkSize(b.t);counts[w-1]++;byType[b.t]++;used+=w*w}
+ return {counts,byType,max,used,r}
+}
+function tkMaxType(t,r=S.r){return t<4?Infinity:t<=8?1:Math.ceil(TKF.sizes[r]**2*(t<=12?10:6)/400)}
+function tkBlocked(t,q){
+ const j=tkSize(t)-1;
+ if(q.byType[t]>=tkMaxType(t,q.r))return 'Đã đủ '+tkMaxType(t,q.r)+' công trình loại này';
+ return q.counts[j]>=q.max[j]?'Đã đạt giới hạn '+(j+1)+'×'+(j+1):''
+}
+function tkBudget(q){
+ const i=tkCategory;
+ return 'Đã xây '+q.counts[i]+'/'+q.max[i]+' · Còn '+Math.max(0,q.max[i]-q.counts[i])+' suất · Đất trống '+Math.max(0,TKF.sizes[S.r]**2-q.used)+' ô'
+}
+function tkSize(t){return t>=8?2:t>=5?3:1}
+function tkCells(k,t){let [x,y]=k.split(',').map(Number),w=tkSize(t),o=w===3?1:0;return Array.from({length:w*w},(_,i)=>(x+i%w-o)+','+(y+Math.floor(i/w)-o))}
+function tkOwners(f,skip){let m={};for(let [k,b] of Object.entries(f.tiles))if(k!==skip)for(let p of tkCells(k,b.t))m[p]=k;return m}
+function tkFits(f,k,n,t,skip){let m=tkOwners(f,skip);return tkCells(k,t).every(p=>!m[p]&&p.split(',').every(a=>+a>=0&&+a<n))}
+function tkReindex(f){f.halls={};for(let [k,b] of Object.entries(f.tiles))if(b.t>=5&&b.t<=7)f.halls[b.t]=k;f.core=f.halls[5]}
+function tkRestore(f,d,r){
+ let old=f.tiles;f.tiles={};tkReindex(f);let used=new Set();
+ for(let [k,b] of Object.entries(old).sort((a,b)=>a[1].t-b[1].t)){
+ if(b.t===4||(b.t===5&&d?.core!==k)||f.halls[b.t]||tkCells(k,b.t).some(p=>used.has(p)||p.split(",").some(a=>+a<0||+a>=TKF.sizes[r]))){
+ f.refund=(f.refund||0)+TKF.cost[b.t]*b.l*(b.l+1)/2;continue}
+ tkCells(k,b.t).forEach(p=>used.add(p));f.tiles[k]=b;if(b.t>=5&&b.t<=7)tkReindex(f)
+ }return f
+}
+function tkBonus(t,l){return t===6?Math.round(10+15*(l-1)/9):[20,30,15][t-5]+(l-1)*[2,5,2][t-5]}
+function tkMult(t){let b=S.farm.tiles[S.farm.halls?.[t]];return b?1+tkBonus(t,b.l)/100:1}
+function tkSpringTime(l){
+ const mins=Math.round(60/tkRate('',{t:8,l}));
+ return [Math.floor(mins/1440)+' ngày',Math.floor(mins%1440/60)+' giờ',mins%60+' phút'].filter(x=>!x.startsWith('0 ')).join(' ')
+}
+function tkRate(k,v){if(v.t===8)return (v.l===1?tkYields[0]:(v.l+8)/120)*tkMult(7);if(v.t>8)return tkYields[v.t-8]*(1+.2*(v.l-1))*tkMult(7);return v.t<4?TKF.rate[v.t]*(1+.5*(v.l-1))*(1+tkFactor(S,4))*tkMult(5):0}
+function tkStock(i){return i===0?S.tc:i<5?S.gu.res:S.fg}
+function tkDeposit(b,now){
+ let i=b.t-8,id=tkItems[i],bag=tkStock(i),prev=bag[id]||0,amt=Math.min(Math.floor(b.q+1e-10),Math.max(0,(i===0?TC.CAP:999999999)-prev));
+ if(!amt)return false;
+ bag[id]=prev+amt;b.q=Math.max(0,b.q-amt);
+ if(!i){S.tc.led.push({id:TAB_ID.slice(0,8)+':farm:'+now+':'+(++TCN),t:now,k:'recv',ds:amt,dm:0,st:S.tc.st,mv:S.tc.mv,n:'Tiên Nguyên Tuyền'});if(S.tc.led.length>TC.LED)S.tc.led.shift()}
+ return true
+}
+function tkAuto(now){
+ if(now<(tkAuto.next||0))return;tkAuto.next=now+5000;if(!S.farm)return;
+ if(!Object.entries(S.farm.tiles).some(([k,v])=>v.t>=8&&v.q+tkRate(k,v)*Math.max(0,now-v.at)/3600000>=1-1e-10)||lockHeldByOther())return;
+ let old=JSON.stringify(S);tkAcc(now);if(!save()){S=JSON.parse(old);return}
+ let stock=document.getElementById('tkInv');if(stock)stock.innerHTML=tkInventory()
+}
+function tkInventory(){return tkNames.map((name,i)=>`<span>${name} <b>${nf(tkStock(i)[tkItems[i]]||0)}</b></span>`).join('')}
+function tkMaterials(){
+ const palette={rock:['#58635d','#2b3c3b','#132426'],roof:['#668381','#284b52','#102831'],cedar:['#905b35','#573222','#2f201b'],pool:['#0e2833','#245760','#53877b'],soilbed:['#786545','#51452e','#24392a'],gold:['#ffdda3','#cf772a','#873916']};
+ return Object.entries(palette).map(([k,p])=>`<linearGradient id="m54${k}" x2=".55" y2="1"><stop stop-color="${p[0]}"/><stop offset=".55" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>`).join('')+`<radialGradient id="m54shade"><stop stop-color="#040e12" stop-opacity=".8"/><stop offset="1" stop-color="#091312" stop-opacity="0"/></radialGradient>`
+}
+function tkLodge(x,y,h,c){
+ return `<g transform="translate(${x} ${y}) scale(${h})" stroke-linejoin="round"><ellipse rx="25" ry="8" fill="url(#m54shade)"/><path d="M-19 1L0 8L19 1V-2L0 4L-19 -2Z" fill="#43504b" stroke="#998c70" stroke-width=".6"/><path d="M-16 0L0 5L16 0V-19H-16Z" fill="url(#m54cedar)"/><path d="M0 5L16 0V-19H0Z" fill="#171315" opacity=".5"/>
+ ${Array.from({length:6},(_,i)=>`<g transform="translate(${i*5-12.5} ${-7-Math.abs(i-2.5)*1.4})"><path d="M-1.7 0V8H1.7V0Z" fill="${c}" opacity="${i%2?.85:.52}"/><path d="M0 0V8M-2 3H2M-2 6H2" stroke="#4b3023" stroke-width=".65"/></g>`).join('')}
+ <path d="M-16 -1L0 4L16 -1M-16 -4L0 1L16 -4" fill="none" stroke="#cca669" stroke-width=".6"/><path d="M-25 -20Q-12 -10 0 -9Q12 -10 25 -20L0 -22Z" fill="#130f12"/><path d="M-26 -21Q-10 -18 0 -34Q10 -18 26 -21Q12 -14 0 -12Q-12 -14 -26 -21Z" fill="url(#m54roof)" stroke="#b39966" stroke-width=".8"/>
+ ${Array.from({length:15},(_,i)=>{let u=i-7;return `<path d="M${u*1.35} ${-32+Math.abs(u)*1.56}Q${u*2} -19 ${u*3.1} ${-12.5-Math.abs(u)*.94}" fill="none" stroke="${u>0?'#112124':'#88a39a'}" stroke-width=".66"/>`}).join('')}
+ <path d="M-26 -23Q-22 -17 0 -12Q22 -17 26 -23M0 -36V-32" stroke="#deb878" fill="none"/><circle cy="-36" r="1.1" fill="#ebcf8a"/></g>`
+}
+function tkMon(t){
+ let big=t<8,c=['#ffda87','#c3e4ad','#87d7f9','#79f5dd','#a7d865','#f8ce91','#a3caff','#d592f4','#bdced6','#ffc44d'][t-5],rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ let platform=`<path d="M-106 0L0 -59L106 0V5L0 64L-106 5Z" fill="#192729" stroke="#625940"/><path d="M-106 0L0 -59L106 0L0 59Z" fill="url(#m54rock)" stroke="#9c926e" stroke-width="1.1"/>${rep(9,i=>`<path d="M${-96+i*12} ${-i*6.6}l96 53M${96-i*12} ${-i*6.6}l-96 53" stroke="#54706a" opacity=".42"/>`)}<path d="M-94 0L0 -52L94 0L0 52Z" stroke="${c}" fill="none"/>`;
+ const tower=(x,y,h)=>tkLodge(x,y,h,c);
+ platform+=rep(52,i=>{let x=(i*37%91)-45,y=(i*61%91)-45;return `<path d="M${x-y} ${(x+y)*.55}l3 -1.6 2 .9 4 -2" fill="none" stroke="${i%3?'#142120':'#aaa792'}" stroke-width=".7" opacity=".54"/>`})+'<path d="M-100 0L0 56L100 0M-100 4L0 60L100 4" fill="none" stroke="#7f826c" stroke-width="1"/><ellipse cy="7" rx="69" ry="37" fill="url(#m54shade)"/>';
+ const spiral=`<g transform="scale(1 .54)"><g class="tkorbit" stroke="${c}" fill="none"><circle r="68" stroke-width="3" stroke-dasharray="13 2 2 2"/><circle r="61"/>${rep(8,i=>`<path transform="rotate(${i*45})" d="M0 -58L41 41H-41Z" opacity=".64"/>`)}<circle r="33" stroke-width="3"/></g></g>`;
+ const spire=(x,y,h)=>`<g transform="translate(${x} ${y}) scale(${h})"><path fill="#152832" stroke="${c}" d="M-9 0L-4 -6V-25L0 -31L4 -25V-6L9 0L0 4Z"/><path d="M0 -8V-24" stroke="${c}" stroke-width="2"/><path class="tkfire" d="M0 -46L5 -37L0 -29L-5 -37Z" fill="${c}"/></g>`;
+ let center='';
+ if(t===5)center=spiral+spire(0,4,1.65)+rep(3,i=>`<ellipse cx="0" cy="${-15-i*14}" rx="${36-i*6}" ry="8" fill="none" stroke="${c}" stroke-dasharray="9 3"/>`);
+ if(t===6)center=tower(-37,5,1.1)+tower(37,5,1.1)+tower(0,18,1.9)+tower(0,-11,1.5)+tower(0,-33,1.14)+tower(0,-51,.78);
+ if(t===7)center=spiral+`<g transform="translate(0 -24)"><g class="tkorbit" stroke="${c}" fill="none"><circle r="42" stroke-width="3" stroke-dasharray="4 2"/>${rep(3,i=>`<ellipse rx="18" ry="38" transform="rotate(${60*i})"/>`)}</g><circle r="10" fill="${c}" class="tkfire"/></g>`;
+ if(big)return platform+rep(8,i=>{let a=i*Math.PI/4;return spire(Math.cos(a)*75,Math.sin(a)*41,.63)})+center;
+ const ore=rep(12,i=>`<g transform="translate(${Math.sin(i*2.4)*40} ${i*3-15}) scale(${.45+i%4*.16})"><path d="M-14 4L-9 -18L0 -40L12 -24L16 4L0 10Z" fill="${c}" stroke="#e1d4af"/><path d="M0 -40L3 4L-14 4Z" fill="#122c36" opacity=".57"/><path d="M0 -40L12 -24L3 4Z" fill="#fff3cf" opacity=".26"/><path d="M-9 -18L3 4L16 4L12 -24Z" fill="#123039" opacity=".24"/></g>`);
+ center=[spiral+'<ellipse rx="42" ry="21" fill="#20635f"/>'+spire(0,8,1.4),rep(7,i=>`<g transform="translate(${Math.sin(i*2.4)*46} ${i*6-16}) scale(.87)">${tkForm(5,0)}</g>`),ore+tower(20,21,1),spiral+spire(0,4,1.5)+spire(-38,10,.8)+spire(38,10,.8),ore+'<ellipse cy="13" rx="24" ry="11" fill="#342141" stroke="#d592f4"/>',tower(-18,13,1.8)+spire(32,8,1.4),ore+tower(0,19,1.55)][t-8];
+ return platform+center
+}
+function tkPlay(a){
+ if(!S.set?.snd)return;
+ let base=[294,196,247,330,392,262][S.farm.tiles[tkSel]?.s??tkSchool];
+ if(a==='buy'||a==='up'){tone(80,.55,.15,'triangle');tone(123,.25,.09,'triangle',.16)}
+ let notes=a==='buy'?[1,1.5,2,3]:a==='collect'||a==='all'?[2,2.5,3]:a==='remove'?[1,.67]:[1,1.5,2];
+ notes.forEach((m,i)=>tone(base*m,.78,.053,'sine',i*.125+(a==='buy'?.22:0)))
+}
+function tkSelect(k){
+ let f=S.farm,n=TKF.sizes[S.r],owner=(tkRender.last?.f===f?tkRender.last.owners:tkOwners(f))[k];
+ if(tkMove){
+ let from=tkSel,b=f.tiles[from];if(!b||!tkFits(f,k,n,b.t,from))return say('Không đủ đất trống.');
+ if(k===from)return tkDismiss();
+ tkMove=false;if(tkTxn(()=>{f.tiles[k]=f.tiles[from];delete f.tiles[from];tkReindex(f)})){tkSel=k;tkPulse=k;tkRender();tkPlay('move')}return
+ }
+ if(owner||!tkPanel)tkPlan=-1;tkPanel=true;tkSel=owner||k;tkRender();document.querySelector('.tkinfo')?.scrollIntoView({block:'nearest'})
+}
+function tkForm(s,t){
+ const mark=[
+ '<path d="M-24 1Q-30 -14 -18 -21Q-5 -19 -9 -8" fill="none" stroke="#c2ddd3" stroke-width="1.5"/><path d="M-26 -8Q-20 -24 -9 -12L-18 -15Z" fill="#e8f7eb"/>',
+ '<path d="M-21 2L-18 -15L-23 -22M-18 -14L-10 -20" fill="none" stroke="#703b24" stroke-width="2"/>'+[[-23,-19],[-11,-19],[-17,-24]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 5L-7 1L-4 0L-6 -5L-2 -3L0 -9L3 -3L7 -6L5 0L8 1Z" fill="#cf431e" stroke="#fa9542" stroke-width=".6"/>`).join(''),
+ '<path d="M-27 0L-25 -17L-21 -25L-17 -12L-10 -19L-13 1Z" fill="#a65e2c" stroke="#f4bd66"/><path d="M-21 -24L-20 -3L-25 -17M-12 -15L-17 -4" fill="#ffbd5d" class="tkfire"/>',
+ '<path d="M-23 0Q-29 -18 -14 -27Q-21 -16 -9 -13Q-19 -12 -17 1Z" fill="#458c99"/><path d="M-24 -2Q-28 -19 -13 -25M-20 -2Q-23 -14 -14 -15" fill="none" stroke="#a2f0eb"/>',
+ '<path d="M-24 2V-20Q-18 -29 -6 -21" fill="none" stroke="#7c6e55" stroke-width="2"/>'+[0,1,2,3,4].map(i=>`<path d="M${-22+i*4} -22q-3 6 0 ${10+i%3*4}" stroke="#c99bdb" stroke-width="3" stroke-linecap="round"/>`).join(''),
+ '<path d="M-24 1Q-29 -19 -14 -19L-6 -15L-17 -14L-20 2" fill="#588039"/>'+[0,1,2,3,4].map(i=>`<circle cx="${-23+i*3}" cy="${-13-i%2*5}" r="3" fill="#ef8a28" stroke="#ffe191" stroke-width=".6"/>`).join('')
+ ][s];
+ const C=[['#314d55','#64928c','#c1e4da','#f2f1d2'],['#662d25','#b53c23','#ea6929','#ffc36a'],['#55332a','#a85c30','#ce8f43','#ffcf77'],['#1b4557','#32758a','#6ebcbc','#c4eff2'],['#463653','#715377','#b790b5','#f4d8dd'],['#25482e','#487137','#88a344','#ced777']][s];
+ let seed=393+s*211+t*103;
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647),each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),num=x=>+x.toFixed(1);
+ const leaf=s===1?'M0 2L-3 0L-1 0L-2 -2L0 -1L.5 -4L1 -1L3 -2L2 0L3 1Z':'M-3 0Q0 -3 3 -1Q1 2 -3 0';
+ function crown(x,y,w,h,n){return `<ellipse cx="${x}" cy="${y}" rx="${w*.91}" ry="${h*.9}" fill="${C[0]}"/>`+each(n,i=>{let a=i*2.4,r=Math.sqrt(rnd()),u=Math.cos(a)*r,v=Math.sin(a)*r;return `<path transform="translate(${num(x+w*u)} ${num(y+h*v)}) rotate(${num(u*36+rnd()*40)}) scale(${num(.49+rnd()*.55)})" fill="${C[Math.min(3,Math.max(0,Math.floor(1.1-v-u*.55+rnd()*1.4)))]}" d="${leaf}"/>`})}
+ const ground='<ellipse rx="27" ry="12" fill="#102620" opacity=".58"/>'+each(25,i=>`<path transform="translate(${num(24*Math.sin(i*2.4))} ${num(10*Math.cos(i*2.4))})" fill="${i%3?'#547345':'#9b985d'}" d="M-2 1l-2 -4 3 2 1 -5 1 5 3 -2 -2 4Z"/>`);
+ const canopy=[
+ [[-14,-25,13,5],[13,-31,13,5],[-6,-36,12,5],[8,-42,11,5],[1,-20,9,4]],
+ [[-15,-28,11,9],[14,-26,11,8],[-7,-36,11,8],[6,-41,10,9],[0,-26,12,10]],
+ [[-10,-27,11,10],[10,-29,10,11],[0,-35,10,11],[7,-42,7,8]],
+ [[-16,-27,11,6],[14,-30,12,7],[3,-40,14,6],[-3,-32,14,7]],
+ [[-17,-28,10,6],[16,-30,11,6],[-4,-35,13,7],[8,-40,10,6],[0,-24,12,6]],
+ [[-14,-25,11,9],[14,-26,11,9],[-5,-34,12,8],[7,-37,11,9],[0,-23,11,8]]
+ ][s];
+ const tree=`<path fill="#443327" d="M-13 7Q3 -1 -5 -15L-19 -26L-5 -19L-9 -33L0 -20L9 -42L6 -23L20 -31L3 -14Q-1 0 12 6L1 4L-3 8L-4 4Z"/><path fill="none" stroke="#aa8351" stroke-width="1.4" d="M-9 5Q2 -4 -3 -17L-15 -25M-1 -13L8 -32"/><g class="tkfield1">${canopy.map(([x,y,w,h])=>crown(x,y,w,h,54)+([3,4].includes(s)?each(8,i=>`<path transform="translate(${num(x-w+2*w*i/8)} ${y})" d="M0 0q-3 9 1 ${num(8+rnd()*16)}" stroke="${C[1+i%3]}" stroke-width="${s===3?.85:2.3}" stroke-linecap="round" fill="none"/>`):'')+(s===5?each(4,i=>`<g transform="translate(${num(x-8+i*5)} ${num(y+2+rnd()*5)})"><circle r="2.2" fill="#b54d20"/><circle cy="-.55" r="1.8" fill="url(#m54gold)"/><circle cx="-.6" cy="-1.1" r=".65" fill="#fff0ad"/></g>`):'')).join('')}</g>`;
+ if(t===5)return `<g transform="translate(0 5) scale(.87)"><path fill="#2f4942" stroke="#dbbd80" d="M-20 0L0 -9L20 0L0 10Z"/>${tree}</g>`;
+ if(t===1)return ground+'<ellipse rx="24" ry="11" fill="url(#m54shade)"/><path d="M-14 6L-5 2L3 1L13 6M-9 8L-1 2L8 8" stroke="#87603d" stroke-width="1.1" fill="none"/><g transform="translate(0 3) scale(.85)">'+tree+'</g>';
+ if(t===0)return ground+'<ellipse rx="23" ry="11" fill="url(#m54soilbed)"/>'+mark+'<g class="tkfield0">'+each(13,i=>{let x=num(Math.sin(i*2.4)*Math.sqrt(i)*6),y=num(Math.cos(i*2.4)*Math.sqrt(i)*3-6);return `<g transform="translate(${x} ${y})"><path d="M0 6Q-6 2 -6 -5L0 0L6 -7Q6 3 0 6" fill="#668548"/>${each([8,5,4,6,9,7][s],j=>`<ellipse rx="${[1,1.8,1.1,.75,1.2,2][s]}" ry="${3+s*.24}" transform="translate(0 -6) rotate(${j*360/[8,5,4,6,9,7][s]}) translate(0 -2)" fill="${C[j%2+2]}"/>`)}<circle cy="-6" r="1.6" fill="#ffdd83"/></g>`})+'</g>';
+ if(t===2)return `<g class="tkfield2">${tkArt(2,C[2]).replace('#24565a','url(#m54pool)').replaceAll('#df753e',C[2])}</g>${mark}${crown(15,-8,6,3,14)}`;
+ return ground+mark+'<path d="M-21 1V-13M-18 2V-13M-15 3V-12M-12 4V-12M-9 4V-11" stroke="#c39261" stroke-width=".55"/>'+tkArt(3,C[2]).replace('#223338',C[1]).replace('#bc8250',C[2]).replace('-9 -29', ['-9 -34','-12 -26','-10 -31','-5 -36','-8 -24','-10 -28'][s]).replace('#ffeaca',C[3])+crown(-18,1,5,4,15)
+}
+function tkBurst(c){return `<g pointer-events="none" fill="${c}"><ellipse class="tkshock" rx="29" ry="15" fill="none" stroke="${c}"/>${Array.from({length:18},(_,i)=>`<circle class="tkspark" style="--x:${Math.sin(i*2.4)*31}px;--y:${-12-i*2.6}px;animation-delay:${i%5*.055}s" r="1.25"/>`).join('')}</g>`}
+function tkCareHours(){return +(4*(1+tkFactor(S,5))).toFixed(1)}
+function tkHarvestPct(){let f=S.farm,b=f.tiles[f.halls?.[6]];return b?tkBonus(6,b.l):0}
+function tkHarvest(f,b){
+ const q=Math.floor(b.q),i=b.s;
+ f.carry??=Array(6).fill(0);
+ const amount=q*tkHarvestPct()+f.carry[i],extra=Math.floor(amount/100);
+ f.carry[i]=amount%100;f.dao[i]+=q+extra;b.q-=q;return extra
+}
+function tkHallCap(l){return l?30+5*(l-1):0}
+function tkStoreBoost(){return tkHallCap(S.farm.tiles[S.farm.halls?.[6]]?.l)}
+function tkLimit(b,l=b.l){return b.t<4?Math.round(24*TKF.rate[b.t]*(1+.5*(l-1))*(100+tkStoreBoost()+Math.round(100*tkFactor(S,5)))/100):Infinity}
+function tkGain(b,amount){const cap=tkLimit(b);return b.q>=cap?b.q:Math.min(cap,b.q+amount)}
+function tkProjected(k,b,now){return tkGain(b,tkRate(k,b)*(Math.max(0,now-b.at)+.5*Math.max(0,Math.min(now,b.care)-b.at))/3600000)}
+function tkAcc(now=Date.now()){for(const [k,v] of Object.entries(S.farm.tiles)){v.q=tkProjected(k,v,now);v.at=Math.max(v.at,now);if(v.t>=8)tkDeposit(v,now)}}
+function tkPick(k){
+ if(tkMove||tkPlan!==-1)return tkSelect(k);
+ const b=S.farm.tiles[k];if(!b||b.t>=4||tkProjected(k,b,Date.now())<tkLimit(b))return;
+ tkSel=k;tkAction('collect')
+}
+
+let tkSel='0,0',tkMove=false;
+function tkTxn(fn,keepMap=false){if(lockHeldByOther()||(window.cloudAllowed&&!window.cloudAllowed()))return say('Không thể sửa Phúc Địa Động Thiên lúc này.');let old=JSON.stringify(S);tkAcc();if(fn()===false){S=JSON.parse(old);return}if(!save()){S=JSON.parse(old);say('Chưa lưu được, đã hoàn tác.');return false}if(!keepMap)tkRender.last=null;render();return true}
+function tkPrice(t,l=1){return {c:Math.max(1,Math.ceil(TKF.cost[t]*l*(1-.4*tkFactor(S,5))/4)),e:TKF.energy[t]*l}}
+function tkPay(t,l=1){
+ const {c,e}=tkPrice(t,l),res=S.gu.res;
+ const missing=RS.filter(r=>!(Number(res[r.id])>=c)).map(r=>r.n);
+ if(!(S.zy>=e))missing.push('chân nguyên');
+ if(missing.length){say('Thiếu '+missing.join(', ')+'. Cần '+c+' mỗi loại và '+e+' chân nguyên.');return false}
+ for(const r of RS)res[r.id]-=c;
+ S.zy-=e;return true
+}
+function tkCareReady(b,now){return b&&b.t<4&&b.care<=now&&b.q<tkLimit(b)}
+function tkCareMany(key){
+ if(!TKF.sizes[S.r])return;
+ let count=0;
+ const ok=tkTxn(()=>{
+ const now=Date.now(),end=now+tkCareHours()*3600000;
+ for(const [k,b] of Object.entries(S.farm.tiles)){
+ if((key===undefined||key===k)&&tkCareReady(b,now)){b.care=end;count++}
+ }
+ if(!count){say(tkDrops.full?'Hãy thu hoạch ô đầy trước.':'Chưa có ô cần chăm sóc.');return false}
+ },true);
+ if(ok){tkDrops.next=0;tkDue(Date.now());tkPlay('care');if(key===undefined)say('Đã chăm sóc '+count+' công trình · +50% sản lượng')}
+}
+function tkSpent(b){
+ if(Number.isSafeInteger(b.paid))return b.paid;
+ let amount=0;for(let l=1;l<=b.l;l++)amount+=tkPrice(b.t,l).c;
+ return amount
+}
+function tkRemove(){
+ const f=S.farm,k=tkSel,b=f.tiles[k];if(!b||tkMove)return;
+ const cost=tkSpent(b),level=b.l,half=f.half||0,amount=Math.floor((cost+half)/2),left=(cost+half)%2;
+ const old=b.estimated||b.paid==null;
+ const detail=RS.map(r=>r.n+' +'+nf(amount)).join(' · ');
+ const warning=b.t<4?'Đạo ngân chưa thu sẽ mất.':b.t<8?'Buff toàn bản đồ sẽ ngừng.':'Phần sản lượng lẻ chưa nhập kho sẽ mất.';
+ ask('<b>Tháo '+TKF.types[b.t]+' · Cấp '+level+'?</b><br>Ô '+k.split(',').map(x=>+x+1).join(' · ')+'<br><br>Hoàn 50% vật liệu xây và nâng cấp. Không hoàn chân nguyên.<br><strong>'+detail+'</strong>'+
+ (half?'<br>Đã tính ½ mỗi loại từ lần trước.':'')+(left?'<br>Giữ lại ½ mỗi loại cho lần tháo sau.':'')+
+ (old?'<br>Save cũ thiếu lịch sử chi phí. Phần chưa ghi nhận được ước tính theo giá lúc chuyển đổi.':'')+'<br><br>'+warning,()=>{
+ if(S.farm!==f||f.tiles[k]!==b||level!==b.l||tkSpent(b)!==cost||(f.half||0)!==half)return say('Dữ liệu đã đổi. Chọn lại công trình.');
+ if(tkTxn(()=>{
+ if(RS.some(r=>(S.gu.res[r.id]||0)+amount>1000000)){say('Kho không đủ chỗ để nhận hoàn trả. Chưa tháo.');return false}
+ for(const r of RS)S.gu.res[r.id]=(S.gu.res[r.id]||0)+amount;
+ f.half=left;delete f.tiles[k];tkReindex(f)
+ })){tkDismiss();tkPlay('remove');say('Đã tháo '+TKF.types[b.t]+' · +'+nf(amount)+' mỗi loại vật liệu.')}
+ })
+}
+function tkAction(a){if(!TKF.sizes[S.r])return;if(a==="remove")return tkRemove();if(a==="care")return tkCareMany(tkSel);if(a==="careAll")return tkCareMany();let total=0,extra=0,ok=tkTxn(()=>{let f=S.farm,v=f.tiles[tkSel];if(a==='buy'){let t=tkPlan,s=tkSchool;const err=tkBlocked(t,tkQuota(f));if(err){say(err);return false}if(!tkSets.flat().includes(t)||S.r<tkUnlock[t]||f.halls?.[t]||!tkFits(f,tkSel,TKF.sizes[S.r],t)||!tkPay(t))return false;f.tiles[tkSel]={paid:tkPrice(t).c,t,s,l:1,q:0,at:Date.now(),care:0};tkReindex(f)}else if(a==='all'||a==='collect'){for(const [k,b] of Object.entries(f.tiles)){if(b.t<4&&(a==='all'||k===tkSel)){total+=Math.floor(b.q);extra+=tkHarvest(f,b)}}}else if(a==='exchange'){let i=+document.getElementById('tkexchange').value,q=Math.floor((f.dao[i]-250000)/100);if(q<=0)return false;f.dao[i]-=q*100;S.gu.res.lt=(S.gu.res.lt||0)+q}else if(!v)return false;else if(a==='up'){if(v.l>=10||!tkPay(v.t,v.l+1))return false;if(v.paid==null)v.estimated=true;v.paid=tkSpent(v)+tkPrice(v.t,v.l+1).c;v.l++}else if(a==='move'){tkMove=true;return false}});if(a==='move')tkRender();else if(ok){if(a==='all')say(total?'Đã thu '+nf(total+extra)+' đạo ngân'+(extra?' (gồm '+nf(extra)+' thưởng)':''):'Chưa có đạo ngân để thu.');else if(extra)say('Tàng Đạo Các · +'+nf(extra)+' đạo ngân');tkPlan=-1;tkPulse=['buy','up','care','collect'].includes(a)?tkSel:'';tkRender();tkPlay(a)}}
+function tkArt(t,c){
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const dust=(x,y,w,h,n,p)=>many(n,i=>{let a=i*2.4,r=Math.sqrt(i/n);return `<path transform="translate(${(x+w*r*Math.cos(a)).toFixed(2)} ${(y+h*r*Math.sin(a)).toFixed(2)})" d="M-2 0l2 -1.7 2 .8 -3 2Z" fill="${p[i%p.length]}"/>`});
+ const rock=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#34403f" d="M-6 1L-4 -4 1 -7 5 -5 7 1 1 4Z"/><path fill="#899080" d="M-6 1L-4 -4 1 -7 5 -5 0 -3Z"/><path fill="#58615a" d="M0 -3L5 -5 1 4 -6 1Z"/></g>`;
+ const water='<ellipse rx="27" ry="13" fill="url(#m54rock)" stroke="#878671"/><ellipse rx="24" ry="10" fill="#24565a"/>'+many(17,i=>`<path d="M${Math.sin(i*32)*14-3} ${Math.cos(i*3)*7}h${2+i%7}" stroke="#91c5b8" opacity=".47" stroke-width=".45"/>`)+many(14,i=>rock(24*Math.cos(i*.45),11*Math.sin(i*.45),.32+i%3*.12));
+ const moss=['#193d32','#395c43','#749060','#526e44','#acaa67'];
+ let a=[
+ many(15,i=>{let x=i%5*7-14,y=Math.floor(i/5)*6-6;return `<g transform="translate(${x} ${y+Math.abs(x)*.12})"><path d="M-4 0L-6 -7L-1 -3L1 -12L2 -4L6 -8L3 0Z" fill="#31553a"/>${dust(0,-4,5,3,10,moss)}${dust(0,-8,4,2.8,7,i%3?['#984a55','#d2807a','#ffe1bd']:['#e5ce92','#fff4ce'])}</g>`}),
+ '<path d="M-11 7Q6 -2 -6 -16L-15 -24L-3 -18L-9 -34L0 -20L16 -33L3 -16L7 -5L3 2L11 6Z" fill="#342e26"/><path d="M-7 5Q5 -3 -4 -18L-12 -23M-1 -16L12 -29" fill="none" stroke="#ad8962" stroke-width="1.1"/>'+many(8,i=>{let x=[-14,11,0,-8,14,-16,1,8][i],y=[-24,-28,-38,-34,-22,-18,-24,-36][i];return `<ellipse cx="${x}" cy="${y}" rx="10" ry="5" fill="#1c4033"/>`+dust(x,y-2,11,5,56,moss)+dust(x,y,7,3,3,['#da8d4c'])}),
+ water+many(4,i=>`<g transform="translate(${i*9-13} ${i%2?3:-3}) rotate(${i*134})"><path d="M-4 0Q0 -4 6 0Q1 3 -4 0L-7 2L-6 0L-7 -2Z" fill="${i%2?'#e7d7ac':'#df753e'}"/><path d="M1 -1L3 1" stroke="#fef5dc"/></g>`)+dust(-13,-5,7,3,12,moss),
+ '<path d="M-22 0V-17L-6 -12V5ZM-6 5V-12L8 -17V-2Z" fill="url(#m54cedar)" stroke="#9d8255"/><path d="M-18 0V-12L-10 -9V3Z" fill="#261d19"/><path d="M-17 0v-10M-15 1v-10M-13 1v-9M-5 3l12 -5M-5 0l12 -5M-5 -3l12 -5" stroke="#987450" opacity=".68" stroke-width=".55"/><path d="M-24 -15L-6 -9L12 -14" fill="none" stroke="#1d1a14" stroke-width="1.8"/><path d="M-29 -17Q-18 -16 -9 -29L4 -23Q5 -17 14 -16L-6 -10Z" fill="url(#m54roof)" stroke="#bfac80"/>'+many(7,i=>`<path d="M${-9+i*2} ${-29+i}l-14 14" stroke="#536666" stroke-width=".7"/>`)+ '<path d="M-24 0L0 13L26 0M-24 -4L0 9L26 -4M-20 4V-9M-10 9V-3M0 15V4M13 9V-2M24 3V-8" fill="none" stroke="#b79969" stroke-width="1.4"/><path d="M5 4L4 -5L13 -4L14 4M12 -4L17 -12L21 -10L17 -9L14 -3" fill="#bc8250" stroke="#d3b584" stroke-width="1.3"/><path d="M16 -11L12 -16V-19M16 -11L19 -17M13 -15L10 -15" stroke="#f6dcaf" stroke-width=".7" fill="none"/>',
+ water+rock(-10,-7,2)+rock(1,-9,3.4)+rock(12,-5,1.8)+'<path d="M-6 -19Q4 -23 3 -12L8 3H-4Q2 -18 -6 -19" fill="#8cc9c7"/><path d="M-4 -19Q2 -20 1 -14L3 3" fill="none" stroke="#d8f4e9"/>'+dust(2,3,10,2,19,['#d7f7eb','#83babb'])+dust(-9,-15,8,4,27,moss),
+ '<ellipse rx="26" ry="13" fill="#14252b" stroke="#b8a477"/><g transform="scale(1 .5)" stroke="#dbbc78" stroke-width=".7" fill="none"><circle r="22"/><circle r="15"/>'+many(8,i=>`<path transform="rotate(${45*i})" d="M0 -21L15 15L-15 15Z"/>`)+'</g>'+many(6,i=>`<path transform="translate(${21*Math.cos(i*1.047)} ${10*Math.sin(i*1.047)})" d="M-2 0V-11L0 -15L2 -11V0Z" fill="#37434a" stroke="#ae9865" stroke-width=".6"/>`)+`<path d="M0 -34L6 -18L0 -5L-6 -18Z" fill="${c}" stroke="#e8d4a2"/><path d="M0 -34V-5L-6 -18Z" fill="#20383b" opacity=".55"/>`
+ ][t];return '<ellipse rx="27" ry="12" fill="#0a1616" opacity=".55"/>'+a
+}
+function tkLandscape(){
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ return `<defs><radialGradient id="moonDust"><stop stop-color="#fff2c5" stop-opacity=".62"/><stop offset="1" stop-color="#fbe1a0" stop-opacity="0"/></radialGradient><radialGradient id="riverMist"><stop stop-color="#cbe8df" stop-opacity=".52"/><stop offset="1" stop-color="#cbe8df" stop-opacity="0"/></radialGradient></defs>
+ <g class="sky52"><circle cx="599" cy="102" r="135" fill="url(#moonDust)"/>
+ ${many(3,j=>`<g class="star52" style="animation-delay:-${j*1.7}s">${many(26,i=>`<circle cx="${(i*317+j*131)%800}" cy="${(i*i*13+j*29)%124}" r="${.5+(i%5)*.21}" fill="#fff5d6"/>`)}</g>`)}
+ <g class="flight52">${many(5,i=>`<path transform="translate(${104+i*19} ${70+Math.abs(i-2)*8})" d="M-10 -3Q-3 -4 0 1Q4 -5 11 -4Q4 -3 0 4Q-3 0 -10 -3" fill="#1d3943"/>`)}</g>
+ ${many(5,i=>`<ellipse class="haze52" style="animation-delay:-${i*6}s" cx="${i*185}" cy="${110+34*(i%3)}" rx="200" ry="12" fill="url(#riverMist)"/>`)}</g>`
+}
+function tkMist(){
+ return `<g class="sky52">${Array.from({length:4},(_,i)=>`<ellipse class="haze52" cx="${i%2?670:105}" cy="${245+i*44}" rx="255" ry="35" style="animation-delay:-${i*8}s" fill="url(#riverMist)"/>`).join('')}
+ ${Array.from({length:24},(_,i)=>`<g transform="translate(${i%2?790-(i*83%208):10+(i*83%208)} ${315+(i*i*13+i*39)%168})"><g class="fly52" style="animation-duration:${7+i%6}s;animation-delay:-${i*1.7}s"><circle r="9" fill="url(#moonDust)"/><circle r="1.5" fill="#fff4ad"/></g></g>`).join('')}</g>`
+}
+function tkSky(){
+const pc=typeof matchMedia==='function'&&matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches;
+
+return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#12354d"/><stop offset=".38" stop-color="#91b9ae"/><stop offset=".65" stop-color="#285660"/><stop offset="1" stop-color="#091c2a"/></linearGradient></defs><path fill="url(#dusk)" d="M0 0H800V500H0Z"/><circle cx="599" cy="102" r="74" fill="#ffe7ac" opacity=".13"/><circle cx="599" cy="102" r="47" fill="#ffebbc"/>${pc?tkLandscape():''}${[0,1,2,3].map(j=>`<path fill="${['#638e91','#46747e','#285463','#123343'][j]}" d="M0 400${Array.from({length:81},(_,i)=>'L'+i*10+' '+(125+j*51+Math.sin(i*.26+j*4)*44+Math.sin(i*17+j)*9+Math.sin(i*.67)*11+80*Math.sin(i*Math.PI/80))).join('')}V420H0Z"/>`).join('')}<path fill="#102d3b" d="M0 377Q300 306 800 369V500H0Z"/>${Array.from({length:44},(_,i)=>`<path transform="translate(${i%2?800-i*4:i*4} 475) scale(${.5+Math.abs(Math.sin(i*23))*(2-i/23)})" fill="#081f2b" d="M0 -95L-14 -58L-6 -61L-21 -35L-11 -39L-27 -9L-3 -14V35H3V-14L27 -9L11 -39L21 -35L6 -61L14 -58Z"/>`).join('')}${pc?tkMist():''}</svg>`
+}
+let tkView={z:1,x:0,y:0};
+function tkCamera(){
+ let box=document.querySelector('.tkmap'),board=box.firstElementChild,p=new Map(),v=tkView,drag=false,start;
+ let frame=0;
+ function draw(){let w=box.clientWidth,h=box.clientHeight;
+ v.x=Math.max(-w*v.z/2,Math.min(w*v.z/2,v.x));v.y=Math.max(-h*v.z/2,Math.min(h*v.z/2,v.y));
+ board.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.z+')';let pct=document.getElementById('tkpct'),str=Math.round(v.z*100)+'%';if(pct.textContent!==str)pct.textContent=str}
+ function zoom(z,x=0,y=0){z=Math.min(10,Math.max(.65,z));v.x=x+(v.x-x)*z/v.z;v.y=y+(v.y-y)*z/v.z;v.z=z;if(typeof requestAnimationFrame==='undefined')draw();else if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(box.isConnected)draw()})}
+ document.getElementById('tktools').onclick=e=>{let a=e.target.dataset.zoom;if(!a)return;if(a==='fit')Object.assign(v,{z:1,x:0,y:0});else zoom(v.z*Number(a));draw()};
+ const point=e=>{let r=box.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+ box.onwheel=e=>{e.preventDefault();zoom(v.z*Math.exp(-Math.sign(e.deltaY)*.15),...point(e))};
+ function mid(){let [a,b=a]=p.values();return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]}
+ box.onpointerdown=e=>{if(!p.size)drag=false;p.set(e.pointerId,point(e));start=mid();if(p.size>1)drag=true;e.target.setPointerCapture(e.pointerId)};
+ box.onpointermove=e=>{if(!p.has(e.pointerId))return;p.set(e.pointerId,point(e));let [x,y,d]=mid(),dx=x-start[0],dy=y-start[1];if(!drag&&Math.hypot(dx,dy)<5)return;drag=true;v.x+=dx;v.y+=dy;zoom(v.z*d/start[2],x,y);start=[x,y,d]};
+ box.onpointerup=box.onpointercancel=e=>{p.delete(e.pointerId);if(p.size)start=mid()};
+ box.addEventListener('click',e=>{if(drag&&e.detail)e.stopPropagation()},true);draw()
+}
+let tkPanel=false;
+function tkCareName(t){return ['Tưới hoa','Tưới cây','Cho cá ăn','Cho thú ăn'][t]}
+function tkDrops(f,n,low,now){
+ let due=Infinity,marks='',qty=0,ready=0;
+ for(const [k,b] of Object.entries(f.tiles)){
+  if(b.t>=4)continue;
+  const q=tkProjected(k,b,now),full=q>=tkLimit(b),fn=full?'tkPick':'tkWater',label=full?'Thu hoạch':tkCareName(b.t);
+  if(!full){
+    let ms=(tkLimit(b)-q)*3600000/tkRate(k,b);
+    due=Math.min(due,now+Math.max(1,Math.ceil(ms/(b.care>now?1.5:1))));
+    if(b.care>now){due=Math.min(due,b.care);continue}
+  }
+  const [x,y]=k.split(',').map(Number),X=low?35+x*70:n*36+(x-y)*36,Y=low?14+y*70:50+(x+y)*20-[39,58,39,42][b.t];
+  if(full)ready++;else qty++;
+  marks+=`<g class="tkdrop" role="button" tabindex="0" aria-label="${label} · ${TKF.types[b.t]} ô ${x+1}, ${y+1}" transform="translate(${X} ${Y})" onclick="${fn}('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${fn}('${k}')}"><title>${full?'Đầy · Thu '+Math.floor(q)+' đạo ngân':label+' · Miễn phí'}</title><use href="#${full?'tkRipe':['tkDew','tkDew','tkFish','tkHay'][b.t]}"/></g>`
+ }
+ tkDrops.next=due;tkDrops.count=qty;tkDrops.full=ready;return marks
+}
+function tkWater(k){
+ let b=S.farm.tiles[k];if(!b||b.t>=4||b.care>Date.now())return;if(tkProjected(k,b,Date.now())>=tkLimit(b))return tkPick(k);
+ if(tkMove||tkPlan!==-1)return tkSelect(k);
+ tkCareMany(k)
+}
+function tkDue(now){
+ const last=tkRender.last;if(!last)return;
+ if(last.f!==S.farm){tkRender();return}
+ if(now<tkDrops.next)return;
+ const layer=document.getElementById('tkDrops');if(!layer)return;
+ layer.innerHTML=tkDrops(last.f,last.n,last.low,now);
+ const ripe=document.getElementById('tkFull');if(ripe)ripe.textContent=tkDrops.full;const count=document.getElementById('tkCount');if(count)count.textContent=tkDrops.count;
+ if(tkPanel&&!tkMove&&S.farm.tiles[tkSel]?.t<4)tkRender()
+}
+function tkDismiss(){tkPlan=-1;tkPanel=false;tkMove=false;tkRender()}
+function tkDetails(v,q,demo,now){
+ const cost=(t,l=1)=>{let {c,e}=tkPrice(t,l);return c+' mỗi loại × 4 · '+e+' chân nguyên'};
+ const bonus=(t,l)=>t===8?'1 Tiên Nguyên Thạch mỗi '+tkSpringTime(l)+' · Tự nhập kho':t>=8?tkNames[t-8]+' · '+(24*tkRate('',{t,l})).toFixed(2)+'/ngày · Tự nhập kho':'Toàn bản đồ · +'+tkBonus(t,l)+'% '+['sản lượng đạo ngân','đạo ngân khi thu hoạch','sản lượng nhà 2×2'][t-5]+(t===6?' · +'+tkHallCap(l)+'% trần đạo ngân':'');
+ const act=(a,label,off=false)=>`<button class="b ${a==='remove'?'tkdanger':''}" ${demo||off?'disabled':''} onclick="tkAction('${a}')">${label}</button>`;
+ const head=`<aside class="tkinfo"><div class="tkhead"><div><small>Ô ${tkSel.split(',').map(x=>+x+1).join(' · ')}</small><h3>${v?TKF.types[v.t]:'Xây dựng'}</h3></div><button class="b" onclick="tkDismiss()" aria-label="Đóng bảng">Đóng ×</button></div>${demo?'<p>Tham quan · Mở xây dựng từ Nhị chuyển</p>':''}`;
+ if(v)return head+`<p>${v.t<4?TKF.schools[v.s]+" đạo":tkSize(v.t)+"×"+tkSize(v.t)} · Cấp ${v.l}/10</p>${v.t<4?`<p><span id="tkQ">${Math.floor(q*10)/10}</span> / ${tkLimit(v)} đạo ngân${q>=tkLimit(v)?" · Đầy":""}</p><small>Trần · Tàng Đạo Các +${tkStoreBoost()}% · Thực đạo +${Math.round(100*tkFactor(S,5))}%</small>${tkHarvestPct()?'<p>Tàng Đạo Các · +'+tkHarvestPct()+'% khi thu hoạch</p>':''}<p>${((demo?TKF.rate[v.t]:tkRate(tkSel,v))*(v.care>now?1.5:1)).toFixed(1)} đạo ngân/giờ</p>${act('collect','Thu thập')}${q>=tkLimit(v)?'':act('care',v.care>now?'Đang chăm sóc':tkCareName(v.t)+' · Miễn phí',v.care>now)}<p>Chăm sóc tăng 50% sản lượng trong ${tkCareHours()} giờ.</p>`:`<p>${bonus(v.t,v.l)}</p>`}${v.l<10&&v.t<4?'<p>Trần khi nâng cấp · '+tkLimit(v)+' → '+tkLimit(v,v.l+1)+'</p>':''}${v.l<10&&v.t===8?'<p>Cấp sau · 1 viên mỗi '+tkSpringTime(v.l+1)+'</p>':''}${v.l<10&&v.t===6?'<p>Cấp sau · '+bonus(6,v.l+1)+'</p>':''}${v.l<10?'<p>Nâng cấp · '+cost(v.t,v.l+1)+'</p>'+act('up','Nâng cấp'):''}${act('move','Di chuyển')}${act('remove','Tháo dỡ')}</aside>`;
+ const quota=tkQuota();let can=tkPlan>=0&&!tkBlocked(tkPlan,quota)&&tkFits(S.farm,tkSel,TKF.sizes[S.r],tkPlan);
+ return head+`<div class="tktabs">${['Đạo ngân 1×1','Tài nguyên 2×2','Toàn cõi 3×3'].map((a,j)=>`<button class="b ${j===tkCategory?'pri':''}" onclick="tkCategory=${j};tkPlan=-1;tkRender()">${a}</button>`).join('')}</div><p style="color:#9adfc7">${tkBudget(quota)}</p><label style="display:${tkCategory?'none':'block'}">Lưu phái <select id="tkschool" onchange="tkSchool=+this.value;tkRender()">${TKF.schools.map((s,i)=>`<option value="${i}" ${tkSchool===i?'selected':''}>${s} đạo</option>`).join('')}</select></label>
+ ${tkPlan>=0?`<p>${TKF.types[tkPlan]} · ${cost(tkPlan)}</p><p>${RS.map(r=>r.n+' × '+tkPrice(tkPlan).c).join(' · ')}</p>${can?act('buy','Xác nhận xây'):`<p>${tkPlan>=8?'Chọn đỉnh trên của vùng trống 2×2.':'Chọn tâm vùng trống 3×3.'}</p>`}`:''}
+ ${tkSets[tkCategory].map(i=>{let r=tkUnlock[i],has=tkBlocked(i,quota);return `<button class="tkchoice" aria-pressed="${tkPlan===i}" ${S.r<r||has?'disabled':''} onclick="tkPlan=${i};tkRender()">${document.documentElement.classList.contains("uxlow")?"":`<svg viewBox="${i>=5?'-112 -94 224 170':'-32 -55 64 75'}"><use href="#estate${i}s${i>=5?0:tkSchool}"/></svg>`}<span><b>${TKF.types[i]}${i>=5?' ('+quota.byType[i]+'/'+tkMaxType(i)+')':''}${i===1?' · '+['Ngân diệp','Phong đỏ','Kim quế','Lam liễu','Tử đằng','Cây ăn quả'][tkSchool]:''}</b><br>${i<4?TKF.rate[i]+' đạo ngân/giờ':bonus(i,1)}<br>${S.r<r?'Mở ở '+RN[r]+' chuyển · '+cost(i):has||cost(i)}</span></button>`}).join('')}</aside>`
+}
+function tkRender(){let el=document.getElementById('farmui');if(!el)return;let n=TKF.sizes[S.r];let demo=!n;if(demo)n=6;let f=S.farm;if(!f.tiles[tkSel]&&tkSel.split(',').some(x=>+x>=n))tkSel='0,0';let v=f.tiles[tkSel],now=Date.now(),low=document.documentElement.classList.contains('uxlow'),tiles='',ring='',shape=low?'M-35 -35H35V35H-35Z':'M-36 0L0 -20L36 0L0 20Z';
+let large='',units='',ghost='',pulse=tkPulse;tkPulse='';
+const prior=tkRender.last,overlay=el.querySelector?.('#tkOverlay'),row=el.querySelector?.('.tkrow'),defsNode=el.querySelector?.('#tkDefs');
+const reuse=prior&&prior.f===f&&prior.n===n&&prior.low===low&&prior.move===tkMove&&!pulse&&overlay&&row&&defsNode;
+if(!reuse)tkRender.last={f,n,low,move:tkMove,seen:new Set()};
+const seen=tkRender.last.seen;
+const owners=tkRender.last.owners??=tkOwners(f),ids=new Map();
+function symbol(t,s){if(low)return '';if(t>=5)s=0;let id='estate'+t+'s'+s;if(!seen.has(id)){seen.add(id);const cache=tkRender.cache??=new Map();if(!cache.has(id))cache.set(id,`<g id="${id}">${t>=5?tkMon(t):tkForm(s,t)}</g>`);ids.set(id,cache.get(id))}return '#'+id}
+if(tkPanel&&!v)tkSets[tkCategory].forEach(t=>symbol(t,tkSchool));
+const [sx,sy]=tkSel.split(',').map(Number);
+for(let y=reuse?sy:0;y<(reuse?sy+1:n);y++)for(let x=reuse?sx:0;x<(reuse?sx+1:n);x++){
+ let k=x+','+y,b=f.tiles[k],X=low?35+x*70:n*36+(x-y)*36,Y=low?35+y*70:50+(x+y)*20,tr='translate('+X+' '+Y+')';
+ let part=owners[k],sel=tkPanel&&k===tkSel,plan=sel&&tkPlan>=0&&!b,t=b?.t??(plan?tkPlan:-1),w=tkSize(t),fx=pulse===k&&!low;
+ let pos=`translate(${X+(low&&w===2?35:0)} ${Y+(w===2?(low?35:20):0)})`;
+ if(sel)ring=`<path transform="${pos} scale(${w})" d="${shape}" fill="none" stroke="${plan&&!tkFits(f,k,n,t)?'#f68976':'#ffdf88'}" stroke-width="2.6" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
+ if(t>=0&&(!reuse||plan)){const art=`<g transform="${pos}" opacity="${plan?.55:1}" pointer-events="none"><g class="${fx?'tkbuild':''}">${low?`<rect x="${-32*w}" y="${-32*w}" width="${64*w}" height="${64*w}" fill="#162d2c" stroke="#a29062"/><text fill="#fff" text-anchor="middle" font-size="10">${TKF.types[t]}<tspan x="0" dy="13">${t<4?TKF.schools[b?.s??tkSchool]+' đạo':w+'×'+w}</tspan></text>`:`<use href="${symbol(t,b?.s??tkSchool)}" transform="scale(${w===2?2/3:1})"/>`}</g>${fx?tkBurst(TKF.colors[b?.s||0]):''}</g>`;if(plan)ghost=art;else units+=art}if(reuse)continue;
+ tiles+=`<g role="button" tabindex="0" aria-label="Ô ${x+1}, ${y+1} · ${part?TKF.types[f.tiles[part].t]:'Đất trống'}" onclick="tkSelect('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tkSelect('${k}')}" transform="${tr}" style="cursor:pointer"><path fill="#273331" d="${low?'M0 0':'M-36 0L0 20 36 0V10L0 30 -36 10Z'}"/><path d="${shape}" fill="${part?'#253938':low?'#354b40':'url(#soil'+((x*17+y*13)%3)+')'}" stroke="#a3b498" stroke-opacity=".48" stroke-width=".55"/>${low?'':'<use href="#ground" pointer-events="none"/>'}</g>`;}
+const defs=[...ids.values()].join('');
+let q=v&&!demo?tkProjected(tkSel,v,now):0;
+if(reuse){
+ if(defs)defsNode.insertAdjacentHTML('beforeend',defs);
+ overlay.innerHTML=ghost+ring;
+ row.querySelector('.tkinfo')?.remove();
+ if(tkPanel&&!tkMove)row.insertAdjacentHTML('beforeend',tkDetails(v,q,demo,now));
+ return
+}
+
+let soil=['#475c42','#51654c','#435b48'].map((c,i)=>`<linearGradient id="soil${i}" x2=".4" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="#233c33"/></linearGradient>`).join('')+'<g id="ground">'+Array.from({length:55},(_,i)=>`<path transform="translate(${(i%11-Math.floor(i/11)-3)*3} ${(i%11+Math.floor(i/11)-7)*1.7})" d="M-1 0l1 -1 1 .8 -1 .4Z" fill="${i%3?'#b5b57a':'#101d19'}" opacity="${.06+i%5*.03}"/>`).join('')+'</g>';
+const marks=tkDrops(f,n,low,now);
+el.innerHTML=`<div class="p">${cotuPreview?'<small>Bản thử riêng · Không đồng bộ</small><br>':''}<div class="tkbar"><span><b>${n} × ${n}</b> · Chân nguyên <span id="tkEnergy">${nf(S.zy)}</span></span><button class="b" id="tkBook" onclick="tkOpenBook()">Sổ tay</button></div><div class="tkstock" id="tkInv">${tkInventory()}</div><small style="color:#8bdedc"><b style="color:#efc577">Đầy · Thu hoạch (<span id="tkFull">${tkDrops.full}</span>)</b> · Chăm sóc (<span id="tkCount">${tkDrops.count}</span>) · Miễn phí</small><div id="tktools"><button class="b" aria-label="Thu nhỏ" data-zoom=".8">−</button><span id="tkpct"></span><button class="b" aria-label="Phóng to" data-zoom="1.25">+</button><button class="b" data-zoom="fit">Vừa khung</button>${demo?'':tkMove?`<button class="b" onclick="tkDismiss()">Hủy di chuyển</button><small>Chọn ô trống</small>`:`<div class="tkall"><button class="b pri" onclick="tkAction('all')">Thu hoạch nhanh</button><button class="b" onclick="tkAction('careAll')">Chăm sóc nhanh</button></div>`}</div><div class="tkrow"><div class="tkstage">${low?'':tkSky()}<div class="tkmap"><svg viewBox="0 ${low?0:-14} ${low?n*70+6:n*72+30} ${low?n*70+6:n*40+94}" width="100%" height="100%"><g transform="translate(${low?3:15} ${low?3:8})"><defs id="tkDefs">${low?"":tkMaterials()}<g id="tkRipe"><circle r="10" fill="transparent"/><circle r="8.4" fill="#48280f" stroke="#ffdc78"/><path d="M-5 0L-3 5H3L5 0M-6 -1H6" stroke="#ffe2a0" stroke-width="1.1" fill="#b67426"/><path d="M0 -7L3 -4L0 -1L-3 -4Z" fill="#ffe179"/><path d="M-3 1H3M-1 0V4M1 0V4" stroke="#512811" stroke-width=".65"/></g><g id="tkFish"><circle r="10" fill="transparent"/><circle r="7.6" fill="#302117" stroke="#ffd18d" stroke-width=".8"/><path fill="#ffb055" d="M-6 1Q-2 -5 3 0L6 -2V4L3 2Q-2 7 -6 1"/><circle cx="-3" cy=".6" r=".85" fill="#301603"/><g fill="#ffdf91"><circle cx="-4" cy="-3.6" r="1"/><circle cy="-5" r=".9"/></g></g><g id="tkHay"><circle r="10" fill="transparent"/><circle r="7.6" fill="#172d1a" stroke="#bfe398" stroke-width=".8"/><path d="M-2 6L-6 -4Q-2 -3 0 1L-1 -6Q2 -4 2 0L6 -5L2 6Z" fill="#a6d75c"/><path d="M-3 2H3" stroke="#fada80" stroke-width="1.8"/></g><g id="tkDew"><circle r="10" fill="transparent"/><circle r="7.6" fill="#0b2630" stroke="#7ad9dc" stroke-width=".8"/><path d="M0 -6C-1 -4 -4 0 -4 2A4 4 0 0 0 4 2C4 0 1 -4 0 -6" fill="#59dcf1"/><path d="M-2 1q-.6 2 1.5 2.5" fill="none" stroke="#fff" stroke-linecap="round"/></g>${defs}${low?'':soil}</defs>${tiles}${large}${units}<g id="tkDrops">${marks}</g><g id="tkOverlay" pointer-events="none">${ghost}${ring}</g></g></svg></div></div>${tkPanel&&!tkMove?tkDetails(v,q,demo,now):''}</div>${demo?'<p>Tham quan Phúc Địa Động Thiên · Mở xây dựng từ Nhị chuyển</p></div>':''}`;tkCamera();if(demo)return;el.insertAdjacentHTML('beforeend',`<div class="tkcards">${TKF.schools.map((t,i)=>{let r=tkRank(f.dao[i]),a=TKF.factor[r];return `<div class="p"><b style="color:${TKF.colors[i]}">${t} đạo · ${TKF.ranks[r]}</b><p>${nf(f.dao[i])} / ${r===8?'MAX':nf(TKF.threshold[r+1])} đạo ngân</p><small>${[['CN +'+a*100+'%','Tu vi −'+a*30+'%'],['ATK +'+a*100+'%','HP +'+a*100+'%'],['Hợp luyện +'+a*20+' điểm %','Rèn −'+a*40+'%'],['Bí cảnh +'+a*100+'%','Bỏ trốn +'+a*30+' điểm %'],['Sinh trưởng +'+a*100+'%','Sản lượng +'+a*100+'%'],['Trần đạo ngân +'+Math.round(a*100)+'%','Thời gian chăm sóc +'+a*100+'%','Xây dựng −'+a*40+'%']][i].join(' · ')}</small></div>`}).join('')}</div><div class="p"><b>Chuyển hóa đạo ngân dư</b><p>100 đạo ngân vượt 250.000 đổi 1 Linh Thảo.</p><select id="tkexchange">${TKF.schools.map((t,i)=>`<option value="${i}">${t} đạo</option>`).join('')}</select><button class="b" onclick="tkAction('exchange')">Chuyển hóa</button></div>`)}
+
+const def = () => ({ v: 3, r: 0, s: 0, xp: 0, zy: 0, enLast: Date.now(), h: [], bt: [], tk: [], set: { snd: 1, amb: 1, mins: 25, audioPrefsVersion: 1 }, se: null, fin: null, gu: gdef(), pf: pfx(), fg: fgdef(), bc: bcdef(), dq: dqdef(), tp: tpdef(), reward: rwdef(), streak: stkdef(), tc: tcdef(), farm: tkFix(null,0) });
 
 function fix0(d) {
   const f = def();
@@ -1626,7 +2020,11 @@ function fix0(d) {
   f.r = n(d.r, 0, 8, 0) | 0;
   f.s = n(d.s, 0, 3, 0) | 0;
   f.xp = n(d.xp, 0, 1e12, 0);
-  f.zy = Math.min(n(d.zy, 0, 1e12, 0), cap(f.r));
+  f.farm = tkFix(d.farm,f.r);
+  for(const b of Object.values(f.farm.tiles))if(b.paid==null){
+    b.estimated=true;b.paid=0;
+    for(let l=1;l<=b.l;l++)b.paid+=Math.max(1,Math.ceil(TKF.cost[b.t]*l*(1-.4*tkFactor(f,5))/4))
+  } f.zy = Math.min(n(d.zy, 0, 1e12, 0), cap(f.r,f));
   f.enLast = isFinite(d.enLast) && d.enLast > 0 && d.enLast <= Date.now() ? +d.enLast : Date.now();
   if (Array.isArray(d.h)) f.h = d.h.filter(x => x && x.t > 0 && x.d >= 0).map(x => ({ t: +x.t, d: +x.d, z: +x.z || 0, x: +x.x || 0, r: n(x.r, 0, 8, 0) | 0, s: n(x.s, 0, 3, 0) | 0 })).slice(-20000);
   if (Array.isArray(d.bt)) f.bt = d.bt.filter(x => x && x.t > 0).map(x => ({ t: +x.t, a: String(x.a), b: String(x.b), ok: x.ok === 0 ? 0 : 1, p: +x.p || 0, type: x.type ? String(x.type) : '' })).slice(-300);
@@ -1639,12 +2037,12 @@ function fix0(d) {
   if (d.fin && isFinite(d.fin.d)) f.fin = { d: Math.min(CF.max, Math.max(0, +d.fin.d)), n: n(d.fin.n, 0, TC.XT.MAXGU, 0) | 0, t: +d.fin.t || 0, a: d.fin.a ? 1 : 0 };
   return f;
 }
-function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); f.dq = dqfix(d && d.dq); f.tp = tpfix(d && d.tp); f.reward = rwfix(d && d.reward); f.streak = stkfix(d && d.streak); f.tc = tcfix(d && d.tc, f); return f; }
+function fix(d) { const f = fix0(d); f.v = 3; f.gu = gfix(d && d.gu); if(f.farm.refund){f.gu.res.lt=(f.gu.res.lt||0)+f.farm.refund;delete f.farm.refund} f.pf = pfx(d && d.pf); f.fg = fgfix(d && d.fg); fgSt(f); f.bc = bcfix(d && d.bc, f); f.dq = dqfix(d && d.dq); f.tp = tpfix(d && d.tp); f.reward = rwfix(d && d.reward); f.streak = stkfix(d && d.streak); f.tc = tcfix(d && d.tc, f); return f; }
 
 let S, lock = 0, bad = 0, sErr = 0, mig = 0;
 try {
   const raw = localStorage.getItem(K);
-  if (raw === null) S = def();
+  if (raw === null) {S=def();if(cotuPreview){S.r=6;S.zy=cap(6,S);for(const r of RS)S.gu.res[r.id]=1000}}
   else { try { const P = JSON.parse(raw); if (!P || typeof P !== "object" || Array.isArray(P) || !("r" in P)) throw new Error("Invalid save"); S = fix(P); mig = P && P.set && +P.set.audioPrefsVersion >= 1 ? 0 : 1 } catch (e) { sErr = 1; S = def(); try { localStorage.setItem(K + '.corrupt', raw) } catch (e2) { lock = 1 } } }
 } catch (e) { sErr = 2; S = def() }
 
@@ -1748,7 +2146,7 @@ function ambOff() {
   if (amb) { const a = amb; amb = null; try { a.g.gain.cancelScheduledValues(AC.currentTime); a.g.gain.setTargetAtTime(0, AC.currentTime, .15) } catch (e) {} setTimeout(() => { a.os.forEach(o => { try { o.stop(); o.disconnect() } catch (e) {} }); try { a.f.disconnect(); a.g.disconnect() } catch (e) {} }, 700) }
 }
 
-function regenRate(r) { return cap(r) / CF.medSec * cnMul() }
+function regenRate(r) { return baseCap(r) / CF.medSec * cnMul() }
 function regenEnergy(at) {
   rwAlign();
   if (S.se && S.se.run) return;
@@ -1766,7 +2164,7 @@ function regenEnergy(at) {
 }
 
 function huntCost(gRealm) {
-  return Math.ceil(cap(S.r) * CF.HUNT.costPct * Math.pow(CF.HUNT.costMult, gRealm - 1));
+  return Math.ceil(baseCap(S.r) * CF.HUNT.costPct * Math.pow(CF.HUNT.costMult, gRealm - 1));
 }
 const btCost = () => CF.BTC[Math.max(0, Math.min(7, S.r | 0))] || 0;
 const huntYield = r => CF.HUNT.Y[Math.max(1, Math.min(9, r | 0)) - 1];
@@ -1796,7 +2194,7 @@ function sync(at) {
   const el = e.acc, d = el - e.cr;
   if (d > 0) {
     const c = cap(S.r);
-    const z = Math.max(0, Math.min(c - S.zy, d / 1000 * c / CF.medSec * cnMul()));
+    const z = Math.max(0, Math.min(c - S.zy, d / 1000 * baseCap(S.r) / CF.medSec * cnMul()));
     const xpCap = need(idx());
     const room = Math.max(0, xpCap - S.xp);
     const x = Math.min(room, d / 6e4 * xr(idx()) * tvMul());
@@ -1805,6 +2203,7 @@ function sync(at) {
     e.gz += z;
     e.gx += x;
     e.cr = el;
+    tkAcc(now); for(const [k,v] of Object.entries(S.farm.tiles)) if(v.t<4&&v.q<tkLimit(v)){v.q=tkGain(v,tkRate(k,v)*d/3600000);if(v.q>=tkLimit(v))tkDrops.next=0;else tkDrops.next=Math.min(tkDrops.next,now+5000)}
     stkAdd(e.run && lp > 0 ? lp : now - d, d); /* Chuỗi Lửa: dùng đúng phần thời gian vừa được ghi nhận */
   }
   gAward(e);
@@ -1815,7 +2214,7 @@ let ls = 0, lh = '', ll = '', rk = '', nrk = '', cb = null, lf = null, capT = 0,
 
 function tick() {
   if(window.cloudAllowed && !window.cloudAllowed()) return;
-  tick.last = Date.now();
+  tick.last = Date.now();tkAuto(tick.last);
   dayGate();
   const e = S.se;
   if (e) {
@@ -1832,7 +2231,13 @@ function tick() {
     document.title = 'Cổ Tu';
     regenEnergy();
   }
-  if (!document.hidden) render();
+  if (!document.hidden) {
+ render();
+ if(document.body.dataset.tab==='farm'){
+  tkDue(tick.last);const field=document.getElementById('tkQ'),plant=S.farm.tiles[tkSel];if(field&&plant){const value=String(Math.floor(tkProjected(tkSel,plant,tick.last)*10)/10);if(field.textContent!==value)field.textContent=value}const val=document.getElementById('tkEnergy'),z=nf(S.zy);
+  if(val&&val.textContent!==z)val.textContent=z;
+ }
+ }
 }
 
 function finish(auto) {
@@ -1889,7 +2294,7 @@ const A = {
     $$('.s').forEach(x => x.classList.toggle('on', x.id === b.dataset.v));
     document.body.dataset.tab = b.dataset.v;
     $$('nav button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-current', x === b ? 'page' : 'false') });
-    if (b.dataset.v === 'nk') rLog();
+    if (b.dataset.v === 'nk') rLog(); if(b.dataset.v==='farm'){tkRender.last=null;tkRender()}
     render(); kick();
   },
   start() {
@@ -3550,6 +3955,14 @@ $('#fi').onchange = e => {
 /* ============ SỔ TAY TU HÀNH ============
    Mọi con số/tên gọi được đọc trực tiếp từ CF, RN, SN, ZN, GT, RS và các hàm tính (need, xr, cap, huntCost, huntProbs, btCost…).
    Khi cấu hình đổi, sổ tay tự hiển thị theo số mới (nội dung được dựng lại mỗi lần mở / chuyển chương). */
+let tkBookReturn=null;function tkOpenBook(){tkBookReturn=document.getElementById('tkBook');GCH=GD.findIndex(x=>x[0]==='Phúc Địa Động Thiên');A.sk()}
+function tkLookup(t=0){
+ const rows=Array.from({length:10},(_,i)=>{
+ const l=i+1,b={t,l},base=24*TKF.rate[t]*(1+.5*i);
+ return '<tr><td>'+l+'</td><td>'+nf(tkPrice(t,l).e)+'</td><td>'+nf(base)+'</td><td>'+nf(tkLimit(b))+'</td></tr>'
+ }).join('');
+ return '<div class="tw"><table><thead><tr><th>Cấp</th><th>Chi phí CN</th><th>Trần gốc</th><th>Sau buff</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+}
 const GD = (() => {
   const tb = (h,r) => '<div class="tw"><table><thead><tr>'+h.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   const ul = a => '<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -3563,14 +3976,41 @@ const GD = (() => {
     'Chuỗi Lửa: đủ 25 phút tu luyện mỗi ngày; bỏ một ngày làm đứt chuỗi.',
     'Cửa sổ nổi PiP: theo dõi phiên và giờ thiết bị; nhạc YouTube cần mạng.'])],
   ['Cảnh giới & đột phá', () => '<p>9 chuyển × 4 giai. Tiểu cảnh giới: đủ tu vi, thành công 100%. Đại cảnh giới: chọn tài nguyên để tăng xác suất.</p>'+tb(['Chuyển',...SN,'Phút/giai cơ bản'],RN.map((n,r)=>[n,...SN.map((_,k)=>r*4+k===35?'Cực hạn':nf(need(r*4+k))),+(CF.xpMin/CF.xm[r]).toFixed(1)]))+h('Đột phá đại cảnh giới')+tb(['Lên chuyển','Mỗi loại cần','Cơ bản','Tối đa'],CF.BTC.map((q,r)=>[RN[r+1],q,CF.base(r*4+3)+'%',Math.min(100,CF.base(r*4+3)+RS.reduce((a,x)=>a+x.b,0))+'%']))+ul([`Thất bại mất ${pct(CF.pen)} tu vi yêu cầu; tài nguyên đã chọn mất dù thành hay bại.`, 'Đột phá không tốn nguyên lực. Lục chuyển mở Tiên khiếu; Cửu chuyển Đỉnh phong là cực hạn.'])],
-  ['Nguyên lực', () => tb(['Chuyển','Tên','Dung lượng'],RN.map((n,r)=>[n,ZN[r],cap(r)]))+ul([`Hồi đầy từ 0 trong ${CF.medSec/60} phút ở tốc độ cơ bản. Buff thay đổi tốc độ, không đổi dung lượng.`, 'Hồi phục = dung lượng / '+CF.medSec+' mỗi giây × hệ số hồi phục.', 'Nguyên lực dùng kích hoạt cổ trùng; hợp luyện không tốn nguyên lực.'])],
+  ['Nguyên lực', () => tb(['Chuyển','Tên','Dung lượng'],RN.map((n,r)=>[n,ZN[r],cap(r)]))+ul([`Trí đạo tăng dung lượng tối đa, không tăng tốc độ hồi.`, 'Hồi phục = dung lượng gốc / '+CF.medSec+' mỗi giây × hệ số hồi phục.', 'Nguyên lực dùng kích hoạt cổ trùng; hợp luyện không tốn nguyên lực.'])],
   ['Cổ trùng & tài nguyên', () => tb(['Cổ trùng','Tài nguyên','Tỷ lệ nhận'],GT.map(g=>[g.n,RI[g.res].n,pct(g.w/GT.reduce((a,x)=>a+x.w,0))]))+h('Kích hoạt')+tb(['Chuyển','Chi phí hiện tại','Trượt','×1','×2','×3','×5','Sản lượng'],RN.map((n,r)=>{const p=huntProbs(r+1);return [n,huntCost(r+1),p.fail+'%',p.x1+'%',p.x2+'%',p.x3+'%',p.x5+'%',huntYield(r+1)]}))+ul(['Kích hoạt không mất cổ trùng; thất bại vẫn mất nguyên lực. Sản lượng nhân hệ số kết quả.','Tài nguyên còn nhận từ Bí cảnh và dùng trao đổi ở Phường Thị.'])+tb(['Tài nguyên','Cộng xác suất đột phá'],RS.map(r=>[r.n,'+'+r.b+'%']))],
-  ['Hợp luyện', () => ul(['Cần 2 cổ trùng cùng loại, cùng chuyển; tối đa Cửu chuyển.','Thành công: mất 2, nhận 1 chuyển kế. Thất bại: mất 1.','Không tốn nguyên lực; xác nhận trước khi thực hiện.'])+tb(['Từ → lên','Thành công'],CF.fuse.map((p,r)=>[RN[r]+' → '+RN[r+1],p+'%']))],
-  ['Lò Rèn & Phường Thị', () => tb(['Trang bị','Chỉ số','Nguyên liệu'],Object.values(FG.it).map(x=>[x.n,x.s+' = '+x.b+' + cấp × '+x.p,FG.mt[x.m].n]))+ul(['Chi phí rèn = làm tròn xuống (cấp / 5) + 1.','Rèn: 50% tăng cấp, 30% giảm cấp, 20% không đổi. Biên độ 1/2/3/5 cấp có tỷ lệ 50/30/15/5%.','Cấp không âm; bỏ qua hoạt ảnh không đổi kết quả.'])+tb(['Đổi 1','Chi phí'],Object.keys(FG.mt).map(k=>[FG.mt[k].n,FG.sh[k].map(id=>FG.PR+' '+RI[id].n).join(' + ')]))],
-  ['Bí Cảnh Thiên Địa', () => ul(['Vào chuyến mới với HP đầy; HP và ATK lấy từ chỉ số thực tế.','Mỗi tầng: trống, yêu thú, tài nguyên đột phá hoặc rèn; mỗi loại 25%.','Đánh trước; yêu thú còn sống mới phản công. Tự động đánh có thể bật/tắt.','Lên tầng mới hồi HP, không vượt tối đa. Thắng yêu thú không tự hồi.'])+tb(['Tầng','HP yêu thú','ATK','HP hồi khi lên'],[1,50,100,150,200,300,500].map(f=>[f,bcMonStat(f).maxHP,bcMonStat(f).atk,getFloorHeal(f)]))+ul(['Diệt yêu thú: '+BC.DROP+'% rơi tài nguyên thường; số lượng tăng theo mốc tầng.','Rời tự nguyện giữ 100%; bỏ chạy thành công giữ '+BCPC.run_success+'%; bị đánh bại giữ '+BCPC.defeat+'%. Bỏ chạy có xác suất 50%; Định Tiên Du tăng lên 70% và giữ 100% tài nguyên.','Tài nguyên chuyến chỉ vào kho chính khi quyết toán.'])],
+  ['Hợp luyện', () => ul(['Cần 2 cổ trùng cùng loại, cùng chuyển; tối đa Cửu chuyển.','Thành công: mất 2, nhận 1 chuyển kế. Thất bại: mất 1.','Không tốn nguyên lực; xác nhận trước khi thực hiện.'])+tb(['Từ → lên','Thành công'],CF.fuse.map((p,r)=>[RN[r]+' → '+RN[r+1],Math.min(100,p+20*tkFactor(S,2))+'%']))],
+  ['Lò Rèn & Phường Thị', () => tb(['Trang bị','Chỉ số','Nguyên liệu'],Object.values(FG.it).map(x=>[x.n,x.s+' = '+x.b+' + cấp × '+x.p,FG.mt[x.m].n]))+ul(['Mỗi 5 cấp tăng 1 nguyên liệu gốc. Luyện đạo giảm chi phí, làm tròn lên, tối thiểu 1.','Rèn: 50% tăng cấp, 30% giảm cấp, 20% không đổi. Biên độ 1/2/3/5 cấp có tỷ lệ 50/30/15/5%.','Cấp không âm; bỏ qua hoạt ảnh không đổi kết quả.'])+tb(['Đổi 1','Chi phí'],Object.keys(FG.mt).map(k=>[FG.mt[k].n,FG.sh[k].map(id=>FG.PR+' '+RI[id].n).join(' + ')]))],
+  ['Bí Cảnh Thiên Địa', () => ul(['Vào chuyến mới với HP đầy; HP và ATK lấy từ chỉ số thực tế.','Mỗi tầng: trống, yêu thú, tài nguyên đột phá hoặc rèn; mỗi loại 25%.','Đánh trước; yêu thú còn sống mới phản công. Tự động đánh có thể bật/tắt.','Lên tầng mới hồi HP, không vượt tối đa. Thắng yêu thú không tự hồi.'])+tb(['Tầng','HP yêu thú','ATK','HP hồi khi lên'],[1,50,100,150,200,300,500].map(f=>[f,bcMonStat(f).maxHP,bcMonStat(f).atk,getFloorHeal(f)]))+ul(['Diệt yêu thú: '+BC.DROP+'% rơi tài nguyên thường; số lượng tăng theo mốc tầng.','Rời tự nguyện giữ 100%; bỏ chạy thành công giữ '+bcPc('run_success')+'%; bị đánh bại giữ '+BCPC.defeat+'%. Tỷ lệ bỏ chạy hiện tại '+bcRunPct()+'%. Định Tiên Du nâng mức gốc lên 70%. Vũ đạo cộng tối đa 30 điểm %, trần 100%.','Tài nguyên chuyến chỉ vào kho chính khi quyết toán.'])],
+  ['Phúc Địa Động Thiên',()=>'<p class="me">Mở từ Nhị chuyển. Chọn ô trống, chọn công trình, xem trước rồi xác nhận xây.</p>'+
+  tb(['Loại','Cách đặt','Công dụng'],[['1×1','Chọn lưu phái','Tích đạo ngân'],['2×2','Chọn đỉnh trên của vùng trống','Tự nhập kho cả khi ngoại tuyến'],['3×3','Chọn ô giữa','Buff toàn bản đồ, mỗi loại một nhà']])+
+  ul(['Chân nguyên mỗi lần xây hoặc nâng cấp bằng giá cấp 1 nhân với cấp đích, tối đa cấp 10. Cảnh giới và dung lượng chân nguyên không làm đổi giá.','Ví dụ, vườn cây tốn 8 khi xây, 16 khi lên cấp 2 và 80 khi lên cấp 10. Bốn loại vật liệu đột phá vẫn chia đều.',
+  'Bấm công trình để nâng cấp hoặc di chuyển. Thu trước khi tháo để tránh mất sản lượng còn lại. Tháo dỡ hoàn 50% cả bốn vật liệu xây và nâng cấp, không hoàn chân nguyên. Phần lẻ được cộng dồn cho lần sau.',
+  'Kéo để xem. Cuộn chuột hoặc dùng hai ngón để zoom. Vừa khung đưa bản đồ về giữa.'])+
+  h('Giới hạn xây dựng')+tb(['Chuyển','Bản đồ','1×1','2×2','3×3'],tkLimits.slice(1).map(([a,b],i)=>[RN[i+1],TKF.sizes[i+1]+'×'+TKF.sizes[i+1],a,b,tkHallSlots(i+1)]))+
+  ul(['Giới hạn tính chung từng kích thước. Vẫn cần đủ đất trống liền nhau. Mỗi loại 3×3 được đặt một nhà. Nhị chuyển mở Thời Quang Đài, Tứ chuyển mở Vạn Tượng Đại Trận, Lục chuyển mở Tàng Đạo Các.',
+  'Tiên Nguyên Tuyền tối đa 1. Hạn mức mỗi loại tăng theo diện tích. Ở cảnh giới hiện tại, mỗi loại nhà rèn tối đa '+tkMaxType(13)+', mỗi loại nhà đột phá tối đa '+tkMaxType(9)+'. Vẫn cần đạt cảnh giới mở khóa.',
+  'Tháo dỡ trả lại suất. Di chuyển và nâng cấp không tốn thêm suất. Nhà có sẵn vượt giới hạn vẫn hoạt động.'])+
+  h('Chăm sóc và thu hoạch')+
+  tb(['Dấu hiệu','Bấm để'],[['Giỏ vàng','Thu ô đầy, tiếp tục sản xuất'],['Giọt nước','Tưới hoa hoặc cây'],['Cá vàng','Cho cá ăn'],['Bó cỏ','Cho thú ăn']])+
+  ul(['Chăm sóc miễn phí, tăng 50% sản lượng trong '+tkCareHours()+' giờ với Thực đạo hiện tại.',
+  'Ô đầy ngừng tích. Giỏ vàng hiện trước. Thu xong, biểu tượng chăm sóc trở lại khi hiệu lực cũ đã hết.',
+  'Chăm sóc nhanh áp dụng cho mọi ô 1×1 chưa đầy và đã hết hiệu lực. Không gia hạn ô đang được chăm sóc.','Thu hoạch nhanh lấy cả phần nguyên ở ô chưa đầy. Phần lẻ ở lại từng ô. Tàng Đạo Các đang thưởng thêm '+tkHarvestPct()+'% khi thu, phần thưởng lẻ giữ theo lưu phái.'])+
+  h('Trần đạo ngân từng cấp')+
+  '<div class="tklookup"><label>Công trình <select onchange="document.getElementById(\'tkResult\').innerHTML=tkLookup(+this.value)">'+tkSets[0].map(t=>'<option value="'+t+'">'+TKF.types[t]+'</option>').join('')+'</select></label><p>Tàng Đạo Các +'+tkStoreBoost()+'% · Thực đạo +'+Math.round(100*tkFactor(S,5))+'%</p><div id="tkResult" aria-live="polite">'+tkLookup()+'</div></div>'+
+  '<p>Trần gốc bằng 24 giờ sản lượng cơ bản theo cấp. Hai buff cộng lại rồi nhân với trần gốc và làm tròn. Tăng sản lượng giúp ô đầy sớm hơn.</p>'+
+  '<p>Nếu tháo Tàng Đạo Các, phần vượt trần vẫn giữ đến khi thu.</p>'],
+  ['Sản lượng & đại trận',()=>h('Đạo ngân mỗi giờ · Cấp 1')+tb(['Ô 1×1','Cơ bản','Hiện tại','Trần cấp 1'],tkSets[0].map(t=>[TKF.types[t],TKF.rate[t],+tkRate('',{t,l:1}).toFixed(2),tkLimit({t,l:1})]))+
+  '<p>Đã tính Trụ đạo và Vạn Tượng Đại Trận, chưa tính chăm sóc.</p>'+h('Tài nguyên mỗi ngày · Cấp 1')+
+  tb(['Nhà 2×2','Tài nguyên','Cơ bản','Hiện tại'],tkSets[1].map((t,i)=>[TKF.types[t],tkNames[i],24*tkYields[i],+(24*tkRate('',{t,l:1})).toFixed(3)]))+
+  '<p>Tiên Nguyên Tuyền chưa có buff cần 48 giờ mỗi viên ở cấp 1 và 12 giờ ở cấp 2. Từ cấp 3, mỗi cấp thêm 0,2 viên/ngày trước buff. Với Thời Quang Đài hiện tại, cấp 1 cần '+tkSpringTime(1)+', cấp 2 cần '+tkSpringTime(2)+', cấp 10 cần '+tkSpringTime(10)+' mỗi viên.</p><p>Tự nhập kho khi đủ một đơn vị, kể cả thời gian ngoại tuyến. Phần lẻ chuyển sang lần sau.</p>'+h('Buff 3×3 · Cấp 1 đến 10')+
+  tb(['Công trình','Tác dụng','Mức tăng'],tkSets[2].map(t=>[TKF.types[t]+' · '+RN[tkUnlock[t]]+' chuyển',['Sản lượng đạo ngân','Thưởng khi thu đạo ngân','Sản lượng nhà 2×2'][t-5],tkBonus(t,1)+'–'+tkBonus(t,10)+'%']).concat([['Tàng Đạo Các','Trần đạo ngân toàn bản đồ','30–75%']]))],
+  ['Lưu phái & đạo ngân',()=>'<p>Thu đạo ngân để tự tăng trình độ của lưu phái đã chọn. Mỗi bậc tăng cả hai hiệu ứng.</p>'+
+  tb(['Lưu phái','Hiệu ứng tối đa'],TKF.schools.map((name,i)=>[name+' đạo',['Dung lượng +100%, tu vi cần để đột phá −30%','HP và ATK +100%','Hợp luyện +20 điểm %, chi phí rèn −40%','Tài nguyên thường ở Bí Cảnh +100%, bỏ chạy +30 điểm %','Sinh trưởng và sản lượng +100%','Trần đạo ngân và thời gian chăm sóc +100%, chi phí vật liệu xây và nâng cấp −40%'][i]]))+
+  h('Các mốc trình độ')+tb(['Trình độ','Đạo ngân','% hiệu ứng tối đa'],TKF.ranks.map((name,i)=>[name,nf(TKF.threshold[i]),pct(TKF.factor[i])]))+
+  '<p>Trên 250.000 đạo ngân, đổi mỗi 100 dư lấy 1 Linh Thảo. Phần đủ giữ bậc tối đa được giữ lại.</p>'],
   ['Tiên cổ độc nhất', () => tb(['Tiên cổ','Mở khóa tại tầng','Nội tại'],[[TC.N.xt,TC.AT.xt,'1 cổ trùng / '+TC.XT.CYC/60000+' phút; tối đa '+TC.XT.MAXGU],[TC.N.dt,TC.AT.dt,'Thoát '+TC.DT.RUN+'%; giữ '+TC.DT.KEEP+'% tài nguyên'],[TC.N.tt,TC.AT.tt,'+'+pct(TC.TT.PASS)+' hồi nguyên lực']])+tb(['Kỹ năng','Thạch','Hiệu lực'],[['Nghịch Lưu Hồi Sinh',TC.XT.COST,'Một lần mỗi chuyến, lùi một tầng; chuẩn bị trước, hồi '+TC.XT.REV_PCT+'% HP khi gục'],['Thiên Địa Song Sinh',TC.DT.COST,'×'+TC.DT.MUL+' tài nguyên thường trong '+TC.DT.TRIPS+' chuyến'],['Thiên Cơ Diễn Toán',TC.TT.COST,'+'+pct(TC.TT.SK)+' hồi nguyên lực, +'+pct(TC.TT.TU)+' tu luyện đến hết ngày']])+ul([`Diệt yêu thú: ${TC.MV_PCT}% nhận ${TC.MV_QTY} Mảnh Vỡ Tiên Nguyên. Ghép ${TC.RATE.m} mảnh thành ${TC.RATE.s} Tiên Nguyên Thạch.`, 'Mở khóa vĩnh viễn. Tiên cổ tự xuất hiện trên model khi sở hữu.'])],
   ['Thiên Đạo & Thiên Phạt', () => ul(['Lịch tuần tối đa '+DQ_MAX+' nhiệm vụ/ngày; xác nhận lịch để lưu. Hoàn thành trước hạn.','Đủ 4/4: tăng chuỗi thưởng. Ngày nghỉ hoặc hoàn thành hết 1–3 việc: giữ chuỗi. Bỏ lỡ: xóa buff, xét Thiên Phạt.','Buff có hiệu lực từ ngày kế tiếp, chờ hết debuff nếu cần; debuff chỉ giảm tu vi.'])+tb(['Chuỗi xuất sắc','Buff'],RW.B.map((v,i)=>[i===4?'4+':i,'+'+pct(v)]))+tb(['Bỏ lỡ','Kiếp','Mất cổ (%)','Tụt tiểu (%)','Tụt đại (%)','Mất tài nguyên (%)','Debuff (%)'],TP.LV.map((n,i)=>[i+1,n,TP.P.gu[i],TP.P.mi[i],TP.P.ma[i],TP.P.rs[i],TP.P.db[i]]))+tb(['Kiếp','Số cổ mất nếu trúng','Tài nguyên mất','Giảm tu vi'],TP.LV.map((n,i)=>[n,TP.GU[i],TP.RS[i]+'%',TP.DB[i]+'%']))],
-  ['Nhật ký & dữ liệu', () => ul(['Nhật ký: tổng quan, nhiệm vụ, Thiên Phạt, Thiên Đạo Ban Thưởng; lịch sử đột phá, kích hoạt và khám phá.','Thiết lập: xuất JSON trước khi đổi phiên bản; nhập JSON thay thế tiến trình hiện tại.','Bản dự phòng gần nhất dùng để khôi phục; tối đa hai bản cũ có thể xuất JSON. Không xóa dữ liệu trình duyệt nếu chưa sao lưu.','Chỉ một tab giữ phiên nhập định. Nếu khóa phiên còn sót, chờ '+LOCK_TTL/1000+' giây.','Nếu lưu lỗi, đọc thông báo và xuất bản sao trước khi thử lại.'])]
+  ['Nhật ký & dữ liệu', () => ul(['Trong Thiết lập, đăng nhập cùng tài khoản Google trên hai thiết bị. Khi chuyển máy, chờ lưu xong rồi chọn Tiếp quản trên máy mới.','Bản chơi thử dùng save riêng. Chế độ Khoai Tây giảm hiệu ứng trên máy yếu.','Nhật ký: tổng quan, nhiệm vụ, Thiên Phạt, Thiên Đạo Ban Thưởng; lịch sử đột phá, kích hoạt và khám phá.','Thiết lập: xuất JSON trước khi đổi phiên bản; nhập JSON thay thế tiến trình hiện tại.','Bản dự phòng gần nhất dùng để khôi phục; tối đa hai bản cũ có thể xuất JSON. Không xóa dữ liệu trình duyệt nếu chưa sao lưu.','Chỉ một tab giữ phiên nhập định. Nếu khóa phiên còn sót, chờ '+LOCK_TTL/1000+' giây.','Nếu lưu lỗi, đọc thông báo và xuất bản sao trước khi thử lại.'])]
   ];
 })();
 let GCH = 0;
@@ -3579,11 +4019,12 @@ function renderGuide() {
   const c = $('#skc');
   c.innerHTML = '<h3>Chương ' + (GCH + 1) + ': ' + GD[GCH][0] + '</h3>' + GD[GCH][1]();
   c.scrollTop = 0;
+  $('#skn .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
   $('#skg').textContent = (GCH + 1) + ' / ' + GD.length;
   $('#skp').disabled = GCH === 0; $('#skf').disabled = GCH === GD.length - 1;
 }
 A.sk = () => { $('#sk').hidden = false; renderGuide(); $('#skc').focus() };
-A.skx = () => { $('#sk').hidden = true; const o = $('nav [data-a=sk]'); if (o) o.focus() };
+A.skx = () => { $('#sk').hidden = true; const o=tkBookReturn?.isConnected?tkBookReturn:$('nav [data-a=sk]');tkBookReturn=null;if(o)o.focus({preventScroll:true}) };
 A.skg = b => { GCH = +b.dataset.i; renderGuide() };
 A.skp = () => { if (GCH > 0) { GCH--; renderGuide() } };
 A.skf = () => { if (GCH < GD.length - 1) { GCH++; renderGuide() } };
@@ -3746,11 +4187,12 @@ pfR('Thời gian tu đạo', pfDaoLich().elapsed);
 }
 let PMI = 0;
 function pfOpen(edit) {
+  if (!window.cloudAllowed()) return;
   const m = $('#pfm');
-  m.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Hồ sơ người chơi"><div style="display:flex;gap:14px;align-items:center"><span id="pfa">' + avh(S.pf.a, 72) + '</span><div><b id="pfn" style="font-size:20px;color:#e8c872">' + pfE(pfName()) + '</b><br><small id="pfl" style="color:#7fc8b8"></small></div></div>' +
+  m.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Hồ sơ người chơi"><button type="button" class="b" style="position:sticky;top:0;float:right;z-index:2;background:#12232c;min-height:44px" data-k="x">Đóng ×</button><div style="display:flex;gap:14px;align-items:center"><span id="pfa">' + avh(S.pf.a, 72) + '</span><div><b id="pfn" style="font-size:20px;color:#e8c872">' + pfE(pfName()) + '</b><br><small id="pfl" style="color:#7fc8b8"></small></div></div>' +
     '<details' + (edit || !S.pf.n ? ' open' : '') + '><summary style="cursor:pointer;margin:10px 0;color:#e8c872">Đổi tên · avatar</summary><input id="pfi" maxlength="24" placeholder="Tên nhân vật (2–24 ký tự)" value="' + pfE(S.pf.n) + '" style="width:60%"> <button class="b" data-k="nm">Lưu tên</button><div class="ag">' +
     AV.map((_, k) => '<button data-k="av" data-i="' + k + '" class="' + (k === S.pf.a ? 'on' : '') + '" title="' + AVN[k] + '">' + avh(k, 44) + '</button>').join('') + '</div></details><div id="pfs"></div><p style="justify-content:center"><button class="b pri" data-k="x">Đóng</button></p></div>';
-  m.classList.add('on'); pfFill(); pfHead();
+  m.scrollTop=0; m.classList.add('on'); pfFill(); pfHead();
   clearInterval(PMI); PMI = setInterval(() => { if (m.classList.contains('on')) { pfFill(); pfHead() } else clearInterval(PMI) }, 1000);
 }
 const pfHead = () => { const l = $('#pfl'); if (l) l.textContent = RN[S.r] + ' chuyển · ' + SN[S.s] + ' · ' + apertureName() }, pfClose = () => { $('#pfm').classList.remove('on'); clearInterval(PMI) };
@@ -4025,7 +4467,7 @@ Object.assign(A, {
 let PW = 0, PIt = 0;
 const clockFmt = new Intl.DateTimeFormat('vi-VN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function clockPaint(d) { const n = d.getElementById('cnd-clock-value'); if (!n) return; const v = clockFmt.format(new Date()); if (n.textContent !== v) n.textContent = v; }
-clockPaint(document); setInterval(() => { if (!document.hidden) clockPaint(document); }, 500);
+clockPaint(document); setInterval(() => { if (!document.hidden) clockPaint(document); }, 1000);
 document.addEventListener('visibilitychange', () => clockPaint(document));
 const pipExtraCSS = `#pt{color:rgb(var(--cr,95,179,161))!important;text-shadow:0 0 10px rgba(var(--cr,95,179,161),.22)!important}#pi{background:rgb(var(--cr,95,179,161))!important;box-shadow:0 0 6px rgba(var(--cr,95,179,161),.35)!important}body{background:#060a0e;padding:9px;gap:9px}#c1,#c2{min-width:0}#n{flex-wrap:wrap}#pn{min-width:70px}#ps{white-space:normal}#clockrow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#a4b4bb;font-size:11px}#cnd-clock-value{font:600 17px ui-monospace,Consolas,monospace;color:#d2c49f}#pt{font-size:clamp(30px,16vw,52px);text-shadow:none}#pg{flex-wrap:wrap}#pk button{min-height:32px}#musicToggle{width:100%;text-align:left;padding:6px 9px}#musicControls[hidden]{display:none}#musicControls{display:flex;flex-direction:column;gap:6px}#pv.on{height:clamp(150px,48vw,200px)}.hh{flex-wrap:wrap}.hn{flex-basis:100%}#c2{border-color:#28343b}button{background:#101820;border-color:#4d493b} @media(max-width:240px){#ps{flex-basis:100%}#pg{display:block}}`;
 
@@ -4137,7 +4579,7 @@ function hbUpd() {
 { const _h = render; render = function () { _h.apply(this, arguments); hbUpd() } }
 hbUpd();
 
-if (!S.pf.n && !S.pf.ask) { S.pf.ask = 1; save(); pfOpen(1) }
+// Open the profile only on explicit request.
 if (mig) save();
 
 /* ---- Modal hợp luyện + mở khóa âm thanh ---- */
@@ -4161,7 +4603,7 @@ function openFz(k, op) {
   if (lockHeldByOther()) return say('Một tab khác đang giữ phiên nhập định. Không thể hợp luyện lúc này.');
   if (!k || hv(k) < 2) return say('Cần ít nhất 2 cổ trùng cùng loại và cùng chuyển.');
   const { g, r } = gl(k); if (r > 8) return say('Cửu chuyển không thể hợp luyện.');
-  const t = r <= 3 ? 1 : r <= 5 ? 2 : 3, p = CF.fuse[r - 1], n = hv(k), nm = RN[r - 1] + ' chuyển', nn = RN[r] + ' chuyển', m = $('#fz');
+  const t = r <= 3 ? 1 : r <= 5 ? 2 : 3, p = Math.min(100,CF.fuse[r - 1]+20*tkFactor(S,2)), n = hv(k), nm = RN[r - 1] + ' chuyển', nn = RN[r] + ' chuyển', m = $('#fz');
   FZ = { k, g, r, t, ph: 'pre', op: op || null, an: [], tm: [], bz: 0, ok: 0, nk: g.id + ':' + (r + 1) };
   const fn = c => '<small class="fn ' + c + '">' + g.n + '<br>' + nm + '</small>';
   m.innerHTML = '<div class="fzb"><h3>TRẬN PHÁP HỢP LUYỆN</h3><p class="sub">' + g.n + ' · ' + nm + '</p><div class="fzs" style="--k:' + C[r - 1] + '">' + fzSvg(t, r + 1 >= 6) + '<div class="fzf"></div><i class="fb">' + g.i + '</i><i class="fb r">' + g.i + '</i><b class="fp">+</b><i class="fc"></i><i class="fr" style="--k:' + C[r] + '">' + g.i + '</i>' + fn('l') + fn('q') + '</div>' +
@@ -4186,7 +4628,7 @@ function fzGo() {
   if ((S.se && !ownsSession(S.se)) || lockHeldByOther() || hv(k) < 2 || r > 8) { z.ph = 'res'; fzClose(); return say('Không thể hợp luyện lúc này.') }
   BZ = 1; z.bz = 1;
   const inv = S.gu.inv, pf = S.pf, snap = { inv, pf, k, nk, ik: hasOwn(inv, k), vk: inv[k], hn: hasOwn(inv, nk), vn: inv[nk], hf: hasOwn(pf, 'nf'), nf: pf.nf };
-  const ok = Math.random() * 100 < CF.fuse[r - 1];   /* tính xác suất đúng một lần */
+  const ok = Math.random() * 100 < Math.min(100,CF.fuse[r - 1]+20*tkFactor(S,2));   /* tính xác suất đúng một lần */
   let saved = false;
   try {
     inv[k] -= ok ? 2 : 1;
@@ -4293,7 +4735,7 @@ document.addEventListener('keydown', e => {
 (function(){
  const root=document.documentElement, menu=$('#uxmenu'), more=$('#uxmore');
  const close=()=>{menu.hidden=true;more.setAttribute('aria-expanded','false')};
- for(const v of ['dp','nt','gu','fg','bc','tc','nk','cfg','sk']){const original=v==='sk'?$('nav [data-a="sk"]'):$('nav [data-v="'+v+'"]');const b=document.createElement('button');b.className='b';b.textContent=original.textContent;b.dataset.menuTab=v;b.onclick=()=>{close();original.click()};menu.appendChild(b)}
+ for(const v of ['dp','nt','gu','fg','bc','farm','tc','nk','cfg','sk']){const original=v==='sk'?$('nav [data-a="sk"]'):$('nav [data-v="'+v+'"]');const b=document.createElement('button');b.className='b';b.textContent=original.textContent;b.dataset.menuTab=v;b.onclick=()=>{close();original.click()};menu.appendChild(b)}
  more.onclick=()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();more.focus()}});
  document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!more.contains(e.target))close()});
@@ -4335,8 +4777,17 @@ document.addEventListener('keydown', e => {
  const previous=render;render=function(){const result=previous.apply(this,arguments);companions();return result;};companions();
 })();
 </script><script type="module">
+if(cotuPreview){
+ const note=document.createElement('p');
+ note.textContent='Bản xem thử · Lưu riêng trên thiết bị, không đồng bộ Google.';
+ document.querySelector('#cfg h2').after(note);
+} else {
 const panel=document.createElement('section');panel.id='cloudPanel';panel.dataset.signed='no';panel.innerHTML=`<div class="cloud-shell"><div class="cloud-emblem" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" stroke="currentColor" opacity=".25"/><circle cx="40" cy="40" r="28" stroke="currentColor" stroke-dasharray="2 6"/><path d="M40 12 64 40 40 68 16 40Z M40 22 55 40 40 58 25 40Z" stroke="currentColor"/><circle cx="40" cy="40" r="5" fill="currentColor"/></svg></div><div class="cloud-heading"><small>CỔ TU · VÂN ĐOAN</small><h2>Đồng bộ đạo đồ</h2><p class="cloud-intro">Một đạo đồ, vạn dặm tương thông.</p><p id="cloudAccount" hidden></p><p id="cloudStatus" role="status" aria-live="polite">Đang kết nối…</p></div><div class="cloud-actions"><button class="b cloud-primary" id="cloudLogin" disabled><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5a12 12 0 0 1-18-6.3H6.1v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.9 28.1a12 12 0 0 1 0-8.2v-5.2H6.1a20 20 0 0 0 0 18.6z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9A19.2 19.2 0 0 0 24 4 20 20 0 0 0 6.1 14.7l6.8 5.2A12 12 0 0 1 24 12z"/></svg>Đăng nhập Google</button><button class="b cloud-primary" id="cloudTake" hidden>Tiếp quản</button><button class="b" id="cloudOut" hidden>Đăng xuất</button><button class="b cloud-export" id="cloudExport">Xuất JSON dự phòng</button></div><p class="cloud-intro cloud-note">Dùng cùng tài khoản Google trên các thiết bị để tiếp tục tu luyện.</p></div>`;document.querySelector('#cfg h2').after(panel);
 const cloudNotice=document.createElement('button');cloudNotice.id='cloudNotice';cloudNotice.className='b';cloudNotice.textContent='Vân Đoan · Thiết lập';cloudNotice.hidden=true;document.querySelector('main').prepend(cloudNotice);cloudNotice.onclick=()=>document.querySelector('nav [data-v="cfg"]').click();
+const demo=document.createElement('button');
+demo.className='b';demo.textContent='Chơi thử · save riêng';
+demo.onclick=()=>{const u=new URL(location.href);u.searchParams.set('preview','1');location.assign(u)};
+panel.querySelector('.cloud-actions').append(demo);
 const status=t=>panel.querySelector('#cloudStatus').textContent=t;
 function accountUI(u){panel.dataset.signed=u?'yes':'no';const account=panel.querySelector('#cloudAccount');account.hidden=!u;account.textContent=u?(u.displayName||u.email||'Đã đăng nhập'):'';panel.querySelector('#cloudLogin').hidden=!!u;panel.querySelector('#cloudTake').hidden=!u;panel.querySelector('#cloudOut').hidden=!u;}
 
@@ -4350,7 +4801,7 @@ function checkpoint(){if(uid)localStorage.setItem(pendingKey(),JSON.stringify({r
 function remember(){localStorage.setItem(metaKey,JSON.stringify({uid,rev,last,token,account:panel.querySelector('#cloudAccount').textContent}))}
 function preserve(data){localStorage.setItem(K+'.cloudRecovery.'+Date.now(),data)}
 const allowed=()=>mode==='owner';window.cloudAllowed=allowed;
-function gate(m){mode=m;panel.dataset.mode=m;panel.querySelector('#cloudTake').disabled=m==='owner';for(const el of document.body.children)if(el.id!=='app'&&el.id!=='md'&&!['SCRIPT','STYLE'].includes(el.tagName))el.inert=!allowed();for(const el of document.querySelector('main').children)if(el.id!=='cfg'&&el!==cloudNotice&&el.id!=='cnd-clock')el.inert=!allowed();for(const el of document.querySelector('#cfg').children)if(el!==panel&&el.tagName!=='H2')el.inert=!allowed();cloudNotice.hidden=allowed();if(!allowed()&&m!=='viewer')document.querySelector('nav [data-v=cfg]').click();if(!allowed()){if($('#md').classList.contains('on'))A.ok();releaseLock();ambOff();clearTimeout(capT);try{if(PW)PW.close()}catch(e){}}}
+function gate(m){mode=m;if(!allowed())pfClose();panel.dataset.mode=m;panel.querySelector('#cloudTake').disabled=m==='owner';for(const el of document.body.children)if(el.id!=='app'&&el.id!=='md'&&!['SCRIPT','STYLE'].includes(el.tagName))el.inert=!allowed();for(const el of document.querySelector('main').children)if(el.id!=='cfg'&&el!==cloudNotice&&el.id!=='cnd-clock')el.inert=!allowed();for(const el of document.querySelector('#cfg').children)if(el!==panel&&el.tagName!=='H2')el.inert=!allowed();cloudNotice.hidden=allowed();if(!allowed()&&m!=='viewer')document.querySelector('nav [data-v=cfg]').click();if(!allowed()){if($('#md').classList.contains('on'))A.ok();releaseLock();ambOff();clearTimeout(capT);try{if(PW)PW.close()}catch(e){}}}
 function adopt(data,own){const d=JSON.parse(data);if(!d||typeof d.r!=='number')throw Error('Save invalid');S=fix(d);if(S.se&&d.se){S.se.run=d.se.run?1:0;S.se.last=+d.se.last||Date.now();S.se.tab=own?TAB_ID:'cloud-remote'}if(own){if(S.se&&!acquireLock())throw Error('Tab khác đang giữ khóa');localStorage.setItem(K,raw())}rLog();render()}
 function fail(e){gate('blocked');status('Đã khóa để bảo vệ save: '+(e.message||e))}
 let queued;function queue(){clearTimeout(queued);queued=setTimeout(()=>void push(),350)}
@@ -4371,5 +4822,6 @@ onValue(ref(db,'.info/connected'),s=>{connected=s.val()===true;if(!connected&&al
 a.onAuthStateChanged(auth,u=>{epoch++;if(unsub)unsub();ready=false;remote=null;root=null;backupDay='';if(!u||uid&&uid!==u.uid){gate('waiting');localStorage.removeItem(metaKey)}uid=u?.uid;accountUI(u);panel.querySelector('#cloudLogin').disabled=false;if(!u){status('Đăng nhập Google để chơi');return}root=ref(db,'users/'+uid+'/cloud');unsub=onValue(root,s=>{remote=s.val();ready=true;if(busy)return;if(allowed()){reconcile();return}if(mode==='blocked')return;if(pending()){gate('blocked');status('Có save local · bấm Tiếp quản');return}if(remote){try{adopt(remote.data,false);gate('viewer');status('Đang xem · bấm Tiếp quản')}catch(e){fail(e)}}else status('Chưa có save cloud · bấm Tiếp quản')},fail)});
 setInterval(()=>{if(allowed()){reconcile();void backup().catch(()=>{})}else if(mode==='viewer')render()},15000);
 }catch(e){status(allowed()?'Ngoại tuyến · lưu local':'Cần mạng để đăng nhập lần đầu')}
+}
 </script>
 <script>document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("v36hidden",document.hidden));</script></body></html>
