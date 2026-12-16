@@ -753,6 +753,7 @@ main{padding-top:calc(68px + env(safe-area-inset-top));padding-bottom:calc(18px 
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+window.cloudAllowed = () => false;
 const K = 'chanNhanDao.v1', LOCK_KEY = K + '.lock', LOCK_TTL = 45000;
 const TAB_ID = (() => { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID() } catch (e) {} return 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2) })();
 const RN = ['Nhất', 'Nhị', 'Tam', 'Tứ', 'Ngũ', 'Lục', 'Thất', 'Bát', 'Cửu'];
@@ -1634,6 +1635,7 @@ const idx = () => S.r * 4 + S.s, nf = v => Math.floor(v).toLocaleString('vi-VN')
 
 function say(m, long) { const t = $('#ts'); t.textContent = m; t.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => t.classList.remove('on'), long ? 9000 : 3500) }
 function save() {
+  if (window.cloudAllowed && !window.cloudAllowed()) return false;
   if (lock || lockHeldByOther()) return false;
   dqAdopt();
   if (S.se && S.se.tab) { if (S.se.tab !== TAB_ID) return false; if (!stillOwner()) { lostOwner(); return false } }
@@ -3358,11 +3360,11 @@ const tcKillLine = e => S.tc.led.some(x => x.id === 'bc:' + e) ? '<p class="bcl1
 document.addEventListener('click', e => {
   if (e.target.id === 'md') return A.ok();
   const b = e.target.closest('[data-a]');
-  if (b && !b.disabled && A[b.dataset.a]) {if(window.cloudAllowed&&!window.cloudAllowed()&&b.dataset.a!=='nav')return; A[b.dataset.a](b);}
+  if (b && !b.disabled && A[b.dataset.a]) {if(window.cloudAllowed&&!window.cloudAllowed()&&!['nav','ok','skx'].includes(b.dataset.a))return; A[b.dataset.a](b);}
 });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#md').classList.contains('on')) A.ok(); else if (!$('#sk').hidden) A.skx() });
 document.addEventListener('visibilitychange', () => { if (document.hidden) snap(); else { tick(); kick() } });
-addEventListener('pagehide', snap);
+addEventListener('pagehide', () => { if (!window.cloudAllowed || window.cloudAllowed()) snap(); releaseLock(); });
 addEventListener('storage', e => {
   if (e.key === LOCK_KEY) {
     if (S.se && S.se.tab === TAB_ID && lockHeldByOther()) say('Một tab khác đã chiếm khóa phiên nhập định. Tab này sẽ ngừng ghi đè.', 1);
@@ -3613,11 +3615,7 @@ tick(); rLog(); kick(); setInterval(tick, 500);
 if (sErr === 1) say('Dữ liệu cũ bị hỏng nên đã được sao lưu riêng; ứng dụng bắt đầu lại từ đầu.', 1);
 if (sErr === 2) say('Trình duyệt chặn LocalStorage: tiến độ sẽ không được lưu. Hãy xuất JSON thường xuyên.', 1);
 if (lock) say('Dữ liệu cũ bị hỏng và không sao lưu được nên tạm thời chưa ghi đè. Hãy xuất hoặc xóa dữ liệu trong Thiết lập.', 1);
-if (S.se) {
-  const own = ownsSession(S.se);
-  modal('<h2>Phiên nhập định ' + (S.se.run ? 'đang chạy' : 'đang tạm dừng') + '</h2><p>' + (own ? 'Bấm Tiếp tục để nhập định tiếp, hoặc Kết thúc để nhận thành quả.' : 'Phiên này thuộc tab khác hoặc cần khôi phục sau khi tab cũ đóng. Nếu tab kia không còn hoạt động, hãy đợi khóa hết hạn rồi bấm Tiếp tục/Kết thúc.') + '</p>');
-}
-
+if (S.se && !ownsSession(S.se)) say('Có phiên nhập định cần khôi phục. Vào Thiết lập để tiếp quản sau khi kết nối.', 1);
 tpReady = 1;
 /* ============ ĐỢT 3: HỒ SƠ NGƯỜI CHƠI · NHẬP/KHÔI PHỤC AN TOÀN · PiP ============ */
 function pfx(p) {
@@ -4309,14 +4307,14 @@ function checkpoint(){if(uid)localStorage.setItem(pendingKey(),JSON.stringify({r
 function remember(){localStorage.setItem(metaKey,JSON.stringify({uid,rev,last,token,account:panel.querySelector('#cloudAccount').textContent}))}
 function preserve(data){localStorage.setItem(K+'.cloudRecovery.'+Date.now(),data)}
 const allowed=()=>mode==='owner';window.cloudAllowed=allowed;
-function gate(m){mode=m;panel.dataset.mode=m;panel.querySelector('#cloudTake').disabled=m==='owner';for(const el of document.body.children)if(el.id!=='app'&&!['SCRIPT','STYLE'].includes(el.tagName))el.inert=!allowed();for(const el of document.querySelector('main').children)if(el.id!=='cfg'&&el!==cloudNotice&&el.id!=='cnd-clock')el.inert=!allowed();for(const el of document.querySelector('#cfg').children)if(el!==panel&&el.tagName!=='H2')el.inert=!allowed();cloudNotice.hidden=allowed();if(!allowed()&&m!=='viewer')document.querySelector('nav [data-v=cfg]').click();if(!allowed()){releaseLock();ambOff();clearTimeout(capT);try{if(PW)PW.close()}catch(e){}}}
+function gate(m){mode=m;panel.dataset.mode=m;panel.querySelector('#cloudTake').disabled=m==='owner';for(const el of document.body.children)if(el.id!=='app'&&el.id!=='md'&&!['SCRIPT','STYLE'].includes(el.tagName))el.inert=!allowed();for(const el of document.querySelector('main').children)if(el.id!=='cfg'&&el!==cloudNotice&&el.id!=='cnd-clock')el.inert=!allowed();for(const el of document.querySelector('#cfg').children)if(el!==panel&&el.tagName!=='H2')el.inert=!allowed();cloudNotice.hidden=allowed();if(!allowed()&&m!=='viewer')document.querySelector('nav [data-v=cfg]').click();if(!allowed()){if($('#md').classList.contains('on'))A.ok();releaseLock();ambOff();clearTimeout(capT);try{if(PW)PW.close()}catch(e){}}}
 function adopt(data,own){const d=JSON.parse(data);if(!d||typeof d.r!=='number')throw Error('Save invalid');S=fix(d);if(S.se&&d.se){S.se.run=d.se.run?1:0;S.se.last=+d.se.last||Date.now();S.se.tab=own?TAB_ID:'cloud-remote'}if(own){if(S.se&&!acquireLock())throw Error('Tab khác đang giữ khóa');localStorage.setItem(K,raw())}rLog();render()}
 function fail(e){gate('blocked');status('Đã khóa để bảo vệ save: '+(e.message||e))}
 let queued;function queue(){clearTimeout(queued);queued=setTimeout(()=>void push(),350)}
 save=function(){if(!allowed())return false;const ok=originalSave();save.uxAt=originalSave.uxAt;if(ok){try{checkpoint();queue()}catch(e){status('Không lưu được bản đồng bộ · xuất JSON')}}return ok};
 function clearPending(data){if(pending()?.data===data)localStorage.removeItem(pendingKey())}
 async function push(){if(!allowed()||!connected||!ready||busy||!root)return;const data=raw(), expected=rev, gen=epoch;if(data===last){clearPending(data);return}busy=true;try{const result=await runTransaction(root,v=>v&&v.owner===token&&v.rev===expected?{...v,data,rev:expected+1,updated:Date.now()}:undefined,{applyLocally:false});if(gen!==epoch)return;if(!result.committed){checkpoint();fail(Error('Xung đột · bấm Tiếp quản để chọn save'));return}rev=expected+1;last=data;remember();clearPending(data);if(raw()!==data){checkpoint();queue()}status('Đang chơi · đã đồng bộ')}catch(e){status('Chưa đồng bộ · giữ local')}finally{busy=false}}
-async function take(auto=false){if(!connected||!ready||!root||busy||lockHeldByOther())return;busy=true;const gen=epoch;try{if(allowed())checkpoint();const p=pending(), v=remote, expected=v?.rev;let data=v?.data||raw();if(p){if(!v||p.rev===expected){data=p.data}else{if(auto){fail(Error('Có hai tiến trình · bấm Tiếp quản để chọn'));return}preserve(p.data);preserve(v.data);const choice=prompt('Hai save khác nhau. Nhập LOCAL để giữ tiến trình máy này, CLOUD để dùng tiến trình mạng. Hủy để giữ nguyên.');if(choice==='LOCAL')data=p.data;else if(choice==='CLOUD')data=v.data;else return}}else if(v&&!auto&&!confirm('Tiếp quản save cloud? Tiến trình chưa gửi từ máy khác có thể xung đột.'))return;gate('waiting');const result=await runTransaction(root,x=>((x?.rev)===expected)?{...(x||{}),owner:token,rev:(expected||0)+1,data,updated:Date.now()}:undefined,{applyLocally:false});if(gen!==epoch)return;if(!result.committed)throw Error('Save đã thay đổi, thử lại');remote=result.snapshot.val();rev=remote.rev;last=remote.data;adopt(last,true);localStorage.removeItem(pendingKey());remember();gate('owner');checkpoint();queue();status('Đang chơi · đã tiếp quản')}catch(e){fail(e)}finally{busy=false}}
+async function take(auto=false){if(!connected||!ready||!root)return status('Đang chờ kết nối và tải save cloud');if(busy)return status('Đang xử lý đồng bộ');if(lockHeldByOther())return status('Tab cũ đang giữ phiên · đóng tab cũ và chờ tối đa 45 giây rồi thử lại');busy=true;const gen=epoch;try{if(allowed())checkpoint();const p=pending(), v=remote, expected=v?.rev;let data=v?.data||raw();if(p){if(!v||p.rev===expected){data=p.data}else{if(auto){fail(Error('Có hai tiến trình · bấm Tiếp quản để chọn'));return}preserve(p.data);preserve(v.data);const choice=prompt('Hai save khác nhau. Nhập LOCAL để giữ tiến trình máy này, CLOUD để dùng tiến trình mạng. Hủy để giữ nguyên.');if(choice==='LOCAL')data=p.data;else if(choice==='CLOUD')data=v.data;else return}}else if(v&&!auto&&!confirm('Tiếp quản save cloud? Tiến trình chưa gửi từ máy khác có thể xung đột.'))return;gate('waiting');const result=await runTransaction(root,x=>((x?.rev)===expected)?{...(x||{}),owner:token,rev:(expected||0)+1,data,updated:Date.now()}:undefined,{applyLocally:false});if(gen!==epoch)return;if(!result.committed)throw Error('Save đã thay đổi, thử lại');remote=result.snapshot.val();rev=remote.rev;last=remote.data;adopt(last,true);localStorage.removeItem(pendingKey());remember();gate('owner');checkpoint();queue();status('Đang chơi · đã tiếp quản')}catch(e){fail(e)}finally{busy=false}}
 let backupDay='';async function backup(){if(!allowed()||!connected||!ready||busy||!root)return;const day=new Date().toISOString().slice(0,10);if(day===backupDay)return;busy=true;try{const result=await runTransaction(root,v=>{if(!v||v.owner!==token||v.rev!==rev)return;const b={...(v.backups||{})};for(const k of Object.keys(b))if(Date.parse(k)<Date.parse(day)-9*86400000)delete b[k];if(!b[day])b[day]={data:v.data,rev:v.rev};return {...v,backups:b}},{applyLocally:false});if(result.committed)backupDay=day}finally{busy=false}}
 panel.querySelector('#cloudTake').onclick=()=>take();
 panel.querySelector('#cloudExport').onclick=()=>{const data=pending()?.data||raw();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='co-tu-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
