@@ -1,4 +1,4 @@
-const CACHE='cotu-pwa-v64';
+const CACHE='cotu-pwa-v67';
 const scope=new URL(self.registration.scope);
 const assets=['./','./index.html','./manifest.json','./cotu192.png','./cotu512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));
