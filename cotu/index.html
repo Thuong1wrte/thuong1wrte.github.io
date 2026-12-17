@@ -928,6 +928,7 @@ html.uxfocus #dp #stage{width:min(100%,43dvh)}
 #app #farmui .tkinfo button[onclick*="buy"]{width:100%;position:sticky;bottom:0;background:#194139;color:#ffdf97;z-index:1}
 }
 </style><style>
+html,html *{-webkit-tap-highlight-color:transparent!important}
 body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body :is(input,textarea,[contenteditable]:not([contenteditable="false"])),body [contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body img,body svg{-webkit-user-drag:none}
@@ -4043,8 +4044,15 @@ function draw(t) {
         p.vx = 0; p.vy = 0;
       }
       const al = p.a * p.b, rr = p.s * (p.inside ? .4 + .6 * Math.min(1,dist/edge) : 1);
-      qx.fillStyle = p.inside ? 'rgba(255,255,255,'+.23*al+')' : (run ? particle : col)(.16 * al); qx.beginPath(); qx.arc(p.x, p.y, rr * 2.8, 0, 7); qx.fill();
-      qx.fillStyle = p.inside ? 'rgba(255,255,255,' + .98 * al + ')' : (run ? core : sc)(.95 * al); qx.beginPath(); qx.arc(p.x, p.y, rr, 0, 7); qx.fill();
+      const bright = Math.min(1, al * (p.inside ? 1.65 : 1.35));
+      const glow = rr * (p.inside ? 4.2 : 3.5);
+      const halo = qx.createRadialGradient(p.x,p.y,0,p.x,p.y,glow);
+      const tint = a => p.inside ? 'rgba(255,255,255,'+a+')' : (run ? particle : col)(a);
+      halo.addColorStop(0,tint(.65*bright));
+      halo.addColorStop(.35,tint(.34*bright));
+      halo.addColorStop(1,tint(0));
+      qx.fillStyle=halo; qx.beginPath(); qx.arc(p.x,p.y,glow,0,7); qx.fill();
+      qx.fillStyle = p.inside ? 'rgba(255,255,255,' + bright + ')' : (run ? core : sc)(bright); qx.beginPath(); qx.arc(p.x, p.y, rr * 1.12, 0, 7); qx.fill();
       return true
     });
     if (AG > .01) { const g2 = qx.createRadialGradient(SX, SY, 1, SX, SY, 26); g2.addColorStop(0, sc(.09 * AG)); g2.addColorStop(.5, col(.07 * AG)); g2.addColorStop(1, col(0)); qx.fillStyle = g2; qx.beginPath(); qx.arc(SX, SY, 26, 0, 7); qx.fill() }
