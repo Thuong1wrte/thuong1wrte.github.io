@@ -2957,7 +2957,7 @@ function stash() {
   try { rBk() } catch (e) {} return true;
 }
 
-let AC = null, amb = null, ambWant = 0, auHint = 0, MPLAY = 0, toneSeq = 0, toneBus = null;
+let AC = null, amb = null, ambWant = 0, auHint = 0, MPLAY = 0, toneBus = null;
 function au() {
   if (!AC) { try { const X = window.AudioContext || window.webkitAudioContext; if (!X) return null; AC = new X() } catch (e) { AC = null; return null } }
   if (AC.state === 'suspended') { try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}) } catch (e) {} }
@@ -2987,13 +2987,13 @@ function tone(f, d, v, ty, t0) {
     g.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(g);g.connect(sfxBus(c));
     o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}};
-    o.start(t);toneSeq++;o.stop(t+d);
+    o.start(t);o.stop(t+d);
   } catch (e) {}
 }
 const sfx = { bell() { tone(440, 3, .25); tone(1318, 2, .07); tone(660, 2.5, .1) }, done() { tone(523, 1.5, .15); tone(659, 1.5, .15, 'sine', .25); tone(784, 2.5, .15, 'sine', .5) }, deep() { tone(55, 4, .4); tone(82, 4, .25, 'triangle'); tone(110, 3, .2, 'sine', .3) } };
 /* Âm thanh Lò Rèn + Phường Thị: dùng chung tone() và S.set.snd; không tạo AudioContext riêng */
 Object.assign(sfx, {
-  uiPress() { tone(880, .12, .05); tone(1175, .16, .04, 'sine', .07) },
+  mkOpen() { tone(880, .12, .05); tone(1175, .16, .04, 'sine', .07) },
   fgPrep() { tone(196, .2, .07, 'triangle'); tone(294, .22, .05, 'sine', .09) },
   fgHit() { tone(62, .4, .4); tone(130, .28, .22, 'triangle'); tone(1700, .14, .07, 'square'); tone(2500, .09, .04, 'square', .012) },
   fgBad() { tone(247, .35, .13, 'sawtooth'); tone(165, .45, .13, 'sawtooth', .13); tone(82, .8, .2, 'triangle', .28) },
@@ -3352,7 +3352,7 @@ const A = {
   },
   ok() { cb = null; $('#md').classList.remove('on'); if (lf && lf.focus) lf.focus() },
   yes() { const f = cb; A.ok(); if (f) f() },
-  snd() { S.set.snd ^= 1; sfxMuteSync(); save(); render(); if (S.set.snd) sfx.uiPress() },
+  snd() { S.set.snd ^= 1; sfxMuteSync(); save(); render() },
   amb() { S.set.amb ^= 1; S.set.amb ? ambOn() : ambOff(); save(); render() },
   ex() { if (S.se && ownsSession(S.se)) sync(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = pfFile(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) },
   im() { if (S.se && !ownsSession(S.se)) return say('Không thể nhập dữ liệu khi tab khác đang chạy phiên nhập định.'); $('#fi').click() },
@@ -3833,7 +3833,7 @@ function fgFx(k, r, lv) {
 }
 Object.assign(A, { fgskip() { FGSK ^= 1; try { localStorage.setItem('chanNhanDao.fgSkip', String(FGSK)) } catch (e) {} fgSkUI() } });
 fgSkUI();
-{ const nv = A.nav; A.nav = function (b) { nv.call(this, b); if (b.dataset.v === 'fg'||b.dataset.v==='pt') fgR() } }
+{ const nv = A.nav; A.nav = function (b) { nv.call(this, b); if (b.dataset.v === 'fg'||b.dataset.v==='pt') fgR(); if(b.dataset.v==='pt') fgSnd('mkOpen') } }
 document.addEventListener('input', e => { const m = e.target.dataset && e.target.dataset.fq; if (m) fgT(m) });
 /*FGU-END*/
 /*BCU*/
@@ -5693,7 +5693,7 @@ A.pip = async () => {
   if (!window.isSecureContext) return say('Cửa sổ nổi chỉ hoạt động trên trang https hoặc localhost.', 1);
   if (PW) { try { PW.focus() } catch (e) {} return }
   try { PW = await documentPictureInPicture.requestWindow({ width: 310, height: 480 }) } catch (e) { PW = 0; return say('Không mở được cửa sổ nổi (trình duyệt từ chối hoặc cần bấm trực tiếp vào nút).', 1) }
-  const d = PW.document; uiSoundBind(d); pipUpd.sg = ''; pipUpd.ak = ''; pipUpd.rc = '';
+  const d = PW.document; pipUpd.sg = ''; pipUpd.ak = ''; pipUpd.rc = '';
   d.head.innerHTML = '<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Cổ Tu</title><style>' + PCSS + pipExtraCSS + '</style>';
   d.body.innerHTML = '<section id="c1"><div id="clockrow"><span>Giờ địa phương</span><time id="cnd-clock-value">--:--:--</time></div><div id="n"><span id="pa"></span><b id="pn"></b><span id="ps"></span></div><div style="text-align:center;color:#a4b4bb;font-size:11px">Thời gian nhập định</div><div id="pt"></div><div id="pb"><i id="pi"></i></div><div id="pg"><span id="pc"></span><span id="px"></span></div><div id="pq">' + PQH('hq0') + PQH('hq1') + '</div><div id="pk"></div></section>' +
     '<section id="c2"><button id="musicToggle" aria-expanded="true" aria-controls="musicControls">Nhạc tu hành ▾</button><div id="musicControls"><div id="mn"><span id="mt">Chưa chọn bài nhạc</span><button id="mpo" data-a="mpo">Tắt nhạc</button></div><div id="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div id="mc"><button id="mpp" data-a="mpp" aria-label="Bài trước"></button><button id="mpt" data-a="mpt"></button><button id="mpn" data-a="mpn"></button></div><div id="mv"><label for="mvol">Âm lượng</label><input id="mvol" type="range" min="0" max="100" step="1" aria-label="Âm lượng nhạc"><b id="mvl"></b></div><div id="pv"></div></div></section>';
@@ -5752,30 +5752,6 @@ if (mig) save();
 /* ---- Modal hợp luyện + mở khóa âm thanh ---- */
 const unlockAu = () => { if (AC && AC.state === 'running') return; if (au()) ambOn(); else if (AC) { try { AC.resume().then(() => ambOn(), () => {}) } catch (e) {} } };
 ['pointerdown', 'touchend', 'keydown', 'click'].forEach(e => addEventListener(e, unlockAu, { passive: true, capture: true }));
-/* Phản hồi ngắn cho nút không có SFX riêng. Bắt một lần theo thao tác
-   thật, không phát thêm cho nút ủy quyền bằng .click() hoặc khi kéo bản đồ. */
-function uiClickSound(e) {
-  if (!e.isTrusted || !e.target.closest || !S.set.snd) return;
-  const b = e.target.closest('button, a[href], summary, [role="button"], input[type="button"], input[type="submit"]');
-  if (!b || b.matches(':disabled') || b.closest('[inert], [aria-disabled="true"]')) return;
-  if (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key) || !b.matches('[role="button"]:not(button):not(a)'))) return;
-  const seq = toneSeq, at = performance.now();
-  unlockAu();
-  setTimeout(() => {
-    const tap = () => {
-      if ((e.type !== 'click' || !e.defaultPrevented) && toneSeq === seq && performance.now() - at < 350)
-        sfx.uiPress();
-    };
-    if (AC && AC.state !== 'running') {
-      try { AC.resume().then(tap, () => {}) } catch (_) {}
-    } else tap();
-  }, 0);
-}
-function uiSoundBind(doc) {
-  doc.addEventListener('click', uiClickSound, true);
-  doc.addEventListener('keydown', uiClickSound, true);
-}
-uiSoundBind(document);
 let FZ = null;
 const FZG = '乾坤震巽坎離艮兌天地玄黃宇宙洪荒';
 function fzSvg(t, xian) { if(potato())return '';
