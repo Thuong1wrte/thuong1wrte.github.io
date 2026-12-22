@@ -81,7 +81,7 @@ const locked=has&&!retrying,draft=retrying?retryDraft:draftFor(q);
 document.querySelector('#options').innerHTML=q.o.map((o,k)=>`<button type=button class="answer ${locked?k===q.k?'yes':A[q.id]===k?'no':'':draft===k?'selected':retrying&&retryChoice===k?'no':''}" onclick="pick(${k})"${locked?' aria-disabled="true"':` aria-pressed="${draft===k}"`}><span class=original-option>${o}</span></button>`).join('');
 const missed=wrong(q);
 const retryButton='<div class=retry-actions><button type=button id=retry-start onclick="beginRetry()">Làm lại câu này</button></div>';
-document.querySelector('#msg').innerHTML=retrying?(retryChoice===null?'':'<div class="feedback retry-feedback no"><b>Chưa đúng, thử lại nhé.</b></div>'):has?`<div class="feedback ${missed?'no':'yes'}"><b>${(missed?'Lần đầu chọn '+letters[A[q.id]]+' (tính sai). ':'')+(q.fix?'Đáp án đề xuất: ':'Đáp án gốc: ')}${letters[q.k]}</b> ${q.fix?'<span class=tag>'+q.fix+'</span>':''}${missed&&reviewed(q)?'<p class=explain-note>Đã làm lại đúng. Kết quả lần đầu vẫn tính sai.</p>':''}${explainAnswer(q)}${missed?retryButton:''}</div>`:'<p class="muted answer-note">Chọn hoặc đổi đáp án, rồi bấm <b>Kiểm tra</b> để chấm.</p>';
+document.querySelector('#msg').innerHTML=retrying?(retryChoice===null?'':'<div class="feedback retry-feedback no"><b>Chưa đúng, thử lại nhé.</b></div>'):has?`<div class="feedback ${missed?'no':'yes'}"><b>${(missed?'Lần đầu chọn '+letters[A[q.id]]+' (tính sai). ':'')+(q.fix?'Đáp án đề xuất: ':'Đáp án gốc: ')}${letters[q.k]}</b> ${q.fix?'<span class=tag>'+q.fix+'</span>':''}${reviewed(q)?'<p class=explain-note>Đã làm lại đúng.</p>':''}${explainAnswer(q)}${missed?retryButton:''}</div>`:'<p class="muted answer-note">Chọn hoặc đổi đáp án, rồi bấm <b>Kiểm tra</b> để chấm.</p>';
 document.querySelector('#check').hidden=locked;
 const next=document.querySelector('#next');
 next.classList.toggle('primary',locked);
@@ -104,17 +104,17 @@ function checkAnswer(){
  }
  if(retrying){
    retryDraft=null;
-   if(k===q.k){markReviewed(q);save();endRetry()}
+   if(k===q.k){A[q.id]=k;markReviewed(q);save();endRetry();document.querySelector('#next')?.focus({preventScroll:true})}
    else{retryChoice=k;paint();document.querySelectorAll('#options button')[k]?.focus({preventScroll:true})}
    return;
  }
- // Only the first confirmed answer is graded; retries never mutate A.
+ // Save the confirmed answer. A correct retry updates it in place.
  A[q.id]=k;delete state.drafts[reviewKey()][q.id];save();paint();
  const target=wrong(q)?document.querySelector('#retry-start'):document.querySelector('#next');
  target?.focus({preventScroll:true});
  target?.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function result(){let [n,w]=stats(queue);prev=-1;app.innerHTML=`<header><button onclick="home()">‹ Mục lục</button><strong>KẾT QUẢ</strong></header><section class=hero><h1>${n-w} / ${queue.length} câu đúng</h1><p>${w} sai · ${queue.length-n} chưa làm · ${n?((n-w)*10/n).toFixed(1):'–'}/10 trên số câu đã làm</p><nav>${n<queue.length?'<button onclick="go(queue.findIndex(q=>!done(q)))">Làm câu còn thiếu</button>':''}${w?'<button onclick="retry(queue)">Làm lại câu sai</button>':''}<button onclick="go(0)">Xem lại từ đầu</button>${state.view==='parts'?'<button onclick="resetPart()">Làm lại phần này</button>':''}</nav></section><h2 style="margin-top:20px">Xem lại từng câu</h2>${queue.map((q,j)=>`<button class="topic ${done(q)?wrong(q)?'no':'yes':''}" onclick="go(${j})">Câu ${q.no} · ${q.title} · ${done(q)?wrong(q)?letters[A[q.id]]+' → '+letters[q.k]+(reviewed(q)?' · Đã làm lại đúng':''):'Đúng':'Chưa làm'}</button>`).join('')}`;window.scrollTo(0,0)}
+function result(){let [n,w]=stats(queue);prev=-1;app.innerHTML=`<header><button onclick="home()">‹ Mục lục</button><strong>KẾT QUẢ</strong></header><section class=hero><h1>${n-w} / ${queue.length} câu đúng</h1><p>${w} sai · ${queue.length-n} chưa làm · ${n?((n-w)*10/n).toFixed(1):'–'}/10 trên số câu đã làm</p><nav>${n<queue.length?'<button onclick="go(queue.findIndex(q=>!done(q)))">Làm câu còn thiếu</button>':''}${w?'<button onclick="retry(queue)">Làm lại câu sai</button>':''}<button onclick="go(0)">Xem lại từ đầu</button>${state.view==='parts'?'<button onclick="resetPart()">Làm lại phần này</button>':''}</nav></section><h2 style="margin-top:20px">Xem lại từng câu</h2>${queue.map((q,j)=>`<button class="topic ${done(q)?wrong(q)?'no':'yes':''}" onclick="go(${j})">Câu ${q.no} · ${q.title} · ${done(q)?wrong(q)?letters[A[q.id]]+' → '+letters[q.k]:(reviewed(q)?'Đúng · Đã làm lại':'Đúng'):'Chưa làm'}</button>`).join('')}`;window.scrollTo(0,0)}
 function extrasUnits(){return Array.from({length:5},(_,i)=>({label:'Passage '+(i+1),ids:[56+i]}))}
 const unitGroups=[
  {label:'Announcement',units:Array.from({length:5},(_,i)=>({label:'Part '+roman[i],ids:[2*i,2*i+1]}))},
