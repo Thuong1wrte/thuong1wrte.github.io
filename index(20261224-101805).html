@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="description" content="Không gian học tập và dự án cá nhân của Thương. Truy cập các quiz lớp 12 và Cổ Tu.">
+<title>My Little Universe · Thương</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23514bcc'/%3E%3Cpath d='M24 7v34M7 24h34M12 12l24 24m0-24L12 36' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Apply the saved theme before the first paint. */
+try { const t = localStorage.getItem('mlu-home-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<style>
+:root {
+ color-scheme:light;
+ --bg:#f6f7fb; --card:#fff; --text:#202439; --muted:#666e83; --line:#e2e5ef;
+ --accent:#514bcc; --accent-soft:#eeedfd; --shadow:0 4px 22px #25305d08; --shadow-hover:0 12px 30px #25305d12;
+ --hero:#e9e8fd; --hero-end:#f0f4ff; --hero-text:#343264; --ring:#514bcc; --game:#121e2a;
+}
+@media(prefers-color-scheme:dark) {
+ :root[data-theme=auto] { color-scheme:dark; --bg:#11141e; --card:#191e2b; --text:#eef0f8; --muted:#a5adbf; --line:#303749; --accent:#aaa7ff; --accent-soft:#2b294b; --shadow:0 4px 22px #0002; --shadow-hover:0 12px 30px #0004; --hero:#232443; --hero-end:#202d44; --hero-text:#dcddff; --ring:#aba7ff; --game:#0a1722; }
+}
+:root[data-theme=dark] { color-scheme:dark; --bg:#11141e; --card:#191e2b; --text:#eef0f8; --muted:#a5adbf; --line:#303749; --accent:#aaa7ff; --accent-soft:#2b294b; --shadow:0 4px 22px #0002; --shadow-hover:0 12px 30px #0004; --hero:#232443; --hero-end:#202d44; --hero-text:#dcddff; --ring:#aba7ff; --game:#0a1722; }
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+svg{width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shell{width:min(100% - 40px,1000px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.025em}
+.brand-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;color:#fff;background:linear-gradient(140deg,#655de9,#4842b9)}
+.brand-icon svg{width:23px;height:23px}
+.brand small{display:block;font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.025em;color:var(--muted)}
+.theme{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:156px;border:1px solid var(--line);border-radius:24px;padding:28px 32px;background:linear-gradient(115deg,var(--hero),var(--hero-end))}
+.hero-copy{position:relative;z-index:1;max-width:76%}
+.eyebrow{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.055em;color:var(--accent)}
+.eyebrow::before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.13;margin:9px 0 6px;letter-spacing:-.038em;color:var(--hero-text)}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.orbit{position:absolute;right:5%;top:50%;width:200px;height:200px;transform:translateY(-50%);color:var(--accent);opacity:.65;pointer-events:none}
+.orbit svg{width:100%;height:100%;stroke-width:1}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:25px 2px 12px}
+h2{font-size:18px;line-height:1.3;margin:0;letter-spacing:-.025em}
+.count{font-size:12px;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{--c:#4d45bd;--t:#eeecfd;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px 14px;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--t);color:var(--c)}
+.icon svg{width:23px;height:23px}
+.card-arrow{color:var(--muted);width:17px;height:17px;transition:transform .18s,color .18s}
+.card h3{margin:0;font-size:16px;letter-spacing:-.025em;line-height:1.3}
+.card p{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:var(--shadow-hover)}.card:hover .card-arrow,.project:hover .card-arrow{transform:translateX(3px);color:var(--accent)}}
+.card:active,.project:active{transform:scale(.985)}
+.en{--c:#5143b8;--t:#efedff}.physics{--c:#1763a5;--t:#e6f1ff}.chem{--c:#197853;--t:#dff5e9}.history{--c:#a7651d;--t:#fff1dc}.geo{--c:#0a7784;--t:#dff5f4}.cs{--c:#ba4871;--t:#fde8f1}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .en{--c:#bab0ff;--t:#32304f}:root[data-theme=auto] .physics{--c:#8fc7ff;--t:#233b53}:root[data-theme=auto] .chem{--c:#8de0b3;--t:#244337}:root[data-theme=auto] .history{--c:#f5c176;--t:#443526}:root[data-theme=auto] .geo{--c:#7ae0e1;--t:#1c444a}:root[data-theme=auto] .cs{--c:#ff9cc1;--t:#482b40}}
+:root[data-theme=dark] .en{--c:#bab0ff;--t:#32304f}
+:root[data-theme=dark] .physics{--c:#8fc7ff;--t:#233b53}
+:root[data-theme=dark] .chem{--c:#8de0b3;--t:#244337}
+:root[data-theme=dark] .history{--c:#f5c176;--t:#443526}
+:root[data-theme=dark] .geo{--c:#7ae0e1;--t:#1c444a}
+:root[data-theme=dark] .cs{--c:#ff9cc1;--t:#482b40}
+.project{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;min-height:105px;background:linear-gradient(120deg,var(--game),#1b3636);color:#f2fbf6;padding:18px 20px;border-radius:19px;border:1px solid #34504b;box-shadow:var(--shadow);transition:transform .18s}
+.project-mark{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#a3e9c015;border:1px solid #a3e9c033;color:#b0f0cc}
+.project-mark svg{height:44px;width:44px;stroke-width:1.35}
+.project-copy{flex:1;z-index:1}
+.project-copy h3{font-size:23px;letter-spacing:-.04em;margin:3px 0 2px;line-height:1.1}
+.project-copy p{font-size:12px;margin:0;color:#b8d1c7}
+.project-tag{font-size:10px;font-weight:700;letter-spacing:.07em;color:#a0d8ba}
+.project .card-arrow{color:#cce9d9;width:21px;height:21px;z-index:1}
+.project::after{content:"";position:absolute;inset:auto -18px -100px auto;width:260px;height:260px;border:1px solid #a6dfc020;border-radius:50%;box-shadow:0 0 0 25px #a6dfc009,0 0 0 50px #a6dfc007;pointer-events:none}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 2px 27px;font-size:12px;color:var(--muted)}
+footer a{display:inline-flex;gap:6px;align-items:center}footer a:hover{color:var(--accent)}footer svg{width:15px;height:15px}
+@media(min-width:900px){.card{min-height:129px}.hero{min-height:177px}.project{min-height:112px}}
+@media(max-width:620px){.shell{width:calc(100% - 28px)}.top{padding-block:14px}.brand-icon{width:35px;height:35px}.theme{width:39px;height:39px}.hero{border-radius:20px;min-height:130px;padding:19px 17px}.hero-copy{max-width:85%}.hero p{font-size:12px;max-width:250px}.orbit{right:-45px;width:155px;height:155px;opacity:.32}.section-head{margin-top:20px;margin-bottom:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{border-radius:15px;padding:12px;gap:8px}.icon{width:35px;height:35px;border-radius:10px}.icon svg{width:20px;height:20px}.card h3{font-size:15px}.card p{font-size:11px;margin-top:2px}.project{padding:14px;min-height:92px;gap:12px;border-radius:16px}.project-mark{width:52px;height:52px;border-radius:13px}.project-mark svg{width:35px;height:35px}.project-copy h3{font-size:21px}footer{padding-block:18px}}
+@media(max-width:340px){.shell{width:calc(100% - 20px)}.hero-copy{max-width:100%}.orbit{opacity:.13}.grid{gap:7px}.card{padding:10px}.card p{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell top">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4m0-13.4L5.3 18.7"/></svg></span><span>My Little Universe<small>Không gian của Thương</small></span></div>
+  <button class="theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15a8.7 8.7 0 0 1-11.7-11.7A8.8 8.8 0 1 0 20.8 15Z"/></svg></button>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="welcome">
+    <div class="hero-copy"><span class="eyebrow">MY UNIVERSE</span><h1 id="welcome">Hôm nay học gì?</h1><p>Mỗi ngày tiến bộ một chút. Bắt đầu từ môn học bạn chọn.</p></div>
+    <div class="orbit" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="56" opacity=".55"/><circle cx="100" cy="100" r="77" stroke-dasharray="2 7" opacity=".5"/><ellipse cx="100" cy="100" rx="88" ry="24" transform="rotate(-33 100 100)"/><path d="M100 69v62M69 100h62M78 78l44 44m0-44-44 44" stroke-width="1.4"/><circle cx="42" cy="140" r="4" fill="currentColor" stroke="none"/><circle cx="159" cy="60" r="3" fill="currentColor" stroke="none"/><circle cx="100" cy="100" r="9" fill="currentColor" fill-opacity=".18"/></svg></div>
+  </section>
+  <section aria-labelledby="courses">
+    <div class="section-head"><h2 id="courses">Ôn tập lớp 12</h2><span class="count">6 môn học</span></div>
+    <!-- Thêm môn mới: sao chép một thẻ .card, đổi liên kết, tên môn và mô tả. -->
+    <div class="grid">
+      <a class="card en" href="https://thuong1wrte.github.io/quiz/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h7M8.5 5V3M5 8c1 3 3 5 7 7M12 5c-1 4-4 8-8 10M13 19l4-10 4 10m-6.7-3h5.4"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Tiếng Anh</h3><p>Luyện Part &amp; luyện đề</p></div>
+      </a>
+      <a class="card physics" href="https://thuong1wrte.github.io/lyck/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Vật lí</h3><p>Luyện đề &amp; bài 8–12</p></div>
+      </a>
+      <a class="card chem" href="https://thuong1wrte.github.io/hoa/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4.7 18.2a1.8 1.8 0 0 0 1.5 2.8h11.6a1.8 1.8 0 0 0 1.5-2.8L14 10V3M8 15h8"/><circle cx="12" cy="17.6" r=".8" fill="currentColor" stroke="none"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Hóa học</h3><p>Ôn tập cuối kì I</p></div>
+      </a>
+      <a class="card history" href="https://thuong1wrte.github.io/su/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16L12 3 4 9ZM4 20h16M6 17h12M7 10v7m5-7v7m5-7v7"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Lịch sử</h3><p>Ôn tập cuối kì I</p></div>
+      </a>
+      <a class="card geo" href="https://thuong1wrte.github.io/dia/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18M5.5 6.5h13M5.5 17.5h13"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Địa lí</h3><p>Ôn tập cuối kì I</p></div>
+      </a>
+      <a class="card cs" href="https://thuong1wrte.github.io/tin/">
+        <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m9 8-3 3 3 3m6-6 3 3-3 3M8 21h8m-4-3v3"/></svg></span><svg class="card-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><h3>Tin học</h3><p>Ôn tập cuối kì I</p></div>
+      </a>
+    </div>
+  </section>
+  <section aria-labelledby="projects">
+    <div class="section-head"><h2 id="projects">Dự án cá nhân</h2></div>
+    <a class="project" href="https://thuong1wrte.github.io/cotu/">
+      <span class="project-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="13" opacity=".6"/><path d="M7 37c7-1 11-5 17-5s10 4 17 5M15 31l9-6 9 6M10 38h28M24 5v5M8 21H4m36 0h4"/><circle cx="24" cy="16" r="3.5"/><path d="M24 20v10m-7-3 7-5 7 5"/></svg></span>
+      <div class="project-copy"><span class="project-tag">GAME TU TIÊN</span><h3>Cổ Tu</h3><p>Tu luyện, khám phá và xây dựng phúc địa.</p></div>
+      <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </section>
+</main>
+<footer class="shell"><span>My Little Universe · Thuong1wrte</span><a href="https://github.com/Thuong1wrte/thuong1wrte.github.io" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5"/></svg>GitHub</a></footer>
+<script>
+(function(){
+ const button=document.getElementById('theme'),root=document.documentElement,media=matchMedia('(prefers-color-scheme: dark)');
+ function dark(){return root.dataset.theme==='dark'||(root.dataset.theme==='auto'&&media.matches)}
+ function update(){
+  const isDark=dark();
+  button.setAttribute('aria-label',isDark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');
+  button.title=button.getAttribute('aria-label');
+  button.innerHTML=isDark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15a8.7 8.7 0 0 1-11.7-11.7A8.8 8.8 0 1 0 20.8 15Z"/></svg>';
+  document.querySelector('meta[name="theme-color"]').content=isDark?'#11141e':'#f6f7fb';
+ }
+ button.addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('mlu-home-theme',root.dataset.theme)}catch(_){}update()});
+ if(media.addEventListener)media.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>
