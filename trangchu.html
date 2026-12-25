@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Không gian học tập và sáng tạo của tôi. Chọn quiz để ôn tập hoặc khám phá dự án cá nhân của Thương.">
+<meta name="theme-color" content="#f5f8f6">
+<title>My Little Universe · Thương</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23216559%22%2F%3E%3Cpath%20fill%3D%22%23ffdc95%22%20d%3D%22M22%205a6.1%206.1%200%201%200%205.9%208A5.9%205.9%200%200%201%2022%205Z%22%2F%3E%3Cpath%20fill%3D%22%23fffdf1%22%20d%3D%22M7%2017q6.6.1%2012%205v11Q13%2029%207%2029Z%22%2F%3E%3Cpath%20fill%3D%22%23a0e2cf%22%20d%3D%22M33%2017q-6.6.1-12%205v11q6-4%2012-4Z%22%2F%3E%3Cpath%20fill%3D%22%23fffdf1%22%20d%3D%22M11%2010h1.5v4H11zm-1.25%201.25h4v1.5h-4z%22%2F%3E%3Ccircle%20fill%3D%22%23fffdf1%22%20cx%3D%2230%22%20cy%3D%227.8%22%20r%3D%221.1%22%2F%3E%3C%2Fsvg%3E">
+<script>
+const themeKey='mlu-home-theme';
+const root=document.documentElement;
+function readTheme(){
+ try {return localStorage.getItem(themeKey)} catch {return 'auto'}
+}
+function validTheme(t){return t==='light'||t==='dark'?t:'auto'}
+const system=matchMedia('(prefers-color-scheme: dark)');
+let preference=validTheme(readTheme());
+root.dataset.theme=preference==='auto'?(system.matches?'dark':'light'):preference;
+</script>
+<style>
+:root{
+ color-scheme:light;
+ --bg:#f5f8f6;--card:#fff;--text:#192e2b;--muted:#586d68;--line:#dce6e1;
+ --accent:#206759;--tint:#e3f1eb;--sky:#e3f2ec;--sky-end:#cce7e1;
+ --title:#153f38;--sub:#44655e;--orbit:#418e80;--star:#318475;--moon:#ffe0a1;
+ --planet-light:#c8f1d9;--planet:#71bdb0;--planet-shade:#28796f;--rim:#fffdf1;
+ --shadow:0 3px 10px #15382c05,0 1px 2px #15382c04;
+ --lift:0 7px 18px #1a423411;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#101a1b;--card:#192628;--text:#e7f0ec;--muted:#a3b9b4;--line:#2b3e3e;
+ --accent:#91d8bf;--tint:#254239;--sky:#183633;--sky-end:#14303a;
+ --title:#e2f7ee;--sub:#b2d1c7;--orbit:#7ac9b6;--star:#acecd6;--moon:#ffde9a;
+ --planet-light:#bce8d2;--planet:#4aab9a;--planet-shade:#18535c;--rim:#e1fff8;
+ --shadow:0 3px 10px #0001;--lift:0 7px 20px #0003;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,a{color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:none;font:inherit;padding:0}
+a{text-decoration:none}
+h1,h2,h3,p{margin:0}
+svg{width:20px;height:20px;display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.shell{width:min(100% - 56px,1000px);margin-inline:auto}
+header,footer,.brand,.theme,.theme button,.symbol,.icon,.link,.repo{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:10px}
+header{padding:20px 0}
+.brand{gap:10px;font-size:17px;line-height:1.2;font-weight:720;letter-spacing:-.035em}
+.symbol{width:38px;height:38px;border-radius:12px;justify-content:center;background:none;color:#f2fff9}
+.symbol svg{width:100%;height:100%;stroke:none}
+.theme{gap:2px;padding:3px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.theme button{height:34px;width:38px;justify-content:center;border-radius:10px;color:var(--muted);transition:background-color .16s,color .16s}
+.theme svg{width:18px;height:18px}
+.theme button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;min-height:166px;padding:30px 4%;border-radius:23px;background:linear-gradient(108deg,var(--sky) 31%,var(--sky-end))}
+.hero:after{content:"";position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--orbit) 13%,transparent);border-radius:inherit;pointer-events:none}
+h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.052em;line-height:1.15;font-weight:730;color:var(--title)}
+.hero p{margin-top:8px;font-size:16px;color:var(--sub)}
+.scene{position:absolute;z-index:-1;right:0;top:0;height:100%;width:49%;stroke:none;overflow:visible;pointer-events:none}
+h2{font-size:20px;font-weight:700;letter-spacing:-.035em;line-height:1.3;margin:25px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.link{gap:14px;min-width:0;padding:18px;min-height:84px;background:var(--card);border-radius:17px;border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .18s,box-shadow .18s,transform .18s;--tone:var(--day)}
+[data-theme=dark] .link{--tone:var(--night)}
+.icon{flex-shrink:0;width:46px;height:46px;justify-content:center;border-radius:14px;color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,var(--card))}
+.icon svg{width:24px;height:24px}
+.copy{min-width:0;overflow-wrap:anywhere}
+h3{font-size:17px;line-height:1.35;font-weight:680;letter-spacing:-.026em}
+.copy p{margin-top:3px;font-size:13px;color:var(--muted);line-height:1.45}
+.arrow{margin-left:auto;height:17px;width:17px;color:var(--muted);opacity:.76;transition:transform .18s,color .18s}
+.projects{display:grid;gap:12px}
+.project{position:relative;isolation:isolate;overflow:hidden;min-height:108px;padding:19px 24px;border-radius:18px;gap:18px;background:#173236;color:#fff8e9;border-color:#294749}
+.project .icon{width:59px;height:59px;color:var(--night);background:#fff5c80a;border:1px solid #eed8a341;border-radius:50%}
+.project .icon svg{width:40px;height:40px;stroke-width:1.45}
+.project .copy{max-width:60%}
+.project h3{font:600 26px/1.2 Georgia,"Times New Roman",serif;letter-spacing:0}
+.project .copy p{color:#cbded9}
+.project .arrow{opacity:1;color:#f7edd2;width:21px;height:21px}
+.project .scene{width:57%;mask-image:linear-gradient(to right,transparent,#000 34%)}
+.project:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#173236 30%,transparent 62%);pointer-events:none}
+.project .scene{z-index:-2}
+footer{margin-top:24px;padding:14px 0 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.repo{gap:6px;font-weight:550;min-height:28px}
+.repo svg{width:15px;height:15px}
+.link:active,.theme button:active{transform:scale(.987)}
+@media(hover:hover) and (pointer:fine){
+ .theme button:hover,.repo:hover{color:var(--accent)}
+ .theme button:hover{background:var(--tint)}
+ .link:hover{border-color:color-mix(in srgb,var(--tone) 55%,var(--line));box-shadow:var(--lift);transform:translateY(-2px)}
+ .link:hover .arrow{transform:translateX(3px);color:var(--tone);opacity:1}
+ .project:hover .arrow{color:var(--night)}
+}
+@media(max-width:940px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{min-height:150px}
+ .hero .scene{width:45%;right:-3%}
+ .hero p{font-size:14px}
+ .project .scene{right:-4%}
+ .project:before{background:linear-gradient(90deg,#173236 30%,#173236cc 49%,transparent 69%)}
+}
+@media(max-width:690px){
+ .shell{width:calc(100% - 32px)}
+ header{padding:14px 0}
+ .brand{font-size:15px;gap:7px}
+ .symbol{width:33px;height:33px;border-radius:11px}
+ .symbol svg{width:100%;height:100%}
+ .theme button{width:35px;height:35px}
+ .hero{border-radius:18px;padding:21px 18px;min-height:132px}
+ h1{font-size:clamp(22px,6.1vw,29px);letter-spacing:-.045em}
+ .hero p{font-size:13px;line-height:1.45;max-width:205px;text-wrap:balance;margin-top:6px}
+ .hero .scene{width:min(60vw,295px);right:-10%}
+ .hero .far{display:none}
+ h2{font-size:18px;margin:20px 0 10px}
+ .grid{gap:10px}
+ .grid .link{gap:10px;padding:12px;min-height:70px;border-radius:15px}
+ .icon{width:36px;height:36px;border-radius:11px}
+ .icon svg{width:21px;height:21px}
+ .grid .arrow{width:15px;height:15px}
+ h3{font-size:16px}
+ .copy p{font-size:12px;margin-top:2px}
+ .project{padding:15px;gap:12px;min-height:96px}
+ .project .copy{max-width:48%}
+ .project .scene{width:78%;right:-6%;mask-image:linear-gradient(to right,transparent,#000 32%)}
+ .project:before{background:linear-gradient(90deg,#173236 20%,#173236dd 41%,transparent 62%)}
+ .project .icon{display:none}
+ .project h3{font-size:23px}
+ .project .arrow{width:18px;height:18px}
+ footer{font-size:11px;margin-top:18px;padding:10px 0 16px}
+}
+@media(max-width:370px){
+ .shell{width:calc(100% - 24px)}
+ .theme button{width:31px}
+ .brand{font-size:14px}
+ .grid{grid-template-columns:1fr;gap:8px}
+ .grid .link{flex-direction:row;align-items:center;gap:12px;min-height:72px;padding:12px 14px}
+ .grid .arrow{position:static}
+ .hero .scene{right:-12%;width:57vw;opacity:.8}
+ .project .scene{right:-11%}
+ .hero p{max-width:177px}
+}
+@media(max-width:325px){.brand .symbol{display:flex;width:28px;height:28px}.brand{font-size:13px;gap:5px}.theme button{width:28px}.hero .scene{opacity:.62}.hero{padding:17px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.link,.theme button,.arrow{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="brand"><span class="symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#216559"/><path fill="#ffdc95" d="M22 5a6.1 6.1 0 1 0 5.9 8A5.9 5.9 0 0 1 22 5Z"/><path fill="#fffdf1" d="M7 17q6.6.1 12 5v11Q13 29 7 29Z"/><path fill="#a0e2cf" d="M33 17q-6.6.1-12 5v11q6-4 12-4Z"/><path fill="#fffdf1" d="M11 10h1.5v4H11zm-1.25 1.25h4v1.5h-4z"/><circle fill="#fffdf1" cx="30" cy="7.8" r="1.1"/></svg></span>My Little Universe</div>
+  <div class="theme" role="group" aria-label="Giao diện">
+    <button type="button" data-mode="light" aria-label="Sáng" title="Sáng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <button type="button" data-mode="dark" aria-label="Tối" title="Tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3 7.4 7.4 0 0 0 21 13.2Z"/></svg></button>
+    <button type="button" data-mode="auto" aria-label="Tự động theo thiết bị" title="Tự động theo thiết bị"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M12 17.5v3M8 21h8"/></svg></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="welcome">
+    <div><h1 id="welcome">My Little Universe</h1><p>Không gian học tập và sáng tạo của tôi</p></div>
+    <svg class="scene" aria-hidden="true" viewBox="0 0 490 166" preserveAspectRatio="xMaxYMid meet">
+      <defs>
+        <radialGradient id="sphere" cx="26%" cy="17%" r="87%">
+          <stop stop-color="var(--planet-light)"/><stop offset=".55" stop-color="var(--planet)"/><stop offset="1" stop-color="var(--planet-shade)"/>
+        </radialGradient>
+        <clipPath id="disc"><circle r="55"/></clipPath>
+        <path id="twinkle" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z"/>
+      </defs>
+      <g class="far" stroke="var(--orbit)" stroke-width="1">
+        <ellipse cx="296" cy="85" rx="224" ry="83" transform="rotate(-18 296 85)" opacity=".28"/>
+        <ellipse cx="296" cy="85" rx="258" ry="106" transform="rotate(-18 296 85)" stroke-dasharray="1 7" opacity=".45"/>
+        <path d="M82 10L153 42 185 21" opacity=".24"/>
+        <g fill="var(--star)" stroke="none"><circle cx="82" cy="10" r="2"/><circle cx="153" cy="42" r="2.5"/><circle cx="185" cy="21" r="2"/></g>
+      </g>
+      <g fill="var(--star)">
+        <use href="#twinkle" transform="translate(139 96) scale(.8)"/>
+        <use href="#twinkle" transform="translate(399 104)"/>
+        <use href="#twinkle" transform="translate(230 28) scale(.53)"/>
+        <use href="#twinkle" transform="translate(446 50) scale(.54)"/>
+        <circle cx="369" cy="39" r="2.3"/><circle cx="364" cy="147" r="2"/><circle cx="180" cy="71" r="1.6"/><circle cx="60" cy="107" r="1.4"/>
+      </g>
+      <g transform="translate(296 83) rotate(-22)">
+        <ellipse rx="115" ry="25" stroke="var(--orbit)" opacity=".62" stroke-width="1.2"/>
+        <ellipse rx="103" ry="19" stroke="var(--rim)" stroke-width="5" opacity=".88"/>
+        <circle r="55" fill="url(#sphere)"/>
+        <g clip-path="url(#disc)" fill="var(--rim)" opacity=".2">
+          <path d="M-50-39Q-3-10 56-44V-22Q0 4-62-27Z"/>
+          <path d="M-58-18Q0 12 62-17V-13Q0 18-58-14Z"/>
+          <path d="M-66 18Q5 52 60 13V27Q0 65-66 28Z"/>
+        </g>
+        <path d="M-103 0A103 19 0 0 0 103 0" stroke="var(--rim)" stroke-width="5"/>
+        <path d="M-115 0A115 25 0 0 0 115 0" stroke="var(--orbit)" stroke-width="1.2"/>
+      </g>
+      <circle cx="191" cy="128" r="10" fill="var(--moon)"/>
+      <circle cx="425" cy="27" r="7" fill="url(#sphere)"/>
+      <circle cx="189" cy="127" r="13" stroke="var(--rim)" opacity=".65"/>
+      <use href="#twinkle" transform="translate(393 126) scale(.46)" fill="var(--star)"/>
+    </svg>
+  </section>
+  <section aria-labelledby="courses"><h2 id="courses">Học tập</h2><div class="grid" id="subjects"></div></section>
+  <section aria-labelledby="projects"><h2 id="projects">Dự án cá nhân</h2><div class="projects" id="personal"></div></section>
+</main>
+<footer class="shell"><span>My Little Universe · Thuong1wrte</span><a class="repo" href="https://github.com/Thuong1wrte/thuong1wrte.github.io" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5"/></svg>GitHub</a></footer>
+<!--
+  BEGIN HOME_DATA
+  Chỉ sửa JSON bên dưới khi muốn đổi hoặc thêm thẻ. Thứ tự trong mảng là thứ tự hiển thị.
+  name = tiêu đề, description = mô tả tùy chọn, icon = tên trong ICONS, color và darkColor = màu nhấn.
+  url = đường dẫn trên website. Khi mở file trực tiếp, các liên kết dùng địa chỉ site.
+  illustration = "mountains" để dùng tranh Cổ Tu, bỏ trường này cho dự án không cần tranh.
+-->
+<script type="application/json" id="HOME_DATA">
+{
+  "site": "https://thuong1wrte.github.io/",
+  "subjects": [
+    {"name":"Quiz 1","icon":"languages","color":"#237966","darkColor":"#8cd9bd","url":"/quiz1/"},
+    {"name":"Quiz 2","icon":"atom","color":"#326fa0","darkColor":"#98ccf1","url":"/quiz2/"},
+    {"name":"Quiz 3","icon":"flask","color":"#547b37","darkColor":"#b0d38e","url":"/quiz3/"},
+    {"name":"Quiz 4","icon":"temple","color":"#a86b24","darkColor":"#f3c276","url":"/quiz4/"},
+    {"name":"Quiz 5","icon":"globe","color":"#167989","darkColor":"#87d5df","url":"/quiz5/"},
+    {"name":"Quiz 6","icon":"monitor","color":"#ad5648","darkColor":"#f3b4a4","url":"/quiz6/"}
+  ],
+  "projects": [
+    {"name":"Cổ Tu","description":"Tu luyện, khám phá và xây dựng phúc địa.","icon":"meditate","color":"#bb9450","darkColor":"#efd69f","url":"/cotu/","illustration":"mountains"}
+  ]
+}
+</script>
+<!-- END HOME_DATA -->
+<template id="mountains">
+  <svg class="scene" viewBox="0 0 580 112" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="mist" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#16383d"/><stop offset=".59" stop-color="#598581"/><stop offset="1" stop-color="#caca9e"/>
+      </linearGradient>
+      <linearGradient id="dusk"><stop stop-color="#173236"/><stop offset=".44" stop-color="#173236" stop-opacity=".1"/><stop offset=".72" stop-color="#173236" stop-opacity="0"/><stop offset="1" stop-color="#0b282f" stop-opacity=".4"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#ffeabc" stop-opacity=".68"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+      <path id="pine" d="M0 0L-3 9H-1L-6 15H-3L-8 23H-4L-10 31H-1V38H1V31H10L4 23H8L3 15H6L1 9H3Z"/>
+      <path id="roof" d="M-19-3Q-15 0-9-2L0-6L9-2Q15 0 19-3Q16 3 8 3H-8Q-16 3-19-3"/>
+    </defs>
+    <path fill="url(#mist)" d="M0 0H580V112H0Z"/>
+    <circle cx="341" cy="43" r="84" fill="url(#halo)"/>
+    <circle cx="341" cy="43" r="25" fill="#f4e3b6"/>
+    <g fill="#fff0bf">
+      <circle cx="165" cy="24" r="1"/><circle cx="288" cy="12" r="1"/><circle cx="411" cy="26" r=".8"/><circle cx="505" cy="19" r="1.2"/><circle cx="378" cy="33" r=".8"/>
+    </g>
+    <path fill="#4d7673" d="M0 70L73 40 112 54 151 45 178 59 213 32 223 41 231 39 270 65 292 48 305 52 315 43 337 60 365 47 386 56 408 39 424 43 439 32 451 46 472 33 505 51 580 29V112H0Z"/>
+    <path fill="#cbe0ca" opacity=".26" d="M110 58Q189 63 268 58T437 62Q220 65 110 58M258 72Q330 64 487 68Q361 70 258 72"/>
+    <path fill="#335e5e" d="M0 77L71 64 114 42 146 61 165 54 190 73 219 66 247 53 269 58 288 74 324 84 351 75 384 60 400 63 419 53 459 62 501 34 570 67 580 63V112H0Z"/>
+    <path fill="#87a8a0" opacity=".53" d="M127 70Q215 71 265 79T455 72L390 108H127Z"/>
+    <path fill="#21474c" d="M50 80L110 50 129 55 141 40 162 51 183 48 214 65 229 63 264 81 291 87 335 101 368 89 389 74 403 76 443 56 467 64 511 50 545 26 580 11V112H50Z"/>
+    <g fill="#112e33">
+      <path d="M0 65L77 58 134 74 158 82 193 80 210 91 243 94 280 112H0ZM299 112L340 105 367 100 385 91 396 90 414 76 432 73 447 65 468 64 483 61 499 70 514 64 538 62 580 28V112Z"/>
+      <use href="#pine" transform="translate(193 59) scale(.7)"/><use href="#pine" transform="translate(181 48) scale(1.2)"/><use href="#pine" transform="translate(211 70) scale(.7)"/>
+      <use href="#pine" transform="translate(420 52) scale(.8)"/><use href="#pine" transform="translate(432 58) scale(.48)"/>
+      <use href="#pine" transform="translate(504 31) scale(1.2)"/><use href="#pine" transform="translate(493 44) scale(.83)"/><use href="#pine" transform="translate(517 47) scale(.7)"/>
+      <g transform="translate(463 61)">
+        <path d="M-17 6V1H-12V-13H-9V-23H-6V-31H-1L0-47 1-31H6V-23H9V-13H12V1H17V6Z"/>
+        <use href="#roof" transform="translate(0 -30) scale(.6)"/>
+        <use href="#roof" transform="translate(0 -21) scale(.8)"/>
+        <use href="#roof" transform="translate(0 -10)"/>
+        <path fill="#efc87b" d="M-7-6h2v5h-2zm6 0h2v5h-2zm6 0h2v5H5zM-4-17h2v4h-2zm6 0h2v4H2zm-3-10h2v3h-2z"/>
+      </g>
+    </g>
+    <path d="M251 31q5 0 7 3 2-4 7-5m-24 11q4 0 5 2 1-3 4-4m23-17q3 0 4 2 1-3 4-4" stroke="#203f3d" stroke-width="1.2"/>
+    <path fill="url(#dusk)" d="M0 0H580V112H0Z"/>
+  </svg>
+</template>
+<script>
+'use strict';
+const HOME_DATA=JSON.parse(document.getElementById('HOME_DATA').textContent);
+const ICONS={
+ languages:'<path d="M3 5h12M9 3v2M13 5c-1 5-5 10-10 12M5 9c1 2 3 5 7 7M13 21l4.5-12L22 21m-7.5-4h6"/>',
+ atom:'<ellipse cx="12" cy="12" rx="10.6" ry="4"/><ellipse cx="12" cy="12" rx="10.6" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.6" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ flask:'<path d="M8 3h8M10 3v7L4.5 18.5Q3 21 6 21h12q3 0 1.5-2.5L14 10V3M8 14q2-1 4 0t4 0M11 17.5h.1"/>',
+ temple:'<path d="M2.5 9h19L12 3 2.5 9ZM3 21h18M5 18h14M6.5 9v9M12 9v9m5.5-9v9"/>',
+ globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/>',
+ monitor:'<rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="m9 8-2.5 2.5L9 13m6-5 2.5 2.5L15 13M12 17.5V21m-4 0h8"/>',
+ meditate:'<circle cx="24" cy="21" r="14" opacity=".55"/><path d="M7 37c7-1 11-5 17-5s10 4 17 5M15 31l9-6 9 6M10 38h28M24 3v6M8 21H4m36 0h4"/><circle cx="24" cy="16" r="3.5"/><path d="M24 20v10m-7-3 7-5 7 5"/>',
+ book:'<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>'
+};
+function glyph(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('viewBox',name==='meditate'?'0 0 48 48':'0 0 24 24');
+ svg.innerHTML=Object.hasOwn(ICONS,name)?ICONS[name]:ICONS.book;
+ return svg;
+}
+function renderCards(id,items,isProject=false){
+ const container=document.getElementById(id);
+ if(!items.length){container.parentElement.hidden=true;return}
+ for(const item of items){
+  const link=document.createElement('a');
+  link.className=isProject?'link project':'link';
+  link.href=location.protocol==='file:'?new URL(item.url,HOME_DATA.site).href:item.url;
+  link.style.setProperty('--day',item.color||'var(--accent)');
+  link.style.setProperty('--night',item.darkColor||'var(--accent)');
+  const icon=document.createElement('span'),copy=document.createElement('div');
+  icon.className='icon';icon.append(glyph(item.icon));
+  copy.className='copy';
+  const title=document.createElement('h3'),description=document.createElement('p');
+  title.textContent=item.name;copy.append(title);
+  if(item.description){description.textContent=item.description;copy.append(description)}
+  const arrow=glyph('arrow');arrow.classList.add('arrow');
+  if(isProject&&item.illustration==='mountains')link.append(document.getElementById('mountains').content.cloneNode(true));
+  link.append(icon,copy,arrow);
+  container.append(link);
+ }
+}
+renderCards('subjects',HOME_DATA.subjects);
+renderCards('personal',HOME_DATA.projects,true);
+const controls=document.querySelectorAll('[data-mode]');
+function applyTheme(value){
+ preference=validTheme(value);
+ const dark=preference==='dark'||(preference==='auto'&&system.matches);
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#101a1b':'#f5f8f6';
+ controls.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===preference)));
+}
+controls.forEach(btn=>btn.addEventListener('click',()=>{
+ applyTheme(btn.dataset.mode);
+ try{localStorage.setItem(themeKey,preference)}catch{}
+}));
+window.addEventListener('storage',e=>{if(e.key===themeKey||e.key===null)applyTheme(e.newValue)});
+window.addEventListener('pageshow',e=>{if(e.persisted)applyTheme(readTheme())});
+system.addEventListener('change',()=>applyTheme(preference));
+applyTheme(preference);
+</script>
+</body>
+</html>
