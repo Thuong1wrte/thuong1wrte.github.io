@@ -1799,6 +1799,12 @@ html:not(.uxlow) body.run #dp .lap-scene .valley69 .lan69{opacity:.26}
  #bazaar113 .bz .bz-btn{font-size:13px}
 }
 
+#bazaar113 .bz .bz-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+#bazaar113 .bz .bz-colors span{border:1px solid var(--mineral);padding:8px 0;text-align:center;font-size:14px;color:#f8f1d9;background:#121c1d}
+#bazaar113 .bz .bz-colors span:before{content:"";display:block;width:16px;height:16px;transform:rotate(45deg);margin:4px auto 8px;background:linear-gradient(150deg,#fff9,transparent 48%,#0006),var(--mineral);box-shadow:inset 0 0 0 1px #fffa}
+#bazaar113 .bz .bz-stone-result{display:flex;align-items:center;flex-wrap:wrap;color:#e2c486;gap:6px}
+@media(prefers-reduced-motion:no-preference){html:not(.uxlow) #bazaar113 .bz .bz-fracture .bz-rock{animation:bzFault .32s ease-out}}
+@keyframes bzFault{25%{transform:rotate(-4deg) translateX(-2px);filter:brightness(1.6)}65%{transform:rotate(3deg)}}
 
 /* Mộng Cảnh · jade slips and an unfolding silk map */
 #dream .dm-world{--gold:#edd297;--edge:#886d41;--jade:#93d7be;--ink:#081719;--red:#eb9386;min-width:0;line-height:1.42;color:#deded1;font:15px/1.42 Georgia,"Times New Roman",serif;container-type:inline-size;overflow-wrap:anywhere;text-align:left;max-width:1080px;margin:0 auto;padding-bottom:10px}
@@ -2067,8 +2073,27 @@ html.uxlow body #van113,html.uxlow body #save113{background:#0b191d!important}
  #vanChoice footer .b{font-size:13px;padding:6px}
  #van113 button,#save113>.p button{width:100%;margin:4px 0}
 }
-</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
-<button class="on" data-a="nav" data-v="dp"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19L9 6L14 14L17 10L22 19ZM7 10L10 12L12 11M18 3a2 2 0 1 0 .1 0"/></svg>Động phủ</button><button data-a="nav" data-v="nt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM16 12a4 4 0 1 1 -8 0a4 4 0 1 1 8 0"/></svg>Nội thị</button><button data-a="nav" data-v="gu"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8Q0 -2 3 10L7 13Q1 23 12 16Q23 23 17 13L21 10Q24 -2 12 8V19M9 2L12 7L15 2"/></svg>Cổ trùng</button><button data-a="nav" data-v="fg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L9 2L19 12L15 16ZM11 10L3 18L6 21L14 13M13 21H22"/></svg>Lò Rèn Tiên Khí</button><button data-a="nav" data-v="pt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L5 4H19L21 10Q19 14 15 10Q12 14 9 10Q6 14 3 10M5 12V20H19V12M10 20V15H14V20"/></svg>Phường Thị</button><button data-a="nav" data-v="bc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21L5 10L12 3L19 10L21 21H3ZM8 20V13L12 9L16 13V20"/></svg>Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="dream"><svg class="mark69" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3a9 9 0 1 0 6 13A10 10 0 0 1 15 3ZM17 7l2 2 2-2-2-2Z"/></svg>Mộng Cảnh</button><button data-a="nav" data-v="farm"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16"/></svg>Phúc Địa Động Thiên</button><button data-a="nav" data-v="tc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V5L3 9H21L12 5M6 9V13L2 15H22L18 13V9M6 15V21M18 15V21M3 21H21M12 15V21"/></svg>Tiên Cổ Lâu</button><button data-a="nav" data-v="nk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H19V21H5ZM8 3V21M11 8H16M11 12H16"/></svg>Nhật ký</button><button data-a="nav" data-v="cfg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H9M13 6H20M4 17H13M17 17H20M9 4H13V8H9ZM13 15H17V19H13Z"/></svg>Thiết lập</button><button data-a="sk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-label="Danh sách tab" aria-expanded="false" aria-controls="uxmenu"><span aria-hidden="true">☰</span></button></nav><div id="uxmenu" hidden></div>
+
+#vault .ivTools{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;gap:8px;margin:12px 0}
+#vault .ivTools>*{min-width:0;max-width:100%;padding:10px;background:#101e23;color:#efe3c4;font:inherit;border:1px solid #526455;border-radius:3px}
+#vault .ivCount{font-size:13px;color:#a1c7bc;margin:10px 0}
+#vault .ivGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr));gap:12px}
+#vault .ivGrid article{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;background:linear-gradient(115deg,#132c2b,#0b171f);border-block:1px solid #7a6743;padding:14px 11px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#vault .ivGrid figure{display:grid;place-items:center;background:radial-gradient(#36514b,#0c1d21);border:1px solid #99835978;align-self:start;border-radius:50%;aspect-ratio:1}
+#vault .ivGrid figure>*{display:block;width:44px;height:44px;margin:0}
+#vault .ivGrid figure i{background:radial-gradient(#ffeda2,rgba(var(--iv),.75) 24%,transparent 70%)}
+#vault .ivGrid small{display:block;color:#b4c6c3}
+#vault .ivGrid h3{font-size:17px;color:#f5d99a;margin:2px 0}
+#vault .ivGrid em{font-size:14px;font-style:normal;color:#8de4c1;white-space:nowrap}
+#vault .ivGrid b{font-size:13px;font-weight:500;color:#e0b989}
+#vault .ivGrid p{margin:5px 0}
+#vault .ivGrid .b{margin:8px 0 0;min-width:80px}
+svg.ivIcon{width:1.32em;height:1.32em;vertical-align:middle;margin:0}
+:is(.fgi,.gi,.fb,#fz .fb,.bcvi,.gb i) svg.ivIcon{width:1.1em;height:1.1em;max-width:100%;max-height:100%}
+@media(max-width:610px){#vault .ivTools{grid-template-columns:repeat(2,minmax(0,1fr))}#vault .ivTools input{grid-column:1/-1}#vault .ivGrid article{grid-template-columns:48px minmax(0,1fr);gap:9px}}
+
+#app #mps #mpw{position:relative;inset:auto;width:100%;height:100%;z-index:auto;box-shadow:none}#mpw[hidden]{display:none!important}#app #mps.on{max-width:100%;height:clamp(200px,30vh,265px)}#app #mu{min-width:0;overflow-wrap:anywhere}#app #vault{min-width:0}</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
+<button class="on" data-a="nav" data-v="dp"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19L9 6L14 14L17 10L22 19ZM7 10L10 12L12 11M18 3a2 2 0 1 0 .1 0"/></svg>Động phủ</button><button data-a="nav" data-v="nt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM16 12a4 4 0 1 1 -8 0a4 4 0 1 1 8 0"/></svg>Nội thị</button><button data-a="nav" data-v="gu"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8Q0 -2 3 10L7 13Q1 23 12 16Q23 23 17 13L21 10Q24 -2 12 8V19M9 2L12 7L15 2"/></svg>Cổ trùng</button><button data-a="nav" data-v="vault">Tàng Bảo Các</button><button data-a="nav" data-v="fg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L9 2L19 12L15 16ZM11 10L3 18L6 21L14 13M13 21H22"/></svg>Lò Rèn Tiên Khí</button><button data-a="nav" data-v="pt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L5 4H19L21 10Q19 14 15 10Q12 14 9 10Q6 14 3 10M5 12V20H19V12M10 20V15H14V20"/></svg>Phường Thị</button><button data-a="nav" data-v="bc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21L5 10L12 3L19 10L21 21H3ZM8 20V13L12 9L16 13V20"/></svg>Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="dream"><svg class="mark69" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3a9 9 0 1 0 6 13A10 10 0 0 1 15 3ZM17 7l2 2 2-2-2-2Z"/></svg>Mộng Cảnh</button><button data-a="nav" data-v="farm"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16"/></svg>Phúc Địa Động Thiên</button><button data-a="nav" data-v="tc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V5L3 9H21L12 5M6 9V13L2 15H22L18 13V9M6 15V21M18 15V21M3 21H21M12 15V21"/></svg>Tiên Cổ Lâu</button><button data-a="nav" data-v="nk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H19V21H5ZM8 3V21M11 8H16M11 12H16"/></svg>Nhật ký</button><button data-a="nav" data-v="cfg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H9M13 6H20M4 17H13M17 17H20M9 4H13V8H9ZM13 15H17V19H13Z"/></svg>Thiết lập</button><button data-a="sk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-label="Danh sách tab" aria-expanded="false" aria-controls="uxmenu"><span aria-hidden="true">☰</span></button></nav><div id="uxmenu" hidden></div>
 <main>
 <div class="top69"><div id="cnd-clock"><span>Giờ địa phương</span><time id="cnd-clock-value">--:--:--</time></div><button class="mprofile" data-a="pf" aria-label="Mở hồ sơ nhân vật">Đạo hữu</button><div id="pfh" class="pfh"></div><div id="wallet113"></div><div id="uxsave" class="uxsave" role="status"></div></div>
 <div id="hbs"><div class="hb" id="hbz" role="img"><u></u><i></i><span><em></em><b></b></span></div><div class="hb tv" id="hbx" role="img"><u></u><i></i><span><em></em><b></b></span></div></div>
@@ -2178,7 +2203,7 @@ html.uxlow body #van113,html.uxlow body #save113{background:#0b191d!important}
 <ellipse class="xt-ripple" cx="0" cy="0" rx="22" ry="36" fill="none" stroke="#fff3c9" stroke-width="1"/></g></g><g id="ic-dt" hidden transform="translate(126 151) rotate(-15) scale(.68)"><title>Định Tiên Du</title><g class="dt-tele-dust" fill="#48d98b"><circle cx="-25" cy="-12" r="1.5"/><circle cx="23" cy="-17" r="1.2"/><circle cx="-17" cy="19" r="1.3"/><circle cx="18" cy="24" r="1.5"/><circle cx="0" cy="-31" r="1.4"/><circle cx="29" cy="4" r="1"/><circle cx="-30" cy="4" r="1"/><circle cx="3" cy="30" r="1.2"/></g><defs><linearGradient id="neonJade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#087b48"/><stop offset=".65" stop-color="#19c878"/><stop offset="1" stop-color="#76e6a9"/></linearGradient></defs><g class="ic-float"><g class="dt-dust" fill="#48d98b"><circle class="dt-grain" cx="-20" cy="-12" r="1.6" style="--dx:-12px;--dy:28px;--delay:0s"/><circle class="dt-grain" cx="17" cy="-15" r="1.8" style="--dx:12px;--dy:34px;--delay:0.1s"/><circle class="dt-grain" cx="-23" cy="9" r="1.2" style="--dx:-9px;--dy:27px;--delay:0.22s"/><circle class="dt-grain" cx="15" cy="10" r="1.4" style="--dx:8px;--dy:28px;--delay:0.32s"/><circle class="dt-grain" cx="-12" cy="-16" r="1.30" style="--dx:-8px;--dy:30px;--delay:0.000s"/><circle class="dt-grain" cx="21" cy="-1" r="1.30" style="--dx:17px;--dy:45px;--delay:0.225s"/><circle class="dt-grain" cx="-15" cy="-16" r="1.30" style="--dx:-11px;--dy:35px;--delay:0.450s"/><circle class="dt-grain" cx="24" cy="-1" r="1.30" style="--dx:20px;--dy:50px;--delay:0.675s"/></g><g class="dt-left" fill="url(#neonJade)" stroke="#67dca0" stroke-width=".9"><path d="M0 8 Q-18 -1 -24 -28 Q-12 -23 -3 -13 Q5 -5 0 8Z"/><path d="M0 8 Q-16 -2 -28 7 Q-31 14 -19 17 Q-10 15 0 8Z"/><path d="M0 7L-19 -21 M-2 9L-23 10" fill="none" opacity=".6"/></g><g class="dt-right" fill="url(#neonJade)" stroke="#67dca0" stroke-width=".9"><path d="M0 8 Q-2 -12 10 -34 Q20 -23 21 -10 Q22 3 0 8Z"/><path d="M0 8 Q13 -2 19 8 Q22 15 10 17 Q4 15 0 8Z"/><path d="M1 6L11 -27 M2 9L15 10" fill="none" opacity=".6"/></g><path d="M-3 11L3 1 M2 2Q5 -4 9 -5" stroke="#9cdeb5" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg></div><button type="button" id="lookHit88" class="modelHit" data-a="look88" aria-label="Đổi ngoại hình" aria-haspopup="dialog"></button></div>
 </div><div class="lap-timer"><div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
-<p id="uxnext" class="uxhint c"></p></div></div><div class="lap-details" data-view="0"><div class="tools69" role="group" aria-label="Thông tin Động phủ"><button aria-pressed="true">Tu luyện</button><button aria-pressed="false">Nhiệm vụ</button><button aria-pressed="false">Nhạc</button><button type="button" aria-pressed="false" aria-controls="dpStats">Trạng thái</button></div><div id="dpStats" role="region" aria-label="Trạng thái Động phủ"><div class="dps-top p"><h3>Trạng thái</h3><p>Chỉ số thực tế và các nguồn đang cộng hoặc trừ.</p><div data-dps="base"></div></div><details class="p" open><summary>Buff &amp; debuff</summary><div data-dps="fx"></div></details><details class="p"><summary>Chiến đấu &amp; trang bị</summary><div data-dps="battle"></div></details><details class="p"><summary>Lưu phái &amp; đạo ngân</summary><div data-dps="dao"></div></details><details class="p"><summary>Phúc Địa Động Thiên</summary><div data-dps="farm"></div></details></div><div class="lap-progress"><div class="p" id="st2"></div><div class="p tvx" id="tv1"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></div><div class="lap-daily"><div class="p dqp" id="dq"></div><div class="p rwp" id="rw"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"><b id="mvl"></b></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></div></div></section>
+<p id="uxnext" class="uxhint c"></p></div></div><div class="lap-details" data-view="0"><div class="tools69" role="group" aria-label="Thông tin Động phủ"><button aria-pressed="true">Tu luyện</button><button aria-pressed="false">Nhiệm vụ</button><button aria-pressed="false">Nhạc</button><button type="button" aria-pressed="false" aria-controls="dpStats">Trạng thái</button></div><div id="dpStats" role="region" aria-label="Trạng thái Động phủ"><div class="dps-top p"><h3>Trạng thái</h3><p>Chỉ số thực tế và các nguồn đang cộng hoặc trừ.</p><div data-dps="base"></div></div><details class="p" open><summary>Buff &amp; debuff</summary><div data-dps="fx"></div></details><details class="p"><summary>Chiến đấu &amp; trang bị</summary><div data-dps="battle"></div></details><details class="p"><summary>Lưu phái &amp; đạo ngân</summary><div data-dps="dao"></div></details><details class="p"><summary>Phúc Địa Động Thiên</summary><div data-dps="farm"></div></details></div><div class="lap-progress"><div class="p" id="st2"></div><div class="p tvx" id="tv1"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></div><div class="lap-daily"><div class="p dqp" id="dq"></div><div class="p rwp" id="rw"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"><div id="mpw" hidden><div id="mpc"></div></div></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"><b id="mvl"></b></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></div></div></section>
 <section class="s" id="nt" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Chỉ số</button><button data-p="1" aria-pressed="false">Cảnh giới</button><button data-p="2" aria-pressed="false">Đột phá</button></div><h2>Nội thị</h2><span id="study113"></span><div id="uxnt" class="uxstats"></div><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><div class="p tvx" id="tv2"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="tc" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Tiên cổ</button><button data-p="1" aria-pressed="false">Ghép thạch</button><button data-p="2" aria-pressed="false">Lịch sử</button></div><h2>Tiên Cổ Lâu</h2><div class="p" id="tcg"></div><div class="p" id="tcd"></div><div class="p" id="tck"></div><div class="p" id="tcl"></div></section><section class="s" id="nk"><h2>Nhật ký</h2><details id="world-log"></details><div class="nkt" id="nkt" role="group" aria-label="Các mục Nhật ký"><button class="b on" aria-pressed="true" data-a="nkS" data-s="ov">Tổng quan</button><button class="b" aria-pressed="false" data-a="nkS" data-s="q">Nhiệm vụ</button><button class="b" aria-pressed="false" data-a="nkS" data-s="tp">Thiên Phạt</button><button class="b" aria-pressed="false" data-a="nkS" data-s="rw">Thiên Đạo Ban Thưởng</button></div><div class="nkp on" id="nk-ov"><div id="nk-ov-s"></div><h3 class="nkh">Nhật ký tu luyện</h3><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p" id="guLog"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></div><div class="nkp" id="nk-q"></div><div class="nkp" id="nk-tp"></div><div class="nkp" id="nk-rw"></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><b>Trải nghiệm</b><div class="uxcontrols"><button class="b" id="uxlow" aria-pressed="false">Chế độ Khoai Tây</button><button class="b" id="uxprivate" aria-pressed="false">Ẩn nhiệm vụ cá nhân</button></div></div><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="backup-status" role="status"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
@@ -2201,7 +2226,7 @@ html.uxlow body #van113,html.uxlow body #save113{background:#0b191d!important}
 <label>Nhận về<select id="ptTo"></select><small id="ptOwn"></small></label></div>
 <div class="fgq"><button class="b" id="ptLess" aria-label="Giảm">−</button><input type="number" min="1" step="1" inputmode="numeric" aria-label="Số lượng nhận" id="ptQty" value="1"><button class="b" id="ptMore" aria-label="Tăng">+</button><button class="b" id="ptMax">Tối đa</button></div>
 <p class="c" id="ptQuote" aria-live="polite"></p><div class="c"><button class="b pri" id="ptBuy">Trao đổi</button></div></div>
-<h3 id="ptMTitle">Nguyên liệu rèn</h3><div class="mMetal" role="group" aria-label="Chọn vật liệu"><button class="b pri" aria-pressed="true">Huyền Thiết</button><button class="b" aria-pressed="false">Tinh Kim</button></div><div id="fgp-pt"><div class="fgk" id="fgms"></div><div class="p" id="ptLog"><b>Lịch sử đổi nguyên liệu rèn</b><div id="fgHT"></div></div></div></div></section><section class="s" id="dream" aria-label="Mộng Cảnh"></section><section class="s" id="bc" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Khám phá</button><button data-p="1" aria-pressed="false">Kho</button><button data-p="2" aria-pressed="false">Lịch sử</button></div><h2>Bí Cảnh Thiên Địa</h2>
+<h3 id="ptMTitle">Nguyên liệu rèn</h3><div class="mMetal" role="group" aria-label="Chọn vật liệu"><button class="b pri" aria-pressed="true">Huyền Thiết</button><button class="b" aria-pressed="false">Tinh Kim</button></div><div id="fgp-pt"><div class="fgk" id="fgms"></div><div class="p" id="ptLog"><b>Lịch sử đổi nguyên liệu rèn</b><div id="fgHT"></div></div></div></div></section><section class="s" id="vault" aria-label="Tàng Bảo Các"></section><section class="s" id="dream" aria-label="Mộng Cảnh"></section><section class="s" id="bc" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Khám phá</button><button data-p="1" aria-pressed="false">Kho</button><button data-p="2" aria-pressed="false">Lịch sử</button></div><h2>Bí Cảnh Thiên Địa</h2>
 <div class="bcs" id="bcs"><svg class="ridge69" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="passMist103"><stop stop-color="#9fc8ca" stop-opacity="0"/><stop offset=".46" stop-color="#a7d4ce" stop-opacity=".62"/><stop offset="1" stop-color="#9fc8ca" stop-opacity="0"/></linearGradient><path id="pass69" d="M0 0L32 38 44 29 98 102 133 84 157 117 222 90 291 143 363 131 480 160H0Z"/><g id="gate69"><use href="#pass69" transform="translate(95 8) scale(.8)" fill="#284453"/><use href="#pass69" fill="#0e2431"/><path d="M0 54L39 87 62 79 121 127 178 121 231 151 301 144 389 160H0Z" fill="#071521"/><path d="M129 127V68H152V127M121 69L141 52L161 69Z" fill="#0a1923"/><path d="M136 95V73H145V95" fill="#f3ba65"/><path d="M121 69Q133 65 141 52Q150 65 161 69M130 124V71M151 72v53M129 103h23" fill="none" stroke="#9db7a8" stroke-opacity=".53" stroke-width="1.1"/><path d="M19 86L53 115 76 110 114 130M185 128l42 22 36-4 34 10" fill="none" stroke="#7a9da3" stroke-opacity=".38" stroke-width="1"/></g></defs><use href="#gate69"/><use href="#gate69" transform="translate(1000 0) scale(-1 1)"/><path d="M68 113Q165 97 276 116T464 112T651 118T966 109M163 135Q294 124 386 135T551 134T817 131" fill="none" stroke="url(#passMist103)" stroke-width="3" opacity=".51"/></svg><i class="bcf"></i><i class="bcf b"></i><i class="bcy"></i><div class="bcn" aria-live="polite"><div class="bcr"><svg class="bcg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="40"/></svg><div class="bcm"><small id="bcsm"></small><b class="bcz" id="bcz"></b></div></div><span class="bcfl" id="bcfl"></span></div></div>
 <div class="p c" id="bci"></div>
 <div class="p" id="bcx" hidden></div>
@@ -2212,7 +2237,7 @@ html.uxlow body #van113,html.uxlow body #save113{background:#0b191d!important}
 <div class="bcb" id="bcb"></div>
 <div class="p" id="bck"><div class="bch"><b>Kho thu thập</b><small>chỉ của chuyến này</small></div><div id="bckg"></div><small class="bcnt">Tài nguyên ở đây chỉ vào kho chính khi kết thúc chuyến thám hiểm.</small></div>
 </div><div class="p" id="bch2"><div class="bch"><b>LỊCH SỬ KHÁM PHÁ</b><small>thống kê trong 100 chuyến gần nhất</small></div><div id="bchs"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
-<div id="pfm"></div><div id="mpw" hidden><div id="mpc"></div></div>
+<div id="pfm"></div>
 <script>
 'use strict';
 document.addEventListener('selectstart',event=>{
@@ -2739,7 +2764,7 @@ function bcHistFix(a) { const seen = new Set(); return (Array.isArray(a) ? a : [
    dq.hist = [{ id, date, dow, n, d, t, at }]  CHỈ nhiệm vụ đã hoàn thành (dành cho Prompt 4); nhiệm vụ bỏ lỡ không vào đây và không sang ngày sau.
    dq.cur = ngày mới nhất đã có bản ghi; dq.rev tăng sau mỗi lần ghi để các tab nhận ra bản mới hơn (khóa phụ K + '.dqrev').
    Mọi thay đổi đi qua dqCommit: đọc bản dq MỚI NHẤT đang lưu → áp dụng → chỉ ghi lại phần dq, nên nhiều tab không xử lý trùng một ngày. */
-const DQ_MAX = 4, DQ_KEEP = 400, DQ_D = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const DQ_MAX = 12, DQ_KEEP = 400, DQ_D = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const DQ_RE = /^\d{4}-\d{2}-\d{2}$/, dqP = n => (n < 10 ? '0' : '') + n;
 const dqKey = d => d.getFullYear() + '-' + dqP(d.getMonth() + 1) + '-' + dqP(d.getDate());
 const dqTime = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '23:59';
@@ -3021,13 +3046,14 @@ function rwWait(R, now, out) {
   return n;
 }
 function rwDay(R, y, now, out) {
+  if(R.processedDays.includes(y.date))return;
   const k = y.date, T = tpMs(k, 1);
   R.processedDays.push(k); R.lastProcessed = k; if (R.processedDays.length > RW.KEEP) R.processedDays.splice(0, R.processedDays.length - RW.KEEP);
   if (y.total > 0 && y.missed > 0) {
     R.pendingDays.forEach(p => rwLog(R, { date: p, st: 'void', at: now })); R.pendingDays = [];
     if (R.buff > 0 || R.streak > 0) { const prev = R.buff; R.streak = 0; R.buff = 0; rwLog(R, { date: k, st: 'reset', at: now, done: y.done, total: y.total, streak: 0, prev, to: 0, from: Math.max(T, rwLast(R)), tp: rwTp(k) }); out.rs = 1 }
-  } else if (y.total === 4 && y.done === 4 && y.missed === 0) {
-    R.pendingDays.push(k); rwLog(R, { date: k, st: 'pending', at: now, done: 4, total: 4, tp: rwTp(k) }); rwWait(R, now, out);
+  } else if (y.total > 0 && y.done === y.total && y.missed === 0) {
+    R.pendingDays.push(k); rwLog(R, { date: k, st: 'pending', at: now, done: y.done, total: y.total, tp: rwTp(k) }); rwWait(R, now, out);
   }
 }
 /* P4 — Giao dịch lưu thưởng an toàn (vá lỗi P3B). Công thức/điều kiện thưởng (rwWait · rwDay · rwLog · RW.B) KHÔNG đổi; chỉ bọc quanh chúng một giao dịch:
@@ -3093,16 +3119,16 @@ function rwUI() {
   const box = $('#rw'); if (!box || !S.reward) return;
   const R = S.reward, now = Date.now(), key = dqKey(new Date(now)), y = S.dq.days[key] || { total: 0, done: 0 }, kd = tpLvl(now) > 0, act = kd ? 0 : MOD.b;
   const pc = v => '+' + Math.round(v * 100) + '%', dmy = ms => dqKey(new Date(ms)).split('-').reverse().join('/'), hm = ms => { const d = new Date(ms); return dqP(d.getHours()) + ':' + dqP(d.getMinutes()) };
-  const full = y.total === 4 && y.done === 4, nx = rwBuff(R.streak + 1), eff = full ? rwBlk(tpMs(key, 1)) : 0, end = kd ? rwBlk(now) : 0;
+  const full = y.total > 0 && y.done === y.total, nx = rwBuff(R.streak + 1), eff = full ? rwBlk(tpMs(key, 1)) : 0, end = kd ? rwBlk(now) : 0;
   const g = R.history.reduce((m, x) => x.st === 'granted' && x.from > m.from ? x : m, { from: 0, to: 0 });
   const state = kd ? 'Đang chịu Thiên Phạt' : R.buff >= 1 ? 'Đang duy trì' : R.buff > 0 ? 'Đang tích lũy' : 'Chưa có buff';
   const P = (a, b, k) => '<p' + (k ? ' class="' + k + '"' : '') + '><span>' + a + '</span><b>' + b + '</b></p>';
-  const note = kd ? 'Thiên Phạt còn hiệu lực đến ' + hm(end - 1) + ' ngày ' + dmy(end - 1) + ': buff bị khóa ở 0%.' + (full ? ' Hôm nay đã hoàn thành 4/4: ngày này được ghi nhận và chờ xét thưởng khi Thiên Phạt kết thúc.' : '')
+  const note = kd ? 'Thiên Phạt còn hiệu lực đến ' + hm(end - 1) + ' ngày ' + dmy(end - 1) + ': buff bị khóa ở 0%.' + (full ? ' Hôm nay đã hoàn thành ' + y.done + '/' + y.total + ': ngày này được ghi nhận và chờ xét thưởng khi Thiên Phạt kết thúc.' : '')
     : R.pendingDays.length ? 'Ngày chờ xét thưởng: ' + R.pendingDays.map(k => k.split('-').reverse().join('/')).join(', ') + '.'
-    : full ? 'Hôm nay đã hoàn thành 4/4: ' + (R.streak >= 4 ? 'duy trì ' : '') + pc(nx) + ' có hiệu lực từ ' + dmy(eff) + '.'
+    : full ? 'Hôm nay đã hoàn thành ' + y.done + '/' + y.total + ': ' + (R.streak >= 4 ? 'duy trì ' : '') + pc(nx) + ' có hiệu lực từ ' + dmy(eff) + '.'
     : '';
   const h = '<div class="dqh"><b>THIÊN ĐẠO BAN THƯỞNG</b><small>' + state + '</small></div>' +
-    '<div class="dqg"><span>Chuỗi xuất sắc<br><b>' + Math.min(R.streak, 4) + '/4</b></span>' + bar(Math.min(R.streak, 4) / 4) + '</div>' +
+    '<div class="dqg"><span>Chuỗi xuất sắc<br><b>' + R.streak + ' ngày</b></span>' + bar(Math.min(R.streak, 4) / 4) + '</div>' +
     '<div class="tvx"><div>' + P('Chuỗi hiện tại', R.streak + ' ngày') + P('Buff đang hoạt động', (act ? pc(act) : '0%') + (kd && R.buff > 0 ? ' (bị khóa)' : ''), act ? 'bf' : '') + P('Buff kế tiếp', R.streak >= 4 ? 'đã tối đa ' + pc(1) : pc(nx)) + '</div>' +
     '<div>' + P('Nhận buff gần nhất', g.from ? dmy(g.from) + ' · ' + pc(g.to) : 'chưa có') + P('Buff tiếp theo có hiệu lực', eff ? dmy(eff) + ' · ' + pc(nx) : '—') + '</div></div>' + (note ? '<p class="dqm">' + note + '</p>' : '');
   if (h !== rwH) { rwH = h; box.innerHTML = h }
@@ -3756,12 +3782,10 @@ const GU={nq:'Nguyệt Quang Cổ',hl:'Hùng Lực Cổ',nb:'Ngọc Bì Cổ',tr
 const SPECIAL={hq:'Huyền Thiết',tk:'Tinh Kim',seal:'Cổ ấn đồng',scroll:'Mảnh truyền thừa',empty:'Đá rỗng',jade:'Ánh ngọc',lamp:'Đèn đá',rock:'Tiểu cảnh',valley:'U Cốc',maple:'Cây phong',beast:'Linh thú',fire:'Xích diễm'};
 const N = k=> GOODS[k]?.[0] || SPECIAL[k] || (k?.includes(':') && GU[k.split(':')[0]] ? GU[k.split(':')[0]]+' · '+k.split(':')[1]+' chuyển' : 'Vật cổ');
 const CONFIG={
- // Prices of each stone grade. Odds columns are indexed by ROCK_TYPES.
+ // Cut colours use weight; sale prices use offer.
  grades:['Phàm Thạch','Thanh Văn Thạch','Tử Kim Thạch','Huyết Văn Thạch','Thượng Cổ Kỳ Thạch'],
  prices:[8,16,32,64,128],
- odds:[[34,26,14,7,3,3,2,7,0,2,2],[26,20,17,10,5,4,3,9,1,2,3],[20,14,15,12,8,6,4,10,3,4,4],[15,11,12,13,10,7,5,11,6,5,5],[11,8,10,12,11,8,7,12,10,6,5]],
- methods:['Gõ đá','Soi linh khí','Cân đá','Thuê giám định sư','Mở góc'],
- fee:[0,1,0,3,2],artisan:2, cashLimit:5, reportLimit:10,
+ cashLimit:5, reportLimit:10,
  reputationBlack:5, blackMinutes:75, loreCost:3,recipeCost:4, fireCost:28, mapCost:10, jobsPerMarket:1,
  routes:[
  // Name, minutes studied, capital, gross profit, standing, preferred cargo, regional commodity.
@@ -3792,8 +3816,7 @@ const CONFIG={
  lots:[['lt',4,8,1,15,0],['nt',3,10,1,18,0],['dt',2,14,2,22,0],['tk',1,12,2,24,1],['hq',1,10,1,18,1],['scroll',2,10,1,19,2],['seal',2,9,1,15,2],['pl:1',1,12,2,22,2],['tq:2',1,26,2,39,2],['lamp',1,10,1,14,3],['valley',1,35,3,75,3],['jade',1,10,1,16,3],['rock',1,12,1,25,3]]
 };
 const ROCK_TYPES=['empty','lt','nt','tt','dt','hq','tk','gu','rare','seal','scroll'];
-const PUZZLE=['empty','nt','tt','gu'];
-const {routes,prices,grades,methods,fee,events,jobs,traders,lots,cargo}=CONFIG;
+const {routes,prices,grades,events,jobs,traders,lots,cargo}=CONFIG;
 const MIN=60000;
 const check=(ok,msg='Không thể thực hiện. Hãy kiểm tra lại phiên chợ.')=>{if(!ok)throw Error(msg)};
 const nat=(n,d=0)=>Number.isSafeInteger(n)&&n>=0?n:d;
@@ -3804,54 +3827,11 @@ function random(seed){ // Mulberry32 used only for generating local game data.
 function permute(a,rng){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=rng(i+1);[b[j],b[i]]=[b[i],b[j]]}return b}
 function rock(seed,g,kind=null){
  const rand=random(seed);
- let x=rand(100),type=kind||ROCK_TYPES[CONFIG.odds[g].findIndex(v=>(x-=v)<0)];
+ let type=kind||'empty';
  const gu=type==='gu'||type==='rare';
  let k=gu?Object.keys(GU)[rand(7)]+':'+(type==='gu'?1:2+rand(g>=3?2:1)):type;
  let q=K.includes(k)?1+rand(1+g*2):1;
  return {seed,g,type,k,q,clues:[],bought:false,layer:0,opened:false};
-}
-function clues(st){
- const rand=random(st.seed^8734), t=st.type;
- const alive=t==='gu'||t==='rare', light=t==='lt'||t==='empty'||alive,rich=['nt','tt','dt'].includes(t);
- const vein=(rich&&rand(4)>0)?'vân ngọc lan đều':('vân '+['mực','son','trắng','xanh','hổ phách'][rand(5)]+' đứt đoạn');
- return [
-  light?(rand(4)?'Có tiếng vọng rỗng':'Âm vang ngắn'):rand(5)?'Đục và chắc':'Âm vang ngắn',
-  alive?(rand(4)?'Khí dao động theo nhịp':'Linh khí chập chờn'):rich?'Tụ thành dải':rand(3)?'Linh khí chập chờn':'Gợn nhịp nhẹ',
-  (Math.floor(24+rand(42)+(light?0:25)+st.g*8)/10).toFixed(1)+' cân',
-  alive?'Có dấu tích sinh mệnh':t==='empty'||t==='lt'?'Ruột xốp, linh tính yếu':rich?'Khả năng có tinh khoáng':'Tạp chất lẫn dấu tích cổ',
-  alive?'Tơ kén trong kẽ nứt':t==='empty'?'Toàn cát xám':t==='lt'?'Gân lá hóa thạch':rich?'Tinh thể '+({nt:'xanh sẫm',tt:'bạc',dt:'màu mật'})[t]:['hq','tk'].includes(t)?'Lộ bụi kim loại':'Thoáng thấy nét khắc',
-  vein,alive&&rand(4)?'ấm':rand(2)?'mát':'lạnh'
- ];
-}
-// Each statement is a constraint on positions A–D. Reject redundant statements
-// and keep adding true constraints until exactly one permutation remains.
-function puzzleNotes(rocks){
- const rows=rocks.slice(10,14),read=rows.map(clues),idx=[0,1,2,3];
- const names={empty:'Đá rỗng',tt:'Thiên Tinh',nt:'Huyền Ngọc',gu:'Cổ trùng'};
- const candidates=[],fallback=[];
- const randomize=random(rows[0].seed^rows[3].seed);
- for(const i of idx){
-   const k=rows[i].type;
-   const tell=(test,desc)=>{
-     const mask=idx.filter(test);
-     if(mask.includes(i)&&mask.length<4)candidates.push({kind:k,mask,text:names[k]+' '+desc+'.'});
-   };
-   for(const j of [0,1])tell(n=>read[n][j]===read[i][j],'nằm trong viên có '+(j?'linh khí':'âm gõ')+' “'+read[i][j].toLowerCase()+'”');
-   for(const j of idx.filter(j=>j!==i)){
-     const delta=parseFloat(read[i][2])-parseFloat(read[j][2]);
-     if(delta)tell(n=>(parseFloat(read[n][2])-parseFloat(read[j][2]))*delta>0,'nằm trong viên '+(delta>0?'nặng':'nhẹ')+' hơn viên '+'ABCD'[j]);
-     fallback.push({kind:k,mask:idx.filter(n=>n!==j),text:names[k]+' không ở viên '+'ABCD'[j]+'.'});
-   }
- }
- const permutations=a=>a.length?a.flatMap(k=>permutations(a.filter(t=>t!==k)).map(b=>[k,...b])):[[]];
- let solutions=permutations(PUZZLE);
- const hints=[];
- for(const h of [...permute(candidates,randomize).sort((a,b)=>Number(a.mask.length===1)-Number(b.mask.length===1)),...permute(fallback,randomize)]){
-   const left=solutions.filter(s=>h.mask.includes(s.indexOf(h.kind)));
-   if(left.length<solutions.length){solutions=left;hints.push(h)}
-   if(solutions.length===1)break;
- }
- return hints;
 }
 function auction(seed,cos){
  const r=random(seed);
@@ -3868,11 +3848,9 @@ function generate(seed,cycle,cos,history=[]){
   stock[k]={ask:b+dir,bid:Math.max(1,s+dir),left:3+r(5)-dir,limit:1+r(3)+dir,dir};
  });
  const rocks=prices.flatMap((_,g)=>[rock(r(2**31),g),rock(r(2**31),g)]);
- const puzzle=permute(PUZZLE,r);
- puzzle.forEach(k=>rocks.push(rock(r(2**31),1,k)));
- const hints=puzzleNotes(rocks);
- // Preserve the seed stream of the original two four-item clue shuffles.
- for(let i=0;i<6;i++)r(4);
+ const hints=[];
+ // Keep deterministic offers from old sessions without generating old puzzles.
+ for(let j=0;j<13;j++)r(4);
  const contracts=permute([0,1,2,5],r).slice(0,2).concat([cycle===1?4:[3,4,6][r(3)]]);
  const session={cycle,seed,stock,remaining:CONFIG.cashLimit,
  history:history.concat([K.map(k=>[stock[k].ask,stock[k].bid])]).slice(-CONFIG.reportLimit),
@@ -3880,9 +3858,64 @@ function generate(seed,cycle,cos,history=[]){
  night:{map:['nt','dt','tt'][r(3)],unknown:['hq','tk','seal','scroll'][r(4)],used:[]}};
  return {session,rocks,hints,auction:auction(r(2**31),cos)};
 }
+const STEP=21600000,ZONE=25200000;
+const bootAt=Date.now(),monoAt=globalThis.performance?.now?.()||0;
+let syncEpoch=bootAt,syncMono=monoAt,seenOffset;
+function realNow(){
+ const mono=globalThis.performance?.now?.()??(Date.now()-bootAt);
+ if(Number.isFinite(window.serverOffset113)&&seenOffset!==window.serverOffset113){
+   seenOffset=window.serverOffset113;syncEpoch=Date.now()+seenOffset;syncMono=mono;
+ }
+ return syncEpoch+Math.max(0,mono-syncMono);
+}
+function remainingTime(ms){
+ const sec=Math.max(0,Math.ceil(ms/1000));
+ return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function countdown(m){return remainingTime((m.period+1)*STEP-ZONE-realNow())}
+function tradingDay(session,period){
+ const r=random(session.seed^Math.imul(period,2654435761)),stock=session.stock;
+ K.forEach((k,i)=>{
+  const base=GOODS[k][1],ask=Math.ceil(base/2)+r(1+Math.floor(base*1.5)-Math.ceil(base/2));
+  stock[k]={ask,bid:0,dir:Math.sign(ask-base),left:i&&r(100)<8+i*7?0:2+r(7),limit:1+r(4)};
+ });
+ const cheapest=Math.min(...K.filter(k=>stock[k].left>0).map(k=>stock[k].ask));
+ for(const k of K){
+   const q=stock[k];
+   q.bid=Math.max(1,Math.min(2*cheapest-1,Math.floor(q.ask*.72),CONFIG.cashLimit));
+ }
+ session.history[session.history.length-1]=K.map(k=>[stock[k].ask,stock[k].bid]);
+}
+function distance(v,m){
+ const span=routes[v.x][1]*MIN;
+ if(!v.started)return Math.max(0,m.studyMs-v.at);
+ return (v.legacy||0)+Math.max(0,realNow()-v.started)+Math.min(span/4,Math.max(0,m.studyMs-v.at)/2);
+}
+function cycle(){
+ if(!window.cloudAllowed?.()||!['pt','dream'].includes(document.body.dataset.tab))return false;
+ const m=S.market,now=realNow(),period=Math.floor((now+ZONE)/STEP);
+ const el=document.getElementById('bz-next');if(el&&m.period)el.textContent=countdown(m);
+ if(m.period>=period)return false;
+ return World.tx('Chu kỳ sáu giờ',()=>{
+   const first=!m.period,old=m.session,auction=S.auction;
+   if(m.period>=period)return false;
+   m.period=period;
+   if(!first){
+    resetMarket(S,random(old.seed^period)(2**31),old.cycle+1);
+    if(auction.items[auction.index]?.turn)S.auction=auction;
+    const job=old.tasks.find(t=>t.accepted&&!t.done);
+    if(job)m.session.tasks[Math.max(0,m.session.tasks.findIndex(t=>t.id===job.id))]=job;
+   }else if(m.newStock)tradingDay(old,period);
+   delete m.newStock;
+   const v=S.caravan.active;
+   if(v&&!v.started){v.legacy=Math.max(0,m.studyMs-v.at);v.at=m.studyMs;v.started=now}
+   return true;
+ });
+}
 function resetMarket(s,seed,cycle=1){
  const {session,rocks,hints,auction}=generate(seed,cycle,s.cosmetics,s.market.session?.history);
- s.market.session=session;s.stone.rocks=rocks;s.stone.hints=hints;s.auction=auction;
+ if(s.market.period)tradingDay(session,s.market.period);
+ s.market.session=session;s.stone.rocks=rocks.slice(0,10).concat((s.stone.rocks||[]).filter(p=>p.bought&&!p.opened));s.stone.hints=hints;s.auction=auction;
 }
 function init(s){
  s.market??={};let m=s.market;
@@ -3894,6 +3927,7 @@ function init(s){
  s.caravan??={};let c=s.caravan;
  c.done=nat(c.done);c.log??=[];
  if(!m.session){
+   m.newStock=true;
    resetMarket(s,Math.floor(Math.random()*2**31));
  }else{
    let a=m.session;
@@ -3903,6 +3937,8 @@ function init(s){
     m.session={...batch.session,...a};
    }
  }
+ b.rocks=b.rocks.filter((p,i)=>i<10||p.bought||p.opened);
+ for(const p of b.rocks)if(p.bought&&!p.opened&&!p.colors)sealRock(p,m,true);
 }
 const cosmetic=k=>k==='valley'?'scenes':['jade','fire'].includes(k)?'auras':['lamp','rock','maple','beast'].includes(k)?'ownedDecor':null;
 function owned(cos,k){return !!cos?.[cosmetic(k)]?.includes(k)}
@@ -3920,6 +3956,36 @@ function bundle(s,k,q){
 }
 function add(a,x,n=25){a.unshift(x);if(a.length>n)a.length=n}
 function remember(a,x){if(!a.includes(x))a.push(x)}
+// Trung vị của ba bậc cũng chính là bậc chiếm đa số khi có hai màu trùng.
+const tones=['Xám','Trắng','Lục','Lam','Tím','Vàng','Đỏ'];
+const swatches=['#9fa6aa','#fff8e9','#6bc892','#66abda','#c699e3','#f8ca62','#e46051'];
+const weight=[[29,26,20,12,8,4,1],[19,23,22,16,11,6,3],[12,18,22,19,14,10,5],[7,12,19,22,18,14,8],[4,8,13,20,22,20,13]];
+const median=a=>[...a].sort((x,y)=>x-y)[1];
+const rockPeriod=m=>Number.isSafeInteger(m.period)?m.period:Math.floor((Date.now()+7*3600000)/21600000);
+function sealRock(p,m,legacy=false){
+ if(p.colors)return p;
+ const r=random(p.seed^0x512736);
+ p.colors=Array.from({length:3},()=>{let a=r(100);return weight[p.g].findIndex(n=>(a-=n)<0)});
+ const quality=median(p.colors);
+ const prizes=[['lt'],['lt','nt'],['nt','tt','gu'],['tt','dt','gu','hq'],['dt','tk','seal','gu'],['rare','scroll','seal'],['rare','scroll']];
+ if(!legacy){
+   const list=prizes[quality];p.type=list[r(list.length)];
+   p.k=['gu','rare'].includes(p.type)?Object.keys(GU)[r(7)]+':'+(p.type==='gu'?1:quality===6?3:2):p.type;
+   p.q=K.includes(p.k)?1+p.g+(quality===1?1:0):1;
+ }else{p.old=true;if(p.k==='empty'){p.type=p.k='lt';p.q=1}}
+ p.bonus=r(100)<10+quality*5?1+Math.floor(prices[p.g]*(quality+1)/16)+(m.recipe?1:0):0;
+ p.layer=legacy?Math.min(2,nat(p.layer)):0;p.bought=true;
+ return p;
+}
+function offer(p){
+ const [a,b]=p.colors;
+ const percent=p.layer===1?24+a*10:12+(a+b)*6+(a===b?14:0);
+ return Math.max(1,Math.floor(prices[p.g]*percent/100));
+}
+function giveStone(s,seed){
+ const p=sealRock(rock(seed,0),s.market);
+ s.stone.rocks.push(p);remember(s.stone.grades,0);
+}
 function transaction(s,op,args){
  const m=s.market,b=s.stone,c=s.caravan,a=s.auction,session=m.session;
  const [x,y,z,w,v]=args;
@@ -3927,7 +3993,6 @@ function transaction(s,op,args){
  const earn=(n,msg)=>{check(Number.isSafeInteger(n)&&n>0);World.money(n,op,msg)};
  if(op==='refresh'){
    check(m.refreshes>=1,'Nhập định 25 phút để nhận thêm một lượt.');
-   check(!b.rocks.some(p=>p.bought&&!p.opened),'Hãy giải hết đá đã mua trước khi sang phiên.');
    check(!a.items[a.index]?.turn,'Hãy chốt lô đấu giá đang mở.');
    m.refreshes--;resetMarket(s,random(session.seed+session.cycle)(2**31),session.cycle+1);
    return 'Phiên chợ mới đã mở.';
@@ -3944,36 +4009,35 @@ function transaction(s,op,args){
   }
   return msg+' thành công.';
  }
- if(['inspect','buyRock','cut','solve'].includes(op)){
+ if(op==='freeRock'){
+   const period=rockPeriod(m);
+   check(b.lastFree==null||b.lastFree<period,'Đã nhận đá miễn phí kỳ này.');
+   b.lastFree=period;giveStone(s,session.seed^period);return 'Đã nhận một Phàm Thạch.';
+ }
+ if(['buyRock','cut','sellRock'].includes(op)){
   const p=b.rocks[x];
   check(Number.isInteger(x)&&p&&!p.opened);
   const label=grades[p.g]+' · '+(x+1);
-  if(op==='inspect'){
-   check(Number.isInteger(y)&&methods[y]&&!p.clues.includes(y));
-   const price=y===4&&m.recipe?0:fee[y];
-   spend(price,methods[y]+' · '+label);b.spent+=price;p.clues.push(y);remember(b.methods,y);
-   return clues(p)[y];
-  }
-  if(op==='solve'){
-   check(x>=10&&x<14&&!p.bought&&!p.attempt&&PUZZLE.includes(y));
-   p.attempt=y;
-   if(y===p.type){m.rep++;b.solved++;return 'Đúng rồi · Danh vọng +1.'}
-   return 'Suy đoán chưa đúng. Xem lại các manh mối.';
-  }
   if(op==='buyRock'){
-   check(!p.bought);
-   spend(prices[p.g],'Mua '+label);p.bought=true;b.spent+=prices[p.g];remember(b.grades,p.g);
-   return 'Đã đặt lên bàn giải thạch.';
+   check(!p.bought);spend(prices[p.g],'Mua '+label);sealRock(p,m);
+   b.spent+=prices[p.g];remember(b.grades,p.g);
+   return 'Đã mua đá · Cả ba nhát cắt đều miễn phí.';
   }
-  check(p.bought&&[0,1,2,3].includes(y));
-  if(y===3&&p.layer<2){p.layer++;return p.layer===1?'Đã bóc vỏ · '+clues(p)[1]: 'Vào thớ lõi · '+clues(p)[4]}
-  if(y===1){spend(CONFIG.artisan,'Thuê thợ giải '+label);b.spent+=CONFIG.artisan}
-  p.opened=true;b.opened++;
+  check(p.bought&&p.layer===y&&[0,1,2].includes(y));
+  if(op==='sellRock'){
+   check(y>0);const price=offer(p);
+   earn(price,'Bán '+label+' sau nhát '+y);
+   p.opened=true;p.sold=price;
+   add(b.log,{cycle:session.cycle,label,result:'Bán +'+price+' Nguyên Thạch'},16);
+   return 'Đã bán lại · +'+price+' Nguyên Thạch';
+  }
+  if(y<2){p.layer++;return 'Nhát '+p.layer+' · '+tones[p.colors[y]]}
   bundle(s,p.k,p.q);
+  if(p.bonus)earn(p.bonus,'Thưởng giải '+label);
+  p.layer=3;p.opened=true;b.opened++;
   if(['gu','rare'].includes(p.type)){remember(b.book,p.k);b.found++}
-  const result=N(p.k)+(p.q>1?' × '+p.q:'');
-  add(b.log,{cycle:session.cycle,label,result,clues:p.clues.map(i=>clues(p)[i])},16);
-  return result;
+  const result=tones[median(p.colors)]+' · '+N(p.k)+(p.q>1?' × '+p.q:'')+(p.bonus?' · +'+p.bonus+' Nguyên Thạch':'');
+  add(b.log,{cycle:session.cycle,label,result},16);return result;
  }
  if(['bid','pass','auto','leave'].includes(op)){
   const l=a.items[a.index];check(l&&x===a.index);
@@ -4035,17 +4099,17 @@ function transaction(s,op,args){
    const pay=route[2]*z+w*CONFIG.guard;
    spend(pay,'Khởi hành · '+route[0]+' · '+cargo[y]);
    const rand=random(session.seed+c.done*2654435761);
-   c.active={x,y,z,w,v,paid:pay,at:m.studyMs,event:rand(x===0?2:events.length),seed:rand(2**31)};
+   c.active={x,y,z,w,v,paid:pay,at:m.studyMs,started:m.period?realNow():0,event:rand(x===0?2:events.length),seed:rand(2**31)};
    return 'Thương đội đã rời thành.';
  }
  if(op==='settle'){
    check(c.active&&[0,1].includes(x)&&Number.isInteger(y)&&y===c.done);
    const v=c.active, route=routes[v.x];
-   check(m.studyMs-v.at>=route[1]*MIN,'Thương đội chưa về.');
+   check(distance(v,m)>=route[1]*MIN,'Thương đội chưa về.');
    const result=routeOutcome(v,x);
    earn(result.amount,'Hành thương · '+route[0]+' · '+events[v.event]);
    if(result.loot)bundle(s,result.loot,1);
-   if(result.rock)b.rocks.push(rock(v.seed,0));
+   if(result.rock)giveStone(s,v.seed);
    m.rep+=result.rep;c.done++;
    add(c.log,{...result,x:v.x,event:v.event,paid:v.paid});c.active=null;
    return routeReceipt(result);
@@ -4057,21 +4121,20 @@ function transaction(s,op,args){
    if(x==='exchange'){bundle(s,'seal',-2);bundle(s,'beast',1)}
    if(x==='map'||x==='unknown'){spend(nightCosts[x],'Hắc Thị · '+nightNames[x]);bundle(s,h[x],x==='map'?2:1)}
    if(x==='lore'){
-    check(b.rocks.some(p=>!p.opened&&!p.clues.includes(3)),'Lô đá này đã giám định hết.');
-    spend(nightCosts[x],'Hắc Thị · Mật báo lô đá');
-    for(const p of b.rocks)if(!p.opened)remember(p.clues,3);
-    remember(b.methods,3);b.spent+=nightCosts[x];
+    spend(nightCosts[x],'Hắc Thị · Phàm Thạch');giveStone(s,session.seed^173);b.spent+=nightCosts[x];
    }
    if(x==='recipe'){check(!m.recipe);bundle(s,'scroll',-CONFIG.recipeCost);m.recipe=true}
    if(x==='fire'){check(m.rep>=10);spend(nightCosts[x],'Hắc Thị · Xích diễm');bundle(s,'fire',1)}
-   m.blackUsed++;h.used.push(x);
+   if(freeNight(m))m.blackPeriod=m.period;else m.blackUsed++;
+   h.used.push(x);
    return x==='unknown'||x==='map'?'Đã tìm thấy '+N(h[x])+' × '+(x==='map'?2:1)+'.':'Đã đổi '+nightNames[x]+'.';
  }
  throw Error('Không tìm thấy giao dịch.');
 }
 const nightCosts={map:CONFIG.mapCost,unknown:12,lore:CONFIG.loreCost,recipe:0,exchange:0,fire:CONFIG.fireCost};
-const nightNames={map:'Địa đồ bảo khố',unknown:'Tráp huyền bí',lore:'Mật báo lô đá',recipe:'Công thức khai thạch',exchange:'Linh thú',fire:'Xích diễm'};
-function nightPasses(m){return Math.max(0,Math.floor(m.studyMs/(MIN*CONFIG.blackMinutes))-m.blackUsed)}
+const nightNames={map:'Địa đồ bảo khố',unknown:'Tráp huyền bí',lore:'Phàm Thạch bí mật',recipe:'Công thức khai thạch',exchange:'Linh thú',fire:'Xích diễm'};
+function freeNight(m){return !!m.period&&m.rep>=CONFIG.reputationBlack&&m.blackPeriod!==m.period}
+function nightPasses(m){return Number(freeNight(m))+Math.max(0,Math.floor(m.studyMs/(MIN*CONFIG.blackMinutes))-m.blackUsed)}
 function routeOutcome(v,choice){
  const {x,y,z,w,event}=v,r=routes[x],high=v.v===1;
  let amount=z*r[2]+r[3]+(z-1)*Math.ceil(r[3]/2)+(r[5]===y?1:0), rep=0,loot=null,stone=false;
@@ -4161,8 +4224,8 @@ function gem(p,id,large=false){
  const points=Array.from({length:n},(_,i)=>{let a=(i/n)*Math.PI*2+.2, s=.84+rand(21)/100;return [Math.round(90+size*s*Math.cos(a)),Math.round(76+h*s*Math.sin(a)*.82)]});
  const path='M'+points.map(e=>e.join(' ')).join('L')+'Z';
  const center=`${55+rand(51)} ${44+rand(40)}`;
- const veins=clues(p)[5];
- const tone=veins.includes('son')?'#e67454':veins.includes('trắng')?'#ffe6bc':flash;
+ const veins='';
+ const tone=p.layer&&p.colors?swatches[p.colors[p.layer-1]]:flash;
  const polygon=points.map(([x,y],i)=>`<path d="M${x} ${y}L${points[(i+1)%n].join(' ')}L${center}Z" fill="${y<64?light:dark}" opacity=".${rand(7)+2}"/>`).join('');
  const crack=repeat(4,i=>`M${17+rand(129)} ${8+rand(40)}l${rand(29)-15} 24l-14 13l8 7l-22 34`);
  const fleck=repeat(large?90:22,i=>`M${18+rand(142)} ${30+rand(89)}l${rand(6)-3} ${rand(4)+1}l${rand(12)-6} -1z`);
@@ -4178,7 +4241,7 @@ function gem(p,id,large=false){
  <path d="${crack}" stroke="#0b0c0d" opacity=".7" stroke-width="2" fill="none"/>
  <path d="${crack}" stroke="${tone}" transform="translate(2 1)" opacity=".83" stroke-width="1" fill="none"/>
  <path d="${crystal}" stroke="${flash}" stroke-width="1.2" fill="${mid}"/>
- ${p.layer||p.clues.includes(4)?'<path d="M120 29L110 56L134 71L162 64L154 27Z" fill="'+tone+'" stroke="#f9dba5"/>':''}
+ ${p.layer?'<path d="M120 29L110 56L134 71L162 64L154 27Z" fill="'+tone+'" stroke="#f9dba5"/>':''}
  ${p.opened||p.layer===2?'<path d="M98 15L81 64L98 70L78 123" stroke="#fff3c2" stroke-width="4" fill="none"/>':''}
  </g></g></svg>`;
 }
@@ -4215,53 +4278,28 @@ function trade(s){
  ${heading('Trao đổi vật tư','<span>Hai lấy một · Luyện khí</span>')}`;
 }
 function stone(s){
- const b=s.stone,m=s.market;
+ const b=s.stone,m=s.market,free=b.lastFree==null||b.lastFree<rockPeriod(m);
  if(!b.rocks[picked])picked=0;
- const p=b.rocks[picked],c=clues(p),puz=picked>=10&&picked<14;
- let labels=['Lô thường','Lô suy luận'];if(b.rocks.length>14)labels.push('Thương đội');
- const cells=b.rocks.map((o,i)=>{
-  if(group!==((i<10)?0:i<14?1:2))return '';
-  const index=(i>=10&&i<14?'ABCD'[i-10]:String(i+1).padStart(2,'0'));
-  return button('select:'+i,`<span class="bz-id">${index}</span>${gem(o,i)}<span>${grades[o.g]}</span>
-  <b>${o.opened?'Đã giải':o.bought?'Đã mua':money(prices[o.g])}</b>`,false,'bz-gem '+(i===picked?'bz-active ':'')+(o.opened?'bz-spent':''));
+ const p=b.rocks[picked];
+ const cells=b.rocks.map((o,i)=>button('select:'+i,'<span class="bz-id">'+(i+1)+'</span>'+gem(o,i)+'<span>'+grades[o.g]+'</span><b>'+(o.sold?'Đã bán':o.opened?'Đã giải':o.bought?o.layer+'/3':money(prices[o.g]))+'</b>',false,'bz-gem '+(i===picked?'bz-active ':'')+(o.opened?'bz-spent':''))).join('');
+ const slots=Array.from({length:3},(_,i)=>{
+   const color=p.colors&&i<p.layer?p.colors[i]:null;
+   return '<span style="--mineral:'+(swatches[color]||'#73634c')+'">'+(tones[color]||'Nhát '+(i+1))+'</span>';
  }).join('');
- const clueNames={empty:'đá rỗng',nt:'ngọc',tt:'thiên tinh',gu:'cổ trùng'};
- const puzzle=puz?`<div class="bz-parchment"><h4>Tứ thạch liên hoàn</h4>
- <p>Bốn viên chứa bốn thứ khác nhau. Đoán trúng trước khi mua để nhận 1 danh vọng mỗi viên.</p>
- ${(b.hints[0]?.mask?b.hints:puzzleNotes(b.rocks)).map(h=>`<div>· ${esc(h.text)}</div>`).join('')}
- <hr><b>Biên bản đo của Tạ Bá</b>
- ${b.rocks.slice(10,14).map((v,j)=>{const d=clues(v);return `<div>${'ABCD'[j]} · ${d[2]} · ${d[0]} · ${d[1]}</div>`}).join('')}
- </div>`:'';
- const result=`<div class="bz-result">${K.includes(p.k)?icon(p.k):symbol(p.type==='gu'||p.type==='rare'?'crest':'stone')}${item(p.k,p.q)}</div>`;
- const guess=puz&&!p.opened&&!p.bought?(p.attempt?note('Đã đoán '+esc(clueNames[p.attempt])+(p.attempt===p.type?' · Chính xác':' · Chưa đúng')):`<strong>Dự đoán viên ${'ABCD'[picked-10]}</strong><div class="bz-actions">${PUZZLE.map(t=>button('solve:'+picked+':'+t,clueNames[t])).join('')}</div>`):'';
- const tools=`<div class="bz-tools">${methods.map((name,j)=>{
-  let cost=j===4&&m.recipe?0:fee[j];
-  return p.clues.includes(j)?`<div class="bz-fact"><b>${name}</b><span>${c[j]}</span></div>`:
-   button('inspect:'+picked+':'+j,name+(cost?' '+money(cost):' · Miễn phí'))
- }).join('')}</div>`;
- const buy=p.bought?`<div class="bz-actions">${['Tự giải','Thuê thợ '+money(CONFIG.artisan),'Giải nhanh',p.layer===2?'Tách lõi':'Tách lớp '+(p.layer+1)+'/3'].map((t,j)=>button('cut:'+picked+':'+j,t,false,j===0?'bz-major':'')).join('')}</div>
- ${note('Mọi cách đều cho cùng vật phẩm. Thợ tách đá để trình diễn dưới ánh đèn. Giải nhanh bỏ qua hoạt ảnh.')}`:
- `<div class="bz-actions">${button('buyRock:'+picked,'Mua viên này '+money(prices[p.g]),false,'bz-major')}</div>`;
- const bench=`<article class="bz-bench" id="bz-bench"><div class="bz-line"><h4>${grades[p.g]}</h4><b>${puz?'Viên '+'ABCD'[picked-10]:'Số '+(picked+1)}</b></div>
- <div class="bz-stage ${split?'bz-open':''}">${gem(p,'hero',true)}${p.opened?result:''}
- <svg class="bz-tool" viewBox="0 0 110 70" aria-hidden="true"><path fill="#372217" stroke="#c0844f" d="M6 59L75 10L79 16L12 65Z"/><path fill="#86766c" stroke="#efd091" d="M58 10L68 3L96 33L85 42Z"/><path stroke="#fff5cf" d="M85 42L96 33M64 13L80 31"/></svg></div>
- ${p.opened?note('Đã giải và ghi vào đồ giám.'):note('Quan sát · '+c[5]+' · vỏ '+c[6])}
- ${guess}${p.opened?'':tools+buy}</article>`;
- const title=b.opened>=25?'Thạch sư':b.solved>=4?'Minh nhãn':b.found>0?'Thính linh':'Học đồ';
- const atlas=`<div class="bz-line"><strong>${title}</strong><span>${num(b.opened)} viên đã mở · Đã chi ${money(b.spent)}</span></div>
- ${note('Cổ trùng phát hiện · '+num(b.found)+' · Dự đoán đúng '+num(b.solved)+' lần.')}
- ${note('Đá từng mua · '+(b.grades.map(g=>grades[g]).join(', ')||'Chưa có'))}
- ${note('Dấu hiệu · '+(b.methods.map(j=>methods[j]).join(', ')||'Chưa có'))}
- ${note('Cổ trùng · '+(b.book.map(k=>esc(N(k))).join(', ')||'Chưa có'))}
- ${b.log.map(l=>`<div class="bz-line"><span>${esc(l.label)} · phiên ${nat(l.cycle)}</span><b>${esc(l.result)}</b></div>${l.clues.length?note(esc(l.clues.join(' · '))):''}`).join('')}`;
- const probabilities=`<div class="bz-scroll"><table><thead><tr><th>Vật phẩm</th>${prices.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>
- ${ROCK_TYPES.map((k,j)=>`<tr><td>${k==='gu'?'Cổ I':k==='rare'?'Cổ II–III':N(k)}</td>${prices.map((_,i)=>`<td>${CONFIG.odds[i][j]}%</td>`).join('')}</tr>`).join('')}</tbody></table></div>
- ${note('Cột ứng với giá đá, từ Phàm tới Thượng Cổ. Tử Kim chỉ có thể ra cổ I hoặc II. Lô suy luận luôn có một cổ I, một Huyền Ngọc, một Thiên Tinh và một đá rỗng. Đá do thương đội mang về theo bảng Phàm Thạch.')}
- ${note('Kết quả được ấn định khi tạo đá. Giám định chỉ tiết lộ manh mối. Tử Kim trở lên có cơ hội chứa cổ chuyển cao. Mỗi phiên có hai viên mỗi hạng và bốn viên suy luận.')}`;
- return `${heading('Bàn giải thạch',`<div class="bz-actions">${labels.map((t,j)=>button('group:'+j,t,false,j===group?'bz-active':'')).join('')}</div>`)}
- <div class="bz-studio"><div><div class="bz-tray ${group===1?'bz-puzzle':''}">${cells}</div>${puzzle}
- <div class="bz-say">${portrait(1)}<div><strong>Tạ Bá · Giám định sư</strong>${note('“Âm rỗng có thể là khoang trống, cũng có thể là kén. Hãy lắng nghe nhịp khí trong đá.”')}</div></div>
- </div>${bench}</div>${lore('Xác suất và quy tắc',probabilities)}${lore('Đồ giám giải thạch · '+title,atlas)}`;
+ const rate=p.layer===2?'Cắt nhát 3 và nhận thưởng':p.layer===1?'Cắt tiếp · 2/3':'Cắt nhát 1';
+ const action=p.opened?p.sold?note('Đã bán lại · '+money(p.sold)):
+   '<div class="bz-stone-result">'+(p.colors?tones[median(p.colors)]+' · ':'')+(['seal','scroll','empty'].includes(p.k)?symbol('crest'):icon(p.k))+item(p.k,p.q)+(p.bonus?' + '+money(p.bonus):'')+'</div>':
+   p.bought?button('cut:'+picked+':'+p.layer,rate,false,'bz-major')+(p.layer?button('sellRock:'+picked+':'+p.layer,'Bán lại '+money(offer(p))):''):
+   button('buyRock:'+picked,'Mua đá '+money(prices[p.g]),false,'bz-major');
+ const atlas=note(num(b.opened)+' viên đã mở · '+num(b.found)+' cổ trùng · Đã chi '+money(b.spent))+b.log.map(x=>'<div>'+esc(x.label)+' · '+esc(x.result)+'</div>').join('');
+ const table='<div class="bz-scroll"><table><thead><tr><th>Đá</th>'+tones.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+weight.map((row,g)=>'<tr><td>'+grades[g]+'</td>'+row.map(x=>'<td>'+x+'%</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return heading('Tam Đao Khai Thạch',button('freeRock',free?'Nhận Phàm Thạch miễn phí':'Đã nhận đá kỳ này',!free,'bz-major'))+
+ '<div class="bz-studio"><div><div class="bz-tray">'+cells+'</div>'+note('Mỗi kỳ 6 giờ được nhận một viên miễn phí. Đá đã nhận luôn theo bạn qua kỳ mới.')+'</div>'+
+ '<article class="bz-bench" id="bz-bench"><div class="bz-line"><h4>'+grades[p.g]+'</h4><b>Viên '+(picked+1)+'</b></div>'+
+ '<div class="bz-stage '+(split?'bz-fracture':'')+'">'+gem(p,'hero',true)+'</div><div class="bz-colors">'+slots+'</div><div class="bz-actions">'+action+'</div>'+
+ note(p.old?'Đá chuyển từ bản cũ · giữ phần thưởng đã định.':'Ba nhát miễn phí. Hai màu giống nhau quyết định phẩm chất. Nếu khác cả ba, lấy màu ở giữa theo thứ bậc.')+'</article></div>'+
+ lore('Thứ bậc và xác suất từng nhát',table+note('Xám → Trắng → Lục → Lam → Tím → Vàng → Đỏ. Xác suất thưởng thêm Nguyên Thạch theo phẩm chất cuối từ 10% tới 40%, tăng 5 điểm mỗi bậc. Bán đá sẽ từ bỏ phần thưởng.'))+
+ lore('Đồ giám giải thạch',atlas);
 }
 const winner=j=>j===4?'Bạn':traders[j]?.[0]||'Chưa có';
 function auctionView(s){
@@ -4275,7 +4313,7 @@ function auctionView(s){
   let blocked=owned(s.cosmetics,k);
   const fashion=typeof CultivationRules==='undefined'?null:Object.values(CultivationRules.shop).find(g=>Object.hasOwn(g,k))?.[k];
   const quote=fashion?note('Vân Y Các cũng có món này với giá '+money(fashion[1])+'.'):K.includes(k)?note('Giá mua '+q+' món ở quầy là '+money(m.session.stock[k].ask*q)+' · quầy còn '+num(m.session.stock[k].left)+'.'):'';
-  body=`<div class="bz-auction"><div class="bz-lot-art"><div class="bz-offer">${K.includes(k)?icon(k):symbol(cosmetic(k)?'guild':k.includes(':')?'crest':'auction')}</div>
+  body=`<div class="bz-auction"><div class="bz-lot-art"><div class="bz-offer">${(K.includes(k)||Inventory.icon(k))?icon(k):symbol(cosmetic(k)?'guild':k.includes(':')?'crest':'auction')}</div>
   <h3>${esc(N(k))} × ${q}</h3><div>Khởi điểm ${money(start)} &nbsp; Bước ${money(step)}</div>${quote}</div>
   <div><div class="bz-line"><h4>${winner(l.leader)} ${l.price?'dẫn giá':''}</h4>${money(l.price||start)}</div>
   ${note(blocked?'Đã có trong bộ sưu tập. Hãy nhường cho khách khác.':'Lượt '+(l.turn+1)+' · Bạn ra giá, sau đó đến thương nhân. Rời trang sẽ giữ nguyên lượt.')}
@@ -4329,13 +4367,13 @@ function caravan(s){
  const idx=v?v.x:route,r=routes[idx];
  const map=trail(s,idx);
  if(v){
-  const remain=Math.max(0,r[1]*MIN-(m.studyMs-v.at));
+  const remain=Math.max(0,r[1]*MIN-distance(v,m));
   return heading(r[0],'<span>Đã góp '+money(v.paid)+'</span>')+
    `<div class="bz-expedition">${map}<div><h4>${cargo[v.y]} · ${v.v?'Đường tắt':'Quan lộ'}</h4>
    ${note(v.w?'Có hộ vệ đi kèm':'Không thuê hộ vệ')}
    <progress id="bz-distance" value="${r[1]*MIN-remain}" max="${r[1]*MIN}"></progress>
-   <div id="bz-left" data-done="${remain===0?1:0}">${remain?'Còn '+Math.ceil(remain/MIN)+' phút nhập định.':'Thương đội đã về.'}</div>
-   ${remain?note('Chỉ giờ học thực tế được tính. Hãy xem lại nhật trình sau buổi học.'):
+   <div id="bz-left" data-done="${remain===0?1:0}">${remain?'Còn '+remainingTime(remain):'Thương đội đã về.'}</div>
+   ${remain?note('Đoàn vẫn đi khi ngoại tuyến. Mỗi 2 phút nhập định rút ngắn 1 phút, tối đa 25% hành trình.'):
    `<div class="bz-event"><h4>${events[v.event]}</h4>
    ${[0,1].map(j=>{const result=routeOutcome(v,j);return button('settle:'+j+':'+c.done,`<b>${j?['Đổi thổ sản','Khảo sát','Giúp đoàn khác','Dọn đường','Bán tại chỗ','Lấy mẫu đá','Cứu người'][v.event]:'Về thẳng'}</b><small>${routeReceipt(result)}</small>`)}).join('')}</div>`}
    </div></div>${history}`;
@@ -4346,7 +4384,7 @@ function caravan(s){
  return heading('Chọn thương lộ','<span>Danh vọng '+num(m.rep)+'</span>')+
  `<div class="bz-expedition"><div>${map}<div class="bz-routes">
  ${routes.map((v,i)=>button('route:'+i,`<b>${v[0]}</b><small>${v[1]} phút · ${v[4]>m.rep?v[4]+' danh vọng':money(v[2])}</small>`,m.rep<v[4],i===route?'bz-active':'')).join('')}</div>
- ${note('Vốn đầu tư được trừ ngay khi khởi hành. Thương đội chỉ đi trong lúc nhập định. Sự kiện sẽ chờ đến khi bạn quay lại.')}
+ ${note('Trừ vốn khi khởi hành. Đoàn tiếp tục đi cả khi đóng ứng dụng. Nhập định rút ngắn tối đa 25% thời gian.')}
  </div><div><h4>${r[0]} · ${r[1]} phút</h4>
  ${choices('Hàng',0,cargo)}${choices('Vốn',1,['Một xe','Hai xe'])}${choices('Hộ vệ',2,['Tự đi','Thuê '+money(CONFIG.guard)])}
  ${choices('Lộ trình',3,['Quan lộ','Đường tắt'])}
@@ -4357,11 +4395,11 @@ function caravan(s){
 function night(s){
  const m=s.market,h=m.session.night;
  const ready=m.rep>=CONFIG.reputationBlack,passes=nightPasses(m);
- const desc={map:'Bản đồ dẫn đến hai viên ngọc, thiên tinh hoặc địa tủy.',unknown:'Một cổ ấn, mảnh truyền thừa hoặc kim loại rèn.',lore:'Giám định toàn bộ đá chưa mở trong phiên.',recipe:'Mở góc đá miễn phí vĩnh viễn.',exchange:'Trang trí Phúc Địa.',fire:'Sắc khí Động Phủ · cần 10 danh vọng.'};
+ const desc={map:'Bản đồ dẫn đến hai viên ngọc, thiên tinh hoặc địa tủy.',unknown:'Một cổ ấn, mảnh truyền thừa hoặc kim loại rèn.',lore:'Một Phàm Thạch đã mua, chuyển thẳng tới bàn cắt.',recipe:'Nếu có thưởng thêm khi cắt viên mới, tăng 1 Nguyên Thạch.',exchange:'Trang trí Phúc Địa.',fire:'Sắc khí Động Phủ · cần 10 danh vọng.'};
  return `<div class="bz-shadow"><div class="bz-say">${portrait(7)}<div><h3>Thương nhân mặt nạ</h3>${note('“Một tín vật, một cuộc trao đổi. Chừng nào ngươi còn giữ nó, cổng sẽ còn mở.”')}</div></div>
- ${heading('Chợ dưới trăng','<span>'+num(passes)+' tín vật · '+num(m.rep)+' danh vọng</span>')}
+ ${heading('Chợ dưới trăng','<span>'+num(passes)+' lượt'+(freeNight(m)?' (gồm 1 miễn phí)':'')+' · '+num(m.rep)+' danh vọng</span>')}
  ${note('Mở cửa ở '+CONFIG.reputationBlack+' danh vọng. Mỗi '+CONFIG.blackMinutes+' phút nhập định tích lũy một tín vật. Cổ ấn '+num(m.seal)+' · Mảnh truyền thừa '+num(m.scroll)+'.')}
- ${!ready?`<div class="bz-actions">${button('tab:guild','Nhận ủy thác')+button('tab:stone','Giải câu đố')}</div>`:
+ ${!ready?`<div class="bz-actions">${button('tab:guild','Nhận ủy thác')+button('tab:stone','Cắt đá')}</div>`:
  `<div class="bz-tasks">${Object.keys(nightCosts).map(k=>{
  const ownedItem=k==='recipe'&&m.recipe||k==='exchange'&&owned(s.cosmetics,'beast')||k==='fire'&&owned(s.cosmetics,'fire');
  const cash=nightCosts[k];
@@ -4392,7 +4430,7 @@ function render(el){
  el.innerHTML=`<div class="bz" data-tab="${tab}"><div class="bz-shopfront">${CITY}
  <div class="bz-board"><small>PHIÊN ${num(f.cycle)} · ${standing(m.rep).toLocaleUpperCase('vi')}</small><h2>Phường Thị</h2>
  <div class="bz-wallet">${icon('money')}<b id="bz-balance">${num(m.balance)}</b> Nguyên Thạch</div></div>
- <div class="bz-update">${button('refresh',symbol('refresh')+'Đổi phiên · <span id="bz-tokens">'+num(m.refreshes)+'</span>')}<small>25 phút học nhận 1 lượt</small></div>
+ <div class="bz-update">${button('refresh',symbol('refresh')+'Đổi phiên · <span id="bz-tokens">'+num(m.refreshes)+'</span>')}<small title="00, 06, 12, 18 giờ · UTC+7">Phiên mới · <span id="bz-next">${countdown(m)}</span></small></div>
  </div><div class="bz-tabs">${tabs}</div>
  ${consent?`<div class="bz-call"><span>${consent==='refresh'?'Đổi toàn bộ quầy, lô đá, lô đấu giá và ủy thác chưa giao bằng 1 lượt?':'Xác nhận giao dịch này?'}</span>
  ${button('confirm','Đồng ý',false,'bz-major')}${button('cancel','Quay lại')}</div>`:''}
@@ -4415,14 +4453,15 @@ function live(){
  }
  if(tab==='caravan'&&v){
   const info=top.querySelector('#bz-left');if(!info||info.dataset.done==='1')return;
-  const elapsed=m.studyMs-v.at,span=routes[v.x][1]*MIN;
+  const elapsed=distance(v,m),span=routes[v.x][1]*MIN;
   if(elapsed>=span){render(top);return}
-  const str='Còn '+Math.ceil((span-elapsed)/MIN)+' phút nhập định.';
+  const str='Còn '+remainingTime(span-elapsed);
   if(info.textContent!==str){info.textContent=str;top.querySelector('#bz-distance').value=elapsed}
  }
 }
 function open(t){if(!Object.hasOwn(TABS,t))return;tab=t;consent='';flash='';split=false;World.refresh()}
 function onAction(e){
+ if(cycle())return World.refresh();
  const btn=e.target.closest('button[data-bz]');if(!btn||btn.disabled||!top.contains(btn))return;
  const cmd=btn.dataset.bz,now=performance.now();
  if(now-lastAt<320&&last===cmd)return;
@@ -4449,12 +4488,12 @@ function onAction(e){
   if(!ok)return;
   flash=result;
   if(op==='refresh')group=picked=0;
-  if(op==='cut')split=y!==2&&S.stone.rocks[x].opened;
+  if(op==='cut')split=true; if(op==='freeRock')picked=S.stone.rocks.length-1;
  }
  World.refresh();
- if(op==='select'&&window.innerWidth<700)top.querySelector('#bz-bench')?.scrollIntoView({block:'nearest'});
+ if(['select','freeRock'].includes(op)&&window.innerWidth<700)top.querySelector('#bz-bench')?.scrollIntoView({block:'nearest'});
 }
-return {init,render,live,open,tab:()=>tab,sim:{CONFIG,GOODS,ROCK_TYPES,random,rock,clues,generate,routeOutcome,transaction,resetMarket,nightPasses}};
+return {init,render,live,open,cycle,tab:()=>tab,sim:{sealRock,median,offer,CONFIG,GOODS,ROCK_TYPES,random,rock,generate,routeOutcome,transaction,resetMarket,nightPasses}};
 })();
 
 
@@ -4545,8 +4584,9 @@ function learn(r,id,num=1){
 }
 function heal(r,n){r.hp=Math.min(r.max,r.hp+n+(has(r,11)?2:0))}
 function potion(r){if(!r.potions||r.hp>=r.max)return false;r.potions--;heal(r,C.potion+(r.role===2?8:0));return true}
-function newRun(d,role,theme,rebirth){
-  if(!d.tickets||d.run||!options(d).includes(role)||!C.themes[theme]||(theme>1&&!d.unlocked.includes('theme'+theme))) return false;
+function newRun(d,role,theme,rebirth,period){
+  const free=period&&d.freePeriod!==period;
+  if((!free&&!d.tickets)||d.run||!options(d).includes(role)||!C.themes[theme]||(theme>1&&!d.unlocked.includes('theme'+theme))) return false;
   let [,max,energy,deck]=C.roles[role];
   let r={seed:d.seed,role,theme,max,energy,hp:max-(role===6?4:0),potions:role===7?0:1,
     coins:role===4?25:role===0?4:role===2?0:C.coins,
@@ -4560,7 +4600,7 @@ function newRun(d,role,theme,rebirth){
   });
   r.events=[-1,-2,...shuffle(r,seq(stories.length))];
   if(random(r,2))r.events.reverse(),r.events=r.events.slice(0,1).concat(-1,-2,r.events.slice(1,-2));
-  d.run=r;d.snapshot=null;d.summary=false;d.tickets--;random(d,1);return true
+  d.run=r;d.snapshot=null;d.summary=false;if(free)d.freePeriod=period;else d.tickets--;random(d,1);return true
 }
 function log(r,str){r.notes.unshift(str);r.notes.length=Math.min(5,r.notes.length)}
 function mark(r,txt){add(r.combos,txt)}
@@ -4843,7 +4883,7 @@ function resolve(s){
 function apply(s,act,i,theme,ms,xt){
   const d=s.dream,r=d.run;
   if(!r){
-    if(act==='start')return newRun(d,i,theme,xt);
+    if(act==='start')return newRun(d,i,theme,xt,s.market?.period);
     if(act==='back'&&d.summary){d.summary=false;return true}
     if(act==='unlock'){
       let [key,price]=unlocks[i]||[];
@@ -4976,16 +5016,17 @@ const flex=(...a)=>'<div class="dm-flex">'+a.join('')+'</div>';
 const details=(label,body)=>'<details class="dm-details"><summary>'+label+'</summary>'+body+'</details>';
 let chosen=0,lastStamp=0,activated=0,frame=0,previous=null;
 function lobby(d){
+  const free=S.market?.period&&d.freePeriod!==S.market.period;
   if(!C.themes[chosen]||(chosen>1&&!d.unlocked.includes('theme'+chosen)))chosen=0;
   const t=C.themes[chosen];
   return '<div class="dm-hero">'+landscape(chosen)+'<div><span class="dm-kicker">MỘNG CẢNH &nbsp; · &nbsp; '+(chosen+1).toString().padStart(2,'0')+'</span>'+
    '<h3>'+t[0]+'</h3><p>'+t[4]+'</p></div></div>'+
    flex(...C.themes.map((a,i)=>i<2||d.unlocked.includes('theme'+i)?btn('theme',i,a[0],chosen===i?'dm-gold':''):''),
     '<span class="dm-currency">'+emblem(10)+d.tickets+' Mộng Thạch &ensp;'+emblem(11)+d.crystals+' Mộng Tinh</span>')+
-   '<h4>Chọn thân phận</h4><p class="dm-sub">'+(d.tickets?'Mỗi ván tốn 1 Mộng Thạch. Chọn một thân phận để nhập mộng.':'Nhập định đủ 30 phút để tích thêm 1 Mộng Thạch.')+' Ván đang chơi tự lưu sau mỗi lựa chọn.</p>'+
+   '<h4>Chọn thân phận</h4><p class="dm-sub">'+(free?'Ván đầu phiên miễn phí. Lượt mới mỗi 6 giờ (UTC+7).':d.tickets?'Đã dùng lượt miễn phí. Ván tiếp theo tốn 1 Mộng Thạch.':'Chờ phiên mới hoặc nhập định đủ 30 phút để tích thêm 1 Mộng Thạch.')+' Ván đang chơi tự lưu sau mỗi lựa chọn.</p>'+
    '<div class="dm-grid">'+options(d).map(id=>{
      let [name,hp,ap,deck,plus,minus]=C.roles[id];
-     return btn('start',id,'<span class="dm-avatar">'+figure(id,true)+'</span><strong>'+name+'</strong><span class="dm-stat">'+hp+' HP &nbsp; · &nbsp; '+ap+' chân nguyên</span><small>'+deck.map(i=>skills[i][0]).join(' · ')+'</small><span>'+plus+'</span><small>'+minus+'</small><b>Nhập mộng &nbsp; ›</b>','dm-role',!d.tickets,'style="--dc:'+C.colors[id]+'"')
+     return btn('start',id,'<span class="dm-avatar">'+figure(id,true)+'</span><strong>'+name+'</strong><span class="dm-stat">'+hp+' HP &nbsp; · &nbsp; '+ap+' chân nguyên</span><small>'+deck.map(i=>skills[i][0]).join(' · ')+'</small><span>'+plus+'</span><small>'+minus+'</small><b>Nhập mộng &nbsp; ›</b>','dm-role',!free&&!d.tickets,'style="--dc:'+C.colors[id]+'"')
    }).join('')+'</div>'+
    details('Mở khóa bằng Mộng Tinh',unlocks.map(([key,n,name],i)=>'<div class="dm-list"><span>'+name+'</span>'+(d.unlocked.includes(key)?'<b>Đã mở</b>':btn('unlock',i,'Mở · '+n+' Mộng Tinh','',d.crystals<n))+'</div>').join(''))+
    details('Đồ giám · '+d.wins+' chiến thắng trong '+d.runs+' ván',
@@ -5081,6 +5122,7 @@ function render(el){
   el.onclick=e=>{
     let target=e.target.closest('button[data-dm]');
     if(!target||target.disabled||!el.contains(target)||token!==frame)return;
+    if(target.dataset.dm==='start'&&window.Bazaar?.cycle?.())return World.refresh();
     let action=target.dataset.dm,i=Number(target.dataset.index),now=performance.now();
     if(action==='theme'){chosen=i;render(el);return}
     if(!Number.isInteger(i)||now-activated<120)return;
@@ -5119,6 +5161,7 @@ window.Art = (() => {
   const glow = (id,c) => '<radialGradient id="'+id+'"><stop stop-color="'+c+'" stop-opacity=".78"/><stop offset=".31" stop-color="'+c+'" stop-opacity=".26"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
   const metal = '#daba78', shine = '#ffe8b1', ink = '#071a21', dark = '#0e2730';
   const glyphs = {
+    vault:['M3 15 6 7H26L29 15V26H3ZM3 15H29M9 8V26M23 8V26M11 7V4H21V7','M13 13H19V19L16 22L13 19Z'],
     dp:['M2 24L10 7 14 13 19 3 30 24ZM3 27H28M7 14L10 12 12 14M16 10L20 8 22 11M8 24L15 14 22 24M13 24V21Q15 17 17 21V24','M24 6a3 3 0 1 1 6 0 3 3 0 1 1 -6 0M9 18l3-5 3 2-6 6z'],
     nt:['M1 16Q16 -2 31 16Q16 34 1 16ZM9 16a7 7 0 1 1 14 0 7 7 0 1 1-14 0M16 2V5M16 27V30M5 5L8 8M24 24L27 27M24 8L27 5M8 24L5 27','M16 11L20 16 16 21 12 16Z'],
     gu:['M14 11C2 -2 -2 13 8 17Q0 25 4 28Q10 30 14 17ZM18 11C30 -2 34 13 24 17Q32 25 28 28Q22 30 18 17ZM10 2Q16 3 16 10Q16 3 22 2M5 11L13 15 6 24M27 11L19 15 26 24','M16 8C11 11 14 21 16 27C18 21 21 11 16 8'],
@@ -5430,6 +5473,88 @@ window.Art = (() => {
 })();
 
 ;
+/* Tàng Bảo Các không ghi số lượng. Mỗi lượt mở kho chiếu trực tiếp từ hồ sơ hiện tại. */
+window.Inventory=(()=>{
+ 'use strict';
+ const path=(d,f,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const mirror=x=>x+'<g transform="translate(48 0) scale(-1 1)">'+x+'</g>';
+ const orb=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const wire=(d,s,w=1.45)=>path(d,'none',s,w);
+ const shell=(c,b)=>mirror(path('M24 12Q11 12 14 27Q16 38 24 41Z',c,b,1.2)+wire('M16 22L21 25M17 28L21 31',b))+orb(24,12,5,b)+orb(23,11,3,c);
+ const legs=mirror(wire('M21 19L11 15 7 7M20 23L10 23 5 28M21 30L12 34 11 41','#ddbe85'));
+ const images={
+ crystal:path('M20 2L34 12 36 29 23 44 11 33 8 14Z','#493d79','#ebd4ff')+path('M20 2L23 16 8 14M23 16L36 29 23 44Z','#c79cfa')+path('M20 2L34 12 23 16Z','#faeaff'),
+ dreamcoin:orb(24,24,19,'#87608c')+orb(24,24,16,'#dbb495')+path('M24 7L35 24 24 41 13 24Z','#734a7b','#fff9dc')+orb(24,24,5,'#f2d8bb'),
+ refresh:wire('M38 14A17 17 0 1 0 40 29M27 13L39 16 39 4','#e7cd8c',3)+path('M13 24L24 11 34 24 24 37Z','#76baaa'),
+ nq:orb(25,24,19,'#142d48')+path('M34 5A19 19 0 1 0 42 30Q12 37 34 5','#e5eed6')+
+     mirror(path('M24 21Q9 5 10 18Q10 29 21 26Q11 34 19 36L24 29','#4977a7','#9ae0ea')+wire('M15 19L23 24 19 32','#e5f9fe'))+wire('M24 16V33','#e0ba74',2.4),
+ hl:legs+mirror(path('M22 16Q8 11 15 3L17 9 23 8M24 17Q8 11 12 30Q18 44 24 40Z','#964a25','#f5b461',1.6)+path('M14 19L22 22 16 25Z M16 28L21 30 19 34Z','#ffc567'))+path('M19 17L22 5 24 10 27 5 29 17Z','#361f1e','#ffcf77'),
+ nb:legs+shell('#1a6857','#8ae5ac')+mirror(path('M24 15L15 19 16 26 24 22M24 24L17 28 19 34 24 30Z','#72c897','#c9f4cc'))+orb(21,19,2,'#ffffff'),
+ tr:wire('M13 5Q4 13 11 19M24 7Q26 12 17 18','#eabc8f')+orb(34,8,3,'#d7ab69')+orb(40,15,1.7,'#f7dfa4')+path('M15 13Q-2 24 13 38Q28 49 42 30Q26 35 23 22Q31 11 15 13','#dba579','#fbe4b2',2)+wire('M8 24Q14 27 23 22M9 31Q19 34 24 26M16 39Q26 38 28 30M25 41L34 32','#99624b',2)+orb(15,19,2,'#4d302d'),
+ pl:mirror(path('M21 19Q2 1 3 13Q5 22 22 24Q-1 24 8 33Q16 35 22 26Z','#326775','#90dcd8')+wire('M6 13L21 22M10 30L20 25M23 16L19 6','#abebcc'))+path('M19 19L24 10 29 19 25 35 21 44 22 30Z','#8ac2a3','#d8ec9f')+wire('M20 21H28M22 26H26','#2c5b68'),
+ tq:orb(24,25,19,'#503819')+mirror(path('M23 20Q16 6 8 11Q1 23 21 27Q4 30 15 38L23 31Z','#c9812e','#ffcd69')+wire('M11 15L22 23M15 32L21 29M24 17Q24 7 14 6','#fff39e'))+orb(24,30,6,'#ffee86')+path('M24 4L27 16 38 19 27 21 24 32 21 21 10 19 21 16Z','#fffde4'),
+ dc:mirror(path('M19 18L9 21 3 12 7 5 10 14 15 9 15 17Z','#8c6590','#fec393')+wire('M20 24L10 24 4 28M18 28L10 30 6 36M19 32L14 38 15 43','#c88db7',2))+path('M20 32Q35 49 40 30L37 25 43 28Q47 45 29 45L21 40Z','#b77596','#f2ae8f')+shell('#573c61','#d3a3cf'),
+ hq:path('M2 31L7 17 17 13 21 4 34 9 38 19 44 22 46 33 35 40 16 44Z','#263544','#adbec9')+path('M2 31L17 13 13 30 20 36 6 33M21 4L34 9 25 13 17 25M25 30L38 19 44 22 31 25 29 34Z','#8ba0b0')+path('M16 44L20 36 29 34 34 28 46 33 35 40M21 6L25 13 17 25 14 30Z','#101822')+wire('M7 17L17 13 21 4 31 9M27 28L41 22M11 35L18 37','#d6e8f1'),
+ tk:path('M2 21L12 16 19 23 26 2 34 11 32 28 41 15 46 23 37 40 21 45 10 39Z','#a86014','#efd08b')+path('M2 21L12 23 21 44 10 35M26 2L25 15 16 22M25 15L34 11 25 41 20 44M32 28L41 15 40 24 30 41Z','#ffd35c')+path('M25 15L26 2 34 11M12 16L12 23 2 21M41 15L40 24 46 23Z','#fff4b0')+wire('M25 15L20 42M40 24L32 39M35 8L35 19M30 13L40 13','#fff6ca'),
+ seal:path('M6 28H42V39H6ZM11 17H37L42 28H6ZM16 16L18 5H30L33 16Z','#98442c','#e7bb7a')+wire('M11 33H19M24 31V36M29 33H36','#eed595',2),
+ scroll:path('M12 5H39V36H12Z M8 36L13 8H36L32 41H8Z','#af7848','#ffe0a0')+wire('M15 14H31M14 19H29M13 24H25M12 30H27','#493421',2)
+ };
+ const icons=Object.fromEntries(Object.entries(images).map(([k,img])=>[k,'<svg class="world-icon ivIcon" viewBox="0 0 48 48" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+img+'</svg>']));
+ const icon=k=>icons[String(k).split(':')[0]]||'';
+ function items(s){
+   const list=[],m=s.market,d=s.dream,c=s.cosmetics;
+   function add(group,k,name,q,grade,origin,usage,pic='',action=''){
+     if(!(q>0))return;
+     list.push({group,k,name,q,grade,origin,usage,pic:pic||icon(k)||World.icon(k),action});
+   }
+   const coin=(k,name,q,origin,use)=>add('Tiền và vé',k,name,q,'Lưu thông',origin,use);
+   coin('money','Nguyên Thạch',m.balance,'Nhập định, Phường Thị','Mua hàng, đấu giá và đầu tư thương đội');
+   coin('ticket','Mộng Thạch',d.tickets,'Nhập định','Mở thêm ván Mộng Cảnh');
+   coin('crystal','Mộng Tinh',d.crystals,'Tỉnh mộng','Mở nội dung Mộng Cảnh');
+   coin('dreamcoin','Mộng Tệ',d.run?.coins,'Trong mộng','Chỉ tiêu trong ván này');
+   coin('refresh','Lượt đổi phiên',m.refreshes,'Nhập định','Đổi phiên chợ');
+   if(Bazaar.sim?.nightPasses)coin('night','Tín vật Hắc Thị',Bazaar.sim.nightPasses(m),'Nhập định và phiên thế giới','Dùng tại Hắc Thị khi đủ danh vọng, ưu tiên lượt miễn phí');
+   for(const r of RS)add('Tài nguyên',r.id,r.n,s.gu.res[r.id],r.d,'Cổ trùng, Phúc Địa, Bí Cảnh, chợ','Xây dựng, trao đổi, tăng '+r.b+'% tỷ lệ đột phá đại cảnh giới');
+   for(const [k,obj] of Object.entries(FG.mt))add('Vật liệu rèn',k,obj.n,s.fg[k],'Khoáng vật','Phúc Địa, Bí Cảnh, chợ','Rèn '+(k==='tk'?'kiếm':'áo giáp'));
+   for(const [k,it] of Object.entries(FG.it))add('Trang bị',k,it.n,1,'Cấp '+s.fg.lv[k],'Lò Rèn Tiên Khí',it.s+' +'+fgVal(k,s.fg.lv[k]),Art.icon('fg'));
+   for(const g of GT)for(let r=1;r<=9;r++)add('Cổ trùng',g.id+':'+r,g.n,s.gu.inv[g.id+':'+r],RN[r-1]+' chuyển · '+(g.w>=3?'Phổ thông':g.w===2?'Hiếm':'Cực hiếm'),'Nhập định, hợp luyện, kỳ thạch',g.d);
+   add('Tiên vật','st','Tiên Nguyên Thạch',s.tc.st,'Tiên phẩm','Phúc Địa, ghép mảnh','Chuẩn bị kỹ năng Tiên Cổ');
+   add('Tiên vật','mv','Mảnh Vỡ Tiên Nguyên',s.tc.mv,'Mảnh ghép','Bí Cảnh','Ghép '+TC.RATE.m+' mảnh thành '+TC.RATE.s+' Tiên Nguyên Thạch');
+   for(const k of TC.IDS)add('Tiên Cổ','tc-'+k,TC.N[k],Number(!!s.tc.cf[k]?.un),'Độc nhất','Bí Cảnh · tầng '+TC.AT[k],{xt:'Tăng tốc nhận cổ, trọng sinh',dt:'Hỗ trợ thoát hiểm, tăng thu hoạch',tt:'Tăng hồi nguyên lực và tốc độ tu luyện'}[k],Art.icon('tc'));
+   add('Cổ vật','seal','Cổ Ấn Đồng',m.seal,'Cổ vật','Kỳ thạch, thương đội, Hắc Thị','Đổi linh thú hoặc giao ủy thác');
+   add('Cổ vật','scroll','Mảnh truyền thừa',m.scroll,'Truyền thừa','Kỳ thạch, Hắc Thị','Đổi công thức tại Hắc Thị');
+   add('Cổ vật','recipe','Công thức khai thạch',+!!m.recipe,'Truyền thừa','Hắc Thị','Tăng 1 Nguyên Thạch khi có thưởng thêm từ đá mới',icon('scroll'));
+   for(const [i,p] of (s.stone.rocks||[]).entries())if(p.bought&&!p.opened&&!p.sold)add('Kỳ thạch','rock'+i,['Phàm Thạch','Thanh Văn Thạch','Tử Kim Thạch','Huyết Văn Thạch','Thượng Cổ Kỳ Thạch'][p.g]||'Kỳ thạch',1,'Đã cắt '+(p.layer||0)+'/3','Đổ Thạch Phường','Tiếp tục cắt đá tại Phường Thị',Art.icon('pt'));
+   for(const [kind,owned,reset] of [['scene','scenes','original'],['decor','ownedDecor',''],['aura','auras','none']]){
+    for(const k of c[owned]){
+     if(k===reset||!Object.hasOwn(CultivationRules.shop[kind],k))continue;
+     const [name,,rgb]=CultivationRules.shop[kind][k],on=kind==='decor'?c.decor.includes(k):c[kind]===k;
+     const action='<button type="button" class="b" data-fashion="'+kind+':'+(on&&reset?reset:k)+'">'+(on?'Tháo':'Dùng')+'</button>';
+     add('Ngoại trang',kind+':'+k,name,1,{scene:'Đạo Tràng',aura:'Ánh linh',decor:'Tiểu cảnh'}[kind],'Vân Y Các, phần thưởng', (on?'Đang dùng · ':'')+(kind==='decor'?'Trang trí Phúc Địa':'Trang trí Động Phủ'),kind==='aura'?'<i style="--iv:'+rgb+'"></i>':Art.preview(kind+':'+k),action);
+    }
+   }
+   return list;
+ }
+ const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
+ function render(el){
+   if(!el.querySelector('.ivGrid')){
+    el.innerHTML='<h2>Tàng Bảo Các</h2><div class="ivTools"><input type="search" placeholder="Tìm vật phẩm hoặc nguồn kiếm" aria-label="Tìm trong kho"><select aria-label="Phân loại"><option value="">Tất cả</option></select><select aria-label="Sắp xếp"><option>Theo nhóm</option><option>Theo tên</option><option>Nhiều nhất</option></select></div><p class="ivCount"></p><div class="ivGrid"></div>';
+    el.oninput=()=>render(el);
+   }
+   const all=items(S),[cat,order]=el.querySelectorAll('select'),old=cat.value,q=plain(el.querySelector('input').value.trim());
+   const groups=[...new Set(all.map(x=>x.group))];
+   if(cat.dataset.groups!==groups.join('|')){
+    cat.length=1;for(const k of groups)cat.add(new Option(k,k));cat.dataset.groups=groups.join('|');if(groups.includes(old))cat.value=old;
+   }
+   const rows=all.filter(x=>(!cat.value||cat.value===x.group)&&plain([x.name,x.grade,x.origin,x.usage,x.group].join(' ')).includes(q));
+   if(order.selectedIndex)rows.sort((a,b)=>order.selectedIndex===1?a.name.localeCompare(b.name,'vi'):b.q-a.q);
+   el.querySelector('.ivCount').textContent=rows.length+' / '+all.length+' loại · Chỉ tính vật phẩm đã vào kho';
+   el.querySelector('.ivGrid').innerHTML=rows.map(x=>'<article><figure>'+x.pic+'</figure><div><small>'+esc(x.group)+'</small><h3>'+esc(x.name)+' <em>× '+nf(x.q)+'</em></h3><b>'+esc(x.grade)+'</b><p>'+esc(x.usage)+'</p><small>Nguồn · '+esc(x.origin)+'</small>'+x.action+'</div></article>').join('')||'<p>Không tìm thấy vật phẩm.</p>';
+ }
+ return {icon,items,render};
+})();
+
+;
 /* Lớp dữ liệu v113. Không khởi tạo interval. */
 window.World=(()=>{
 'use strict';
@@ -5563,7 +5688,7 @@ const shapes={
   hq:'<path d="M3 28 13 12 32 10 37 21 28 30 9 32Z" fill="#56738c" stroke="#b7cce7"/><path d="m13 12 4 10 20-1-9 9-19 2" fill="#273b4e"/>',
   tk:'<path d="M3 19 14 10 34 12 38 23 27 31 6 29Z" fill="#a57937" stroke="#ffe1a4"/><path d="m3 19 11-9 20 2-9 8Z" fill="#ffe3a0"/>'
 };
-function icon(k){return '<svg aria-hidden="true" class="world-icon" viewBox="0 0 40 40">'+(shapes[k]||shapes.st)+'</svg>'}
+function icon(k){return window.Inventory?.icon(k)||'<svg aria-hidden="true" class="world-icon" viewBox="0 0 40 40">'+(shapes[k]||shapes.st)+'</svg>'}
 function journal(){
   const el=$('#world-log'),m=S.market,d=S.dream;
   if(!el)return;
@@ -5615,6 +5740,7 @@ function live(){
   const second=Math.floor(Date.now()/1000);
   if(second===lastLive)return;lastLive=second;
   balance();
+  if(window.cloudAllowed()&&Bazaar.cycle?.()){refresh();return}
   if(curTab==='pt'){Bazaar.live?.();if(Bazaar.tab()==='trade')ptStock96()}
   if(curTab==='dream')Dream.live?.();
 }
@@ -5622,7 +5748,9 @@ function refresh(){
   if(!ready)return;
   const tab=document.body.dataset.tab;
   rootState=S;curTab=tab;
+  if(window.cloudAllowed())Bazaar.cycle?.();
   enroll(tab);
+  if(tab==='vault')Inventory.render($('#vault'));
   if(tab==='pt'){
     Bazaar.render($('#bazaar113'));
     $('#legacy113').hidden=Bazaar.tab()!=='trade';
@@ -6275,7 +6403,7 @@ function render() {
   realmDraw();
   {
     const rs = '<div class="nrg"><b>Tài nguyên đột phá</b>' + RS.map(r => '<div class="row"><span>'+World.icon(r.id)+'<b>' + r.n + '</b><br><small>' + r.d + ' +' + r.b + '% tỷ lệ đột phá đại cảnh giới.</small></span><em>×' + nf(S.gu.res[r.id] || 0) + '</em></div>').join('') + '</div>' +
-      '<div class="nrg"><b>Tài nguyên luyện khí</b>' + Object.keys(FG.mt).map(k => '<div class="row"><span><i>' + FG.mt[k].g + '</i><b>' + FG.mt[k].n + '</b></span><em>×' + nf(S.fg[k] || 0) + '</em></div>').join('') + '</div>';
+      '<div class="nrg"><b>Tài nguyên luyện khí</b>' + Object.keys(FG.mt).map(k => '<div class="row"><span><i>' + Inventory.icon(k) + '</i><b>' + FG.mt[k].n + '</b></span><em>×' + nf(S.fg[k] || 0) + '</em></div>').join('') + '</div>';
     if (rs !== nrk) { nrk = rs; $('#nrs').innerHTML = rs }
   }
   sfxMuteSync();
@@ -6341,7 +6469,7 @@ const nkP = (a, b, k) => '<p' + (k ? ' class="' + k + '"' : '') + '><span>' + a 
 function nkOv() {
   const s = nkStat(), c = s.c, hm = m => { m = Math.round(m / 6e4); return Math.floor(m / 60) + ' giờ ' + (m % 60) + ' phút' };
   return '<div class="nkgs">' +
-    '<div class="p nkg"><h3>Nhiệm vụ</h3>' + nkP('Nhiệm vụ đã hoàn thành', nf(s.ids)) + nkP('Ngày đủ 4/4', c.f4) + nkP('Ngày đủ nhiệm vụ (1–3 việc)', c.f) + nkP('Ngày hoàn thành một phần', c.p) + nkP('Ngày bỏ lỡ (không xong việc nào)', c.x) + nkP('Ngày nghỉ theo lịch', c.r) + '</div>' +
+    '<div class="p nkg"><h3>Nhiệm vụ</h3>' + nkP('Nhiệm vụ đã hoàn thành', nf(s.ids)) + nkP('Ngày đủ nhiệm vụ', c.f4+c.f) + nkP('Ngày hoàn thành một phần', c.p) + nkP('Ngày bỏ lỡ (không xong việc nào)', c.x) + nkP('Ngày nghỉ theo lịch', c.r) + '</div>' +
     '<div class="p nkg"><h3>Thiên Phạt</h3>' + nkP('Tổng số lần chịu Thiên Phạt', s.tp.reduce((a, b) => a + b, 0)) + TP.LV.map((n, i) => nkP(n, s.tp[i], 'sub')).join('') + '</div>' +
     '<div class="p nkg"><h3>Thiên Đạo Ban Thưởng</h3>' + nkP('Tổng số lần nhận thưởng', s.rt) + [25, 50, 75, 100].map(p => nkP('Buff +' + p + '%', s.rw[p], 'sub')).join('') + '</div>' +
     '<div class="p nkg"><h3>Tu luyện</h3>' + nkP('Tổng thời gian tu luyện', hm(s.ms)) + nkP('Tổng số ngày đã tu luyện', s.days) + nkP('Chuỗi dài nhất', s.best + ' ngày') + nkP('Chuỗi hiện tại', s.cur + ' ngày') + nkP('Ngày đạt điều kiện Streak', s.ok >= 400 ? '≥ 400' : s.ok) + '</div></div>' +
@@ -6365,7 +6493,7 @@ const nkH = (id, cls, ic, t, sub, tag, rt, body) => {
   const o = NK.o.has(id);
   return '<button class="nkr ' + cls + '" data-a="nkX" data-k="' + esc(id) + '" aria-expanded="' + o + '"><i aria-hidden="true">' + ic + '</i><span><b>' + t + '</b><small>' + sub + '</small></span><em>' + tag + '</em><u>' + rt + '</u></button>' + (o ? '<div class="nkd">' + body + '</div>' : '');
 };
-const NQ = { f4: ['nq-f', '✔', 'Đủ 4/4'], f: ['nq-f', '✔', 'Đủ nhiệm vụ'], p: ['nq-p', '◐', 'Một phần'], x: ['nq-x', '✖', 'Bỏ lỡ'], r: ['nq-r', '☾', 'Ngày nghỉ'], n: ['nq-n', '…', 'Đang diễn ra'], h: ['nq-n', '◇', 'Dữ liệu cũ'] };
+const NQ = { f4: ['nq-f', '✔', 'Đủ nhiệm vụ'], f: ['nq-f', '✔', 'Đủ nhiệm vụ'], p: ['nq-p', '◐', 'Một phần'], x: ['nq-x', '✖', 'Bỏ lỡ'], r: ['nq-r', '☾', 'Ngày nghỉ'], n: ['nq-n', '…', 'Đang diễn ra'], h: ['nq-n', '◇', 'Dữ liệu cũ'] };
 function nkQI(r) {
   const y = r.y, g = NQ[r.c];
   let b = y ? '<p>Được giao: <b>' + y.total + '</b> · Đã hoàn thành: <b>' + r.d.length + '</b></p>' + (y.total ? '' : '<p>Ngày nghỉ theo lịch: không có nhiệm vụ được giao.</p>') : '<p>Dữ liệu cũ chỉ còn các nhiệm vụ đã hoàn thành (không còn số nhiệm vụ được giao).</p>';
@@ -6388,7 +6516,7 @@ function nkRI(x) {
   const R = S.reward, k = Math.max(1, Math.min(4, RW.B.indexOf(rwTier(x.to)))), same = x.prev === x.to;
   const nx = R.history.filter(h => (h.st === 'granted' || h.st === 'reset') && h.from > x.from && h.to !== x.to).sort((a, b) => a.from - b.from)[0];
   const end = nx ? nkDT(nx.from) + (nx.st === 'reset' ? ' · chuỗi bị đứt, buff về 0%' : ' · nâng lên ' + nkB(nx.to)) : R.buff === x.to ? 'đang hiệu lực' + (tpLvl(Date.now()) > 0 ? ' (tạm khóa do Thiên Phạt)' : '') : '—';
-  const body = '<p>Ngày hoàn thành 4/4: <b>' + nkD(x.date) + '</b></p><p>Chuỗi liên tiếp khi nhận: <b>' + x.streak + ' ngày</b></p><p>Mức buff: <b>' + (same ? 'duy trì ' + nkB(x.to) : nkB(x.prev) + ' → ' + nkB(x.to)) + '</b></p><p>Bắt đầu: <b>' + nkDT(x.from) + '</b></p><p>Kết thúc: ' + end + '</p>' +
+  const body = '<p>Ngày hoàn thành ' + x.done + '/' + x.total + ': <b>' + nkD(x.date) + '</b></p><p>Chuỗi liên tiếp khi nhận: <b>' + x.streak + ' ngày</b></p><p>Mức buff: <b>' + (same ? 'duy trì ' + nkB(x.to) : nkB(x.prev) + ' → ' + nkB(x.to)) + '</b></p><p>Bắt đầu: <b>' + nkDT(x.from) + '</b></p><p>Kết thúc: ' + end + '</p>' +
     (x.tp ? '<p>Ngày này rơi vào Thiên Phạt: buff chờ đến khi debuff kết thúc.</p>' : '') + (x.at ? '<p>Xét thưởng lúc ' + nkDT(x.at) + '</p>' : '');
   return nkH('rw:' + x.id, 'nb' + k, '✦', nkD(x.rd), 'Chuỗi ' + x.streak + ' ngày', nkB(x.to), same ? 'Duy trì' : nkB(x.prev) + ' → ' + nkB(x.to), body);
 }
@@ -6464,7 +6592,7 @@ const fgCard = k => {
 };
 const fgStall = m => {
   const n = FG.mt[m].n, s = FG.sh[m];
-  return '<div class="p"><div class="fgi">' + FG.mt[m].g + '</div><h3 class="c">Gian hàng ' + n + '</h3>' +
+  return '<div class="p"><div class="fgi">' + Inventory.icon(m) + '</div><h3 class="c">Gian hàng ' + n + '</h3>' +
     '<div class="fgv"><span>' + n + ' đang có</span><b id="fgo-' + m + '"></b></div><div class="fgv"><span>Giá 1 ' + n + '</span><b>' + FG.PR + ' ' + RI[s[0]].n + ' + ' + FG.PR + ' ' + RI[s[1]].n + '</b></div>' +
     '<div class="fgq"><button class="b" data-a="fgqm" data-m="' + m + '" aria-label="Giảm">−</button><input id="fgq-' + m + '" data-fq="' + m + '" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Số lượng ' + n + '"><button class="b" data-a="fgqp" data-m="' + m + '" aria-label="Tăng">+</button><button class="b" data-a="fgqx" data-m="' + m + '">Tối đa</button></div>' +
     '<p class="fgt c" id="fgt-' + m + '"></p><div class="c"><button class="b pri" data-a="fgbuy" data-m="' + m + '">Trao Đổi</button></div></div>';
@@ -6703,7 +6831,7 @@ function bcBack() {
   if (bcTx(n => { n.phase = 'explore' }, 'Chưa lưu được dữ liệu nên chưa thể quay lại khám phá.')) bcUI();
 }
 
-const bcGlyph = id => RG[id] || (FG.mt[id] ? FG.mt[id].g : '?');
+const bcGlyph = id => RG[id] || (FG.mt[id] ? Inventory.icon(id) : '?');
 const bcUse = id => { const it = Object.values(FG.it).find(x => x.m === id); return it ? it.n : '' };
 function bcEvHtml(ev, fresh) {
   const bn = fresh ? ' bn' : '';
@@ -7333,7 +7461,7 @@ function gAward(e) {
 function gHtml(r) {
   if (!r) return '<p>Phiên này đã được xử lý trước đó, không cộng thêm phần thưởng.</p>';
   if (!r.n) return '<p>Chưa tới mốc ' + guTime99(r.cyc) + ' nên không nhận cổ trùng. Tu vi và năng lượng vẫn được tích lũy.</p>';
-  return '<p>Tổng cộng nhận <b>' + r.n + '</b> cổ trùng (đã trao ngay tại từng mốc ' + guTime99(r.cyc) + '):</p><div class="gl">' + r.got.map(t => '<span class="gb" style="--k:' + C[0] + '"><i>' + t.i + '</i>' + t.n + '</span>').join('') + '</div><p><small>Kích hoạt cổ trùng để tìm tài nguyên.</small></p>';
+  return '<p>Tổng cộng nhận <b>' + r.n + '</b> cổ trùng (đã trao ngay tại từng mốc ' + guTime99(r.cyc) + '):</p><div class="gl">' + r.got.map(t => '<span class="gb" style="--k:' + C[0] + '"><i>' + Inventory.icon(t.id) + '</i>' + t.n + '</span>').join('') + '</div><p><small>Kích hoạt cổ trùng để tìm tài nguyên.</small></p>';
 }
 
 let SEL = '', BZ = 0, gs = '';
@@ -7368,7 +7496,7 @@ function gUI() {
     const canFuse = n >= 2 && r < 9 && !BZ;
     return '<div class="gc' + (r > 5 ? ' hi' : '') + '" style="--k:' + C[r - 1] + ';--g:' + (4 + r * 3) + 'px">' +
       '<span class="gn">×' + n + '</span>' +
-      '<i class="gi">' + g.i + '</i>' +
+      '<i class="gi">' + Inventory.icon(g.id) + '</i>' +
       '<b>' + g.n + '</b>' +
       '<small>' + RN[r - 1] + ' chuyển · ' + guName(r) + ' · ' + (g.w >= 3 ? 'phổ thông' : g.w == 2 ? 'hiếm' : 'cực hiếm') + '</small>' +
       '<p>' + g.d + '</p>' +
@@ -7872,7 +8000,7 @@ const GD = (() => {
   }))+
   '<p>Trên 250.000 đạo ngân, đổi mỗi 10.000 dư lấy 1 Tiên Nguyên Thạch. Phần đủ giữ bậc tối đa được giữ lại.</p>'],
   ['Tiên cổ độc nhất', () => tb(['Tiên cổ','Mở khóa tại tầng','Nội tại'],[[TC.N.xt,TC.AT.xt,'1 cổ trùng / '+TC.XT.CYC/60000+' phút trước khi áp dụng Trụ đạo'],[TC.N.dt,TC.AT.dt,'Tỷ lệ thoát cơ bản '+TC.DT.RUN+'%, cộng thêm Vũ đạo. Giữ '+TC.DT.KEEP+'% tài nguyên'],[TC.N.tt,TC.AT.tt,'+'+pct(TC.TT.PASS)+' hồi nguyên lực']])+tb(['Kỹ năng','Thạch','Hiệu lực'],[['Nghịch Lưu Hồi Sinh',TC.XT.COST,'Một lần mỗi chuyến, lùi một tầng; chuẩn bị trước, hồi '+TC.XT.REV_PCT+'% HP khi gục'],['Thiên Địa Song Sinh',TC.DT.COST,'×'+TC.DT.MUL+' tài nguyên thường trong '+TC.DT.TRIPS+' chuyến'],['Thiên Cơ Diễn Toán',TC.TT.COST,'+'+pct(TC.TT.SK)+' hồi nguyên lực, +'+pct(TC.TT.TU)+' tu luyện đến hết ngày']])+ul([`Diệt yêu thú: ${TC.MV_PCT}% nhận ${TC.MV_QTY} Mảnh Vỡ Tiên Nguyên. Ghép ${TC.RATE.m} mảnh thành ${TC.RATE.s} Tiên Nguyên Thạch.`, 'Mở khóa vĩnh viễn. Tiên cổ tự xuất hiện trên model khi sở hữu.'])],
-  ['Thiên Đạo & Thiên Phạt', () => ul(['Lịch tuần tối đa '+DQ_MAX+' nhiệm vụ/ngày; xác nhận lịch để lưu. Hoàn thành trước hạn.','Đủ 4/4: tăng chuỗi thưởng. Ngày nghỉ hoặc hoàn thành hết 1–3 việc: giữ chuỗi. Bỏ lỡ: xóa buff, xét Thiên Phạt.','Buff có hiệu lực từ ngày kế tiếp, chờ hết debuff nếu cần; debuff chỉ giảm tu vi.'])+tb(['Chuỗi xuất sắc','Buff'],RW.B.map((v,i)=>[i===4?'4+':i,'+'+pct(v)]))+tb(['Bỏ lỡ','Kiếp','Mất cổ (%)','Tụt tiểu (%)','Tụt đại (%)','Mất tài nguyên (%)','Debuff (%)'],TP.LV.map((n,i)=>[i+1,n,TP.P.gu[i],TP.P.mi[i],TP.P.ma[i],TP.P.rs[i],TP.P.db[i]]))+tb(['Kiếp','Số cổ mất nếu trúng','Tài nguyên mất','Giảm tu vi'],TP.LV.map((n,i)=>[n,TP.GU[i],TP.RS[i]+'%',TP.DB[i]+'%']))],
+  ['Thiên Đạo & Thiên Phạt', () => ul(['Lịch tuần tối đa '+DQ_MAX+' nhiệm vụ/ngày; xác nhận lịch để lưu. Hoàn thành trước hạn.','Hoàn thành mọi nhiệm vụ được giao để tăng chuỗi. Ngày nghỉ giữ chuỗi. Bỏ lỡ: xóa buff, xét Thiên Phạt.','Buff có hiệu lực từ ngày kế tiếp, chờ hết debuff nếu cần; debuff chỉ giảm tu vi.'])+tb(['Chuỗi xuất sắc','Buff'],RW.B.map((v,i)=>[i===4?'4+':i,'+'+pct(v)]))+tb(['Bỏ lỡ','Kiếp','Mất cổ (%)','Tụt tiểu (%)','Tụt đại (%)','Mất tài nguyên (%)','Debuff (%)'],TP.LV.map((n,i)=>[i+1,n,TP.P.gu[i],TP.P.mi[i],TP.P.ma[i],TP.P.rs[i],TP.P.db[i]]))+tb(['Kiếp','Số cổ mất nếu trúng','Tài nguyên mất','Giảm tu vi'],TP.LV.map((n,i)=>[n,TP.GU[i],TP.RS[i]+'%',TP.DB[i]+'%']))],
   ['Nhật ký & dữ liệu', () => ul(['Trong Thiết lập, đăng nhập cùng tài khoản Google trên hai thiết bị. Khi chuyển máy, chờ lưu xong rồi chọn Tiếp quản trên máy mới.','Bản chơi thử dùng save riêng. Chế độ Khoai Tây giảm hiệu ứng trên máy yếu.','Nhật ký: tổng quan, nhiệm vụ, Thiên Phạt, Thiên Đạo Ban Thưởng; lịch sử đột phá, kích hoạt và khám phá.','Thiết lập: xuất JSON trước khi đổi phiên bản; nhập JSON thay thế tiến trình hiện tại.','Bản dự phòng gần nhất dùng để khôi phục; tối đa hai bản cũ có thể xuất JSON. Không xóa dữ liệu trình duyệt nếu chưa sao lưu.','Chỉ một tab giữ phiên nhập định. Nếu khóa phiên còn sót, chờ '+LOCK_TTL/1000+' giây.','Nếu lưu lỗi, đọc thông báo và xuất bản sao trước khi thử lại.'])]
   ];
 })();
@@ -8100,7 +8228,7 @@ function pfDaoLich() {
     '<h3>TỐC ĐỘ TU LUYỆN</h3>' + pfR('Trạng thái', e ? (own ? (e.run ? 'Đang tu luyện' : 'Tạm dừng') : 'Tab khác giữ phiên') : 'Chưa nhập định') + pfR('Tu vi' + (e && e.run && own ? '' : ' (khi nhập định)'), '+' + ts.toFixed(1) + '/phút') + pfR(energyName(), '+' + rr.toFixed(2) + '/giây') + pfR('Hệ số Tu vi · nguyên lực', '×' + tvMul().toFixed(2) + ' · ×' + cnMul().toFixed(2)) +
     '<h3>BUFF · DEBUFF</h3>' + pfR('Buff Thiên Đạo Ban Thưởng', bf > 0 ? '+' + pc(bf) : '0%' + (bE ? ' (bị khóa)' : ''), bf > 0 ? 'bf' : '') + pfR('Thời gian buff còn lại', bf > 0 ? 'không giới hạn (giữ theo chuỗi)' : bE ? 'bị khóa, mở lại sau ' + pfC(bE - now) : '—') +
     pfR('Debuff Thiên Phạt', df > 0 ? '−' + pc(df) + ' Tu vi' : 'Không có', df > 0 ? 'df' : '') + pfR('Thời gian debuff còn lại', df > 0 ? (dE ? pfC(dE - now) + ' · đến ' + tpHM(dE - 1) + ' ' + tpD(dqKey(new Date(dE - 1))) : 'đang hiệu lực') : '—') +
-    '<h3>CHUỖI</h3>' + pfR('Chuỗi nhiệm vụ (4/4 mỗi ngày)', R.streak + ' ngày') + pfR('Chuỗi Lửa (tu luyện mỗi ngày)', sv.n + ' ngày') + pfR('Tu luyện hôm nay', sv.lit ? 'đã đủ ' + goal + ' phút' : stM + '/' + goal + ' phút') +
+    '<h3>CHUỖI</h3>' + pfR('Chuỗi nhiệm vụ xuất sắc', R.streak + ' ngày') + pfR('Chuỗi Lửa (tu luyện mỗi ngày)', sv.n + ' ngày') + pfR('Tu luyện hôm nay', sv.lit ? 'đã đủ ' + goal + ' phút' : stM + '/' + goal + ' phút') +
     '<h3>CỔ TRÙNG</h3>' + pfR('Tổng sở hữu', all) + pfR('Tiên cổ (từ ' + RN[5] + ' chuyển)', xian) + GT.map(g => pfR(g.n, bT[g.id] || 0)).join('') + pfR('Theo chuyển', bR.map((v, k) => RN[k] + ' ' + v).join(' · ')) +
     '<h3>KHO TÀI NGUYÊN</h3>' + RS.map(r => pfR(r.n, nf(S.gu.res[r.id] || 0))).join('') + Object.keys(FG.mt).map(k => pfR(FG.mt[k].n, nf(S.fg[k] || 0))).join('') +
     '<h3>TRANG BỊ · CHIẾN ĐẤU</h3>' + ['ar', 'ki'].map(k => pfR(FG.it[k].n, '+' + nf(S.fg.lv[k]) + ' · ' + nf(fgVal(k, S.fg.lv[k])) + ' ' + FG.it[k].s)).join('') + pfR('HP chiến đấu', nf(F.hp)) + pfR('ATK chiến đấu', nf(F.atk)) +
@@ -8347,9 +8475,9 @@ function mpMove() {
 }
 function mpPlace() {
   const w = $('#mpw'), s = $('#mps'), inMain = !!MU.P && !mpInPip();
-  w.hidden = !inMain; s.classList.toggle('on', inMain); if (!inMain) return;
-  if ($('#dp').classList.contains('on')) { const r = s.getBoundingClientRect(); w.classList.remove('dk'); w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px' }
-  else { w.style.cssText = ''; w.classList.add('dk') }
+  const show=inMain&&!document.hidden&&!!s.getClientRects().length&&s.clientWidth>0; w.hidden=!show;s.classList.toggle('on',show);
+  if(inMain&&!show&&(mpOn()||MU.want)){MU.want=0;clearTimeout(MU.gt);try{MU.P.pauseVideo()}catch{} }
+
 }
 function mpBar(el) {
   let dn = 0; const r = ev => { const b = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - b.left) / (b.width || 1))) };
@@ -8510,6 +8638,7 @@ $('#mi').value = MU.last; mpBar($('#mb'));
 $('#mi').addEventListener('keydown', e => { if (e.key === 'Enter') A.mpl() });
 $('#mvol').addEventListener('input', e => mpVol(e.target.value));
 addEventListener('scroll', mpPlace, { passive: true }); addEventListener('resize', mpPlace);
+document.addEventListener('visibilitychange',mpPlace);document.addEventListener('cotu-nav',()=>queueMicrotask(mpPlace));document.addEventListener('click',e=>{if(e.target.closest('.tools69,.modes,#uxfocus'))mpPlace()});
 mpPaint();
 
 { const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint(); dqUI(); tpTick(); rwUI(); nkTick() } }
@@ -8565,7 +8694,7 @@ function openFz(k, op) {
   const t = r <= 3 ? 1 : r <= 5 ? 2 : 3, p = fusionPct96(r-1), n = hv(k), nm = RN[r - 1] + ' chuyển', nn = RN[r] + ' chuyển', m = $('#fz');
   FZ = { k, g, r, t, ph: 'pre', op: op || null, an: [], tm: [], bz: 0, ok: 0, nk: g.id + ':' + (r + 1) };
   const fn = c => '<small class="fn ' + c + '">' + g.n + '<br>' + nm + '</small>';
-  m.innerHTML = '<div class="fzb"><h3>TRẬN PHÁP HỢP LUYỆN</h3><p class="sub">' + g.n + ' · ' + nm + '</p><div class="fzs" style="--k:' + C[r - 1] + '">' + fzSvg(t, r + 1 >= 6) + '<div class="fzf"></div><i class="fb">' + g.i + '</i><i class="fb r">' + g.i + '</i><b class="fp">+</b><i class="fc"></i><i class="fr" style="--k:' + C[r] + '">' + g.i + '</i>' + fn('l') + fn('q') + '</div>' +
+  m.innerHTML = '<div class="fzb"><h3>TRẬN PHÁP HỢP LUYỆN</h3><p class="sub">' + g.n + ' · ' + nm + '</p><div class="fzs" style="--k:' + C[r - 1] + '">' + fzSvg(t, r + 1 >= 6) + '<div class="fzf"></div><i class="fb">' + Inventory.icon(g.id) + '</i><i class="fb r">' + Inventory.icon(g.id) + '</i><b class="fp">+</b><i class="fc"></i><i class="fr" style="--k:' + C[r] + '">' + Inventory.icon(g.id) + '</i>' + fn('l') + fn('q') + '</div>' +
     '<div class="fzi" id="fzI" role="status"><p><b>Tỷ lệ thành công: ' + p + '%</b></p><p>Thành công: tiêu hao 2 ' + g.n + ' ' + nm + ', nhận 1 ' + g.n + ' ' + nn + ' (' + guName(r + 1) + ').</p><p>Thất bại: tiêu hao 1 ' + g.n + ' ' + nm + ', còn lại ' + (n - 1) + ' ' + g.n + ' ' + nm + '.</p><p>Đang sở hữu: ×' + n + ' · Chuyển dự kiến: ' + nn + '</p></div>' +
     '<div class="fzB" id="fzB"><button class="b" data-z="x">Hủy</button><button class="b pri" data-z="go">Xác nhận hợp luyện</button></div></div>';
   m.hidden = false; try { m.querySelector('[data-z=go]').focus({ preventScroll: true }) } catch (e) {}
@@ -8666,8 +8795,8 @@ function fzEnd() {   /* kết thúc (tự nhiên, bỏ qua, ẩn tab, hoặc l�
   z.tm.forEach(clearTimeout); z.tm = []; z.an.forEach(a => { try { a.cancel() } catch (e) {} }); z.an = []; if (z.sn) z.sn();
   const { g, r, k, nk, ok } = z, nm = RN[r - 1] + ' chuyển', s = $('#fz .fzs'), i = $('#fzI'), b = $('#fzB'); if (!s || !i || !b) return;
   s.classList.add('fin', ok ? 'ok' : 'no');
-  i.innerHTML = ok ? '<b class="zt ok">HỢP LUYỆN THÀNH CÔNG</b><p>Cổ trùng mới: ' + g.i + ' <b>' + g.n + '</b> · ' + RN[r] + ' chuyển (' + guName(r + 1) + ')</p><p>Đã tiêu hao: 2 ' + g.n + ' ' + nm + '</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + ' · ' + hv(nk) + ' ' + g.n + ' ' + RN[r] + ' chuyển</p>'
-    : '<b class="zt no">HỢP LUYỆN THẤT BẠI</b><p>Cổ trùng còn lại: ' + g.i + ' <b>' + g.n + '</b> · ' + nm + '</p><p>Đã mất: 1 con</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + '</p>';
+  i.innerHTML = ok ? '<b class="zt ok">HỢP LUYỆN THÀNH CÔNG</b><p>Cổ trùng mới: ' + Inventory.icon(g.id) + ' <b>' + g.n + '</b> · ' + RN[r] + ' chuyển (' + guName(r + 1) + ')</p><p>Đã tiêu hao: 2 ' + g.n + ' ' + nm + '</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + ' · ' + hv(nk) + ' ' + g.n + ' ' + RN[r] + ' chuyển</p>'
+    : '<b class="zt no">HỢP LUYỆN THẤT BẠI</b><p>Cổ trùng còn lại: ' + Inventory.icon(g.id) + ' <b>' + g.n + '</b> · ' + nm + '</p><p>Đã mất: 1 con</p><p>Còn lại trong kho: ' + hv(k) + ' ' + g.n + ' ' + nm + '</p>';
   b.innerHTML = '<button class="b pri" data-z="x">Đóng</button>'; try { b.firstChild.focus({ preventScroll: true }) } catch (e) {}
 }
 function fzClose() {
@@ -8770,7 +8899,7 @@ function dpStatsPaint() {
   const r=S.reward, tpE=tpEnd(now);
   group('Hiệu ứng','fx',
     row('Thiên Đạo Ban Thưởng',MOD.b?'+'+p(MOD.b*100):r.buff&&MOD.d?'Đang bị khóa':'Không có buff',
-      MOD.b?'Tăng tốc tu vi và hồi nguyên lực · chuỗi '+r.streak+' ngày':r.buff&&MOD.d?'Buff tích lũy +'+p(r.buff*100)+(tpE?' · mở lại sau Thiên Phạt':''):'Chuỗi 4/4: '+r.streak+' ngày',MOD.b?'dps-plus':'')+
+      MOD.b?'Tăng tốc tu vi và hồi nguyên lực · chuỗi '+r.streak+' ngày':r.buff&&MOD.d?'Buff tích lũy +'+p(r.buff*100)+(tpE?' · mở lại sau Thiên Phạt':''):'Chuỗi xuất sắc: '+r.streak+' ngày',MOD.b?'dps-plus':'')+
     row('Thiên Phạt',MOD.d?'−'+p(MOD.d*100)+' tốc độ tu vi':'Không có debuff',MOD.d?(end(tpE)||'Đang hiệu lực')+' · không giảm hồi nguyên lực.':'',MOD.d?'dps-minus':'')+
     row('Trí Tuệ Cổ · Nội tại',ttOnNow?'+'+p(TC.TT.PASS*100)+' hồi nguyên lực':ttOn()?'Chưa có hiệu lực':'Chưa mở khóa',ttOnNow?'Hiệu lực vĩnh viễn.':'',ttOnNow?'dps-plus':'')+
     row('Trí Tuệ Cổ · Thiên Cơ Diễn Toán',ttSkill?'+'+p(TC.TT.TU*100)+' tu vi · +'+p(TC.TT.SK*100)+' hồi nguyên lực':ttSt()===2?'Đã hết hiệu lực':'Chưa kích hoạt',ttSkill?end(ttX().ex):'',ttSkill?'dps-plus':'')+
@@ -8803,7 +8932,7 @@ function dpStatsPaint() {
 (function(){
  const root=document.documentElement, menu=$('#uxmenu'), more=$('#uxmore');
  const close=()=>{menu.hidden=true;more.setAttribute('aria-expanded','false')};
- for(const v of ['dp','nt','gu','fg','pt','bc','dream','farm','tc','nk','cfg','sk']){const original=v==='sk'?$('nav [data-a="sk"]'):$('nav [data-v="'+v+'"]');const b=document.createElement('button');b.className='b';b.textContent=original.textContent;b.dataset.menuTab=v;b.onclick=()=>{close();original.click()};menu.appendChild(b)}
+ for(const v of ['dp','nt','gu','vault','fg','pt','bc','dream','farm','tc','nk','cfg','sk']){const original=v==='sk'?$('nav [data-a="sk"]'):$('nav [data-v="'+v+'"]');const b=document.createElement('button');b.className='b';b.textContent=original.textContent;b.dataset.menuTab=v;b.onclick=()=>{close();original.click()};menu.appendChild(b)}
  const sfxQuick=document.createElement('button');sfxQuick.id='uxSfx';sfxQuick.className='b';sfxQuick.dataset.a='snd';
  sfxQuick.textContent='Âm hiệu ứng: '+(S.set.snd?'Bật':'Tắt');sfxQuick.setAttribute('aria-pressed',String(!!S.set.snd));menu.appendChild(sfxQuick);
  more.onclick=()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))};
@@ -8834,10 +8963,10 @@ function dpStatsPaint() {
 /* Các chương mới nối cuối mục lục, giữ chỉ mục tra cứu cũ. */
 GD.push(
  ['Huyền Ngọc và ví',()=>'<p>Huyền Ngọc là tài nguyên đột phá cũ. Số lượng vẫn nằm trong kho, dùng để xây dựng và đổi vật tư. Tiên Nguyên Thạch dùng cho Tiên Cổ.</p><p>Mở Phường Thị lần đầu nhận 48 Nguyên Thạch. Cứ 25 phút nhập định nhận 12 Nguyên Thạch và 1 lượt đổi phiên chợ. Cứ 30 phút nhận 1 Mộng Thạch. Cả ba tích lũy qua nhiều phiên, không tính khi tạm dừng.</p><p>Cổ trùng tính riêng trong từng phiên, theo chu kỳ thực tế sau hiệu ứng Trụ đạo và Xuân Thu Thiền. Phiên tự kết thúc ở 200 phút. Ví dụ, cứ 10 phút nhận 1 con thì đủ 200 phút nhận 20 con.</p>'],
- ['Phường Thị',()=>'<p>Giao Dịch Các có giá, hạn mua và tồn kho theo phiên. Đổi phiên khi muốn thay lô hàng. Kéo xuống quầy đổi vật tư để đổi 2 lấy 1 hoặc luyện kim như trước.</p><p>Đấu Giá Lâu đi từng lượt. Đặt trần giá trong khả năng chi trả. Vào Thương Hội nhận ủy thác tự nguyện. Danh vọng mở thêm tuyến và Hắc Thị. Tại Vân Y Các, chọn cảnh, ánh linh và đồ trang trí. Chọn lại Động Phủ để trở về cảnh gốc.</p><p>Chọn tuyến, hàng, vốn, hộ vệ và cách vận chuyển ở Thương Đội. Chỉ phút nhập định sau khi xuất phát mới tính. Khi rảnh, quay lại xử lý biến cố. Hắc Thị cần 5 danh vọng và tích lũy 1 tín vật sau mỗi 75 phút học. Sổ Cái lưu 650 biến động số dư gần nhất.</p>'],
- ['Giải thạch',()=>'<p>Vật bên trong đã được xác định từ lúc tạo lô đá. Xem vân, nghe tiếng gõ và cân khối lượng trước khi mua. Dấu hiệu sinh mệnh giúp nhận ra cổ trùng, nhưng một khoang rỗng cũng có tiếng vọng. Mỗi phép giám định ghi rõ phí.</p><p>Lô suy luận có bốn viên với bốn kết quả khác nhau. Kết hợp các manh mối để loại trừ. Chọn viên đã mua rồi tách từng lớp, tự giải, thuê thợ hoặc giải nhanh. Tải lại vẫn giữ kết quả. Xem xác suất và các phát hiện trong Đổ Thạch Phường.</p>'],
- ['Mộng Cảnh',()=>'<p>Lần đầu vào nhận 2 Mộng Thạch. Chọn một trong ba thân phận để bắt đầu ván với 1 viên. Thoát rồi quay lại không mất thêm vé.</p><p>Theo đường trên bản đồ đến Mộng chủ. Đọc ý định địch trước khi tiêu chân nguyên. Dùng giáp chặn đòn lớn, tích độc hoặc chảy máu rồi kích nổ, phối hợp kỹ năng và di vật. Kết thúc lượt để địch hành động. Ghé lửa trại, lò luyện hoặc thương nhân để chuẩn bị.</p><p>Mộng Tệ chỉ dùng trong ván. Khi tỉnh, Mộng Tinh mở thêm nội dung. Có Xuân Thu Thiền khi vào ván thì được quay lại địa điểm trước một lần. Tử vong không trừ tài nguyên nhân vật chính.</p>']
-);
+ ['Phiên chợ',()=>'<p>Mỗi ngày mở phiên vào 0, 6, 12 và 18 giờ Việt Nam. Đầu phiên có một viên đá và một lượt vào mộng miễn phí. Đủ danh vọng có thêm lượt Hắc Thị. Dùng lượt miễn phí trước. Lượt do học vẫn được tích lũy.</p><p>So sánh giá và lượng hàng, kéo xuống để đổi 2 lấy 1 hoặc đổi kim loại. Tham gia đấu giá từng lượt và chọn ủy thác. Thương đội vẫn đi khi đóng ứng dụng. Quay lại xử lý sự kiện để nhận hàng.</p>'],
+ ['Ba nhát cắt',()=>'<p>Nhận đá hoặc mua bằng Nguyên Thạch. Mỗi nhát cắt miễn phí lộ một màu. Bán sau nhát thứ nhất hoặc thứ hai để chốt giá. Cắt lần cuối để nhận vật phẩm và có cơ hội nhận thêm tiền.</p><p>Xám → Trắng → Lục → Lam → Tím → Vàng → Đỏ. Màu trùng quyết định phẩm chất. Nếu ba màu khác nhau, lấy màu đứng giữa theo thứ bậc.</p>'],
+ ['Mộng Cảnh',()=>'<p>Lần đầu vào nhận 2 Mộng Thạch. Chọn một trong ba thân phận để bắt đầu. Lượt đầu mỗi phiên miễn phí, các lượt sau tốn 1 viên. Thoát rồi quay lại không mất thêm vé.</p><p>Theo đường trên bản đồ đến Mộng chủ. Đọc ý định địch trước khi tiêu chân nguyên. Dùng giáp chặn đòn lớn, tích độc hoặc chảy máu rồi kích nổ, phối hợp kỹ năng và di vật. Kết thúc lượt để địch hành động. Ghé lửa trại, lò luyện hoặc thương nhân để chuẩn bị.</p><p>Mộng Tệ chỉ dùng trong ván. Khi tỉnh, Mộng Tinh mở thêm nội dung. Có Xuân Thu Thiền khi vào ván thì được quay lại địa điểm trước một lần. Tử vong không trừ tài nguyên nhân vật chính.</p>']
+,['Tàng Bảo Các',()=>'<p>Lọc kho theo nhóm hoặc tìm vật phẩm. Trang bị ngoại trang tại đây. Đến Vân Y Các trong Thương Hội để mở thêm ngoại trang, đến Tiên Cổ Lâu để kích hoạt Tiên Cổ.</p>']);
 
 World.boot();
 </script>
@@ -9258,9 +9387,9 @@ async function startNetwork(){
   auth=a.getAuth(f);authApi=a;db=d.getDatabase(f);
   await a.setPersistence(auth,a.indexedDBLocalPersistence).catch(()=>{});
   sdk=d;$c('cloudLogin').disabled=false;
-  d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>offset=Number(s.val())||0);
+  d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>window.serverOffset113=offset=Number(s.val())||0);
   d.onValue(d.ref(db,'.info/connected'),s=>{
-    connected=s.val()===true;online=navigator.onLine;
+    connected=s.val()===true;online=navigator.onLine;window.serverOffset113=connected?offset:undefined;
     if(connected){backoff=0;schedule(120)}update();
   });
   a.onAuthStateChanged(auth,u=>identity(u).catch(e=>markError(e)),e=>handle(e));
