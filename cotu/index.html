@@ -2092,7 +2092,29 @@ svg.ivIcon{width:1.32em;height:1.32em;vertical-align:middle;margin:0}
 :is(.fgi,.gi,.fb,#fz .fb,.bcvi,.gb i) svg.ivIcon{width:1.1em;height:1.1em;max-width:100%;max-height:100%}
 @media(max-width:610px){#vault .ivTools{grid-template-columns:repeat(2,minmax(0,1fr))}#vault .ivTools input{grid-column:1/-1}#vault .ivGrid article{grid-template-columns:48px minmax(0,1fr);gap:9px}}
 
-#app #mps #mpw{position:relative;inset:auto;width:100%;height:100%;z-index:auto;box-shadow:none}#mpw[hidden]{display:none!important}#app #mps.on{max-width:100%;height:clamp(200px,30vh,265px)}#app #mu{min-width:0;overflow-wrap:anywhere}#app #vault{min-width:0}</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
+#app #mps #mpw{position:relative;inset:auto;width:100%;height:100%;z-index:auto;box-shadow:none}#mpw[hidden]{display:none!important}#app #mps.on{max-width:100%;height:clamp(200px,30vh,265px)}#app #mu{min-width:0;overflow-wrap:anywhere}#app #vault{min-width:0}</style><style>#musicDock[hidden],#musicDock.folded #mps,#musicDock #mpw[hidden]{display:none!important}
+#musicDock{position:fixed;right:0;top:0;width:270px;box-sizing:border-box;background:#0b1e22;border:1px solid #756342;z-index:5;color:#e9d5a4}
+#musicDock #mps,#musicDock #mpw{position:relative;inset:auto;display:block;width:100%;max-width:none;height:200px;margin:0;box-shadow:none}
+#dockKeys{display:flex;gap:3px;padding:4px;justify-content:center}
+#dockKeys button{background:#143034;border:1px solid #826d49;color:#e8d6a7;min-height:36px;flex:auto;font-size:13px;cursor:pointer}
+body.dockSide #app{width:calc(100% - 272px);margin-left:0}
+body.dockPhone{--reserve:248px;overflow:hidden}
+body.dockPhone.dockSmall{--reserve:48px}
+body.dockPhone #musicDock{top:auto;bottom:0;width:100%;padding-bottom:env(safe-area-inset-bottom)}
+body.dockPhone #app{height:calc(100dvh - var(--reserve) - env(safe-area-inset-bottom));min-height:0;overflow:auto}
+body.dockPhone #musicDock #mps{max-width:440px;margin:auto}
+@media(max-height:500px) and (min-width:600px){
+ body.dockPhone:not(.dockSmall) #app{width:calc(100% - 245px);height:100dvh}
+ body.dockPhone:not(.dockSmall) #musicDock{width:243px}
+}
+@media(max-width:700px){
+ html body.dockPhone #uxmenu{max-height:calc(100dvh - var(--reserve) - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto;bottom:auto!important}
+ body.dockPhone #uxmenu button{flex-shrink:0}
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:700px){
+ html body.dockPhone:not(.dockSmall) #uxmenu{right:248px;max-height:calc(100dvh - 78px)!important}
+}
+</style></head><body><div id="app"><nav><h1>Cổ Tu</h1>
 <button class="on" data-a="nav" data-v="dp"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19L9 6L14 14L17 10L22 19ZM7 10L10 12L12 11M18 3a2 2 0 1 0 .1 0"/></svg>Động phủ</button><button data-a="nav" data-v="nt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM16 12a4 4 0 1 1 -8 0a4 4 0 1 1 8 0"/></svg>Nội thị</button><button data-a="nav" data-v="gu"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8Q0 -2 3 10L7 13Q1 23 12 16Q23 23 17 13L21 10Q24 -2 12 8V19M9 2L12 7L15 2"/></svg>Cổ trùng</button><button data-a="nav" data-v="vault">Tàng Bảo Các</button><button data-a="nav" data-v="fg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L9 2L19 12L15 16ZM11 10L3 18L6 21L14 13M13 21H22"/></svg>Lò Rèn Tiên Khí</button><button data-a="nav" data-v="pt"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L5 4H19L21 10Q19 14 15 10Q12 14 9 10Q6 14 3 10M5 12V20H19V12M10 20V15H14V20"/></svg>Phường Thị</button><button data-a="nav" data-v="bc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21L5 10L12 3L19 10L21 21H3ZM8 20V13L12 9L16 13V20"/></svg>Bí Cảnh Thiên Địa</button><button data-a="nav" data-v="dream"><svg class="mark69" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3a9 9 0 1 0 6 13A10 10 0 0 1 15 3ZM17 7l2 2 2-2-2-2Z"/></svg>Mộng Cảnh</button><button data-a="nav" data-v="farm"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16"/></svg>Phúc Địa Động Thiên</button><button data-a="nav" data-v="tc"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V5L3 9H21L12 5M6 9V13L2 15H22L18 13V9M6 15V21M18 15V21M3 21H21M12 15V21"/></svg>Tiên Cổ Lâu</button><button data-a="nav" data-v="nk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H19V21H5ZM8 3V21M11 8H16M11 12H16"/></svg>Nhật ký</button><button data-a="nav" data-v="cfg"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H9M13 6H20M4 17H13M17 17H20M9 4H13V8H9ZM13 15H17V19H13Z"/></svg>Thiết lập</button><button data-a="sk"><svg class="mark69" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>Sổ tay tu hành</button><button class="uxmore" id="uxmore" aria-label="Danh sách tab" aria-expanded="false" aria-controls="uxmenu"><span aria-hidden="true">☰</span></button></nav><div id="uxmenu" hidden></div>
 <main>
 <div class="top69"><div id="cnd-clock"><span>Giờ địa phương</span><time id="cnd-clock-value">--:--:--</time></div><button class="mprofile" data-a="pf" aria-label="Mở hồ sơ nhân vật">Đạo hữu</button><div id="pfh" class="pfh"></div><div id="wallet113"></div><div id="uxsave" class="uxsave" role="status"></div></div>
@@ -2203,7 +2225,7 @@ svg.ivIcon{width:1.32em;height:1.32em;vertical-align:middle;margin:0}
 <ellipse class="xt-ripple" cx="0" cy="0" rx="22" ry="36" fill="none" stroke="#fff3c9" stroke-width="1"/></g></g><g id="ic-dt" hidden transform="translate(126 151) rotate(-15) scale(.68)"><title>Định Tiên Du</title><g class="dt-tele-dust" fill="#48d98b"><circle cx="-25" cy="-12" r="1.5"/><circle cx="23" cy="-17" r="1.2"/><circle cx="-17" cy="19" r="1.3"/><circle cx="18" cy="24" r="1.5"/><circle cx="0" cy="-31" r="1.4"/><circle cx="29" cy="4" r="1"/><circle cx="-30" cy="4" r="1"/><circle cx="3" cy="30" r="1.2"/></g><defs><linearGradient id="neonJade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#087b48"/><stop offset=".65" stop-color="#19c878"/><stop offset="1" stop-color="#76e6a9"/></linearGradient></defs><g class="ic-float"><g class="dt-dust" fill="#48d98b"><circle class="dt-grain" cx="-20" cy="-12" r="1.6" style="--dx:-12px;--dy:28px;--delay:0s"/><circle class="dt-grain" cx="17" cy="-15" r="1.8" style="--dx:12px;--dy:34px;--delay:0.1s"/><circle class="dt-grain" cx="-23" cy="9" r="1.2" style="--dx:-9px;--dy:27px;--delay:0.22s"/><circle class="dt-grain" cx="15" cy="10" r="1.4" style="--dx:8px;--dy:28px;--delay:0.32s"/><circle class="dt-grain" cx="-12" cy="-16" r="1.30" style="--dx:-8px;--dy:30px;--delay:0.000s"/><circle class="dt-grain" cx="21" cy="-1" r="1.30" style="--dx:17px;--dy:45px;--delay:0.225s"/><circle class="dt-grain" cx="-15" cy="-16" r="1.30" style="--dx:-11px;--dy:35px;--delay:0.450s"/><circle class="dt-grain" cx="24" cy="-1" r="1.30" style="--dx:20px;--dy:50px;--delay:0.675s"/></g><g class="dt-left" fill="url(#neonJade)" stroke="#67dca0" stroke-width=".9"><path d="M0 8 Q-18 -1 -24 -28 Q-12 -23 -3 -13 Q5 -5 0 8Z"/><path d="M0 8 Q-16 -2 -28 7 Q-31 14 -19 17 Q-10 15 0 8Z"/><path d="M0 7L-19 -21 M-2 9L-23 10" fill="none" opacity=".6"/></g><g class="dt-right" fill="url(#neonJade)" stroke="#67dca0" stroke-width=".9"><path d="M0 8 Q-2 -12 10 -34 Q20 -23 21 -10 Q22 3 0 8Z"/><path d="M0 8 Q13 -2 19 8 Q22 15 10 17 Q4 15 0 8Z"/><path d="M1 6L11 -27 M2 9L15 10" fill="none" opacity=".6"/></g><path d="M-3 11L3 1 M2 2Q5 -4 9 -5" stroke="#9cdeb5" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg></div><button type="button" id="lookHit88" class="modelHit" data-a="look88" aria-label="Đổi ngoại hình" aria-haspopup="dialog"></button></div>
 </div><div class="lap-timer"><div id="tw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="46"/><circle class="rp" id="rp" cx="50" cy="50" r="46"/><circle class="ru" cx="50" cy="50" r="40"/></svg><div id="tm" role="timer"></div></div><p class="c" id="gh"></p><p class="c" id="fc"></p><div class="bar"><i id="sb"></i></div>
 <div class="c" style="margin:8px 0"><button class="b pri" id="bS" data-a="start">Bắt đầu nhập định</button><button class="b" id="bP" data-a="pause" hidden>Tạm dừng</button><button class="b pri" id="bR" data-a="resume" hidden>Tiếp tục</button><button class="b" id="bE" data-a="end" hidden>Kết thúc nhập định</button><button class="b" id="bpip" data-a="pip">Cửa sổ nổi</button></div>
-<p id="uxnext" class="uxhint c"></p></div></div><div class="lap-details" data-view="0"><div class="tools69" role="group" aria-label="Thông tin Động phủ"><button aria-pressed="true">Tu luyện</button><button aria-pressed="false">Nhiệm vụ</button><button aria-pressed="false">Nhạc</button><button type="button" aria-pressed="false" aria-controls="dpStats">Trạng thái</button></div><div id="dpStats" role="region" aria-label="Trạng thái Động phủ"><div class="dps-top p"><h3>Trạng thái</h3><p>Chỉ số thực tế và các nguồn đang cộng hoặc trừ.</p><div data-dps="base"></div></div><details class="p" open><summary>Buff &amp; debuff</summary><div data-dps="fx"></div></details><details class="p"><summary>Chiến đấu &amp; trang bị</summary><div data-dps="battle"></div></details><details class="p"><summary>Lưu phái &amp; đạo ngân</summary><div data-dps="dao"></div></details><details class="p"><summary>Phúc Địa Động Thiên</summary><div data-dps="farm"></div></details></div><div class="lap-progress"><div class="p" id="st2"></div><div class="p tvx" id="tv1"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></div><div class="lap-daily"><div class="p dqp" id="dq"></div><div class="p rwp" id="rw"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div id="mps"><div id="mpw" hidden><div id="mpc"></div></div></div><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"><b id="mvl"></b></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></div></div></section>
+<p id="uxnext" class="uxhint c"></p></div></div><div class="lap-details" data-view="0"><div class="tools69" role="group" aria-label="Thông tin Động phủ"><button aria-pressed="true">Tu luyện</button><button aria-pressed="false">Nhiệm vụ</button><button aria-pressed="false">Nhạc</button><button type="button" aria-pressed="false" aria-controls="dpStats">Trạng thái</button></div><div id="dpStats" role="region" aria-label="Trạng thái Động phủ"><div class="dps-top p"><h3>Trạng thái</h3><p>Chỉ số thực tế và các nguồn đang cộng hoặc trừ.</p><div data-dps="base"></div></div><details class="p" open><summary>Buff &amp; debuff</summary><div data-dps="fx"></div></details><details class="p"><summary>Chiến đấu &amp; trang bị</summary><div data-dps="battle"></div></details><details class="p"><summary>Lưu phái &amp; đạo ngân</summary><div data-dps="dao"></div></details><details class="p"><summary>Phúc Địa Động Thiên</summary><div data-dps="farm"></div></details></div><div class="lap-progress"><div class="p" id="st2"></div><div class="p tvx" id="tv1"></div><div class="c"><button class="b bt" data-a="bt">Đột phá</button></div></div><div class="lap-daily"><div class="p dqp" id="dq"></div><div class="p rwp" id="rw"></div><details class="p dqp" id="dqs"><summary>Lịch Thiên Đạo</summary><div id="dqe"></div></details><div class="p" id="mu"><b>Nhạc tu hành</b><div class="mn"><span id="mt">Chưa chọn bài nhạc</span><button class="b" id="mpo" data-a="mpo">Tắt nhạc</button></div><div class="mr"><i id="m1">0:00</i><div class="mb" id="mb"><s><i></i></s></div><i id="m2">0:00</i></div><div class="mc"><button class="b" id="mpp" data-a="mpp" aria-label="Bài trước"></button><button class="b" id="mpt" data-a="mpt"></button><button class="b" id="mpn" data-a="mpn" aria-label="Bài tiếp theo"></button></div><div class="mi"><input id="mi" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube (video, shorts, playlist)" aria-label="Link YouTube"><button class="b pri" data-a="mpl">Tải và phát</button><button class="b" data-a="mpa">Thêm vào hàng đợi</button></div><small id="me" role="status"></small><div id="mq"></div><div class="mv"><label>Âm lượng <input id="mvol" type="range" min="0" max="100" aria-label="Âm lượng nhạc"><b id="mvl"></b></label><button class="b" data-a="mpx">Xóa hàng đợi</button></div></div></div></div></section>
 <section class="s" id="nt" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Chỉ số</button><button data-p="1" aria-pressed="false">Cảnh giới</button><button data-p="2" aria-pressed="false">Đột phá</button></div><h2>Nội thị</h2><span id="study113"></span><div id="uxnt" class="uxstats"></div><div class="p"><div id="lad"></div></div><div class="p" id="st"></div><div class="p" id="nrs"></div><div class="p tvx" id="tv2"></div><button class="b bt" data-a="bt">Đột phá</button></section>
 <section class="s" id="tc" data-pane="0"><div class="modes" role="group" aria-label="Chọn mục"><button data-p="0" aria-pressed="true">Tiên cổ</button><button data-p="1" aria-pressed="false">Ghép thạch</button><button data-p="2" aria-pressed="false">Lịch sử</button></div><h2>Tiên Cổ Lâu</h2><div class="p" id="tcg"></div><div class="p" id="tcd"></div><div class="p" id="tck"></div><div class="p" id="tcl"></div></section><section class="s" id="nk"><h2>Nhật ký</h2><details id="world-log"></details><div class="nkt" id="nkt" role="group" aria-label="Các mục Nhật ký"><button class="b on" aria-pressed="true" data-a="nkS" data-s="ov">Tổng quan</button><button class="b" aria-pressed="false" data-a="nkS" data-s="q">Nhiệm vụ</button><button class="b" aria-pressed="false" data-a="nkS" data-s="tp">Thiên Phạt</button><button class="b" aria-pressed="false" data-a="nkS" data-s="rw">Thiên Đạo Ban Thưởng</button></div><div class="nkp on" id="nk-ov"><div id="nk-ov-s"></div><h3 class="nkh">Nhật ký tu luyện</h3><div class="p"><select id="ft"><option value="a">Tất cả</option><option value="d">Hôm nay</option><option value="w">7 ngày qua</option></select><div id="ls"></div></div><div class="p" id="lg"></div><div class="p"><b>Lịch sử đột phá</b><div id="lb"></div></div><div class="p" id="guLog"><b>Lịch sử kích hoạt cổ trùng</b><div id="lh"></div></div></div><div class="nkp" id="nk-q"></div><div class="nkp" id="nk-tp"></div><div class="nkp" id="nk-rw"></div></section>
 <section class="s" id="cfg"><h2>Thiết lập</h2><div class="p"><b>Trải nghiệm</b><div class="uxcontrols"><button class="b" id="uxlow" aria-pressed="false">Chế độ Khoai Tây</button><button class="b" id="uxprivate" aria-pressed="false">Ẩn nhiệm vụ cá nhân</button></div></div><div class="p"><button class="b" id="bsn" data-a="snd"></button><button class="b" id="bam" data-a="amb"></button></div><div class="p"><button class="b" data-a="ex">Xuất dữ liệu JSON</button><button class="b" data-a="im">Nhập dữ liệu JSON</button><button class="b" data-a="rs">Xóa toàn bộ dữ liệu</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="p"><b>Bản sao lưu dự phòng</b><div id="backup-status" role="status"></div><button class="b" data-a="rv">Khôi phục bản dự phòng</button></div></section>
@@ -2237,7 +2259,7 @@ svg.ivIcon{width:1.32em;height:1.32em;vertical-align:middle;margin:0}
 <div class="bcb" id="bcb"></div>
 <div class="p" id="bck"><div class="bch"><b>Kho thu thập</b><small>chỉ của chuyến này</small></div><div id="bckg"></div><small class="bcnt">Tài nguyên ở đây chỉ vào kho chính khi kết thúc chuyến thám hiểm.</small></div>
 </div><div class="p" id="bch2"><div class="bch"><b>LỊCH SỬ KHÁM PHÁ</b><small>thống kê trong 100 chuyến gần nhất</small></div><div id="bchs"></div></div></section></main></div><div id="sk" hidden role="dialog" aria-modal="true" aria-label="Sổ tay tu hành"><header><b>Sổ tay tu hành</b><button class="b" data-a="skx">Đóng sổ tay</button></header><div class="sb"><ol id="skn"></ol><article id="skc" tabindex="-1"></article></div><footer><button class="b" id="skp" data-a="skp">← Quay lại</button><span id="skg"></span><button class="b" id="skf" data-a="skf">Chương sau →</button></footer></div><div id="md" role="dialog" aria-modal="true" aria-label="Thông báo"></div><div id="gz" hidden role="dialog" aria-modal="true" aria-label="Kích hoạt cổ trùng"><canvas id="gcv"></canvas><div id="gt"></div><div id="gv"></div><div class="gb"><button class="b">Bỏ qua</button></div></div><div id="fz" hidden></div><div id="fl"></div><div id="ts" role="status" aria-live="polite"></div>
-<div id="pfm"></div>
+<div id="pfm"></div><aside id="musicDock" hidden aria-label="Nhạc tu hành"><div id="mps"><div id="mpw" hidden><div id="mpc"></div></div></div><div id="dockKeys"><button data-a="mpp" aria-label="Bài trước">|◀</button><button id="dockPlay">Phát</button><button data-a="mpn" aria-label="Bài sau">▶|</button><button id="dockFold">Thu gọn</button></div></aside>
 <script>
 'use strict';
 document.addEventListener('selectstart',event=>{
@@ -3993,9 +4015,13 @@ function transaction(s,op,args){
  const earn=(n,msg)=>{check(Number.isSafeInteger(n)&&n>0);World.money(n,op,msg)};
  if(op==='refresh'){
    check(m.refreshes>=1,'Nhập định 25 phút để nhận thêm một lượt.');
-   check(!a.items[a.index]?.turn,'Hãy chốt lô đấu giá đang mở.');
-   m.refreshes--;resetMarket(s,random(session.seed+session.cycle)(2**31),session.cycle+1);
-   return 'Phiên chợ mới đã mở.';
+   // A study token rotates only rock offers. Never replace the trading session.
+   const batch=(session.rockBatch||0)+1;
+   const rng=random(session.seed^Math.imul(batch,2654435761));
+   const offers=prices.flatMap((_,g)=>[rock(rng(2**31),g),rock(rng(2**31),g)]);
+   b.rocks=offers.concat(b.rocks.filter(p=>p.bought&&!p.opened));
+   session.rockBatch=batch;m.refreshes--;
+   return 'Đã thay lô kỳ thạch. Đá đang cắt vẫn nằm trong khay.';
  }
  if(op==='buy'||op==='sell'){
   const row=session.stock[x];check(K.includes(x)&&Number.isSafeInteger(y)&&y>0);
@@ -4430,9 +4456,9 @@ function render(el){
  el.innerHTML=`<div class="bz" data-tab="${tab}"><div class="bz-shopfront">${CITY}
  <div class="bz-board"><small>PHIÊN ${num(f.cycle)} · ${standing(m.rep).toLocaleUpperCase('vi')}</small><h2>Phường Thị</h2>
  <div class="bz-wallet">${icon('money')}<b id="bz-balance">${num(m.balance)}</b> Nguyên Thạch</div></div>
- <div class="bz-update">${button('refresh',symbol('refresh')+'Đổi phiên · <span id="bz-tokens">'+num(m.refreshes)+'</span>')}<small title="00, 06, 12, 18 giờ · UTC+7">Phiên mới · <span id="bz-next">${countdown(m)}</span></small></div>
+ <div class="bz-update">${button('refresh',symbol('refresh')+'Đổi lô đá · <span id="bz-tokens">'+num(m.refreshes)+'</span>')}<small title="00, 06, 12, 18 giờ · UTC+7">Phiên mới · <span id="bz-next">${countdown(m)}</span></small></div>
  </div><div class="bz-tabs">${tabs}</div>
- ${consent?`<div class="bz-call"><span>${consent==='refresh'?'Đổi toàn bộ quầy, lô đá, lô đấu giá và ủy thác chưa giao bằng 1 lượt?':'Xác nhận giao dịch này?'}</span>
+ ${consent?`<div class="bz-call"><span>${consent==='refresh'?'Dùng 1 lượt để thay lô đá? Giá và kho Giao Dịch Các giữ nguyên đến kỳ 6 giờ tiếp theo.':'Xác nhận giao dịch này?'}</span>
  ${button('confirm','Đồng ý',false,'bz-major')}${button('cancel','Quay lại')}</div>`:''}
  ${flash?`<div role="status" class="bz-flash">${esc(flash)}</div>`:''}
  ${views[tab](S)}</div>`;
@@ -4495,6 +4521,7 @@ function onAction(e){
 }
 return {init,render,live,open,cycle,tab:()=>tab,sim:{sealRock,median,offer,CONFIG,GOODS,ROCK_TYPES,random,rock,generate,routeOutcome,transaction,resetMarket,nightPasses}};
 })();
+
 
 
 ;
@@ -8473,10 +8500,34 @@ function mpMove() {
   const e = MU.q[MU.i]; if (!MU.P || !e || MU.noPip) return mpPaint();
   const s = mpSnap(); mpKill(1); mpMount(e, { t: s.t, pi: s.pi, play: s.play });
 }
+let dockFolded=false;
+const dock=$('#musicDock'),fold=$('#dockFold'),playKey=$('#dockPlay');
+function dockLayout(main,w){
+  const compact=innerWidth<1280;
+  const visible=main&&!dockFolded&&!document.hidden;
+  dock.hidden=!main;
+  w.hidden=!visible;
+  dock.classList.toggle('folded',dockFolded);
+  document.body.classList.toggle('dockPhone',main&&compact);
+  document.body.classList.toggle('dockSide',main&&!compact);
+  document.body.classList.toggle('dockSmall',main&&dockFolded);
+  const label=mpOn()?'Dừng':'Phát';
+  if(playKey.textContent!==label)playKey.textContent=label;
+  if(main&&!visible&&(mpOn()||MU.want)){
+    MU.want=0;clearTimeout(MU.gt);try{MU.P.pauseVideo()}catch{}
+  }
+}
+function revealDock(){dockFolded=false;fold.textContent='Thu gọn';mpPlace()}
+fold.onclick=()=>{if(dockFolded)return revealDock();dockFolded=true;fold.textContent='Mở video';mpPlace()};
+playKey.onclick=()=>{revealDock();mpToggle()};
+document.addEventListener('click',e=>{
+ if(dockFolded&&e.target.closest('[data-a=mpt],[data-a=mpp],[data-a=mpn],[data-a=mpl],[data-a=mpq]'))revealDock();
+},true);
+
 function mpPlace() {
   const w = $('#mpw'), s = $('#mps'), inMain = !!MU.P && !mpInPip();
-  const show=inMain&&!document.hidden&&!!s.getClientRects().length&&s.clientWidth>0; w.hidden=!show;s.classList.toggle('on',show);
-  if(inMain&&!show&&(mpOn()||MU.want)){MU.want=0;clearTimeout(MU.gt);try{MU.P.pauseVideo()}catch{} }
+  dockLayout(inMain,w);
+
 
 }
 function mpBar(el) {
@@ -8638,7 +8689,7 @@ $('#mi').value = MU.last; mpBar($('#mb'));
 $('#mi').addEventListener('keydown', e => { if (e.key === 'Enter') A.mpl() });
 $('#mvol').addEventListener('input', e => mpVol(e.target.value));
 addEventListener('scroll', mpPlace, { passive: true }); addEventListener('resize', mpPlace);
-document.addEventListener('visibilitychange',mpPlace);document.addEventListener('cotu-nav',()=>queueMicrotask(mpPlace));document.addEventListener('click',e=>{if(e.target.closest('.tools69,.modes,#uxfocus'))mpPlace()});
+document.addEventListener('visibilitychange',mpPlace);document.addEventListener('cotu-nav',()=>{if(document.body.classList.contains('dockPhone'))$('#app').scrollTop=0});
 mpPaint();
 
 { const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint(); dqUI(); tpTick(); rwUI(); nkTick() } }
