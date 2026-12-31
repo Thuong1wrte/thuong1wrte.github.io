@@ -1,5 +1,5 @@
 const scope=new URL(self.registration.scope);
-const cacheName='cotu-pwa-v113:round1-fix8:'+scope.pathname;
+const cacheName='cotu-pwa-v113:world-A9:'+scope.pathname;
 const assets=['./','./index.html','./manifest.json','./cotu192.png','./cotu512.png'].map(p=>new URL(p,scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -24,8 +24,3 @@ self.addEventListener('fetch',e=>{
     }
   })());
 });
-
-
-
-
-
