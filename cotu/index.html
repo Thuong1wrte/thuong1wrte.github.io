@@ -1949,6 +1949,32 @@ html:not(.uxlow) body.run #dp .lap-scene .valley69 .lan69{opacity:.26}
  html:not(.uxlow) #dream .dm-bleed .dm-enemy svg{--d-fx:#ff7565;animation:dmPulse .45s ease-out}
 }
 html.uxlow #dream .dm-world *{filter:none!important;box-shadow:none!important;transition:none!important}
+/* Tra cứu tại chỗ, tách nút xem khỏi nút thi triển và nhận vật phẩm. */
+#dream .dm-wrap{display:flex;flex-direction:column;min-width:0;gap:0}
+#dream .dm-wrap>button.dm-btn{flex:1 1 auto;width:100%;height:auto;margin:0}
+#dream .dm-world button.dm-help,#dream .dm-world button.dm-dismiss{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#aee3d5;background:#102a2d;border:1px solid #416562;font:14px/1.25 Georgia,serif;min-height:35px;padding:6px 9px;cursor:pointer}
+#dream .dm-world button.dm-help:before{content:'?';display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid;border-radius:50%;font-size:12px}
+#dream .dm-wrap>button.dm-help{width:100%;border-top:0}
+#dream .dm-world button.dm-help:is(:hover,:focus-visible){color:#ffe2a1;background:#1e4241}
+#dream .dm-world .dm-tip{position:fixed;inset:0;margin:auto;width:min(435px,calc(100vw - 26px));height:fit-content;max-height:78dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #b3965d;background:linear-gradient(155deg,#173437,#0a181e 50%);color:#e1e7dc;padding:16px 18px;box-shadow:0 15px 64px #000a;border-radius:8px;font:16px/1.45 Georgia,serif;text-align:left}
+#dream .dm-tip::backdrop{background:#030d12a6}
+#dream .dm-world button.dm-dismiss{position:sticky;float:right;top:0;margin:0 0 5px 7px;min-width:36px;font-size:20px;border-radius:6px}
+#dream .dm-world .dm-tip p,#dream .dm-world .dm-tiers p{margin:6px 0}
+#dream .dm-tiers{padding:8px 0;border-bottom:1px solid #997f4c70;margin-bottom:9px}
+#dream .dm-tiers p{border-left:2px solid #42605b;padding:4px 9px}
+#dream .dm-tiers .dm-current{background:#2c514f;color:#ffefcb;border-color:#ecc87f}
+#dream .dm-details.dm-manual{padding:0;border:0;margin:0 0 9px}
+#dream .dm-manual>summary{width:fit-content;padding:8px 15px;border:1px solid #a28754;color:var(--gold);background:#162e30;border-radius:4px;font-size:16px}
+#dream .dm-manual>div{margin-top:6px;padding:6px 15px 12px;border:1px solid #886d4166;background:#0a1c20;font-size:15px}
+#dream .dm-manual .dm-details summary{font-size:16px}
+#dream .dm-prose{margin:9px 0;line-height:1.55;max-width:74ch}
+#dream .dm-card small{margin:3px 0 0;font-size:13px}
+#dream .dm-card small:first-of-type{margin-top:auto;padding-top:5px;color:#ccdad4}
+@media(max-width:560px){
+ #dream .dm-world button.dm-help{min-height:42px;font-size:13px;padding:5px}
+ #dream .dm-wrap>button.dm-help:before{display:none}
+ #dream .dm-tip{font-size:15px}
+}
 
 .world-icon{width:1.4em;height:1.4em;vertical-align:-.35em;display:inline-block;margin-right:.28em;flex-shrink:0}
 #bc .bcvi>.world-icon,#bc .bck.q4 .bck1 i>.world-icon{display:block;margin:0;place-self:center;max-width:94%;max-height:94%}
@@ -4524,10 +4550,10 @@ const C = {
   colors:['#f69b87','#acce77','#f4c779','#9ccff6','#78dabc','#d5bbef','#f3a869','#b4b8ee'],
   // Name, base HP, energy, initial deck, trait, drawback, personal story, choice
   roles:[
-    ['Ma đạo tán tu',56,3,[0,1,14],'Hút 2 HP khi địch mất máu do xuất huyết.','Khởi hành với 4 Mộng Tệ.','Cố nhân nhận ra lưỡi đao nhuốm máu của ngươi.','Trả món nợ xưa'],
+    ['Ma đạo tán tu',56,3,[0,1,14],'Hồi 2 HP nếu địch còn chảy máu cuối lượt.','Khởi hành với 4 Mộng Tệ.','Cố nhân nhận ra lưỡi đao nhuốm máu của ngươi.','Trả món nợ xưa'],
     ['Đệ tử chính đạo',66,3,[12,13,20],'Kết thúc lượt còn giáp được hồi 2 HP.','Mất 1 sức mạnh đầu trận.','Đồng môn chặn đường, xin ngươi hộ tống sư muội.','Nhận tín vật của nàng'],
     ['Thiếu niên phàm nhân',51,4,[12,13,7],'Thuốc hồi thêm 8 HP.','Chưa có vốn và ít sinh lực.','Trong giếng cạn, ngươi trông thấy bóng cha.','Thả dây xuống giếng'],
-    ['Luyện cổ sư',55,3,[30,31,13],'Lò luyện cổ tăng hai bậc cùng lúc.','Mỗi trận mở đầu bằng 1 độc.','Lò cũ của sư phụ vẫn còn hơi ấm.','Dùng máu mồi lửa'],
+    ['Luyện cổ sư',55,3,[30,31,13],'Nâng cổ tại lò tăng hai bậc, tối đa III.','Mỗi trận mở đầu bằng 1 độc.','Lò cũ của sư phụ vẫn còn hơi ấm.','Dùng máu mồi lửa'],
     ['Thương nhân lưu lạc',59,3,[12,24,36],'Mang theo 25 Mộng Tệ.','Mua hàng đắt hơn 2 Mộng Tệ.','Một con lạc đà chở đầy hàng lạc giữa rừng.','Dẫn nó về phường thị'],
     ['Truyền nhân gia tộc',61,3,[6,8,13],'Đầu trận địch trúng 2 độc.','Lửa trại hồi ít hơn 8 HP.','Chiếc nhẫn gia chủ ngân lên trước cổng tổ đường.','Mở mật thất gia tộc'],
     ['Ngự thú sư',60,3,[24,25,12],'Gọi sẵn một thú mỗi trận.','Bị thương 4 HP khi bắt đầu ván.','Một sói con bị thương nép dưới gấu áo.','Băng bó chân cho nó'],
@@ -4536,23 +4562,23 @@ const C = {
   // Name, sky, mountains, accent, rule, location, boss, first clear title, appearance
   themes:[
     ['Thanh Mao Sơn','#95b5a3','#194649','#ffe6a6','Sương núi che chở, đầu trận +3 giáp.','Lối mòn qua rừng trúc dẫn đến một ngôi miếu hoang.','Sơn Quân','Người giữ sơn môn','bamboo'],
-    ['Huyết Hải','#c48d76','#542330','#ffbd8d','Đầu lượt, cả hai bên mất 1 HP nếu còn trên 1.','Giữa biển đỏ, một chiếc thuyền giấy đang chở linh hồn.','Huyết La Sát','Chủ nhân biển máu','fire'],
+    ['Huyết Hải','#c48d76','#542330','#ffbd8d','Cuối lượt, mỗi bên còn trên 1 HP mất 1 HP.','Giữa biển đỏ, một chiếc thuyền giấy đang chở linh hồn.','Huyết La Sát','Chủ nhân biển máu','fire'],
     ['Vạn Thú Cốc','#a7bd85','#1c4636','#f4e29b','Đầu trận, cả hai phe gọi thêm một thú.','Một đàn hươu trắng quỳ trước gốc đại thụ.','Bạch Kỳ Lân','Vạn thú quy tâm','valley'],
     ['Thiên Cơ Các','#93a6bb','#243556','#efdcab','Mỗi lượt thứ ba được thêm 1 chân nguyên.','Cơ quan đồng trên đỉnh lầu hiện ra ba quẻ cấm.','Thiên Cơ Tử','Người giải thiên cơ','palace'],
     ['Nghịch Lưu Hà','#91c6c8','#194464','#d1f9ff','Giữ lại tối đa 1 chân nguyên chưa dùng cho lượt kế.','Nước sông chảy ngược, cuốn theo một bức thư từ tương lai.','Hà Bá','Khách ngược dòng','lake'],
     ['Thượng Cổ Chiến Trường','#bca47b','#493532','#ffe7a4','Cả hai bên +1 sức mạnh sau mỗi lượt.','Trong gió cát, một chiến kỳ rách vẫn che xác người lính trẻ.','Vô Diện Tướng','Bất bại sa trường','gold'],
-    ['Luân Hồi Đại Mộng','#afa6c2','#3c2b52','#fff2ca','Trận đấu mở đầu với 1 hồn lực và 1 kẻ địch có giáp.','Cây cầu đá chia làm hai, mỗi nhánh dẫn về một kiếp khác.','Chấp Mộng Nhân','Tỉnh giữa luân hồi','night']
+    ['Luân Hồi Đại Mộng','#afa6c2','#3c2b52','#fff2ca','Đầu trận ta thêm 1 hồn, địch có 6 giáp.','Cây cầu đá chia làm hai, mỗi nhánh dẫn về một kiếp khác.','Chấp Mộng Nhân','Tỉnh giữa luân hồi','night']
   ],
   scenes:{bamboo:'Trúc Lâm',valley:'U Cốc',palace:'Cổ Điện',lake:'Nguyệt Hồ'},
   auras:{fire:'Hỏa',gold:'Kim',night:'Dạ'},
   relics:[
     ['Hộ tâm kính','Bắt đầu mỗi trận với 7 giáp.'],['Huyết liên','Hồi 3 HP khi địch chảy máu cuối lượt.'],
-    ['Độc nang','Mỗi lần hạ độc tăng thêm 1 tầng.'],['Cốt thú','Tăng 1 sát thương mỗi thú.'],
+    ['Độc nang','Mỗi lần dùng cổ hạ độc tăng thêm 1 tầng.'],['Cốt thú','Tăng 1 sát thương mỗi thú.'],
     ['Đồng hồ cát','Lượt đầu mỗi trận thêm 1 chân nguyên.'],['Mệnh đăng','Một lần trong ván, thoát chết với 12 HP.'],
     ['Bảo hạp','Thắng trận nhận thêm 4 Mộng Tệ.'],['Bùa an thần','Mỗi lượt xóa 1 độc bản thân.'],
-    ['Nanh sói','+3 sát thương khi địch còn dưới nửa máu.'],['Quỷ diện','Đầu trận làm địch suy yếu 2 lượt.'],
+    ['Nanh sói','+3 mỗi đòn trực tiếp của cổ khi địch còn dưới nửa HP.'],['Quỷ diện','Đầu trận làm địch suy yếu 2 lượt.'],
     ['Ngọc bội','Khởi đầu trận với 2 hồn lực.'],['Linh chi','Hiệu quả hồi HP tăng 2.'],
-    ['Hộ uyển','Mỗi lần lập giáp tăng thêm 2.'],['Thiết châm','Phản 3 khi bị tấn công.'],
+    ['Hộ uyển','Mỗi lần cổ cấp giáp (kể cả giáp cộng theo bậc), thêm 2.'],['Thiết châm','Phản 3 khi bị tấn công.'],
     ['Luyện đỉnh','Cổ trùng đã tăng bậc gây thêm 2 sát thương trực tiếp.'],['Trầm hương','Đầu trận hồi 4 HP.'],
     ['Hắc thạch','Đầu lượt chẵn tăng 1 sức mạnh.'],['Phất trần','Hóa giải đòn công kích đầu tiên trong trận.'],
     ['Huyết ấn','Đầu trận gây sẵn 4 chảy máu.'],['Tàn thư','Mỗi lượt thứ tư thêm 1 chân nguyên.']
@@ -4648,66 +4674,66 @@ function battle(r,kind){
 function useSkill(r,id){
   let f=r.fight,s=skills[id];
   if(!r.deck.includes(id)||!s||f.cd[id]>0||f.ap<s[1]||(s[5]&&!s[5](f,r)))return false;
-  let plus=r.level[id]-1,hit=(n,p=false)=>strike(r,Math.max(1,n+f.pow+plus+(has(r,8)&&f.hp<f.max/2?3:0)+(has(r,14)&&plus?2:0)),p);
+  let plus=rankBonus(r.level[id]),hit=(n,p=false)=>strike(r,Math.max(1,n+f.pow+plus+(has(r,8)&&f.hp<f.max/2?3:0)+(has(r,14)&&plus?2:0)),p);
   let kit={f,r,hit,bleed:n=>f.bleed+=n,venom:n=>f.venom+=n+(has(r,2)?1:0),
     hp:n=>heal(r,n),pay:n=>hurt(r,n),armor:n=>f.shield+=n+(has(r,12)?2:0),
     combo:t=>mark(r,t),summon:n=>f.pets+=n};
   const old=r.damage;f.ap-=s[1];f.cd[id]=s[2]+1;
   s[4](kit);
-  if(r.damage===old&&plus)kit.armor(plus*2);
+  if(r.damage===old&&plus)kit.armor(rankArmor(r.level[id]));
   f.last=id;log(r,s[0]+' Cổ'+(r.damage>old?' · Gây '+(r.damage-old)+' sát thương':' · Đã thi triển'));
   return true
 }
 // name, energy, cooldown in full following turns, effect, resolver, optional precondition
 const skills=[
-  ['Huyết Nhận',1,0,'Chém 6, +3 chảy máu.',({hit,bleed})=>{hit(6);bleed(3)}],
-  ['Huyết Khí',1,1,'6 giáp, hồi 2 HP + số tầng máu (tối đa 8).',({armor,hp,f,combo})=>{armor(6);hp(2+Math.min(8,f.bleed));if(f.bleed)combo('Dưỡng huyết')}],
-  ['Cuồng Huyết',2,0,'Chém 9 + ¼ HP đã mất.',({hit,r})=>hit(9+Math.floor((r.max-r.hp)/4))],
-  ['Huyết Bạo',1,1,'Nổ các tầng máu ×3, xuyên giáp.',({f,hit,combo})=>{hit(3*f.bleed,true);f.bleed=0;combo('Huyết bạo')},f=>f.bleed>0],
-  ['Huyết Tế',0,2,'Hiến 5 HP lấy 1 chân nguyên và 2 sức mạnh.',({pay,f})=>{pay(5);f.ap++;f.pow+=2},(f,r)=>r.hp>5],
-  ['Huyết Ma',2,1,'Hút một nửa sát thương từ đòn 14.',({hit,hp})=>hp(Math.floor(hit(14)/2))],
-  ['Thanh Độc',1,0,'Đánh 4, +4 độc.',({hit,venom})=>{hit(4);venom(4)}],
-  ['Hủ Cốt',1,0,'Ăn mòn 5 giáp, 6 giáp cho ta. Có độc, +2 lượt yếu.',({f,armor,combo})=>{f.guard=Math.max(0,f.guard-5);armor(6);if(f.venom){f.weak+=2;combo('Độc thực cốt')}}],
-  ['Độc Vụ',1,1,'5 độc, tán một thú địch.',({venom,f})=>{venom(5);f.pack=Math.max(0,f.pack-1)}],
-  ['Vạn Độc',2,1,'Kích nổ độc ×3, còn một phần ba số độc.',({hit,f,combo})=>{hit(f.venom*3,true);f.venom=Math.floor(f.venom/3);combo('Vạn độc quy tâm')},f=>f.venom>0],
-  ['Dẫn Độc',0,1,'Chuyển toàn bộ độc của ta và thêm 2 độc cho địch.',({f,venom})=>{venom(2+f.poison);f.poison=0}],
-  ['Độc Liên',1,2,'Hồi HP bằng số độc địch, tối đa 13.',({hp,f,combo})=>{hp(Math.min(13,f.venom));combo('Lấy độc dưỡng thân')},f=>f.venom>0],
-  ['Liệt Thạch',1,0,'Đánh 9. Khi địch có giáp, đánh 15.',({hit,f})=>hit(f.guard?15:9)],
-  ['Thiết Bì',1,0,'9 giáp và phản 2.',({f,armor})=>{armor(9);f.counter+=2}],
-  ['Man Lực',1,0,'Tăng 2 sức mạnh đến hết trận, đánh 4.',({hit,f})=>{f.pow+=2;hit(4)}],
-  ['Phá Sơn',2,0,'Đánh 7 hai lần, mỗi đòn cộng sức mạnh.',({hit})=>{hit(7);hit(7)}],
-  ['Chấn Địa',2,1,'Đánh 12 + giáp ta. Tiêu hết giáp.',({hit,f,combo})=>{hit(12+f.shield);if(f.shield)combo('Dĩ thủ vi công');f.shield=0}],
-  ['Kim Cang',2,2,'14 giáp, phản toàn lực công của địch.',({armor,f})=>{armor(14);f.counter+=attack(f)}],
-  ['Tâm Kiếm',1,0,'Đánh 6 xuyên giáp, nếu địch sắp đánh thì thêm 4 giáp.',({f,hit,armor})=>{hit(6,true);if('adv'.includes(intent(f)))armor(4)}],
-  ['Mê Hồn',2,2,'Ngăn hành động kế của địch, đánh 5.',({hit,f})=>{f.stun=1;hit(5)},f=>!f.stun],
-  ['Lưu Ly',1,0,'7 giáp, làm suy yếu địch 1 lượt.',({armor,f})=>{armor(7);f.weak++}],
-  ['Dịch Quẻ',0,2,'Đẩy địch đến ý định kế tiếp, +1 hồn lực.',({f})=>{f.turn++;f.soul++}],
-  ['Minh Tâm',1,1,'Giải độc. Nếu địch sắp yểm, triệt chiêu và hồi 8 HP.',({f,hp})=>{f.poison=0;if(intent(f)==='c'){f.stun=1;hp(8)}}],
-  ['Phản Kế',1,1,'Đánh 7. Khi địch sắp thủ hoặc tăng lực, cướp lượt đó và +3 lực.',({hit,f})=>{if('gr'.includes(intent(f))){f.stun=1;f.pow+=3}hit(7)}],
-  ['Lang Vương',1,0,'Gọi một sói. Mỗi thú đánh 3 cuối lượt.',({summon})=>summon(1)],
-  ['Thú Giáp',1,0,'6 giáp + 3 mỗi thú. Phản sát thương theo số thú.',({f,armor})=>{armor(6+3*f.pets);f.counter+=f.pets}],
-  ['Triều Dâng',2,1,'Gọi hai thú và đánh 2 mỗi thú.',({f,summon,hit})=>{summon(2);hit(2*f.pets)}],
-  ['Bầy Sói',1,0,'Đánh 6, mỗi thú gây 2 chảy máu.',({hit,bleed,f,combo})=>{hit(6);bleed(2*f.pets);if(f.pets)combo('Lang nha khát máu')}],
-  ['Dưỡng Thú',1,1,'Đổi một thú lấy 8 HP và 2 lực.',({f,hp})=>{f.pets--;hp(8);f.pow+=2},f=>f.pets>0],
-  ['Thuần Phục',1,2,'Gọi một thú và thu phục cả bầy thú của địch.',({f,summon})=>{summon(1+f.pack);f.pack=0}],
-  ['Thời Nhận',1,0,'Đánh 7, +2 cho mỗi cổ khác đang hồi.',({hit,f})=>hit(7+2*(Object.values(f.cd).filter(n=>n>0).length-1))],
-  ['Thời Bích',1,0,'8 giáp. Giữ thêm 4 giáp cho lượt sau.',({armor,f})=>{armor(8);f.carry+=4}],
-  ['Đình Trệ',2,3,'Dừng một hành động địch, +1 chân nguyên lượt sau.',({f})=>{f.stun=1;f.reserve=(f.reserve||0)+1},f=>!f.stun],
-  ['Hồi Tức',0,2,'Giảm 1 lượt hồi mọi cổ khác, trừ cổ hoàn chiêu.',({f})=>{for(let i in f.cd)if(![33,34,35].includes(+i))f.cd[i]=Math.max(0,f.cd[i]-1)}],
-  ['Trùng Quang',1,2,'Làm mới ngay cổ vừa dùng (trừ cổ hoàn chiêu).',({f,combo})=>{f.cd[f.last]=0;combo('Trùng quang')},f=>f.last>=0&&![33,34,35].includes(f.last)&&f.cd[f.last]>0],
-  ['Nhật Thực',0,3,'Mượn 2 chân nguyên, trả 1 vào lượt sau.',({f})=>{f.ap+=2;f.reserve=(f.reserve||0)-1}],
-  ['Dung Kim',1,0,'Đánh 7 và chuyển tối đa 5 giáp địch sang ta.',({f,hit,armor})=>{let g=Math.min(5,f.guard);f.guard-=g;armor(g);hit(7)}],
-  ['Luyện Thân',1,0,'6 giáp và thêm 2 cho mỗi cổ đã tăng bậc.',({r,armor})=>armor(6+2*r.deck.filter(i=>r.level[i]>1).length)],
-  ['Đan Hỏa',1,2,'Hồi 6 HP và thiêu địch bằng 3 chảy máu.',({hp,bleed})=>{hp(6);bleed(3)}],
-  ['Song Luyện',2,1,'Đánh 8 + 3 cho mỗi lưu phái đang mang.',({hit,r,combo})=>{let n=new Set(r.deck.map(i=>i/6|0)).size;hit(8+3*n);if(n>=3)combo('Bách đạo hợp lưu')}],
-  ['Tẩy Tủy',1,1,'Đổi toàn bộ hồn lực thành sức mạnh +1.',({f})=>{f.pow+=f.soul+1;f.soul=0}],
-  ['Hóa Đỉnh',1,2,'Nhân đôi giáp hiện có rồi đánh 6.',({armor,hit,f})=>{armor(f.shield);hit(6)}],
-  ['Đoạt Hồn',1,0,'Đánh 7 xuyên giáp, lấy 2 hồn lực.',({hit,f})=>{hit(7,true);f.soul+=2}],
-  ['U Ảnh',1,0,'6 giáp và +1 hồn lực. Làm địch yếu nếu đủ 3 hồn.',({f,armor})=>{f.soul++;armor(6);if(f.soul>=3)f.weak++}],
-  ['Oán Linh',1,1,'Đổi 2 hồn lực lấy 2 thú.',({f,summon,combo})=>{f.soul-=2;summon(2);combo('Âm binh')},f=>f.soul>=2],
-  ['Hồn Bạo',1,0,'Tiêu hết hồn lực, đánh 5 mỗi hồn.',({hit,f,combo})=>{hit(5*f.soul);f.soul=0;combo('Hồn bạo')},f=>f.soul>0],
-  ['Trấn Hồn',1,1,'Suy yếu 2 lượt và xóa 2 điểm tăng lực địch.',({f})=>{f.weak+=2;f.rage=Math.max(0,f.rage-2)}],
-  ['Hoàn Hồn',1,2,'Đổi 1 hồn lực lấy 9 HP và chặn độc đang tích.',({f,hp})=>{f.soul--;hp(9);f.poison=0},f=>f.soul>0]
+  ['Huyết Nhận',1,0,'Chém {6}, thêm 3 tầng chảy máu.',({hit,bleed})=>{hit(6);bleed(3)}],
+  ['Huyết Khí',1,1,'Nhận 6 giáp. Hồi 2 HP cộng 1 mỗi tầng chảy máu của địch (tổng tối đa 10 HP).',({armor,hp,f,combo})=>{armor(6);hp(2+Math.min(8,f.bleed));if(f.bleed)combo('Dưỡng huyết')}],
+  ['Cuồng Huyết',2,0,'Chém {9}, cộng 1 mỗi 4 HP đã mất.',({hit,r})=>hit(9+Math.floor((r.max-r.hp)/4))],
+  ['Huyết Bạo',1,1,'Cần chảy máu. Tiêu hết tầng, đánh xuyên giáp bằng 3 × số tầng{+}.',({f,hit,combo})=>{hit(3*f.bleed,true);f.bleed=0;combo('Huyết bạo')},f=>f.bleed>0],
+  ['Huyết Tế',0,2,'Cần trên 5 HP. Hiến 5 HP lấy 1 chân nguyên và 2 lực.',({pay,f})=>{pay(5);f.ap++;f.pow+=2},(f,r)=>r.hp>5],
+  ['Huyết Ma',2,1,'Đánh {14}. Hồi một nửa HP địch thực mất, làm tròn xuống.',({hit,hp})=>hp(Math.floor(hit(14)/2))],
+  ['Thanh Độc',1,0,'Đánh {4}, thêm 4 độc.',({hit,venom})=>{hit(4);venom(4)}],
+  ['Hủ Cốt',1,0,'Phá 5 giáp địch, nhận 6 giáp. Nếu địch trúng độc, thêm 2 lượt yếu.',({f,armor,combo})=>{f.guard=Math.max(0,f.guard-5);armor(6);if(f.venom){f.weak+=2;combo('Độc thực cốt')}}],
+  ['Độc Vụ',1,1,'Thêm 5 độc, loại 1 thú địch nếu có.',({venom,f})=>{venom(5);f.pack=Math.max(0,f.pack-1)}],
+  ['Vạn Độc',2,1,'Cần độc. Đánh xuyên giáp bằng 3 × độc{+}. Giữ ⅓ số độc, làm tròn xuống.',({hit,f,combo})=>{hit(f.venom*3,true);f.venom=Math.floor(f.venom/3);combo('Vạn độc quy tâm')},f=>f.venom>0],
+  ['Dẫn Độc',0,1,'Chuyển hết độc của ta sang địch, thêm 2 độc.',({f,venom})=>{venom(2+f.poison);f.poison=0}],
+  ['Độc Liên',1,2,'Cần độc. Hồi 1 HP mỗi độc trên địch, tối đa 13.',({hp,f,combo})=>{hp(Math.min(13,f.venom));combo('Lấy độc dưỡng thân')},f=>f.venom>0],
+  ['Liệt Thạch',1,0,'Đánh {9}, hoặc {15} nếu địch có giáp.',({hit,f})=>hit(f.guard?15:9)],
+  ['Thiết Bì',1,0,'Nhận 9 giáp và 2 phản.',({f,armor})=>{armor(9);f.counter+=2}],
+  ['Man Lực',1,0,'Thêm 2 lực đến hết trận rồi đánh {4} cộng lực sau khi tăng.',({hit,f})=>{f.pow+=2;hit(4)}],
+  ['Phá Sơn',2,0,'Đánh 2 lần, mỗi lần {7} cộng lực.',({hit})=>{hit(7);hit(7)}],
+  ['Chấn Địa',2,1,'Đánh {12} cộng toàn bộ giáp ta rồi mất hết giáp.',({hit,f,combo})=>{hit(12+f.shield);if(f.shield)combo('Dĩ thủ vi công');f.shield=0}],
+  ['Kim Cang',2,2,'Nhận 14 giáp và thêm phản bằng công hiện tại của địch (không tính thú).',({armor,f})=>{armor(14);f.counter+=attack(f)}],
+  ['Tâm Kiếm',1,0,'Đánh {6} xuyên giáp. Thêm 4 giáp nếu địch định đánh, hút máu hoặc đánh độc.',({f,hit,armor})=>{hit(6,true);if('adv'.includes(intent(f)))armor(4)}],
+  ['Mê Hồn',2,2,'Đánh {5} và chặn hành động địch lượt này. Cần địch chưa bị khống chế.',({hit,f})=>{f.stun=1;hit(5)},f=>!f.stun],
+  ['Lưu Ly',1,0,'Nhận 7 giáp, thêm 1 lượt yếu cho địch.',({armor,f})=>{armor(7);f.weak++}],
+  ['Dịch Quẻ',0,2,'Đẩy bộ đếm lượt tới ý định kế, thêm 1 hồn. Không kết thúc lượt.',({f})=>{f.turn++;f.soul++}],
+  ['Minh Tâm',1,1,'Giải hết độc của ta. Nếu địch định yểm, chặn hành động và hồi 8 HP.',({f,hp})=>{f.poison=0;if(intent(f)==='c'){f.stun=1;hp(8)}}],
+  ['Phản Kế',1,1,'Nếu địch định kết giáp hoặc tăng lực, chặn hành động và thêm 3 lực. Sau đó đánh {7}.',({hit,f})=>{if('gr'.includes(intent(f))){f.stun=1;f.pow+=3}hit(7)}],
+  ['Lang Vương',1,0,'Gọi 1 thú. Mỗi thú đánh 3 cuối lượt.',({summon})=>summon(1)],
+  ['Thú Giáp',1,0,'Nhận 6 giáp, thêm 3 giáp và 1 phản mỗi thú ta.',({f,armor})=>{armor(6+3*f.pets);f.counter+=f.pets}],
+  ['Triều Dâng',2,1,'Gọi 2 thú rồi đánh 2 × số thú ta{+}, kể cả thú mới.',({f,summon,hit})=>{summon(2);hit(2*f.pets)}],
+  ['Bầy Sói',1,0,'Đánh {6}, thêm 2 tầng chảy máu mỗi thú ta.',({hit,bleed,f,combo})=>{hit(6);bleed(2*f.pets);if(f.pets)combo('Lang nha khát máu')}],
+  ['Dưỡng Thú',1,1,'Tiêu 1 thú ta để hồi 8 HP và thêm 2 lực.',({f,hp})=>{f.pets--;hp(8);f.pow+=2},f=>f.pets>0],
+  ['Thuần Phục',1,2,'Gọi 1 thú và chuyển toàn bộ thú địch sang phe ta.',({f,summon})=>{summon(1+f.pack);f.pack=0}],
+  ['Thời Nhận',1,0,'Đánh {7}, cộng 2 mỗi cổ khác chưa hồi xong, kể cả cổ vừa dùng.',({hit,f})=>hit(7+2*(Object.values(f.cd).filter(n=>n>0).length-1))],
+  ['Thời Bích',1,0,'Nhận 8 giáp lượt này, thêm 4 giáp đầu lượt sau.',({armor,f})=>{armor(8);f.carry+=4}],
+  ['Đình Trệ',2,3,'Chặn hành động địch và thêm 1 chân nguyên lượt sau. Cần địch chưa bị khống chế.',({f})=>{f.stun=1;f.reserve=(f.reserve||0)+1},f=>!f.stun],
+  ['Hồi Tức',0,2,'Giảm 1 lượt hồi của các cổ, trừ Hồi Tức, Trùng Quang và Nhật Thực.',({f})=>{for(let i in f.cd)if(![33,34,35].includes(+i))f.cd[i]=Math.max(0,f.cd[i]-1)}],
+  ['Trùng Quang',1,2,'Hồi ngay cổ vừa dùng trong lượt nếu đang hồi, trừ Hồi Tức, Trùng Quang và Nhật Thực.',({f,combo})=>{f.cd[f.last]=0;combo('Trùng quang')},f=>f.last>=0&&![33,34,35].includes(f.last)&&f.cd[f.last]>0],
+  ['Nhật Thực',0,3,'Thêm 2 chân nguyên ngay, bớt 1 lượt sau.',({f})=>{f.ap+=2;f.reserve=(f.reserve||0)-1}],
+  ['Dung Kim',1,0,'Chuyển tối đa 5 giáp địch sang ta rồi đánh {7}.',({f,hit,armor})=>{let g=Math.min(5,f.guard);f.guard-=g;armor(g);hit(7)}],
+  ['Luyện Thân',1,0,'Nhận 6 giáp cộng 2 mỗi cổ đang mang từ bậc II, kể cả cổ này.',({r,armor})=>armor(6+2*r.deck.filter(i=>r.level[i]>1).length)],
+  ['Đan Hỏa',1,2,'Hồi 6 HP, thêm 3 tầng chảy máu cho địch.',({hp,bleed})=>{hp(6);bleed(3)}],
+  ['Song Luyện',2,1,'Đánh {8} cộng 3 mỗi lưu phái khác nhau trong bộ cổ.',({hit,r,combo})=>{let n=new Set(r.deck.map(i=>i/6|0)).size;hit(8+3*n);if(n>=3)combo('Bách đạo hợp lưu')}],
+  ['Tẩy Tủy',1,1,'Tiêu hết hồn. Thêm lực bằng số hồn đã tiêu cộng 1.',({f})=>{f.pow+=f.soul+1;f.soul=0}],
+  ['Hóa Đỉnh',1,2,'Nhân đôi giáp hiện có rồi đánh {6}.',({armor,hit,f})=>{armor(f.shield);hit(6)}],
+  ['Đoạt Hồn',1,0,'Đánh {7} xuyên giáp, thêm 2 hồn.',({hit,f})=>{hit(7,true);f.soul+=2}],
+  ['U Ảnh',1,0,'Thêm 1 hồn và 6 giáp. Nếu sau đó có ít nhất 3 hồn, thêm 1 lượt yếu cho địch.',({f,armor})=>{f.soul++;armor(6);if(f.soul>=3)f.weak++}],
+  ['Oán Linh',1,1,'Tiêu 2 hồn để gọi 2 thú.',({f,summon,combo})=>{f.soul-=2;summon(2);combo('Âm binh')},f=>f.soul>=2],
+  ['Hồn Bạo',1,0,'Cần hồn. Tiêu hết hồn, đánh 5 × số hồn đã tiêu{+}.',({hit,f,combo})=>{hit(5*f.soul);f.soul=0;combo('Hồn bạo')},f=>f.soul>0],
+  ['Trấn Hồn',1,1,'Thêm 2 lượt yếu, xóa tối đa 2 lực tăng thêm của địch.',({f})=>{f.weak+=2;f.rage=Math.max(0,f.rage-2)}],
+  ['Hoàn Hồn',1,2,'Tiêu 1 hồn để hồi 9 HP và giải hết độc của ta.',({f,hp})=>{f.soul--;hp(9);f.poison=0},f=>f.soul>0]
 ];
 
 function endTurn(r){
@@ -4791,7 +4817,7 @@ function offer(r,d,key,name='',price=0,id=0){
   let spec={name,price,id,key,text:effects[key]||''};
   if(['blood','trade','fuse','skill'].includes(key)){
     spec.id=shuffle(r,pool(d).filter(i=>!r.deck.includes(i)),1)[0];
-    if(key==='skill')spec.name=skills[spec.id][0]+' Cổ',spec.text=skills[spec.id][3]
+    if(key==='skill')spec.name=skills[spec.id][0]+' Cổ',spec.text=skillText(spec.id,1)
   }
   if(['relic','curse','aid','personal','keepsake'].includes(key)){
     spec.id=shuffle(r,seq(C.relics.length).filter(i=>!has(r,i)),1)[0];
@@ -5028,30 +5054,121 @@ const btn=(action,i,body,cls='',disabled=false,extra='')=>'<button type="button"
 const flex=(...a)=>'<div class="dm-flex">'+a.join('')+'</div>';
 const details=(label,body)=>'<details class="dm-details"><summary>'+label+'</summary>'+body+'</details>';
 let chosen=0,lastStamp=0,activated=0,frame=0,previous=null;
+// {n} marks a direct hit's base value. {+} appends the rank bonus to a multiplier.
+const ranks=['','I','II','III'],rankBonus=l=>l-1,rankArmor=l=>2*rankBonus(l);
+const direct=id=>skills[id][3].includes('{');
+function skillText(id,l){
+  const plus=rankBonus(l);
+  return skills[id][3].replace(/\{(\d+)\}/g,(_,n)=>Number(n)+plus).replace('{+}',plus?' + '+plus:'')+
+    (plus?' +'+rankArmor(l)+' giáp'+(direct(id)?' nếu địch không mất HP.':'.'):'')
+}
+function costLine(id){
+  const [,ap,cd]=skills[id];
+  return ap+' chân nguyên · '+(cd?'Nghỉ '+cd+' lượt':'Dùng lại lượt sau')
+}
+function delta(id,l,to=l+1){
+  if(l>=C.maxLevel)return 'Đã đạt bậc III';
+  let n=to-l;
+  return '→ '+ranks[to]+' · '+(direct(id)?'+'+n+' mỗi đòn hoặc +'+(rankArmor(to)-rankArmor(l))+' giáp khi không gây mất HP': '+'+(rankArmor(to)-rankArmor(l))+' giáp')+(id===37&&l===1?' và +2 giáp do tự tính vào số cổ đã nâng':'')
+}
+function tiers(id,l){
+  return '<div class="dm-tiers"><b>'+skills[id][0]+' · '+C.schools[Math.floor(id/6)]+' đạo</b><small>'+costLine(id)+'</small>'+
+    [1,2,3].map(v=>'<p class="'+(v===l?'dm-current':'')+'"><b>'+ranks[v]+'</b> '+skillText(id,v)+'</p>').join('')+'</div>'
+}
+const glossary='Mỗi đòn của cổ cộng lực và di vật, tối thiểu 1 trước giáp. Xuyên giáp bỏ qua giáp địch. Giáp thưởng theo bậc chỉ có nếu cả chiêu không làm mất HP địch. Chỉ số gốc chưa tính di vật.';
+const schools=['Gây chảy máu rồi kích nổ hoặc hồi HP.','Tích độc để đánh xuyên giáp hoặc hồi HP.','Tăng lực, tích giáp và phản đòn.','Đọc ý định để chặn hoặc đổi chiêu địch.','Gọi thú tấn công cuối lượt.','Điều chỉnh hồi chiêu, lượt và chân nguyên.','Tận dụng giáp, bậc cổ và số lưu phái.','Tích hồn để triệu hồi, gây sát thương hoặc chữa trị.'];
+const terms=[
+ ['HP','Sinh lực. Hồi phục không vượt mức tối đa. Hết HP là thua nếu không được cứu.'],
+ ['Chân nguyên','Điểm dùng trong lượt. Lượt mới nhận lại theo thân phận, phần dư thường mất.'],
+ ['Giáp','Đỡ sát thương thường. Giáp ta hết sau lượt, giáp địch giữ đến khi bị phá.'],
+ ['Lực','Cộng vào mỗi đòn đánh trực tiếp. Không tăng độc, chảy máu, phản hay đòn của thú.'],
+ ['Phản','Đánh xuyên giáp khi địch hoặc thú địch tấn công, kể cả khi giáp đỡ hết. Hết sau lượt.'],
+ ['Độc','Mỗi tầng gây 1 sát thương xuyên giáp cuối lượt rồi giảm 1 tầng.'],
+ ['Chảy máu','Mỗi tầng gây 1 sát thương xuyên giáp cuối lượt rồi giảm 2 tầng.'],
+ ['Yếu','Mỗi lượt yếu giảm 5 công của địch, không giảm công của thú.'],
+ ['Hồn','Tích trong trận, tiêu bằng cổ Hồn đạo hoặc Tẩy Tủy.'],
+ ['Thú','Đánh 3 mỗi con cuối lượt. Thú địch cộng 3 mỗi con vào đòn của phe địch.'],
+ ['Khống chế','Chặn hành động và thú địch trong lượt, không chặn độc đã tích.'],
+ ['Chặn','Phất trần chặn sát thương đòn công kích đầu tiên, không ngăn hiệu ứng kèm theo.'],
+ ['Hồi chiêu','Số lượt trọn vẹn phải nghỉ sau lượt sử dụng. Hoàn chiêu có thể giúp dùng lại sớm.']
+];
+const dictionary=terms.map(([k,v])=>'<p><b>'+k+'</b> · '+v+'</p>').join('');
+let tipNo=0;
+function tip(label,body){
+  const key='dm-tip-'+(++tipNo);
+  const hint=body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,240);
+  return '<button type="button" class="dm-help" title="'+esc(hint)+'" popovertarget="'+key+'" aria-label="'+esc(label)+'">'+label+'</button>'+
+   '<div popover="auto" class="dm-tip" id="'+key+'" aria-label="'+esc(label)+'"><button type="button" class="dm-dismiss" popovertarget="'+key+'" popovertargetaction="hide" aria-label="Đóng">×</button>'+body+'</div>'
+}
+function withHelp(card,body,label='Chỉ số & hiệu ứng'){
+  return '<div class="dm-wrap">'+card+tip(label,body)+'</div>'
+}
+function preview(r,id,l){
+  // Execute the same resolver on an isolated copy. Ignore cooldown and budget only for the comparison.
+  const t=clone(r),f=t.fight,old=r.fight;
+  t.level[id]=l;f.cd[id]=0;f.ap=Math.max(f.ap,skills[id][1]);
+  if(!useSkill(t,id))return 'Chưa đủ điều kiện';
+  const diff=[['HP địch',f.hp-old.hp],['Giáp địch',f.guard-old.guard],['HP ta',t.hp-r.hp],['Giáp ta',f.shield-old.shield],['Phản',f.counter-old.counter],['Lực',f.pow-old.pow],['Độc địch',f.venom-old.venom],['Chảy máu',f.bleed-old.bleed],['Thú ta',f.pets-old.pets],['Hồn',f.soul-old.soul],['Yếu',f.weak-old.weak]];
+  return diff.filter(a=>a[1]).map(([k,v])=>k+' '+(v>0?'+':'')+v).join(' · ')
+}
+function combatHelp(r,id){
+  let l=r.level[id];
+  return tiers(id,l)+'<b>Nếu dùng ngay · thay đổi chính</b>'+
+    [l,l+1].filter(v=>v<=3).map(v=>'<p>'+ranks[v]+' · '+(preview(r,id,v)||'Chỉ áp dụng hiệu ứng ghi trên cổ')+'</p>').join('')+
+    '<p>'+glossary+'</p>'+dictionary
+}
+function offerView(r,o,i,kind){
+  const key=o.key,id=o.id,up=['train','upgrade'].includes(key);
+  let desc=esc(o.text),info='';
+  if(up||['skill','trade','blood','fuse'].includes(key)){
+    const from=up?r.level[id]:0,l=up?Math.min(3,from+(kind===5&&r.role===3?2:1)):key==='fuse'?3:1;
+    desc=(up||key==='skill'?'':esc(o.text)+'<br>')+'<b>'+skills[id][0]+' '+(up?ranks[from]+' → ':'')+ranks[l]+'</b><small>'+costLine(id)+'</small>'+skillText(id,l)+
+      (up?'<small>'+delta(id,from,l)+'</small>':l<3?'<small>'+delta(id,l)+'</small>':'');
+    info=tiers(id,l)+'<p>'+glossary+'</p>'+dictionary
+  }else if(['keepsake','personal','relic','curse','aid'].includes(key)){
+    const [name,text]=C.relics[id];
+    desc=(key==='keepsake'?'':esc(o.text)+'<br><b>'+name+'</b> · ')+text;
+    info='<b>'+name+'</b><p>'+text+'</p>'+(key==='curse'?'<p>Mộng chủ thêm 12 HP và 2 lực.</p>':'')+dictionary
+  }else if(key==='heal'||key==='rest')desc='Hồi '+Math.min(r.max-r.hp,(key==='heal'?id:12)+(has(r,11)?2:0))+' HP';
+  const card=btn('choice',i,emblem(key==='flask'?14:key==='heal'?13:kind)+'<strong>'+esc(o.name)+'</strong><span>'+desc+'</span>'+(o.price?'<b>'+o.price+' Mộng Tệ</b>':''),'dm-offer',!canAccept(r,o));
+  return withHelp(card,info||'<b>'+esc(o.name)+'</b><p>'+desc+'</p><p>Mỗi chặng chỉ chọn một phương án. Mộng Tệ và thuốc chỉ dùng trong ván.</p>'+dictionary)
+}
 function lobby(d){
   const free=S.market?.period&&d.freePeriod!==S.market.period;
   if(!C.themes[chosen]||(chosen>1&&!d.unlocked.includes('theme'+chosen)))chosen=0;
   const t=C.themes[chosen];
-  return '<div class="dm-hero">'+landscape(chosen)+'<div><span class="dm-kicker">MỘNG CẢNH &nbsp; · &nbsp; '+(chosen+1).toString().padStart(2,'0')+'</span>'+
+  return guide()+'<div class="dm-hero">'+landscape(chosen)+'<div><span class="dm-kicker">MỘNG CẢNH &nbsp; · &nbsp; '+(chosen+1).toString().padStart(2,'0')+'</span>'+
    '<h3>'+t[0]+'</h3><p>'+t[4]+'</p></div></div>'+
    flex(...C.themes.map((a,i)=>i<2||d.unlocked.includes('theme'+i)?btn('theme',i,a[0],chosen===i?'dm-gold':''):''),
     '<span class="dm-currency">'+emblem(10)+d.tickets+' Mộng Thạch &ensp;'+emblem(11)+d.crystals+' Mộng Tinh</span>')+
    '<h4>Chọn thân phận</h4><p class="dm-sub">'+(free?'Ván đầu phiên miễn phí. Lượt mới mỗi 6 giờ (UTC+7).':d.tickets?'Đã dùng lượt miễn phí. Ván tiếp theo tốn 1 Mộng Thạch.':'Chờ phiên mới hoặc nhập định đủ 30 phút để tích thêm 1 Mộng Thạch.')+' Ván đang chơi tự lưu sau mỗi lựa chọn.</p>'+
    '<div class="dm-grid">'+options(d).map(id=>{
      let [name,hp,ap,deck,plus,minus]=C.roles[id];
-     return btn('start',id,'<span class="dm-avatar">'+figure(id,true)+'</span><strong>'+name+'</strong><span class="dm-stat">'+hp+' HP &nbsp; · &nbsp; '+ap+' chân nguyên</span><small>'+deck.map(i=>skills[i][0]).join(' · ')+'</small><span>'+plus+'</span><small>'+minus+'</small><b>Nhập mộng &nbsp; ›</b>','dm-role',!free&&!d.tickets,'style="--dc:'+C.colors[id]+'"')
+     return withHelp(btn('start',id,'<span class="dm-avatar">'+figure(id,true)+'</span><strong>'+name+'</strong><span class="dm-stat">'+(id===6?(hp-4)+'/'+hp:hp)+' HP &nbsp; · &nbsp; '+ap+' chân nguyên</span><small>'+deck.map(i=>skills[i][0]).join(' · ')+'</small><span>'+plus+'</span><small>'+minus+'</small><b>Nhập mộng &nbsp; ›</b>','dm-role',!free&&!d.tickets,'style="--dc:'+C.colors[id]+'"'),deck.map(i=>tiers(i,1)).join('')+'<p>'+glossary+'</p>'+dictionary,'Xem bộ cổ')
    }).join('')+'</div>'+
    details('Mở khóa bằng Mộng Tinh',unlocks.map(([key,n,name],i)=>'<div class="dm-list"><span>'+name+'</span>'+(d.unlocked.includes(key)?'<b>Đã mở</b>':btn('unlock',i,'Mở · '+n+' Mộng Tinh','',d.crystals<n))+'</div>').join(''))+
    details('Đồ giám · '+d.wins+' chiến thắng trong '+d.runs+' ván',
      '<p>Danh hiệu · '+(d.titles.map(esc).join(' · ')||'Chưa đánh bại Mộng chủ')+'</p><p>Đã gặp '+d.bestiary.length+'/'+C.foes.length+' đối thủ · '+d.bestiary.map(i=>esc(C.foes[i]?.[0])).join(' · ')+'</p>'+
-     '<p>Đã luyện '+d.skills.length+'/'+skills.length+' cổ trùng</p>'+d.skills.map(i=>skills[i]?'<p><b>'+skills[i][0]+'</b> · '+skills[i][3]+'</p>':'').join('')+
-     d.history.map(h=>'<div class="dm-list"><span>'+esc(h.theme)+' · '+esc(h.role)+'</span><b>'+esc(h.title)+' · +'+esc(h.award)+' Mộng Tinh</b></div>').join(''))+guide();
+     '<p>Đã luyện '+d.skills.length+'/'+skills.length+' cổ trùng</p>'+d.skills.map(i=>skills[i]?details(skills[i][0],tiers(i)):'').join('')+
+     d.history.map(h=>'<div class="dm-list"><span>'+esc(h.theme)+' · '+esc(h.role)+'</span><b>'+esc(h.title)+' · +'+esc(h.award)+' Mộng Tinh</b></div>').join(''));
 }
 function guide(){
- return details('Quy tắc Mộng Cảnh','<p>Một ván gồm 12 chặng. Chọn một trong các đường sáng để tới Mộng chủ. Mỗi thắng lợi thường cho 5 Mộng Tệ, cường địch cho 9. Tại mỗi địa điểm chỉ chọn một phương án. Cổ không thể tăng quá bậc III. Hợp luyện dùng hai cổ cuối, cần giữ lại ít nhất hai cổ khác.</p>'+
- '<p>Mỗi lượt, dùng chân nguyên để thi triển cổ hoặc đánh thường và thủ. Mỗi cổ dùng một lần một lượt trừ khi được hoàn chiêu. Giáp và phản đòn của ta chỉ giữ trong lượt, giáp địch tích lũy. Mỗi bậc cổ tăng 1 sát thương mỗi đòn hoặc 2 giáp nếu không gây sát thương trực tiếp.</p>'+
- '<p>Kết thúc lượt, địch mất HP theo độc và xuất huyết rồi thú ta tấn công. Độc giảm 1 tầng, xuất huyết giảm 2. Ta chịu độc trước khi địch hành động. Địch suy yếu giảm 5 lực đánh. Từ cuối lượt 8 địch tăng 2 lực mỗi lượt.</p>'+
- '<p>Chỉ Mộng Tinh, đồ giám, danh hiệu và trang sức mở khóa theo Mộng chủ được giữ lại. Chiến thắng nhận 5 Mộng Tinh. Thất bại nhận 1 mỗi 2 trận thắng. Xuân Thu Thiền cho phép lùi về lúc chọn địa điểm gần nhất một lần mỗi ván.</p>')
+ const rows=(a,fn)=>a.map((x,i)=>'<p>'+fn(x,i)+'</p>').join('');
+ const sections=[
+  ['Cách bắt đầu','Chọn cõi mộng rồi chọn một trong ba thân phận để vào ván. Ván đầu mỗi phiên miễn phí lúc 0, 6, 12 và 18 giờ (UTC+7). Sau đó mỗi ván tốn 1 Mộng Thạch. Lần đầu vào Mộng Cảnh nhận 2 viên, mỗi 30 phút nhập định tích thêm 1 viên. Có thể chuyển mục rồi trở lại ván đã lưu.'],
+  ['Thân phận','Thân phận quyết định HP, chân nguyên mỗi lượt, bộ cổ và kỳ ngộ riêng. Bấm “Xem bộ cổ” trước khi nhập mộng.'+rows(C.roles,([name,hp,ap,deck,plus,minus])=>'<b>'+name+'</b> · '+hp+' HP tối đa · '+ap+' chân nguyên. '+plus+' '+minus)],
+  ['Lưu phái','Có thể phối hợp nhiều phái. Chọn một phái để tra cả sáu cổ ở ba bậc.'+C.schools.map((name,i)=>details(name+' đạo · '+schools[i],many(6,j=>tiers(i*6+j)))).join('')],
+  ['Chiến đấu từng lượt','Ta đi trước. Xem ý định địch rồi dùng cổ, đánh thường (5 cộng lực) hoặc thủ (+5 giáp). Đánh và thủ tốn 1 chân nguyên mỗi lần. Thuốc hồi 14 HP cơ bản, không tốn chân nguyên. Có thể dùng nhiều cổ, mỗi cổ một lần trong lượt trừ khi được hoàn chiêu.<br>Kết thúc lượt, độc và chảy máu đánh địch, sau đó thú ta tấn công. Nếu địch sống, ta chịu độc rồi đến hành động địch. Từ cuối lượt 8, địch tăng 2 lực mỗi lượt.'],
+  ['Hiệu ứng Cổ Trùng',glossary+dictionary],
+  ['Di vật','Di vật tự kích hoạt trong ván, không cộng dồn bản trùng.'+rows(C.relics,([k,v])=>'<b>'+k+'</b> · '+v)],
+  ['Sự kiện','Kỳ ngộ có thể liên quan đến thân phận hoặc bản đồ. Chọn một phương án hoặc rời đi. Manh mối khiến Mộng chủ mất 15 HP và yếu 2 lượt đầu. Lấy thêm manh mối nhận 6 Mộng Tệ. Lời nguyền tăng 12 HP và 2 lực cho Mộng chủ.'],
+  ['Bản đồ','Mỗi ván có 12 chặng. Bấm một điểm sáng hoặc tên đường đi bên dưới. Dấu hỏi che các chặng xa. Lửa trại giúp hồi phục, lấy thuốc hoặc ôn luyện. Thương nhân chỉ bán một món mỗi lần ghé.'+rows(C.themes,t=>'<b>'+t[0]+'</b> · '+t[4]+' Mộng chủ là '+t[6]+'.')],
+  ['Mở khóa','Hai cõi đầu có sẵn. Ở sảnh, dùng Mộng Tinh để mở từng cõi còn lại ('+C.themeCost+' mỗi cõi), hai thân phận ('+C.roleCost+') hoặc thêm tám bí cổ vào kho thưởng ('+C.skillCost+'). Mở khóa được giữ qua các ván.'],
+  ['Nâng cấp','Ôn luyện hoặc chọn cổ tại lò để lên một bậc, tối đa III. Luyện cổ sư tăng hai bậc tại lò. Hợp luyện cần ít nhất bốn cổ, tiêu hai cổ cuối bộ để nhận một cổ mới bậc III.<br>Mỗi bậc tăng 1 sát thương mỗi đòn trực tiếp. Nếu chiêu không làm giảm HP địch, thay vào đó nhận thêm 2 giáp mỗi bậc trên I. Ví dụ, Thiết Bì cho 9, 11, 13 giáp và luôn phản 2. Chi phí và thời gian hồi không đổi.'],
+  ['Chiến thắng và thất bại','Hạ Mộng chủ chặng 12 để thắng. Khi còn nửa HP trở xuống, Mộng chủ chuyển thế và tăng 2 lực. Hết HP hoặc chủ động kết thúc ván tính là thua. Nếu có Xuân Thu Thiền khi vào ván, có thể quay lại trước lúc chọn địa điểm gần nhất một lần.'],
+  ['Phần thưởng','Thắng trận thường nhận '+C.kill+' Mộng Tệ, cường địch '+C.elite+'. Tệ, thuốc, cổ và di vật chỉ dùng trong ván. Thắng ván nhận '+C.win+' Mộng Tinh, danh hiệu và mở ngoại hình tương ứng nếu chưa có. Thua nhận 1 Mộng Tinh mỗi hai trận thắng, làm tròn xuống, tối thiểu 1. Đồ giám ghi lại cổ và địch đã gặp khi kết thúc ván.']
+ ];
+ return '<details class="dm-details dm-manual"><summary>Hướng dẫn</summary><div>'+sections.map(([name,body],i)=>details((i+1)+'. '+name,'<div class="dm-prose">'+body+'</div>')).join('')+'</div></details>'
 }
 function runHeader(r){
   return '<div class="dm-head"><span><b>'+C.themes[r.theme][0]+'</b><small>Chặng '+(r.step+1)+' / '+r.path.length+' · '+C.roles[r.role][0]+'</small></span>'+
@@ -5072,15 +5189,15 @@ function mapView(r,n){
     nodes+='<'+tag+' '+(now?'type="button" data-dm="node" data-index="'+i+'"':'')+' class="dm-node '+(now?'dm-now':done?'dm-done':dim?'dm-fog':kind===9?'dm-bossnode':'')+'" style="left:'+x+'%;top:'+y+'%"><span>'+(dim?'?':emblem(kind))+'</span>'+(dim?'':'<b>'+C.places[kind]+'</b>')+'</'+tag+'>'
   }));
   return '<div class="dm-map dm-enter">'+landscape(r.theme)+'<svg class="dm-track" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">'+lines+'</svg>'+nodes+'</div>'+
-     '<div class="dm-directions"><span>Chọn lối đi</span>'+r.path[r.step].map((k,i)=>btn('node',i,emblem(k)+C.places[k],'dm-gold')).join('')+'</div>'
+     '<div class="dm-directions"><span>Chọn lối đi</span>'+r.path[r.step].map((k,i)=>btn('node',i,emblem(k)+C.places[k],'dm-gold')).join('')+tip('Địa điểm',r.path[r.step].map(k=>'<p><b>'+C.places[k]+'</b> · '+['Thắng nhận 5 Mộng Tệ và chọn một phần thưởng.','Địch mạnh hơn, thắng nhận 9 Mộng Tệ và chọn một phần thưởng.','Chọn một phương án sự kiện hoặc rời đi.','Hồi HP, nhận thuốc hoặc ôn luyện.','Mua một cổ, di vật hoặc thuốc bằng Mộng Tệ.','Nâng bậc hoặc hợp hai cổ cuối.','Chọn di vật, tiền hoặc cổ.','Chọn di vật, tiền hoặc cổ.','Khám phá một sự kiện.','Đánh bại Mộng chủ để thắng ván.'][k]+'</p>').join(''))+'</div>'
 }
 function choiceView(r){
   const kind=r.trail.at(-1).kind;
   return '<div class="dm-hero dm-enter">'+landscape(r.theme)+'<div><span class="dm-kicker">'+(r.fight?'CHIẾN THẮNG':'CHẶNG '+(r.step+1))+'</span><h3>'+ (r.fight?C.foes[r.fight.id][0]:C.places[kind])+'</h3><p>'+(esc(r.prompt)||'Chọn một phương án trước khi tiếp tục hành trình.')+'</p></div></div>'+
-    '<div class="dm-grid">'+r.offers.map((o,i)=>btn('choice',i,emblem(o.key==='flask'?14:o.key==='heal'?13:kind)+'<strong>'+esc(o.name)+'</strong><span>'+esc(o.key==='heal'?'Hồi '+o.id+' HP':o.text)+'</span>'+(o.price?'<b>'+o.price+' Mộng Tệ</b>':''),'dm-offer',!canAccept(r,o))).join('')+'</div>'+btn('choice',-1,'Rời đi','dm-skip')
+    '<div class="dm-grid">'+r.offers.map((o,i)=>offerView(r,o,i,kind)).join('')+'</div>'+btn('choice',-1,'Rời đi','dm-skip')
 }
 function bar(n,max,cls=''){return '<div class="dm-bar '+cls+'"><span style="width:'+Math.max(0,Math.min(100,100*n/max))+'%"></span></div>'}
-function status(list){return list.map(([n,t,c])=>n?'<span class="dm-tag" style="color:'+c+'">'+t+' '+esc(n)+'</span>':'').join('')}
+function status(list){return list.map(([n,t,c])=>n?'<span class="dm-tag" title="'+esc(terms.find(([k])=>k===(t==='Máu chảy'?'Chảy máu':t))?.[1]||t)+'" style="color:'+c+'">'+t+' '+esc(n)+'</span>':'').join('')}
 function battleView(r,fx){
   let f=r.fight,e=C.foes[f.id],hero=C.roles[r.role],boss=f.kind===9;
   let stats=status([[f.shield,'Giáp','#9ddaf0'],[f.pow,'Lực','#f3c088'],[f.soul,'Hồn','#c9b2f9'],[f.pets,'Thú','#edd7ab'],[f.counter,'Phản','#ffcf9b'],[f.poison,'Độc','#caed8a'],[f.ward?1:0,'Chặn','#a2dbe3']]);
@@ -5091,13 +5208,15 @@ function battleView(r,fx){
    '<div class="dm-team">'+figure(r.role,true)+'</div><div class="dm-team dm-enemy '+(boss?'dm-lord':'')+'">'+figure(f.id)+'</div>'+
    '<div class="dm-order"><span>Lượt '+f.turn+' &nbsp;·&nbsp; Ta đi trước</span><b>Địch sắp làm gì?</b><strong>'+intentText(f)+'</strong></div></div>'+
    '<div class="dm-tools"><strong>'+emblem(10)+' '+f.ap+' chân nguyên</strong>'+
-    btn('basic',0,'Đánh 5 · 1','',!f.ap)+btn('basic',1,'Thủ 5 · 1','',!f.ap)+
-    btn('potion',0,emblem(14)+'Uống ('+r.potions+')','',!r.potions||r.hp===r.max)+btn('end',0,'Kết thúc lượt','dm-gold')+'</div>'+
+    tip('Chỉ số','<b>Ý định và hiệu ứng</b><p>'+glossary+'</p>'+dictionary)+
+    btn('basic',0,'Đánh '+Math.max(1,5+f.pow)+' · 1','',!f.ap)+btn('basic',1,'Thủ 5 · 1','',!f.ap)+
+    btn('potion',0,emblem(14)+'Hồi '+Math.min(r.max-r.hp,C.potion+(r.role===2?8:0)+(has(r,11)?2:0))+' HP ('+r.potions+')','',!r.potions||r.hp===r.max)+btn('end',0,'Kết thúc lượt','dm-gold')+'</div>'+
    '<div class="dm-cards">'+r.deck.map(id=>{
      let a=skills[id],school=Math.floor(id/6),cd=f.cd[id],blocked=a[5]&&!a[5](f,r);
-     return btn('skill',id,'<span class="dm-school">'+emblem([16,17,0,18,19,20,21,22][school])+C.schools[school]+' đạo <b>'+a[1]+'</b></span>'+
-       '<strong>'+a[0]+(r.level[id]>1?' '+(r.level[id]===2?'II':'III'):'')+'</strong><span>'+a[3]+'</span>'+
-       (cd?'<small>'+(cd===1?'Đã dùng':'Hồi sau '+cd+' lượt')+'</small>':blocked?'<small>Chưa đủ điều kiện</small>':a[2]?'<small>Nghỉ '+a[2]+' lượt</small>':''),'dm-card',cd>0||f.ap<a[1]||blocked,'style="--dc:'+C.colors[school]+'"')
+     return withHelp(btn('skill',id,'<span class="dm-school">'+emblem([16,17,0,18,19,20,21,22][school])+C.schools[school]+' đạo <b>'+a[1]+'</b></span>'+
+       '<strong>'+a[0]+' '+ranks[r.level[id]]+'</strong><span>'+skillText(id,r.level[id])+'</span>'+
+       '<small>'+costLine(id)+'</small><small>'+delta(id,r.level[id])+'</small>'+
+       (cd?'<b>Còn '+cd+' lần kết thúc lượt</b>':blocked?'<b>Chưa đủ điều kiện</b>':f.ap<a[1]?'<b>Thiếu chân nguyên</b>':''),'dm-card',cd>0||f.ap<a[1]||blocked,'style="--dc:'+C.colors[school]+'"'),combatHelp(r,id),'So bậc & hiệu ứng')
    }).join('')+'</div>'+
    '<div class="dm-notes" aria-live="polite">'+esc(r.notes[0])+'<span>Sau lượt này · '+intentText(f,1)+'</span></div>'+
    (boss?'<p class="dm-sub">'+e[5]+' '+e[6]+'</p>':'')+details('Diễn biến gần đây',r.notes.map(v=>'<p>'+esc(v)+'</p>').join(''))
@@ -5114,11 +5233,12 @@ function footer(d,r){
   return flex(canRewind(d)?details('Xuân Thu Thiền · 1 lần',btn('rewind',0,'Quay lại lúc chọn địa điểm')):'',
    details('Túi hành trang · '+r.deck.length+' cổ & '+r.relics.length+' di vật',
      '<p>'+C.roles[r.role][4]+' '+C.roles[r.role][5]+' '+C.themes[r.theme][4]+'</p>'+
-     r.deck.map(i=>'<p><b>'+skills[i][0]+' '+r.level[i]+'</b> · '+skills[i][3]+'</p>').join('')+
+     r.deck.map(i=>tiers(i,r.level[i])).join('')+
      r.relics.map(i=>'<p><b>'+C.relics[i][0]+'</b> · '+C.relics[i][1]+'</p>').join('')),
     guide(),details('Rời ván','<p>Chuyển mục hoặc đóng trang để tiếp tục sau. Tỉnh mộng ngay sẽ kết thúc ván và xóa sức mạnh tạm thời.</p>'+btn('retire',0,'Kết thúc ván này','dm-red')))
 }
 function render(el){
+  tipNo=0;
   let d=init(S),r=d.run,serial=d.serial,token=++frame;
   if(!lastStamp)lastStamp=performance.now();
   let fx='';
@@ -8513,14 +8633,10 @@ grip.onkeydown=e=>{
   moveMini(r.left+delta[0]*16,r.top+delta[1]*16);
 };
 function dockLayout(main,w,s){
-  w.hidden=!main||document.hidden||!!MU.stopped;
+  // Switching windows leaves playback and the mounted player under browser control.
+  w.hidden=!main||!!MU.stopped;
   s.classList.toggle('on',main&&!MU.stopped);
-  if(w.hidden){
-    if(main&&document.hidden&&(mpOn()||MU.want)){
-      MU.want=0;clearTimeout(MU.gt);try{MU.P.pauseVideo()}catch{}
-    }
-    return;
-  }
+  if(w.hidden)return;
   const r=s.getBoundingClientRect();
   if(r.width>=200&&r.height>=200&&r.bottom>0&&r.top<innerHeight&&!grabbing){
     w.classList.remove('dk');
@@ -8698,7 +8814,7 @@ $('#mi').value = MU.last; mpBar($('#mb'));
 $('#mi').addEventListener('keydown', e => { if (e.key === 'Enter') A.mpl() });
 $('#mvol').addEventListener('input', e => mpVol(e.target.value));
 addEventListener('scroll', mpPlace, { passive: true }); addEventListener('resize', mpPlace);
-document.addEventListener('visibilitychange',mpPlace);document.addEventListener('cotu-nav',()=>requestAnimationFrame(mpPlace));
+document.addEventListener('cotu-nav',()=>requestAnimationFrame(mpPlace));
 mpPaint();
 
 { const _r = render; render = function () { _r.apply(this, arguments); rPf(); mpPaint(); dqUI(); tpTick(); rwUI(); nkTick() } }
