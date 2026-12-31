@@ -1952,11 +1952,11 @@ html.uxlow #dream .dm-world *{filter:none!important;box-shadow:none!important;tr
 /* Tra cứu tại chỗ, tách nút xem khỏi nút thi triển và nhận vật phẩm. */
 #dream .dm-wrap{display:flex;flex-direction:column;min-width:0;gap:0}
 #dream .dm-wrap>button.dm-btn{flex:1 1 auto;width:100%;height:auto;margin:0}
-#dream .dm-world button.dm-help,#dream .dm-world button.dm-dismiss{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#aee3d5;background:#102a2d;border:1px solid #416562;font:14px/1.25 Georgia,serif;min-height:35px;padding:6px 9px;cursor:pointer}
+#dream .dm-world button.dm-help,#dream .dm-world button.dm-dismiss{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#aee3d5;background:#102a2d;border:1px solid #416562;font:14px/1.25 var(--font113,"Times New Roman",serif);min-height:35px;padding:6px 9px;cursor:pointer}
 #dream .dm-world button.dm-help:before{content:'?';display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid;border-radius:50%;font-size:12px}
 #dream .dm-wrap>button.dm-help{width:100%;border-top:0}
 #dream .dm-world button.dm-help:is(:hover,:focus-visible){color:#ffe2a1;background:#1e4241}
-#dream .dm-world .dm-tip{position:fixed;inset:0;margin:auto;width:min(435px,calc(100vw - 26px));height:fit-content;max-height:78dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #b3965d;background:linear-gradient(155deg,#173437,#0a181e 50%);color:#e1e7dc;padding:16px 18px;box-shadow:0 15px 64px #000a;border-radius:8px;font:16px/1.45 Georgia,serif;text-align:left}
+#dream .dm-world .dm-tip{position:fixed;inset:0;margin:auto;width:min(435px,calc(100vw - 26px));height:fit-content;max-height:78dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #b3965d;background:linear-gradient(155deg,#173437,#0a181e 50%);color:#e1e7dc;padding:16px 18px;box-shadow:0 15px 64px #000a;border-radius:8px;font:16px/1.45 var(--font113,"Times New Roman",serif);text-align:left}
 #dream .dm-tip::backdrop{background:#030d12a6}
 #dream .dm-world button.dm-dismiss{position:sticky;float:right;top:0;margin:0 0 5px 7px;min-width:36px;font-size:20px;border-radius:6px}
 #dream .dm-world .dm-tip p,#dream .dm-world .dm-tiers p{margin:6px 0}
@@ -1975,6 +1975,7 @@ html.uxlow #dream .dm-world *{filter:none!important;box-shadow:none!important;tr
  #dream .dm-wrap>button.dm-help:before{display:none}
  #dream .dm-tip{font-size:15px}
 }
+
 
 .world-icon{width:1.4em;height:1.4em;vertical-align:-.35em;display:inline-block;margin-right:.28em;flex-shrink:0}
 #bc .bcvi>.world-icon,#bc .bck.q4 .bck1 i>.world-icon{display:block;margin:0;place-self:center;max-width:94%;max-height:94%}
@@ -3819,7 +3820,7 @@ const CONFIG={
  // Cut colours use weight; sale prices use offer.
  grades:['Phàm Thạch','Thanh Văn Thạch','Tử Kim Thạch','Huyết Văn Thạch','Thượng Cổ Kỳ Thạch'],
  prices:[8,16,32,64,128],
- cashLimit:5, reportLimit:10,
+ cashLimit:15,bidCap:5, reportLimit:10,
  reputationBlack:5, blackMinutes:75, loreCost:3,recipeCost:4, fireCost:28, mapCost:10, jobsPerMarket:1,
  routes:[
  // Name, minutes studied, capital, gross profit, standing, preferred cargo, regional commodity.
@@ -3916,7 +3917,7 @@ function tradingDay(session,period){
  const cheapest=Math.min(...K.filter(k=>stock[k].left>0).map(k=>stock[k].ask));
  for(const k of K){
    const q=stock[k];
-   q.bid=Math.max(1,Math.min(2*cheapest-1,Math.floor(q.ask*.72),CONFIG.cashLimit));
+   q.bid=Math.max(1,Math.min(2*cheapest-1,Math.floor(q.ask*.72),CONFIG.bidCap));
  }
  session.history[session.history.length-1]=K.map(k=>[stock[k].ask,stock[k].bid]);
 }
@@ -3946,8 +3947,10 @@ function cycle(){
    return true;
  });
 }
+const sessionBudget=m=>Math.min(30,CONFIG.cashLimit+Math.floor(m.rep/2));
 function resetMarket(s,seed,cycle=1){
  const {session,rocks,hints,auction}=generate(seed,cycle,s.cosmetics,s.market.session?.history);
+ session.budget=session.remaining=sessionBudget(s.market);
  if(s.market.period)tradingDay(session,s.market.period);
  s.market.session=session;s.stone.rocks=rocks.slice(0,10).concat((s.stone.rocks||[]).filter(p=>p.bought&&!p.opened));s.stone.hints=hints;s.auction=auction;
 }
@@ -3970,6 +3973,11 @@ function init(s){
     s.auction??=batch.auction;b.rocks??=batch.rocks;b.hints??=batch.hints;
     m.session={...batch.session,...a};
    }
+ }
+ if(m.session.budget==null){
+   const f=m.session;
+   f.budget=sessionBudget(m);
+   f.remaining=f.budget-5+Math.min(5,nat(f.remaining));
  }
  b.rocks=b.rocks.filter((p,i)=>i<10||p.bought||p.opened);
  for(const p of b.rocks)if(p.bought&&!p.opened&&!p.colors)sealRock(p,m,true);
@@ -4300,7 +4308,7 @@ const note=t=>`<p class="bz-note">${t}</p>`;
 const standing=n=>n>=12?'Đại thương gia':n>=7?'Chủ hiệu':n>=3?'Hành thương':'Khách lạ';
 function trade(s){
  const f=s.market.session;
- return `${heading('Giá trong phiên',`<span>Quỹ thu mua còn ${money(f.remaining)} / ${CONFIG.cashLimit}</span>`)}
+ return `${heading('Giá trong phiên',`<span>Quỹ thu mua còn ${money(f.remaining)} / ${f.budget}</span>`)}
  <div class="bz-quotes">${K.map((k,i)=>{
  const q=f.stock[k],held=s.gu.res[k]||0,limit=Math.min(q.limit,Math.floor(f.remaining/q.bid));
  const hist=f.history.map(h=>h[i]).filter(Boolean);
@@ -4536,6 +4544,7 @@ return {init,render,live,open,cycle,tab:()=>tab,sim:{sealRock,median,offer,CONFI
 
 
 
+
 ;
 /* Cổ Tu v113 · Mộng Cảnh. Independent, deterministic combat and one save transaction per action. */
 window.Dream = (() => {
@@ -4655,6 +4664,7 @@ function intent(f,delay=0){
   return pattern[(f.turn-1+delay)%pattern.length]
 }
 function attack(f){return Math.max(0,f.atk+f.rage-(f.weak?5:0))}
+const lordPower=[2,4,8,9,10,9,6];
 function battle(r,kind){
   const boss=kind===9,elite=kind===1;
   let id=boss?15+r.theme:elite?10+random(r,5):(random(r,10)+r.theme)%10;
@@ -4666,10 +4676,36 @@ function battle(r,kind){
     pets:r.role===6?1:0,soul:(r.role===7?2:0)+(has(r,10)?2:0)+(r.theme===6?1:0),
     ap:r.energy+(has(r,4)?1:0),cd:{},last:-1,ward:has(r,17),carry:0};
   if(r.theme===2)f.pets++;
+  if(boss){
+    f.atk += lordPower[r.theme];
+    f.pack += r.theme?2:1;
+    f.guard += 10;
+    f.lordGuard=true;
+  }else f.atk++;
   if(boss&&r.flags.doom){f.rage+=2;f.max+=12;f.hp+=12}
   if(boss&&r.flags.clue){f.hp-=15;f.weak+=2}
   if(has(r,15))heal(r,4);add(r.foes,id);r.phase='fight';
   log(r,spec[5]||'Đối thủ xuất hiện. Ngươi hành động trước.')
+}
+// Support bonuses resolve once after the base effect, without re-triggering relics.
+const traits={
+ 1:['hp',2],4:['pow',1],7:['guard',2],8:['venom',2],10:['venom',1],11:['hp',2],
+ 13:['shield',2],17:['counter',3],20:['shield',2],21:['soul',1],22:['hp',2],
+ 24:['carry',2],25:['counter',2],28:['hp',3],29:['carry',3],31:['carry',2],
+ 32:['soul',1],33:['carry',1],34:['shield',2],35:['carry',2],37:['shield',2],
+ 38:['bleed',2],40:['pow',1],43:['soul',1],44:['counter',3],46:['weak',1],47:['hp',3]
+};
+const traitNames={hp:'HP hồi thêm',pow:'lực',guard:'giáp địch bị phá thêm',venom:'độc',shield:'giáp',counter:'phản',soul:'hồn',carry:'giáp đầu lượt sau',bleed:'tầng chảy máu',weak:'lượt yếu'};
+function growth(id,n){
+ const [k,v]=traits[id]||['hit',1];
+ return '+'+v*n+' '+(traitNames[k]||'sát thương mỗi đòn')
+}
+function enhance(r,id,n){
+ if(!n||!traits[id])return;
+ const [k,v]=traits[id],f=r.fight;
+ if(k==='hp')r.hp=Math.min(r.max,r.hp+n*v);
+ else if(k==='guard')f.guard=Math.max(0,f.guard-n*v);
+ else f[k]+=n*v
 }
 function useSkill(r,id){
   let f=r.fight,s=skills[id];
@@ -4680,7 +4716,7 @@ function useSkill(r,id){
     combo:t=>mark(r,t),summon:n=>f.pets+=n};
   const old=r.damage;f.ap-=s[1];f.cd[id]=s[2]+1;
   s[4](kit);
-  if(r.damage===old&&plus)kit.armor(rankArmor(r.level[id]));
+  enhance(r,id,plus);
   f.last=id;log(r,s[0]+' Cổ'+(r.damage>old?' · Gây '+(r.damage-old)+' sát thương':' · Đã thi triển'));
   return true
 }
@@ -4916,7 +4952,9 @@ function resolve(s){
     if(f.kind===9)settle(s,true);
     else {r.offers=offers(r,d,f.kind);r.prompt='Thắng '+C.foes[f.id][0]+' · Chọn một chiến lợi phẩm.'}
   }else if(f.kind===9&&f.hp<=f.max/2&&f.stage===1){
-    f.stage=2;f.rage+=2;log(r,'Mộng chủ vào thế thứ hai. Tăng 2 lực.')
+    f.stage=2;
+    if(f.lordGuard){f.rage+=6;f.guard+=10;log(r,'Thế II · Mộng chủ thêm 6 lực và 10 giáp.')}
+    else {f.rage+=2;log(r,'Mộng chủ vào thế thứ hai. Tăng 2 lực.')}
   }
 }
 function apply(s,act,i,theme,ms,xt){
@@ -5055,12 +5093,12 @@ const flex=(...a)=>'<div class="dm-flex">'+a.join('')+'</div>';
 const details=(label,body)=>'<details class="dm-details"><summary>'+label+'</summary>'+body+'</details>';
 let chosen=0,lastStamp=0,activated=0,frame=0,previous=null;
 // {n} marks a direct hit's base value. {+} appends the rank bonus to a multiplier.
-const ranks=['','I','II','III'],rankBonus=l=>l-1,rankArmor=l=>2*rankBonus(l);
+const ranks=['','I','II','III'],rankBonus=l=>l-1;
 const direct=id=>skills[id][3].includes('{');
 function skillText(id,l){
   const plus=rankBonus(l);
   return skills[id][3].replace(/\{(\d+)\}/g,(_,n)=>Number(n)+plus).replace('{+}',plus?' + '+plus:'')+
-    (plus?' +'+rankArmor(l)+' giáp'+(direct(id)?' nếu địch không mất HP.':'.'):'')
+    (plus&&traits[id]?' Thêm '+growth(id,plus)+'.':'')
 }
 function costLine(id){
   const [,ap,cd]=skills[id];
@@ -5069,13 +5107,13 @@ function costLine(id){
 function delta(id,l,to=l+1){
   if(l>=C.maxLevel)return 'Đã đạt bậc III';
   let n=to-l;
-  return '→ '+ranks[to]+' · '+(direct(id)?'+'+n+' mỗi đòn hoặc +'+(rankArmor(to)-rankArmor(l))+' giáp khi không gây mất HP': '+'+(rankArmor(to)-rankArmor(l))+' giáp')+(id===37&&l===1?' và +2 giáp do tự tính vào số cổ đã nâng':'')
+  return '→ '+ranks[to]+' · '+growth(id,n)+(id===37&&l===1?' và +2 giáp do tự tính vào số cổ đã nâng':'')
 }
 function tiers(id,l){
   return '<div class="dm-tiers"><b>'+skills[id][0]+' · '+C.schools[Math.floor(id/6)]+' đạo</b><small>'+costLine(id)+'</small>'+
     [1,2,3].map(v=>'<p class="'+(v===l?'dm-current':'')+'"><b>'+ranks[v]+'</b> '+skillText(id,v)+'</p>').join('')+'</div>'
 }
-const glossary='Mỗi đòn của cổ cộng lực và di vật, tối thiểu 1 trước giáp. Xuyên giáp bỏ qua giáp địch. Giáp thưởng theo bậc chỉ có nếu cả chiêu không làm mất HP địch. Chỉ số gốc chưa tính di vật.';
+const glossary='Mỗi đòn của cổ cộng lực và di vật, tối thiểu 1 trước giáp. Xuyên giáp bỏ qua giáp địch. Thưởng theo bậc của cổ hỗ trợ áp dụng sau hiệu ứng gốc, không kích hoạt di vật lần hai. Chỉ số gốc chưa tính di vật.';
 const schools=['Gây chảy máu rồi kích nổ hoặc hồi HP.','Tích độc để đánh xuyên giáp hoặc hồi HP.','Tăng lực, tích giáp và phản đòn.','Đọc ý định để chặn hoặc đổi chiêu địch.','Gọi thú tấn công cuối lượt.','Điều chỉnh hồi chiêu, lượt và chân nguyên.','Tận dụng giáp, bậc cổ và số lưu phái.','Tích hồn để triệu hồi, gây sát thương hoặc chữa trị.'];
 const terms=[
  ['HP','Sinh lực. Hồi phục không vượt mức tối đa. Hết HP là thua nếu không được cứu.'],
@@ -5162,10 +5200,10 @@ function guide(){
   ['Hiệu ứng Cổ Trùng',glossary+dictionary],
   ['Di vật','Di vật tự kích hoạt trong ván, không cộng dồn bản trùng.'+rows(C.relics,([k,v])=>'<b>'+k+'</b> · '+v)],
   ['Sự kiện','Kỳ ngộ có thể liên quan đến thân phận hoặc bản đồ. Chọn một phương án hoặc rời đi. Manh mối khiến Mộng chủ mất 15 HP và yếu 2 lượt đầu. Lấy thêm manh mối nhận 6 Mộng Tệ. Lời nguyền tăng 12 HP và 2 lực cho Mộng chủ.'],
-  ['Bản đồ','Mỗi ván có 12 chặng. Bấm một điểm sáng hoặc tên đường đi bên dưới. Dấu hỏi che các chặng xa. Lửa trại giúp hồi phục, lấy thuốc hoặc ôn luyện. Thương nhân chỉ bán một món mỗi lần ghé.'+rows(C.themes,t=>'<b>'+t[0]+'</b> · '+t[4]+' Mộng chủ là '+t[6]+'.')],
+  ['Bản đồ','Mỗi ván có 12 chặng. Bấm một điểm sáng hoặc tên đường đi bên dưới. Dấu hỏi che các chặng xa. Lửa trại giúp hồi phục, lấy thuốc hoặc ôn luyện. Thương nhân chỉ bán một món mỗi lần ghé.'+rows(C.themes,(t,i)=>'<b>'+t[0]+'</b> · '+t[4]+' Mộng chủ '+t[6]+' có '+(C.foes[i+15][2]+lordPower[i])+' công cơ bản, '+(i===6?16:10)+' giáp và '+(i===0?1:i===2?3:2)+' thú.')],
   ['Mở khóa','Hai cõi đầu có sẵn. Ở sảnh, dùng Mộng Tinh để mở từng cõi còn lại ('+C.themeCost+' mỗi cõi), hai thân phận ('+C.roleCost+') hoặc thêm tám bí cổ vào kho thưởng ('+C.skillCost+'). Mở khóa được giữ qua các ván.'],
-  ['Nâng cấp','Ôn luyện hoặc chọn cổ tại lò để lên một bậc, tối đa III. Luyện cổ sư tăng hai bậc tại lò. Hợp luyện cần ít nhất bốn cổ, tiêu hai cổ cuối bộ để nhận một cổ mới bậc III.<br>Mỗi bậc tăng 1 sát thương mỗi đòn trực tiếp. Nếu chiêu không làm giảm HP địch, thay vào đó nhận thêm 2 giáp mỗi bậc trên I. Ví dụ, Thiết Bì cho 9, 11, 13 giáp và luôn phản 2. Chi phí và thời gian hồi không đổi.'],
-  ['Chiến thắng và thất bại','Hạ Mộng chủ chặng 12 để thắng. Khi còn nửa HP trở xuống, Mộng chủ chuyển thế và tăng 2 lực. Hết HP hoặc chủ động kết thúc ván tính là thua. Nếu có Xuân Thu Thiền khi vào ván, có thể quay lại trước lúc chọn địa điểm gần nhất một lần.'],
+  ['Nâng cấp','Ôn luyện hoặc chọn cổ tại lò để lên một bậc, tối đa III. Luyện cổ sư tăng hai bậc tại lò. Hợp luyện cần ít nhất bốn cổ, tiêu hai cổ cuối bộ để nhận một cổ mới bậc III.<br>Cổ tấn công tăng mỗi bậc 1 sát thương mỗi đòn trực tiếp. Cổ hỗ trợ tăng chỉ số riêng theo bảng từng phái. Ví dụ, Thiết Bì cho 9, 11, 13 giáp và luôn phản 2. Chi phí và thời gian hồi không đổi.'],
+  ['Chiến thắng và thất bại','Hạ Mộng chủ chặng 12 để thắng. Khi còn nửa HP trở xuống, Mộng chủ chuyển thế, thêm 6 lực và 10 giáp. Hãy chuẩn bị khống chế hoặc tích độc và chảy máu để xuyên giáp. Hết HP hoặc chủ động kết thúc ván tính là thua. Nếu có Xuân Thu Thiền khi vào ván, có thể quay lại trước lúc chọn địa điểm gần nhất một lần.'],
   ['Phần thưởng','Thắng trận thường nhận '+C.kill+' Mộng Tệ, cường địch '+C.elite+'. Tệ, thuốc, cổ và di vật chỉ dùng trong ván. Thắng ván nhận '+C.win+' Mộng Tinh, danh hiệu và mở ngoại hình tương ứng nếu chưa có. Thua nhận 1 Mộng Tinh mỗi hai trận thắng, làm tròn xuống, tối thiểu 1. Đồ giám ghi lại cổ và địch đã gặp khi kết thúc ván.']
  ];
  return '<details class="dm-details dm-manual"><summary>Hướng dẫn</summary><div>'+sections.map(([name,body],i)=>details((i+1)+'. '+name,'<div class="dm-prose">'+body+'</div>')).join('')+'</div></details>'
@@ -5219,7 +5257,7 @@ function battleView(r,fx){
        (cd?'<b>Còn '+cd+' lần kết thúc lượt</b>':blocked?'<b>Chưa đủ điều kiện</b>':f.ap<a[1]?'<b>Thiếu chân nguyên</b>':''),'dm-card',cd>0||f.ap<a[1]||blocked,'style="--dc:'+C.colors[school]+'"'),combatHelp(r,id),'So bậc & hiệu ứng')
    }).join('')+'</div>'+
    '<div class="dm-notes" aria-live="polite">'+esc(r.notes[0])+'<span>Sau lượt này · '+intentText(f,1)+'</span></div>'+
-   (boss?'<p class="dm-sub">'+e[5]+' '+e[6]+'</p>':'')+details('Diễn biến gần đây',r.notes.map(v=>'<p>'+esc(v)+'</p>').join(''))
+   (boss?'<p class="dm-sub">'+e[5]+' '+e[6]+(f.lordGuard&&f.stage===1?' Khi còn nửa HP, địch thêm 6 lực và 10 giáp.':'')+'</p>':'')+details('Diễn biến gần đây',r.notes.map(v=>'<p>'+esc(v)+'</p>').join(''))
 }
 function ending(h){
   let t=C.themes.findIndex(a=>a[0]===h.theme),time=Math.floor((h.elapsed||0)/1000);
@@ -5276,6 +5314,7 @@ function render(el){
 }
 return {init,render};
 })();
+
 
 ;
 /* Cổ Tu • Mỹ cảnh v113. All artwork is local, decorative and read-only. */
