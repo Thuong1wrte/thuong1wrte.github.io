@@ -1675,24 +1675,248 @@ button {
     display: none;
   }
 }
+
+body {
+  --edge-top: env(safe-area-inset-top, 0px);
+  --edge-bottom: env(safe-area-inset-bottom, 0px);
+  --edge-left: env(safe-area-inset-left, 0px);
+  --edge-right: env(safe-area-inset-right, 0px);
+}
+#mini span,
+#miniBar,
+.detached footer .zoom {
+  display: none;
+}
+@media (min-width: 1240px) and (min-aspect-ratio: 8/5) {
+  #mini {
+    padding: 0 14px;
+  }
+  #mini span {
+    display: inline;
+  }
+}
+@media (min-width: 971px) and (max-width: 1120px), (min-width: 971px) and (max-aspect-ratio: 5/4) {
+  #stage {
+    padding-top: calc(var(--top) + 44px);
+  }
+}
+@media (max-width: 360px) {
+  nav .primary {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  nav button {
+    min-width: 31px;
+  }
+}
+@media (max-width: 319px) {
+  .brand b {
+    display: none;
+  }
+}
+#mini[aria-pressed='true'] {
+  background: #e1ecff;
+  color: #194ebd;
+  border-color: #8eb2fa;
+}
+#device {
+  flex: none;
+}
+#away {
+  text-align: center;
+  padding: 20px;
+}
+#away .logo {
+  margin: 0 auto 16px;
+}
+#away strong {
+  font-size: 19px;
+}
+#away p {
+  margin: 9px 0 18px;
+  color: #46566c;
+}
+#away button {
+  padding: 10px 15px;
+}
+.mini {
+  color: #364961;
+  background: #d6dfeb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 46px 9px 10px;
+}
+.mini #miniBar {
+  position: absolute;
+  inset: 0 0 auto;
+  background: #f8faff;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #c5d1e0;
+  padding: 0 3px;
+  white-space: nowrap;
+}
+#miniBar button {
+  width: 35px;
+  height: 32px;
+  border-radius: 8px;
+  flex: none;
+}
+#miniBar button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+#miniBar button:enabled:hover {
+  background: #e2ebfc;
+}
+#miniBar svg {
+  width: 17px;
+  height: 17px;
+}
+#restore {
+  color: var(--blue);
+}
+#handle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 5px;
+  height: 100%;
+  font-size: 13px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#handle svg {
+  flex: none;
+  color: #657c97;
+}
+.floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 7;
+  border-radius: 16px;
+  min-width: 180px;
+  border: 1px solid #b9c7db;
+  box-shadow:
+    0 12px 38px #12326533,
+    0 2px 5px #18263826;
+}
+.floating #handle {
+  touch-action: none;
+  cursor: grab;
+}
+.floating #handle:active {
+  cursor: grabbing;
+}
+.floating.compactBar #handle b {
+  display: none;
+}
+.smallWindow,
+.external {
+  width: 100%;
+  height: 100%;
+  background: #d6dfeb;
+}
+.external {
+  position: relative;
+  --cw: min(calc(100vw - 20px), calc((100dvh - 56px) * 260 / 558));
+}
+.external #handle {
+  padding-left: 10px;
+}
+.external #handle::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.external :is(#handle svg, #smaller, #larger) {
+  display: none;
+}
+.mini #machine,
+.lite #machine {
+  box-shadow:
+    0 0.5em 1.6em #1d2c4942,
+    inset 0 -0.5em 0.4em #45495285;
+}
+#screen {
+  contain: layout paint;
+}
+body.lite:not(.smallWindow) {
+  background: #eaf0f9;
+}
+.lite .caret {
+  animation: none;
+}
+.lite #face::before {
+  content: none;
+}
+.lite .key .cap {
+  transform: none;
+  transition: none;
+  text-shadow: none;
+  box-shadow:
+    inset 0 0.055em #ffffff48,
+    inset 0 -0.08em #0003,
+    0 0.1em 0 0.08em #090a0d;
+}
+.lite .dial,
+.lite .key .cap,
+.lite .dial button span,
+.lite.opened #stage {
+  filter: none;
+}
+.lite .key.pressed .cap,
+.lite .dial button.pressed span,
+.lite .key:active .cap {
+  background: #b7d9ff;
+  color: #0c284e;
+}
+.lite .floating {
+  box-shadow: 0 4px 12px #19345d36;
+}
 </style>
 </head>
 <body>
 <header>
 <button class="brand" data-open="about" title="Giới thiệu"><span class="logo" data-icon="logo"></span><b>Calc<span>Lab</span></b></button>
 <nav>
+<button id="mini" data-icon="mini" title="Cửa sổ nhỏ" aria-label="Cửa sổ nhỏ" aria-pressed="false"><span>Cửa sổ nhỏ</span></button>
 <button data-open="history" title="Lịch sử" aria-label="Lịch sử" data-icon="history"></button>
 <button data-open="keys" title="Phím tắt" aria-label="Phím tắt" data-icon="keyboard"></button>
 <button data-open="settings" title="Cài đặt" aria-label="Cài đặt" data-icon="settings"></button>
 <button data-open="study" class="primary" data-icon="book">Học tập</button>
 </nav>
 </header>
-<main><div id="stage"><div id="sizer"><section id="machine" aria-label="CASIO fx-580VN X">
+<main><div id="stage">
+<div id="away" hidden>
+<span class="logo" data-icon="mini"></span>
+<strong>Máy tính đang ở cửa sổ nhỏ</strong>
+<p>Giữ thẻ này mở để tiếp tục tính.</p>
+<button class="act primary" id="bring" data-icon="restore">Đưa về trang</button>
+</div>
+<div id="device">
+<div id="miniBar">
+<span id="handle" data-icon="grip"><b>fx-580VN X</b></span>
+<button id="smaller" title="Thu nhỏ cửa sổ" data-icon="minus"></button>
+<button id="larger" title="Phóng to cửa sổ" data-icon="plus"></button>
+<button id="restore" title="Đưa về trang" data-icon="restore"></button>
+</div>
+<div id="sizer"><section id="machine" aria-label="CASIO fx-580VN X">
 <div id="face"></div>
 <div class="marks"><b>CASIO</b><span>fx-580VN X</span></div><div class="model">CLASSWIZ</div>
 <div class="bezel"><div id="screen" aria-live="polite"><div id="status"></div><div id="lcd"></div></div></div>
 <div id="buttons"></div>
-</section></div></div>
+</section></div></div></div>
 <aside hidden><div class="top"><h2></h2><button title="Đóng" data-icon="close" data-close></button></div><div id="panel"></div></aside></main>
 <footer><button id="offline" data-open="about"><i></i><span>Máy tính khoa học</span></button>
 <div class="zoom"><button data-zoom="-1" title="Thu nhỏ" data-icon="minus"></button><button data-zoom="0" title="Vừa màn hình">100%</button><button data-zoom="1" title="Phóng to" data-icon="plus"></button><em></em><button id="full" title="Toàn màn hình" data-icon="expand"></button></div></footer>
@@ -4020,7 +4244,17 @@ globalThis.UI = (() => {
     } else ascend(e, dir);
   }
   function remember(s) {
-    s.undo = structuredClone(s.ed);
+    // Only the active branch of the editor can change before the next
+    // remember(). Unchanged branches are shared with this single undo step.
+    const { list, path, pos } = s.ed;
+    s.undo = { list: list.slice(), path: path.map((pair) => pair.slice()), pos };
+    let branch = s.undo.list;
+    for (const [index, slot] of path) {
+      const node = branch[index];
+      const slots = node.slots.slice();
+      branch[index] = { ...node, slots };
+      branch = slots[slot] = slots[slot].slice();
+    }
   }
   function insert(s, v) {
     const e = s.ed;
@@ -5671,6 +5905,10 @@ const $ = (q) => document.querySelector(q),
   $$ = (q) => [...document.querySelectorAll(q)];
 const icons = {
   logo: '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m3 0h.1m3.9 0v5M8 17h1m3 0h.1"/>',
+  mini: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 8h18"/><rect x="11" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/>',
+  grip: '<path d="M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1" stroke-width="3"/>',
+  restore:
+    '<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>',
   history: '<path d="M3 5v5h5M3.3 10A9 9 0 1 1 4 16m8-9v5l3 2"/>',
   keyboard:
     '<rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"/>',
@@ -6818,13 +7056,16 @@ function view(s) {
   );
 }
 function render(s) {
-  const lcd = $('#lcd'),
-    status = $('#status'),
-    screen = $('#screen'),
+  const lcd = lcdEl,
+    status = statusEl,
+    screen = screenEl,
     t = s.settings;
-  screen.style.setProperty('--lcd', 'hsl(126 12% ' + (45 - 5 * t.contrast) + '%)');
+  if (screen.contrast !== t.contrast) {
+    screen.contrast = t.contrast;
+    screen.style.setProperty('--lcd', 'hsl(126 12% ' + (45 - 5 * t.contrast) + '%)');
+  }
   screen.classList.toggle('pixels', !!data.pixels);
-  status.innerHTML = s.off
+  const indicators = s.off
     ? ''
     : '<span>' +
       (s.mod ? '<b>' + s.mod[0] + '</b> ' : '') +
@@ -6850,11 +7091,46 @@ function render(s) {
             ? '▲'
             : '') +
       '</span>';
-  lcd.innerHTML = view(s);
-  const form = $('#lcd .formula');
+  if (status.indicators !== indicators) {
+    status.innerHTML = status.indicators = indicators;
+  }
+  const html = view(s);
+  // Short, single-line input fits the 100em display at the default 8.1em
+  // font. Keep the caret and update the adjacent text without forcing layout.
+  const simple =
+    /^<div class="formula"><div class="entry">([0-9.()+×÷−A-Za-z]{0,15})<span class="caret "><\/span><\/div><\/div>$/.exec(
+      html,
+    );
+  if (simple) {
+    if (!lcd.inputText || !lcd.contains(lcd.inputText)) {
+      lcd.innerHTML = UI.layout('<span class="caret "></span>');
+      lcd.inputText = lcd.ownerDocument.createTextNode('');
+      lcd.firstChild.firstChild.prepend(lcd.inputText);
+    }
+    lcd.inputText.data = simple[1];
+    s.scrollMax = s.scroll = 0;
+    return;
+  }
+  lcd.inputText = null;
+  lcd.innerHTML = html;
+  const form = lcd.querySelector('.formula');
   if (form) {
     const entry = form.firstElementChild,
       ans = form.querySelector('.answer');
+    // Only a single level of small numeric fractions. Longer and nested
+    // expressions go through the full fitting and scrolling algorithm.
+    if (
+      s.mode === 1 &&
+      !s.ask &&
+      !s.result?.solve &&
+      form.textContent.length <= 11 &&
+      !form.querySelector('svg, sup, sub, .fraction .fraction, .radical, .bigop, .selected') &&
+      /^[0-9.+×÷−()]*$/.test(form.textContent) &&
+      form.querySelectorAll('.fraction').length <= 3
+    ) {
+      s.scrollMax = s.scroll = 0;
+      return;
+    }
     for (
       let f = 8.1;
       f > 4.1 && entry.scrollHeight + (ans?.scrollHeight || 0) > form.clientHeight + 1;
@@ -6882,22 +7158,29 @@ function render(s) {
         el.scrollTop = Math.max(0, b.bottom - box.bottom + 2);
       }
     }
-    if (entry.scrollLeft > 0) status.lastElementChild.textContent += '◀';
-    if (entry.scrollLeft + entry.clientWidth < entry.scrollWidth - 1 || s.scrollMax > s.scroll)
-      status.lastElementChild.textContent += '▶';
+    const left = entry.scrollLeft > 0;
+    const right = entry.scrollLeft + entry.clientWidth < entry.scrollWidth - 1 || s.scrollMax > s.scroll;
+    if (left || right) {
+      status.lastElementChild.textContent += (left ? '◀' : '') + (right ? '▶' : '');
+      status.indicators = null;
+    }
+    return;
   }
-  if (!form) {
-    const mark = $('#lcd .caret'),
-      box = mark?.closest('.entry');
-    if (box)
-      box.scrollLeft = Math.max(
-        0,
-        mark.getBoundingClientRect().right - box.getBoundingClientRect().right + 7,
-      );
-  }
-  $$('.lines>div,.mtitle,.tvalue,.mu-title').forEach((el) => {
-    if (el.scrollWidth > el.clientWidth + 1) {
-      const scale = el.clientWidth / el.scrollWidth;
+  const mark = lcd.querySelector('.caret'),
+    box = mark?.closest('.entry');
+  if (box)
+    box.scrollLeft = Math.max(
+      0,
+      mark.getBoundingClientRect().right - box.getBoundingClientRect().right + 7,
+    );
+  const widths = Array.from(lcd.querySelectorAll('.lines>div,.mtitle,.tvalue,.mu-title'), (el) => [
+    el,
+    el.clientWidth,
+    el.scrollWidth,
+  ]);
+  widths.forEach(([el, width, content]) => {
+    if (content > width + 1) {
+      const scale = width / content;
       el.style.transform = 'scaleX(' + scale + ')';
       el.style.transformOrigin = 'left';
       el.style.width = 100 / scale + '%';
@@ -6917,14 +7200,14 @@ function needsJob(s, k) {
   if (s.mode === 9 || s.mode === 10) return s.m.screen === 'coeff' && !s.ed.list.length;
   return /\b(intg|diff|sum|prod)\(/.test(s.ask?.input || UI.expr(s));
 }
-function cancelJob() {
+function cancelJob(repaint = true) {
   if (!job) return;
   clearTimeout(job.timeout);
   job.worker.terminate();
   job = null;
   queue = [];
   document.body.classList.remove('busy');
-  paint();
+  if (repaint) paint();
 }
 function calculateAsync(k) {
   const start = state;
@@ -6939,13 +7222,14 @@ function calculateAsync(k) {
     function done(result) {
       if (job?.worker !== worker) return;
       const todo = queue;
-      cancelJob();
+      cancelJob(false);
       if (state !== start) return;
       if (!result) {
         step(start, k);
         result = start;
       }
       state = data.s = result;
+      rememberJob();
       afterKey();
       for (const key of todo) press(key);
     }
@@ -6957,7 +7241,7 @@ function calculateAsync(k) {
     worker.onmessage = (event) => done(event.data);
     worker.postMessage([start, k]);
     document.body.classList.add('busy');
-    $('#lcd').innerHTML = UI.lines([
+    lcdEl.innerHTML = UI.lines([
       state.settings.lang === 'vi' ? 'Đang tính…' : 'Processing…',
       '',
       '[AC] :Cancel',
@@ -7290,9 +7574,12 @@ const guides = (() => {
   return exercises;
 })();
 ;
-// Playback runs on an isolated state. Previously visited steps are snapshots,
-// so stepping back and forward does not re-evaluate the input.
-let favOnly = false;
+// Store checkpoints instead of retaining up to 351 copies of matrix, history,
+// editor and table data. The seed travels with each checkpoint.
+let favOnly = false,
+  practiceTimer,
+  litButton,
+  litChip;
 function filterGuides() {
   const normalize = (t) =>
     t
@@ -7410,18 +7697,23 @@ function lessonHTML(name) {
 }
 function play(origin, log) {
   stopPlay();
-  practice = null;
+  endPractice();
   playing = { log: log.slice(), frames: [copy(origin)], at: 0, running: true };
   openPanel('replay');
   seek(0);
   tick();
+}
+function clearHighlights() {
+  litChip?.classList.remove('lit');
+  litButton?.classList.remove('lit');
+  litChip = litButton = null;
 }
 function stopPlay() {
   if (!playing) return;
   clearTimeout(playTimer);
   playing = null;
   state = data.s;
-  $$('.lit').forEach((b) => b.classList.remove('lit'));
+  clearHighlights();
   if (panel === 'replay') closePanel();
   paint();
   idle();
@@ -7430,20 +7722,28 @@ function seek(i) {
   const p = playing;
   if (!p) return;
   i = clamp(i, 0, p.log.length);
-  if (!p.frames[i]) {
-    const s = copy(p.frames[i - 1]);
-    step(s, p.log[i - 1]);
-    p.frames[i] = s;
+  if (i !== p.at || !p.current) {
+    let at = p.at;
+    if (!p.current || i < at) {
+      at = i;
+      while (!p.frames[at]) at--;
+      p.current = copy(p.frames[at]);
+    }
+    while (at < i) {
+      step(p.current, p.log[at++]);
+      if (at % 20 === 0) p.frames[at] = copy(p.current);
+    }
+    p.at = i;
   }
-  p.at = i;
-  state = copy(p.frames[i]);
+  state = p.current;
   paint();
-  $$('.lit').forEach((b) => b.classList.remove('lit'));
+  clearHighlights();
   if (i) {
-    buttonFor(p.log[i - 1])?.classList.add('lit');
-    const kb = $('kbd[data-index="' + (i - 1) + '"]');
-    kb?.classList.add('lit');
-    kb?.scrollIntoView({ block: 'nearest' });
+    litButton = buttonFor(p.log[i - 1]);
+    litButton?.classList.add('lit');
+    litChip = $('kbd[data-index="' + (i - 1) + '"]');
+    litChip?.classList.add('lit');
+    litChip?.scrollIntoView({ block: 'nearest' });
   }
   if (i === p.log.length) p.running = false;
   if ($('#counter'))
@@ -7467,6 +7767,7 @@ function checkPractice() {
   const i = practice.id;
   if (guides[i].test(state)) {
     practice.done = elapsed();
+    clearInterval(practiceTimer);
     data.progress[i] = practice.done;
     const text = 'Chính xác · ' + practice.done;
     if ($('#progress')) $('#progress').textContent = text;
@@ -7474,9 +7775,6 @@ function checkPractice() {
     save();
   }
 }
-setInterval(() => {
-  if (practice && !practice.done && $('#progress')) $('#progress').textContent = elapsed();
-}, 250);
 function lessonAction(id, n) {
   switch (id) {
     case 'stars':
@@ -7524,6 +7822,10 @@ function lessonAction(id, n) {
       data.s = state = blank();
       data.log = [];
       openPanel('practice');
+      practiceTimer = setInterval(() => {
+        const el = $('#progress');
+        if (el && !document.hidden) el.textContent = elapsed();
+      }, 250);
       paint();
       break;
     case 'hint':
@@ -7543,6 +7845,7 @@ function lessonAction(id, n) {
 }
 function endPractice() {
   if (!practice) return;
+  clearInterval(practiceTimer);
   data.s = state = practice.previous;
   data.log = practice.log;
   data.origin = practice.origin;
@@ -7563,6 +7866,7 @@ const initData = () => ({
   sound: false,
   buzz: false,
   pixels: false,
+  lite: null,
   custom: {},
 });
 let data = initData();
@@ -7574,10 +7878,12 @@ let state = data.s,
   panel = '',
   zoom = 100,
   saveTimer,
+  idleSave,
   idleTimer,
   noticeTimer,
   audioCtx,
   held,
+  heldPointer,
   repeatStart,
   repeatLoop,
   playing = null,
@@ -7589,7 +7895,20 @@ let state = data.s,
 const pane = $('aside'),
   body = $('#panel'),
   stage = $('#stage'),
+  lcdEl = $('#lcd'),
+  statusEl = $('#status'),
+  screenEl = $('#screen'),
+  buttons = new Map($$('#buttons button').map((b) => [b.dataset.k, b])),
   narrow = () => innerWidth < 810;
+const mobileDisplay = matchMedia('(pointer: coarse), (max-width: 600px)');
+const preferLite = () => navigator.deviceMemory <= 2 || mobileDisplay.matches;
+mobileDisplay.addEventListener('change', applyLite);
+function applyLite() {
+  for (const doc of new Set([document, lcdEl.ownerDocument])) {
+    doc.body.classList.toggle('lite', data.lite ?? preferLite());
+  }
+}
+applyLite();
 function report(text) {
   const el = $('#notice');
   el.hidden = false;
@@ -7597,8 +7916,13 @@ function report(text) {
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => (el.hidden = true), 2600);
 }
-function persist() {
+function cancelSave() {
   clearTimeout(saveTimer);
+  if (idleSave != null) window.cancelIdleCallback(idleSave);
+  idleSave = null;
+}
+function persist() {
+  cancelSave();
   try {
     localStorage.setItem(
       storageKey,
@@ -7611,8 +7935,11 @@ function persist() {
   }
 }
 function save() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(persist, 220);
+  cancelSave();
+  saveTimer = setTimeout(() => {
+    if (window.requestIdleCallback) idleSave = requestIdleCallback(persist, { timeout: 800 });
+    else persist();
+  }, 350);
 }
 addEventListener('pagehide', persist);
 document.addEventListener('visibilitychange', () => {
@@ -7624,7 +7951,7 @@ function paint() {
     render(state);
   } catch (err) {
     console.error(err);
-    $('#lcd').innerHTML = UI.lines(['Syntax ERROR', '', '[AC] :Cancel']);
+    lcdEl.innerHTML = UI.lines(['Syntax ERROR', '', '[AC] :Cancel']);
     state.error = 'Syntax ERROR';
   }
 }
@@ -7690,7 +8017,7 @@ function sound() {
     osc.stop(now + 0.04);
   } catch {}
 }
-const buttonFor = (k) => $$('#buttons button').find((el) => el.dataset.k === k);
+const buttonFor = (k) => buttons.get(k);
 function flash(k) {
   const b = buttonFor(k);
   if (!b) return;
@@ -7702,8 +8029,29 @@ function afterKey() {
   paint();
   idle();
   save();
-  if (panel === 'history') updateLog();
+  if (panel === 'history') updateLog(true);
   if (practice) checkPractice();
+}
+// Keep only a handful of expensive results. When the 350-key history rolls
+// forward, a recent integral or SOLVE should not block an unrelated keystroke.
+const completedJobs = new WeakMap();
+function rememberJob() {
+  const list = completedJobs.get(data.log) || [];
+  list.push({ remaining: data.log.length, state: copy(state) });
+  if (list.length > 4) list.shift();
+  completedJobs.set(data.log, list);
+}
+function rollLog() {
+  const key = data.log.shift();
+  const list = completedJobs.get(data.log);
+  if (list?.length) {
+    for (const item of list) item.remaining--;
+    if (!list[0].remaining) {
+      data.origin = list.shift().state;
+      return;
+    }
+  }
+  step(data.origin, key);
 }
 function press(k) {
   if (job) {
@@ -7718,7 +8066,7 @@ function press(k) {
   }
   if (playing) stopPlay();
   if (!data.log.length) data.origin = copy(state);
-  if (data.log.length >= 350) step(data.origin, data.log.shift());
+  if (data.log.length >= 350) rollLog();
   data.log.push(k);
   flash(k);
   if (needsJob(state, k) && calculateAsync(k)) return;
@@ -7729,16 +8077,16 @@ function release() {
   if (held) held.classList.remove('pressed');
   clearTimeout(repeatStart);
   clearInterval(repeatLoop);
-  held = null;
+  held = heldPointer = null;
 }
-$$('#buttons button').forEach((b) => {
-  const k = b.dataset.k;
+buttons.forEach((b, k) => {
   b.onpointerdown = (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
-    document.activeElement?.blur();
+    b.ownerDocument.activeElement?.blur();
     release();
     held = b;
+    heldPointer = e.pointerId;
     b.setPointerCapture(e.pointerId);
     press(k);
     sound();
@@ -7746,7 +8094,12 @@ $$('#buttons button').forEach((b) => {
     if (navKeys.includes(k) || k === 'DEL')
       repeatStart = setTimeout(() => (repeatLoop = setInterval(() => press(k), 88)), 405);
   };
-  b.onlostpointercapture = b.onpointercancel = b.onpointerup = release;
+  b.onlostpointercapture =
+    b.onpointercancel =
+    b.onpointerup =
+      (e) => {
+        if (heldPointer === e.pointerId) release();
+      };
   b.onclick = (e) => {
     if (e.detail === 0) {
       press(k);
@@ -7754,7 +8107,7 @@ $$('#buttons button').forEach((b) => {
     }
   };
 });
-window.addEventListener('blur', release);
+
 const shortcuts = {
   Enter: '=',
   Backspace: 'DEL',
@@ -7799,42 +8152,49 @@ const altKeys = {
 for (let key of keys)
   if (/^[A-FM]$/.test(key[5] || key[3])) altKeys[key[5] || key[3]] = ['ALPHA', key[0]];
 let pendingShift = false;
-addEventListener('keyup', (e) => {
-  if (e.key === 'Shift' && pendingShift) {
+function bindKeys(win) {
+  win.addEventListener('blur', () => {
     pendingShift = false;
-    press('SHIFT');
-  }
-});
-addEventListener('keydown', (e) => {
-  if (
-    e.ctrlKey ||
-    e.metaKey ||
-    e.altKey ||
-    e.isComposing ||
-    /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
-  )
-    return;
-  if (e.key === 'Shift') {
-    if (!e.repeat) pendingShift = true;
-    return;
-  }
-  pendingShift = false;
-  if (e.key === 'Escape' && panel) {
-    closePanel();
-    return;
-  }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('button:focus-visible')) return;
-  const k =
-    data.custom[e.key] ||
-    shortcuts[e.key] ||
-    shortcuts[e.code] ||
-    (/^[0-9()+*/.^=A-FM-]$/.test(e.key) ? e.key : null);
-  if (!k) return;
-  e.preventDefault();
-  if (e.repeat && !navKeys.includes(k) && k !== 'DEL') return;
-  for (const key of altKeys[k] || [k]) press(key);
-  sound();
-});
+    release();
+  });
+  win.addEventListener('keyup', (e) => {
+    if (e.key === 'Shift' && pendingShift) {
+      pendingShift = false;
+      press('SHIFT');
+    }
+  });
+  win.addEventListener('keydown', (e) => {
+    if (
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.isComposing ||
+      /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
+    )
+      return;
+    if (e.key === 'Shift') {
+      if (!e.repeat) pendingShift = true;
+      return;
+    }
+    pendingShift = false;
+    if (win === window && e.key === 'Escape' && panel) {
+      closePanel();
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('button:focus-visible')) return;
+    const k =
+      data.custom[e.key] ||
+      shortcuts[e.key] ||
+      shortcuts[e.code] ||
+      (/^[0-9()+*/.^=A-FM-]$/.test(e.key) ? e.key : null);
+    if (!k) return;
+    e.preventDefault();
+    if (e.repeat && !navKeys.includes(k) && k !== 'DEL') return;
+    for (const key of altKeys[k] || [k]) press(key);
+    sound();
+  });
+}
+bindKeys(window);
 const titles = {
   history: 'Lịch sử',
   settings: 'Cài đặt',
@@ -7899,6 +8259,29 @@ function panelHTML(name) {
     );
   if (name === 'settings')
     return (
+      '<h3>Hiệu năng</h3>' +
+      row(
+        '<label for="lite">Chế độ nhẹ</label>',
+        '<select id="lite">' +
+          [
+            [null, 'Tự động' + (preferLite() ? ' (bật)' : ' (tắt)')],
+            [true, 'Bật'],
+            [false, 'Tắt'],
+          ]
+            .map(
+              ([v, label]) =>
+                '<option value="' +
+                v +
+                '" ' +
+                ((data.lite ?? null) === v ? 'selected' : '') +
+                '>' +
+                label +
+                '</option>',
+            )
+            .join('') +
+          '</select>',
+      ) +
+      '<p>Giảm bóng đổ, hiệu ứng phím và nhấp nháy con trỏ. Tự bật trên điện thoại và máy báo RAM từ 2 GB trở xuống.</p>' +
       '<h3>Phản hồi khi bấm</h3>' +
       toggle('sound', 'Âm thanh') +
       toggle('buzz', 'Rung nếu được hỗ trợ') +
@@ -8009,11 +8392,22 @@ function pastHTML() {
       .join('') || '<p>Chưa có phép tính trong Calculate.</p>'
   );
 }
-function updateLog() {
-  if (!$('#log')) return;
-  $('#log').innerHTML = logHTML();
-  $('#log').scrollTop = $('#log').scrollHeight;
-  $('#past').innerHTML = pastHTML();
+function updateLog(append = false) {
+  const log = $('#log'),
+    past = $('#past');
+  if (!log) return;
+  if (append && data.log.length > 1 && log.childElementCount >= data.log.length - 1) {
+    while (log.childElementCount >= data.log.length) log.firstElementChild.remove();
+    log.insertAdjacentHTML('beforeend', chip(data.log.at(-1)));
+  } else log.innerHTML = logHTML();
+  log.scrollTop = 1e6;
+  const last = state.history.at(-1);
+  const format = JSON.stringify(state.settings);
+  if (!append || last !== past.lastItem || format !== past.format) {
+    past.innerHTML = pastHTML();
+    past.lastItem = last;
+    past.format = format;
+  }
 }
 resize();
 idle();
@@ -8117,6 +8511,10 @@ function confirmAction(id, label) {
 body.oninput = (e) => {
   const el = e.target;
   if (el.dataset.check) data[el.dataset.check] = el.checked;
+  if (el.id === 'lite') {
+    data.lite = el.value === 'null' ? null : el.value === 'true';
+    applyLite();
+  }
   if (el.id === 'contrast') state.settings.contrast = +el.value;
   if (el.id === 'lang') state.settings.lang = el.value;
   if (el.id === 'speed') delay = +el.value;
@@ -8162,6 +8560,7 @@ body.onclick = async (e) => {
       data.saved = [{ ...pending, title: 'Đã nhập' }, ...data.saved].slice(0, 40);
     else if (pending) data = pending;
     state = data.s;
+    applyLite();
     pending = null;
     paint();
     openPanel('settings');
@@ -8227,5 +8626,194 @@ else if ('serviceWorker' in navigator) {
     .then(() => ($('#offline span').textContent = 'Sẵn sàng ngoại tuyến'))
     .catch(() => ($('#offline span').textContent = 'Chưa lưu ngoại tuyến'));
 }
+;
+// Move a single live keyboard and LCD. No second account, state or calculation loop.
+(() => {
+  const device = $('#device'),
+    handle = $('#handle'),
+    toggle = $('#mini'),
+    away = $('#away'),
+    minus = $('#smaller'),
+    plus = $('#larger'),
+    back = $('#restore');
+  let child,
+    drag,
+    box,
+    frame,
+    opening = false;
+
+  function place(x, y) {
+    box.x = clamp(x, box.left, box.right);
+    box.y = clamp(y, box.top, box.bottom);
+    device.style.transform = 'translate(' + Math.round(box.x) + 'px,' + Math.round(box.y) + 'px)';
+  }
+  function fit(change = 0) {
+    const area = getComputedStyle(document.body);
+    const edge = (name) => parseFloat(area.getPropertyValue('--edge-' + name)) || 0;
+    const top = 5 + edge('top'),
+      left = 5 + edge('left');
+    const h = innerHeight - top - 5 - edge('bottom');
+    const w = innerWidth - left - 5 - edge('right');
+    const max = Math.min(395, w - 20, ((h - 58) * 260) / 558);
+    const min = Math.min(155, max);
+    const wanted = box ? (change ? box.width + change : box.wanted) : Math.min(286, max * 0.78);
+    const width = clamp(wanted, min, max);
+    minus.disabled = width <= min;
+    plus.disabled = width >= max;
+    device.style.setProperty('--cw', width + 'px');
+    const dw = device.offsetWidth,
+      dh = device.offsetHeight;
+    device.classList.toggle('compactBar', dw < 225);
+    const x = box ? box.x + (box.dw - dw) / 2 : left + (w - dw) / 2;
+    const y = box ? box.y + (box.dh - dh) / 2 : top + (h - dh) / 2;
+    box = {
+      top,
+      left,
+      right: left + w - dw,
+      bottom: top + h - dh,
+      dw,
+      dh,
+      wanted: change ? width : wanted,
+      width,
+    };
+    place(x, y);
+    paint();
+  }
+  function layout() {
+    if (child) paint();
+    else if (box) {
+      drag = null;
+      fit();
+    }
+  }
+  function restore() {
+    const previous = child;
+    child = drag = box = null;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    release();
+    window.removeEventListener('resize', layout);
+    device.className = '';
+    device.removeAttribute('style');
+    stage.append(device);
+    away.hidden = true;
+    document.body.classList.remove('detached');
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.title = toggle.ariaLabel = 'Cửa sổ nhỏ';
+    if (previous && !previous.closed) previous.close();
+    toggle.blur();
+    resize();
+  }
+  function attach(win) {
+    const doc = win.document;
+    doc.documentElement.lang = 'vi';
+    doc.title = 'fx-580VN X · CalcLab';
+    const css = doc.createElement('style');
+    css.textContent = document.querySelector('style').textContent;
+    doc.head.append(css);
+    doc.body.className = 'smallWindow';
+    doc.body.classList.toggle('lite', document.body.classList.contains('lite'));
+    win.addEventListener(
+      'pagehide',
+      () => {
+        if (child === win) restore();
+      },
+      { once: true },
+    );
+    win.addEventListener('resize', layout);
+    bindKeys(win);
+    child = win;
+    device.className = 'mini external';
+    doc.body.append(device);
+    away.hidden = false;
+    document.body.classList.add('detached');
+    paint();
+  }
+  async function open() {
+    opening = true;
+    release();
+    let win;
+    // A touch browser usually turns window.open into a new full-size tab.
+    const mobile = navigator.userAgentData?.mobile || matchMedia('(pointer: coarse)').matches;
+    const height = Math.min(675, Math.max(320, screen.availHeight - 108));
+    const width = Math.max(214, Math.round(((height - 56) * 260) / 558) + 20);
+    try {
+      if (!mobile && window.documentPictureInPicture?.requestWindow) {
+        try {
+          win = await window.documentPictureInPicture.requestWindow({ width, height });
+        } catch {
+          // A browser may advertise PiP but disallow it in this document.
+        }
+      }
+      if (!mobile && !win) {
+        win = window.open('', '_blank', 'popup=yes,resizable=yes,width=' + width + ',height=' + height);
+      }
+      if (win && !win.closed) attach(win);
+    } catch {
+      if (win) win.close();
+    } finally {
+      opening = false;
+    }
+    if (!child) {
+      device.className = 'mini floating';
+      document.body.append(device);
+      window.addEventListener('resize', layout);
+      fit();
+      if (!mobile) report('Đang dùng cửa sổ trong trang. Kéo thanh trên để di chuyển.');
+    }
+    toggle.blur();
+    toggle.setAttribute('aria-pressed', 'true');
+    toggle.title = toggle.ariaLabel = 'Đưa về trang';
+  }
+  toggle.onclick = () => {
+    if (opening) return;
+    if (child || box) restore();
+    else open();
+  };
+  back.onclick = $('#bring').onclick = restore;
+  minus.onclick = () => fit(-24);
+  plus.onclick = () => fit(24);
+  // Some mobile browsers suppress the first synthetic click after dragging.
+  // Only accept a touch released inside the original control.
+  for (const control of [minus, plus, back]) {
+    control.addEventListener(
+      'touchend',
+      (e) => {
+        const point = e.changedTouches[0];
+        if (!point || !e.cancelable || e.touches.length) return;
+        e.preventDefault();
+        const hit = control.ownerDocument.elementFromPoint(point.clientX, point.clientY);
+        if (control.contains(hit)) control.click();
+      },
+      { passive: false },
+    );
+  }
+  handle.onpointerdown = (e) => {
+    if (!box || e.button !== 0) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, dx: e.clientX - box.x, dy: e.clientY - box.y };
+  };
+  handle.onpointermove = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    drag.x = e.clientX - drag.dx;
+    drag.y = e.clientY - drag.dy;
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (drag && drag.x != null) place(drag.x, drag.y);
+      });
+  };
+  handle.onpointerup = (e) => {
+    if (drag?.id === e.pointerId) place(e.clientX - drag.dx, e.clientY - drag.dy);
+    drag = null;
+  };
+  handle.onpointercancel = handle.onlostpointercapture = () => {
+    drag = null;
+  };
+  window.addEventListener('pagehide', () => {
+    if (child) restore();
+  });
+})();
 </script>
 </body></html>

@@ -1,7 +1,7 @@
 // Scope namespacing keeps different GitHub Pages projects and test deployments isolated.
 const scope = self.registration.scope;
 const prefix = 'calclab-' + scope + '@';
-const version = prefix + 'f3b136ab9d0543';
+const version = prefix + '8ca968f2ff27d3';
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 const url = (file) => new URL(file, scope).href;
 const assets = new Set(files.map(url));
