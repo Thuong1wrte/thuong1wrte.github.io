@@ -1,6 +1,26 @@
-const CACHE='cotu-pwa-v112';
 const scope=new URL(self.registration.scope);
-const assets=['./','./index.html','./manifest.json','./cotu192.png','./cotu512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('cotu-pwa-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;if(!assets.some(a=>new URL(a,scope).pathname===u.pathname))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res}catch(err){return await c.match(r,{ignoreSearch:true})|| (r.mode==='navigate'?await c.match(new URL('index.html',scope).href):null)||new Response('Offline',{status:503})}})())});
+const cacheName='cotu-pwa-v113:'+scope.pathname;
+const assets=['./','./index.html','./manifest.json','./cotu192.png','./cotu512.png'].map(p=>new URL(p,scope).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(u=>new Request(u,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const key of await caches.keys()){
+    if(key===cacheName||!/^cotu-pwa-v\d+(?::.*)?$/.test(key))continue;
+    const cache=await caches.open(key),entries=await cache.keys();
+    if(entries.length&&entries.every(r=>assets.includes(r.url)))await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url);u.search='';u.hash='';
+  if(r.method!=='GET'||!assets.includes(u.href))return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    try{
+      const res=await fetch(r);
+      if(res.ok&&!res.redirected&&r.url===u.href&&!/no-store|private/i.test(res.headers.get('cache-control')||''))await cache.put(u.href,res.clone()).catch(()=>{});
+      return res;
+    }catch{
+      return await cache.match(u.href)||(r.mode==='navigate'?await cache.match(assets[1]):null)||new Response('Offline',{status:503});
+    }
+  })());
+});
