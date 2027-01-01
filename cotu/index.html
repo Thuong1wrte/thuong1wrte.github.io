@@ -2283,6 +2283,107 @@ html:not(.uxlow) #farm.on .es-moving>ellipse{animation:rmRipple 2.8s ease-in-out
 }
 @media(prefers-reduced-motion:reduce){.rm-notice,.rm-notice *{animation:none!important}}
 
+#app nav button.u-fold,#uxmenu button.u-fold{display:flex;align-items:center;justify-content:space-between;width:100%;grid-column:1/-1;color:#f2d69a;border:0;border-bottom:1px solid #8ca79f30;background:transparent;padding:9px 10px;font:650 .93rem var(--font113,system-ui);min-height:38px}
+.u-fold:after{content:"⌄";font-size:18px}.u-fold[aria-expanded=true]:after{content:"⌃"}
+#app nav [data-family],#uxmenu [data-family]{font-family:var(--font113,system-ui);white-space:normal;text-align:left;min-width:0;line-height:1.35;padding:7px 9px;margin:0}
+#app nav [data-family]:not(.u-selected){background:transparent;border-color:transparent;box-shadow:none;color:#bbd4d4}
+#app nav .u-selected,#uxmenu .u-selected{background:#224847;color:#ffe7b2;border-left:3px solid #d3ad58}
+#app nav [data-family].u-closed,#uxmenu [data-family].u-closed,body:not([data-screen=tower]) #kt-duel,body[data-screen=tower] #bc>:not(#kt-duel),body:is([data-screen=craft],[data-screen=smith],[data-screen=bots]) #farm>:not(#u-estate),body[data-screen=schools] #farm>:not(#farmui),body[data-screen=schools] #farmui>:not(.tkcards),body[data-screen=farm] #farm .modes [data-p="1"],body[data-screen=farm] #farmui>.tkcards,body:not([data-screen=pt]) #pt>.rm-guide,body:not([data-screen=dream]) #dream>.rm-guide,body[data-screen=daily] #dp>:not(.lap-details),body[data-screen=daily] #dp .lap-details>:not(:has(#dq)):not(#dq):not(.tools69){display:none!important}
+body[data-screen=schools] #app #farmui>.tkcards{display:grid!important}
+#u-estate{min-width:0}#u-estate #kt-shop{width:100%}#u-estate>details>summary,#costume113>summary{font-weight:700;color:#e5ca8a}
+@media(max-width:700px){#app nav .u-fold{display:none!important}#uxmenu:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:78dvh;overscroll-behavior:contain;overflow-y:auto}#uxmenu .rm-sub:not(.u-closed){display:flex!important;align-items:center}#uxmenu [data-family] svg{max-width:21px}}
+
+#app nav [data-family]:not(.u-selected)::after{display:none!important}
+
+body[data-screen=farm] #farm .rm-guide,body[data-screen=farm] #farm h2,body[data-screen=farm] #farmui>.p:first-child>small{display:none}
+body[data-screen=farm] #farmui>.p:first-child{display:flex;flex-direction:column;padding:6px}
+#farmui .tkbar{order:-5}#farmui #tkInv{order:-4;gap:4px;overflow-x:auto;flex-wrap:nowrap}#farmui #tktools{order:-3;margin:0;display:flex;flex-wrap:wrap;gap:4px}#farmui .tkrow{order:-1}
+#farmui .tkmap{height:clamp(375px,61dvh,800px)}#farmui .tkstage{margin:4px 0;isolation:isolate}
+
+.u-landscape,.u-tower{position:relative;overflow:hidden;isolation:isolate;min-height:128px;border:1px solid #866e44;border-radius:10px;background:#122734}
+.u-landscape>svg,.u-tower>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover}
+.u-landscape{display:flex;align-items:end;justify-content:space-between;padding:14px;text-shadow:0 1px 6px #000;font-size:1.14rem}
+#u-zones{display:grid;gap:7px;margin:6px 0 12px}#u-zones>div:last-child{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.u-tower{padding:14px;margin:8px 0;min-height:240px;text-align:center}
+.u-tower>svg{opacity:.51}.u-tower{color:#fdedc4;text-shadow:0 1px 3px #001}.u-track{display:flex;justify-content:space-evenly;align-items:center;background:#07181fc9;gap:4px;margin-bottom:10px;border-radius:8px;padding:5px}.u-track span{display:grid;place-items:center;font-size:.8rem}.u-track svg{width:20px;height:20px}.u-track small{color:#ffda91}.u-floor{letter-spacing:.04em}.u-tower .e-duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.u-tower .dm-figure,.u-tower .u-actor{width:clamp(112px,17vw,216px);height:clamp(136px,22vw,235px);display:block;margin:auto;filter:drop-shadow(0 3px 10px #090f1e)}
+.u-tower .u-actor{object-fit:contain}
+.u-tower .e-duel>div{background:linear-gradient(transparent 52%,#061621db);border-radius:10px;padding:6px;color:#fff4d3}
+.u-tower .e-duel>div:nth-child(2) svg{transform:scaleX(-1)}
+.u-tower .e-duel progress{display:block;width:100%;accent-color:#49b993}
+.u-tower .e-duel>div+div progress{accent-color:#eb8470}
+.u-tower .es-grid button{text-align:left;line-height:1.65;min-height:68px;background:#0f2429ed}
+.u-tower .es-note{background:#102123cb;font-size:1.04rem}
+#app #bc .bcvi:has(.dm-figure){background:none;border:none;box-shadow:none;width:140px;height:132px}
+#bc .bcvi .dm-figure{width:100%;height:100%}
+#bc .bcv{animation:uEnter .24s ease-out}
+#app #dream .duel-numbers{display:flex;gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums;align-items:center}
+.u-energy{display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap}.u-energy i{width:9px;height:12px;border:1px solid #abffff;border-radius:60% 20% 60% 40%;background:radial-gradient(#bbfff2,#2278a2);transform:rotate(20deg)}
+#dream .dm-team .dm-figure{filter:drop-shadow(0px 4px 4px #070d1e)}
+#dream .duel-events b{animation:uFloat .34s ease-out}
+#dream .dm-offer .dm-sigil{width:38px}
+#dream .dm-card strong{color:#f8dfac}
+@keyframes uEnter{from{opacity:.4;transform:translateY(6px)}}@keyframes uFloat{from{opacity:.1;transform:translateY(13px)}}
+.uxlow #app .u-tower *,.uxlow #app #bc .bcv,.uxlow #dream .duel-events b{animation:none!important;filter:none!important}
+#u-zones[hidden]{display:none!important}
+
+#costume113 #rm-dress{display:grid;grid-template-columns:minmax(235px,1.3fr) minmax(190px,1fr);align-items:center;gap:1rem}
+#app #rm-dress .rm-model{display:grid;place-items:center;isolation:isolate;position:relative;min-height:290px;overflow:hidden;background:radial-gradient(ellipse,#253844,#0c1824);border:1px solid #b59454;border-radius:12px}
+#rm-dress .rm-model .u-scenery{position:absolute;inset:0;z-index:-2;opacity:.68}
+#rm-dress .rm-model .u-scenery svg{width:100%;height:100%}
+#app #rm-dress .rm-model img{width:100%;max-width:250px;height:clamp(210px,32vh,315px);object-fit:contain;filter:drop-shadow(0 0 24px rgba(var(--halo),.9))}
+#rm-dress .u-decor{position:absolute;bottom:10%;right:1%;width:30%}
+#rm-dress .u-decor svg{width:100%;height:auto}
+#rm-dress .rm-model b{background:#09131ed4;padding:.4rem .9rem;color:#f5d99b}
+#costume113 .shelf113 .u-look-item{display:grid;grid-template-rows:1fr auto;gap:3px}
+#costume113 .u-look-item button{width:100%}
+#costume113 [data-preview][aria-pressed=true]{border-color:#ffe394;color:#ffe394}
+.out-active .u-bob{animation:uBob 2.4s ease-in-out infinite;transform-origin:110px 55px}
+.out-active .u-dust{animation:uDust 1.4s ease-out infinite;transform-origin:155px 86px}
+#bz-wagon .u-travel{animation:uWalk .64s infinite alternate}
+.bz-stage.bz-fracture:after{content:"";position:absolute;inset:12% 45%;width:4px;pointer-events:none;transform:rotate(27deg);background:linear-gradient(transparent,#fff,transparent);box-shadow:0 0 14px #ffd592;animation:uShard .32s ease-out forwards}
+.bz-stage{position:relative}.bz-stone-result{animation:uEnter .28s ease-out}
+@keyframes uWalk{to{transform:translate(0,-2px)}}@keyframes uBob{65%{transform:rotate(1deg)}82%{transform:rotate(-6deg)}}
+@keyframes uShard{from{opacity:1;translate:0 -12px}to{opacity:0;translate:0 15px}}
+@keyframes uDust{0%,45%{opacity:0;transform:scale(.2)}54%{opacity:1}100%{transform:translate(-22px,-16px) scale(1.4);opacity:0}}
+body.u-asleep *,.s:not(.on) *{animation-play-state:paused!important}
+#app button:hover{translate:none!important;scale:none!important;transform:none!important}
+#app .s button,#app nav button,#app .s input,#app .s select{font-family:var(--font113,system-ui)}
+@media(max-width:620px){#costume113 #rm-dress{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#app *,#app *:before,#app *:after{animation:none!important;transition:none!important}}
+.uxlow .u-dust,.uxlow .u-bob,.uxlow .u-travel,.uxlow .bz-fracture:after{animation:none!important}
+.u-loot{position:fixed;left:0;top:0;z-index:120;pointer-events:none;color:#ffe7ac;display:flex;align-items:center;text-shadow:0 1px 4px black}.u-loot svg{width:30px;height:30px}
+#farmui .es-tools{display:flex;gap:5px;flex-wrap:wrap}#farmui .es-road{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem}
+#farmui .es-road small{flex:1;min-width:130px}
+#farmui .tkbar button,#farmui #tktools button,#farmui .es-road button{padding:5px 9px;min-height:32px}
+#farmui .tkbar{font-size:.9rem}#farmui .tkchoice{min-height:64px}
+@media(max-width:760px){
+#farmui .tkmap{height:clamp(300px,54dvh,580px)}#farmui .tkinfo{position:fixed;inset:auto 0 0!important;max-height:47dvh!important;overflow:auto;z-index:94;overscroll-behavior:contain;background:#10252afc;border-radius:16px 16px 0 0;border:1px solid #be9550;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#farmui .tkhead{position:sticky;top:0;background:#10252a;z-index:1}
+#farmui .tkall{width:auto;display:flex;gap:3px}#farmui #tktools{font-size:.79rem}
+#farmui .tkstock>*{flex:none}#farmui #tkInv{display:flex;max-width:100%;min-width:0}
+#farmui #tktools .b{font-size:.74rem;padding:5px}
+}
+
+.u-recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:6px;margin:12px 0}
+.u-recipes .b{display:grid;place-items:center;gap:4px;line-height:1.4;min-height:78px}
+.u-recipes .b[aria-pressed=true]{background:#1e4845;color:#ffdf94;border-color:#d6a95b}
+.u-recipes .b small{font-weight:400;color:#bbcfcc}
+#u-estate,#u-estate #kt-shop{width:100%;min-width:0;display:block}
+#u-estate .es-formula{max-width:940px;width:100%;margin:auto;background:radial-gradient(ellipse at 50% 12%,#463628 0,#172629 45%,#0e1c21)}
+#u-estate .e-lab{min-height:150px;justify-content:center}#u-estate .e-lab>svg:not(.es-pic){width:clamp(96px,20vw,168px);max-height:164px}
+#u-estate .u-won{border:1px solid currentColor;border-radius:6px;background:#092029}
+#u-estate .e-play .u-won{animation:uPrize .32s ease-out}
+@keyframes uPrize{from{box-shadow:0 0 18px currentColor;opacity:.55}}
+#gu .u-gu>summary{display:grid;grid-template-columns:48px 1fr;color:#f7d494;cursor:pointer;gap:6px;align-items:center}
+#gu .u-gu>summary svg{width:40px;height:40px;grid-row:span 2}
+#gu .u-gu{background:#11252a;border:1px solid #35545a;padding:9px;border-radius:9px}
+#app #gu .gc .gi{background:radial-gradient(circle,rgb(var(--k)/.24),transparent);border:1px solid rgb(var(--k));border-radius:50%;padding:3px}
+.ivGrid .u-stack article{margin-top:6px;border-color:#465849}
+#fg .fgf{border-block:1px solid #9e7845;background:radial-gradient(ellipse at 50% 100%,#86422144,#0b1923);padding:10px}
+@media(prefers-reduced-motion:reduce){#u-estate *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#farmui *{animation:none!important}}
+
 #app #mps #mpw{position:relative;inset:auto;width:100%;height:100%;z-index:auto;box-shadow:none}#mpw[hidden]{display:none!important}#app #mps.on{max-width:100%;height:clamp(200px,30vh,265px)}#app #mu{min-width:0;overflow-wrap:anywhere}#app #vault{min-width:0}</style><style>#mpGrip{display:none}
 #mpw.dk{width:202px;height:230px;box-sizing:border-box;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));border-color:#786745}
 #mpw.dk #mpGrip{display:flex;align-items:center;justify-content:center;width:100%;height:28px;min-height:0;padding:0;margin:0;border:0;background:#10282a;color:#e8cf92;touch-action:none;user-select:none;cursor:grab}
@@ -3556,7 +3657,7 @@ TKF.energy.splice(5,1,25,25,30,35,8,10,12,14,16,18);
 const tkItems=['st','lt','nt','tt','dt','hq','tk'],tkNames=['Tiên Nguyên Thạch','Linh Thảo','Huyền Ngọc','Thiên Tinh','Địa Tủy','Huyền Thiết','Tinh Kim'],tkYields=[1/48,4,3,2,1,.5,.5],tkUnlock=[1,1,2,3,99,3,5,1,4,1,2,2,3,3,3],tkSets=[[0,1,2,3],[8,9,10,11,12,13,14],[7,5,6]];
 TKF.types.push('Khoáng Mạch');TKF.cost.push(144);TKF.energy.push(24);tkItems.push('balance');tkNames.push('Nguyên Thạch');tkUnlock.push(2);tkSets[1].push(15);
 tkSets[0]=[0];TKF.types[0]='Đạo Trường';TKF.rate[0]=8;
-TKF.types.push('Linh Điền');TKF.cost.push(32);TKF.energy.push(12);tkUnlock.push(1);tkSets.push([16,17,18]);TKF.types.push('Thú Uyển');TKF.cost.push(56);TKF.energy.push(16);tkUnlock.push(2);TKF.types.push('Linh Hồ');TKF.cost.push(48);TKF.energy.push(15);tkUnlock.push(2);
+TKF.types.push('Linh Điền');TKF.cost.push(32);TKF.energy.push(12);tkUnlock.push(1);tkSets.push([16,17]);TKF.types.push('Thú Uyển');TKF.cost.push(56);TKF.energy.push(16);tkUnlock.push(2);TKF.types.push('Linh Hồ');TKF.cost.push(48);TKF.energy.push(15);tkUnlock.push(2);
 TKF.types.push('Linh Vũ Đài','Ngự Thú Điện','Luyện Thiên Lô');TKF.cost.push(128,144,164);TKF.energy.push(18,20,24);tkUnlock.push(2,3,4);tkSets[2].push(19,20,21);
 TKF.types.push('Đường Linh Khôi');TKF.cost.push(0);TKF.energy.push(0);tkUnlock.push(1);
 function tkHallSlots(r){return Math.floor(TKF.sizes[r]/3)**2}
@@ -3570,7 +3671,6 @@ function tkQuota(f=S.farm,r=S.r){
 function tkMaxType(t,r=S.r){return t<4?1:Math.floor(TKF.sizes[r]/tkSize(t))**2}
 function tkBlocked(t,q){
  if(t===0&&Object.values(S.farm.tiles).some(b=>b.t<4&&b.s===tkSchool))return 'Đã có Đạo Trường '+TKF.schools[tkSchool]+' đạo';
-if(t>=19&&Estate.phase()<2)return 'Cần dự án Mở xưởng';
  const j=tkSize(t)-1;
 
  return ''
@@ -3704,16 +3804,12 @@ function tkPlay(a){
  let notes=a==='buy'?[1,1.5,2,3]:a==='collect'||a==='all'?[2,2.5,3]:a==='remove'?[1,.67]:[1,1.5,2];
  notes.forEach((m,i)=>tone(base*m,.78,.053,'sine',i*.125+(a==='buy'?.22:0)))
 }
-let eDest='';
 function tkSelect(k){
 if(Estate.pave(k))return;if(S.farm.tiles[k]?.t===22)return say('Dùng Lát / gỡ đường để sửa tuyến.');
  let f=S.farm,n=TKF.sizes[S.r],owner=(tkRender.last?.f===f?tkRender.last.owners:tkOwners(f))[k];
  if(tkMove){
  let from=tkSel,b=f.tiles[from];if(!b||!tkFits(f,k,n,b.t,from))return say('Không đủ đất trống.');
  if(k===from)return tkDismiss();
- if(b.t>=19&&eDest!==from+'>'+k){
- eDest=from+'>'+k;document.getElementById('tkOverlay').innerHTML=Estate.range(k,n,document.documentElement.classList.contains('uxlow'));
- say('Vùng xanh là phạm vi mới. Bấm lại cùng ô để chuyển.');return}eDest='';
  tkMove=false;if(tkTxn(()=>{f.tiles[k]=f.tiles[from];delete f.tiles[from];tkReindex(f)})){tkSel=k;tkPulse=k;tkRender();tkPlay('move')}return
  }
  if(owner||!tkPanel)tkPlan=-1;tkPanel=true;tkSel=owner||k;tkRender();if(typeof matchMedia==='function'&&matchMedia('(max-width:700px)').matches)return;document.querySelector('.tkinfo')?.scrollIntoView({block:'nearest'})
@@ -3837,7 +3933,7 @@ function tkConvert(i){
  S.tc.led.push({id:TAB_ID.slice(0,8)+':dao:'+now+':'+(++TCN),t:now,k:'recv',ds:q,dm:0,st:S.tc.st,mv:S.tc.mv,n:'Đạo ngân dư'});
  if(S.tc.led.length>TC.LED)S.tc.led.shift();return q
 }
-function tkAction(a){if(!TKF.sizes[S.r])return;if(a==="remove")return tkRemove();if(a==="care")return tkCareMany(tkSel);if(a==="careAll")return tkCareMany();let total=0,extra=0,ok=tkTxn(()=>{let f=S.farm,v=f.tiles[tkSel];if(a==='buy'){let t=tkPlan,s=tkSchool;const err=tkBlocked(t,tkQuota(f));if(err){say(err);return false}if(!tkSets.flat().includes(t)||S.r<tkUnlock[t]||!tkFits(f,tkSel,TKF.sizes[S.r],t)||!tkPay(t))return false;f.c1=true;f.tiles[tkSel]={paid:tkPrice(t).c,t,s,l:1,q:0,at:Date.now(),care:0};tkReindex(f)}else if(a==='all'||a==='collect'){for(const [k,b] of Object.entries(f.tiles)){if(b.t<4&&(a==='all'||k===tkSel)){total+=Math.floor(b.q);extra+=tkHarvest(f,b)}}}else if(a==='exchange'){total=tkConvert(+document.getElementById('tkexchange').value);if(!total)return false}else if(!v)return false;else if(a==='up'){if(v.l>=(v.t<4?30:10)||!tkPay(v.t,v.l+1))return false;if(v.paid==null)v.estimated=true;v.paid=tkSpent(v)+tkPrice(v.t,v.l+1).c;v.l++;if(v.t>=5&&v.t<=7)tkReindex(f)}else if(a==='move'){eDest='';tkMove=true;return false}});if(a==='move')tkRender();else if(ok){if(a==='exchange')say('Đã nhận '+nf(total)+' Tiên Nguyên Thạch.');else if(a==='all')say(total?'Đã thu '+nf(total+extra)+' đạo ngân'+(extra?' (gồm '+nf(extra)+' thưởng)':''):'Chưa có đạo ngân để thu.');else if(extra)say('Tàng Đạo Các · +'+nf(extra)+' đạo ngân');tkPlan=-1;tkPulse=['buy','up','care','collect'].includes(a)?tkSel:'';tkRender();tkPlay(a);if(a==='buy'||a==='up')Motion.show(Motion.icon('dao')+TKF.types[S.farm.tiles[tkSel].t]+' · Cấp '+S.farm.tiles[tkSel].l,document.querySelector('#tkOverlay'))}}
+function tkAction(a){if(!TKF.sizes[S.r])return;if(a==="remove")return tkRemove();if(a==="care")return tkCareMany(tkSel);if(a==="careAll")return tkCareMany();let total=0,extra=0,ok=tkTxn(()=>{let f=S.farm,v=f.tiles[tkSel];if(a==='buy'){let t=tkPlan,s=tkSchool;const err=tkBlocked(t,tkQuota(f));if(err){say(err);return false}if(!tkSets.flat().includes(t)||S.r<tkUnlock[t]||!tkFits(f,tkSel,TKF.sizes[S.r],t)||!tkPay(t))return false;f.c1=true;f.tiles[tkSel]={paid:tkPrice(t).c,t,s,l:1,q:0,at:Date.now(),care:0};tkReindex(f)}else if(a==='all'||a==='collect'){for(const [k,b] of Object.entries(f.tiles)){if(b.t<4&&(a==='all'||k===tkSel)){total+=Math.floor(b.q);extra+=tkHarvest(f,b)}}}else if(a==='exchange'){total=tkConvert(+document.getElementById('tkexchange').value);if(!total)return false}else if(!v)return false;else if(a==='up'){if(v.l>=(v.t<4?30:10)||!tkPay(v.t,v.l+1))return false;if(v.paid==null)v.estimated=true;v.paid=tkSpent(v)+tkPrice(v.t,v.l+1).c;v.l++;if(v.t>=5&&v.t<=7)tkReindex(f)}else if(a==='move'){tkMove=true;return false}});if(a==='move')tkRender();else if(ok){if(a==='exchange')say('Đã nhận '+nf(total)+' Tiên Nguyên Thạch.');else if(a==='all')say(total?'Đã thu '+nf(total+extra)+' đạo ngân'+(extra?' (gồm '+nf(extra)+' thưởng)':''):'Chưa có đạo ngân để thu.');else if(extra)say('Tàng Đạo Các · +'+nf(extra)+' đạo ngân');tkPlan=-1;tkPulse=['buy','up','care','collect'].includes(a)?tkSel:'';tkRender();tkPlay(a);if(a==='buy'||a==='up')Motion.show(Motion.icon('dao')+TKF.types[S.farm.tiles[tkSel].t]+' · Cấp '+S.farm.tiles[tkSel].l,document.querySelector('#tkOverlay'))}}
 function tkArt(t,c){
  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
  const dust=(x,y,w,h,n,p)=>many(n,i=>{let a=i*2.4,r=Math.sqrt(i/n);return `<path transform="translate(${(x+w*r*Math.cos(a)).toFixed(2)} ${(y+h*r*Math.sin(a)).toFixed(2)})" d="M-2 0l2 -1.7 2 .8 -3 2Z" fill="${p[i%p.length]}"/>`});
@@ -3875,12 +3971,14 @@ function tkSky(){
  </svg>`;
 }
 let tkView={z:1,x:0,y:0};
+try{tkView.z=Math.max(.65,Math.min(10,Number(localStorage.getItem('cotuZoom'))||1))}catch{}
 function tkCamera(){
  let box=document.querySelector('.tkmap'),board=box.firstElementChild,p=new Map(),v=tkView,drag=false,start;
+ Estate.bindPaving(box);
  let frame=0;
  function draw(){let w=box.clientWidth,h=box.clientHeight;
  v.x=Math.max(-w*v.z/2,Math.min(w*v.z/2,v.x));v.y=Math.max(-h*v.z/2,Math.min(h*v.z/2,v.y));
- board.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.z+')';let pct=document.getElementById('tkpct'),str=Math.round(v.z*100)+'%';if(pct.textContent!==str)pct.textContent=str}
+ board.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.z+')';let pct=document.getElementById('tkpct'),str=Math.round(v.z*100)+'%';if(pct&&pct.textContent!==str)try{localStorage.setItem('cotuZoom',String(v.z))}catch{}if(pct&&pct.textContent!==str)pct.textContent=str}
  function zoom(z,x=0,y=0){z=Math.min(10,Math.max(.65,z));v.x=x+(v.x-x)*z/v.z;v.y=y+(v.y-y)*z/v.z;v.z=z;if(typeof requestAnimationFrame==='undefined')draw();else if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(box.isConnected)draw()})}
  document.getElementById('tktools').onclick=e=>{let a=e.target.dataset.zoom;if(!a)return;if(a==='fit')Object.assign(v,{z:1,x:0,y:0});else zoom(v.z*Number(a));draw()};
  const point=e=>{let r=box.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
@@ -3946,7 +4044,7 @@ function tkDetails(v,q,demo,now){
  const quota=tkQuota();let can=tkPlan>=0&&!tkBlocked(tkPlan,quota)&&tkFits(S.farm,tkSel,TKF.sizes[S.r],tkPlan);
  return head+`<div class="tktabs">${['Đạo Trường 1×1','Tài nguyên 2×2','Hỗ trợ 3×3','Sản xuất'].map((a,j)=>`<button class="b ${j===tkCategory?'pri':''}" onclick="tkCategory=${j};tkPlan=-1;tkRender()">${a}</button>`).join('')}</div><p style="color:#9adfc7">${tkBudget(quota)}</p><label style="display:${tkCategory?'none':'block'}">Lưu phái <select id="tkschool" onchange="tkSchool=+this.value;tkRender()">${TKF.schools.map((s,i)=>`<option value="${i}" ${tkSchool===i?'selected':''}>${s} đạo</option>`).join('')}</select></label>
  ${tkPlan>=0?`<p>${TKF.types[tkPlan]} · ${cost(tkPlan)}</p><p>${RS.map(r=>r.n+' × '+tkPrice(tkPlan).c).join(' · ')}</p>${tkPlan>=8?'<small>Giá xây tính theo số nhà cùng loại đang có · +'+(tkPlan===8||tkPlan===15?25:4)+'% mỗi nhà.</small>':''}${can?act('buy','Xác nhận xây'):`<p>${tkSize(tkPlan)===1?tkBlocked(tkPlan,quota)||'Chọn ô trống':tkSize(tkPlan)===2?'Chọn đỉnh trên của vùng trống 2×2.':'Chọn tâm vùng trống 3×3.'}</p>`}`:''}
- ${tkSets[tkCategory].map(i=>{let r=tkUnlock[i],has=tkBlocked(i,quota);return `<button class="tkchoice" aria-pressed="${tkPlan===i}" ${S.r<r||has?'disabled':''} onclick="tkPlan=${i};tkRender()">${document.documentElement.classList.contains("uxlow")?"":`<svg viewBox="${i>=5?'-112 -94 224 170':'-32 -55 64 75'}"><use href="#estate${i}s${i>=5?0:tkSchool}"/></svg>`}<span><b>${TKF.types[i]}${i>=5?' · Đã xây '+quota.byType[i]:''}${i===1?' · '+['Ngân diệp','Phong đỏ','Kim quế','Lam liễu','Tử đằng','Cây ăn quả'][tkSchool]:''}</b><br>${i<4?TKF.schools[tkSchool]+" đạo · "+TKF.rate[i]+' đạo ngân/giờ':bonus(i,1)}<br>${S.r<r?'Mở ở '+RN[r]+' chuyển · '+cost(i):has||cost(i)}</span></button>`}).join('')}</aside>`
+ ${tkSets[tkCategory].map(i=>{let r=tkUnlock[i],has=tkBlocked(i,quota);return `<button class="tkchoice" aria-pressed="${tkPlan===i}" ${S.r<r||has?'disabled':''} onclick="tkPlan=${i};tkRender()">${document.documentElement.classList.contains("uxlow")?"":`<svg viewBox="${i>=5?'-112 -94 224 170':'-32 -55 64 75'}"><use href="#estate${i}s${i>=5?0:tkSchool}"/></svg>`}<span><b>${TKF.types[i]}${i>=5?' · Đã xây '+quota.byType[i]:''}${i===1?' · '+['Ngân diệp','Phong đỏ','Kim quế','Lam liễu','Tử đằng','Cây ăn quả'][tkSchool]:''} · ${tkSize(i)}×${tkSize(i)}</b><br>${i<4?TKF.schools[tkSchool]+" đạo · "+TKF.rate[i]+' đạo ngân/giờ':bonus(i,1)}<br>${S.r<r?'Mở ở '+RN[r]+' chuyển · '+cost(i):has||cost(i)}</span></button>`}).join('')}</aside>`
 }
 function tkRender(){let el=document.getElementById('farmui');if(!el)return;let n=TKF.sizes[S.r];let demo=!n;if(demo)n=6;let f=S.farm;if(!f.tiles[tkSel]&&tkSel.split(',').some(x=>+x>=n))tkSel='0,0';let v=f.tiles[tkSel],now=Date.now(),low=document.documentElement.classList.contains('uxlow'),tiles='',ring='',shape=low?'M-35 -35H35V35H-35Z':'M-36 0L0 -20L36 0L0 20Z';
 let large='',units='',ghost='',pulse=tkPulse;tkPulse='';
@@ -3962,10 +4060,9 @@ for(let y=reuse?sy:0;y<(reuse?sy+1:n);y++)for(let x=reuse?sx:0;x<(reuse?sx+1:n);
  let k=x+','+y,b=f.tiles[k],X=low?35+x*70:n*36+(x-y)*36,Y=low?35+y*70:50+(x+y)*20,tr='translate('+X+' '+Y+')';
  let part=owners[k],sel=tkPanel&&k===tkSel,plan=sel&&tkPlan>=0&&!b,t=b?.t??(plan?tkPlan:-1),w=tkSize(t),fx=pulse===k&&!low;
  let pos=`translate(${X+(low&&w===2?35:0)} ${Y+(w===2?(low?35:20):0)})`;
- if(sel)ring=`<path transform="${pos} scale(${w})" d="${shape}" fill="none" stroke="${plan&&!tkFits(f,k,n,t)?'#f68976':'#ffdf88'}" stroke-width="2.6" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
-if(sel&&t>=19)ring=Estate.range(k,n,low)+ring;
+ if(sel)ring=Estate.routeGlow(k)+`<path transform="${pos} scale(${w})" d="${shape}" fill="none" stroke="${plan&&!tkFits(f,k,n,t)?'#f68976':'#ffdf88'}" stroke-width="2.6" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
  if(t===22){if(!reuse)units+=`<g transform="${pos}" pointer-events="none">${Estate.laneArt(k,low)}</g>`}else if(t>=0&&(!reuse||plan)){const art=`<g transform="${pos}" opacity="${plan?.55:1}" pointer-events="none"><g class="${fx?'tkbuild':''}">${low?`<rect x="${-32*w}" y="${-32*w}" width="${64*w}" height="${64*w}" fill="#162d2c" stroke="#a29062"/><text fill="#fff" text-anchor="middle" font-size="10">${TKF.types[t]}<tspan x="0" dy="13">${t<4?TKF.schools[b?.s??tkSchool]+' đạo':w+'×'+w}</tspan></text>`:`<use href="${symbol(t,b?.s??tkSchool)}" transform="scale(${w===2?2/3:t===16||t===17?.43:1})"/>`}</g>${t>=15&&b?Estate.badge(b,k,low):b&&t<4?Estate.school(b,low):""}${fx?tkBurst(TKF.colors[b?.s||0]):''}</g>`;if(plan)ghost=art;else units+=art}if(reuse)continue;
- tiles+=`<g role="button" tabindex="0" aria-label="Ô ${x+1}, ${y+1} · ${part?TKF.types[f.tiles[part].t]:'Đất trống'}" onclick="tkSelect('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tkSelect('${k}')}" transform="${tr}" style="cursor:pointer">${low?'':'<path fill="#273331" d="M-36 0L0 20 36 0V10L0 30 -36 10Z"/>'}<path d="${shape}" fill="${part?'#253938':low?'#354b40':'url(#soil'+((x*17+y*13)%3)+')'}" stroke="#a3b498" stroke-opacity=".48" stroke-width=".55"/>${low?'':'<use href="#ground" pointer-events="none"/>'}</g>`;}
+ tiles+=`<g role="button" data-ground="${k}" tabindex="0" aria-label="Ô ${x+1}, ${y+1} · ${part?TKF.types[f.tiles[part].t]:'Đất trống'}" onclick="tkSelect('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tkSelect('${k}')}" transform="${tr}" style="cursor:pointer">${low?'':'<path fill="#273331" d="M-36 0L0 20 36 0V10L0 30 -36 10Z"/>'}<path d="${shape}" fill="${part?'#253938':low?'#354b40':'url(#soil'+((x*17+y*13)%3)+')'}" stroke="#a3b498" stroke-opacity=".48" stroke-width=".55"/>${low?'':'<use href="#ground" pointer-events="none"/>'}</g>`;}
 const defs=[...ids.values()].join('');
 let q=v&&!demo?tkProjected(tkSel,v,now):0;
 if(reuse){
@@ -4016,7 +4113,7 @@ const GU={nq:'Nguyệt Quang Cổ',hl:'Hùng Lực Cổ',nb:'Ngọc Bì Cổ',tr
 const SPECIAL={hq:'Huyền Thiết',tk:'Tinh Kim',seal:'Cổ ấn đồng',scroll:'Mảnh truyền thừa',empty:'Đá rỗng',jade:'Ánh ngọc',lamp:'Đèn đá',rock:'Tiểu cảnh',valley:'U Cốc',maple:'Cây phong',beast:'Linh thú',fire:'Xích diễm'};
 const N = k=> GOODS[k]?.[0] || SPECIAL[k] || (k?.includes(':') && GU[k.split(':')[0]] ? GU[k.split(':')[0]]+' · '+k.split(':')[1]+' chuyển' : 'Vật cổ');
 const skies=[
- ['Thiên Thanh Địa Tĩnh','Trời quang, giao dịch bình thường.'],['Tử Khí Đông Lai','Quỹ thu mua tăng 20%.'],['Bảo Quang Hiện Thế','Đá nhận mới tăng 5 điểm % cơ hội thưởng phụ.'],['Thuận Phong Thiên Vận','Chuyến mới giảm 15% thời gian.'],['Địa Mạch Chấn Động','Đào Khoáng thêm 1–2 Nguyên Thạch.'],['Linh Vũ Nhuận Trạch','Linh Hồ giảm hụt xuống 25%.'],['Thương Vận Hưng Thịnh','Ủy thác nhận mới thêm 2 Nguyên Thạch.'],['Mộng Nguyệt Lâm Không','Ván thắng đầu tiên khởi hành phiên này thêm 1 Mộng Tinh.'],['Thiên Địa Tụ Linh','Khoáng Mạch thêm 1 khi hoàn thành chu kỳ.']];
+ ['Thiên Thanh Địa Tĩnh','Trời quang, giao dịch bình thường.'],['Tử Khí Đông Lai','Quỹ thu mua tăng 20%.'],['Bảo Quang Hiện Thế','Đá nhận mới tăng 5 điểm % cơ hội thưởng phụ.'],['Thuận Phong Thiên Vận','Chuyến mới giảm 15% thời gian.'],['Địa Mạch Chấn Động','Đào Khoáng thêm 1–2 Nguyên Thạch.'],['Linh Vũ Nhuận Trạch','Câu Cá giảm hụt xuống 25%.'],['Thương Vận Hưng Thịnh','Ủy thác nhận mới thêm 2 Nguyên Thạch.'],['Mộng Nguyệt Lâm Không','Ván thắng đầu tiên khởi hành phiên này thêm 1 Mộng Tinh.'],['Thiên Địa Tụ Linh','Khoáng Mạch thêm 1 khi hoàn thành chu kỳ.']];
 const CONFIG={sky:{weights:[20,10,10,10,10,10,10,10,10],fund:1.2,rock:5,time:.85,job:2},
  // Cut colours use weight; sale prices use offer.
  grades:['Phàm Thạch','Thanh Văn Thạch','Tử Kim Thạch','Huyết Văn Thạch','Thượng Cổ Kỳ Thạch'],
@@ -4266,7 +4363,7 @@ function giveStone(s,seed){
  s.stone.rocks.push(p);remember(s.stone.grades,0);
 }
 const trips=[['Đào Khoáng',30,'2–5 Nguyên Thạch']];
-trips.push(['Câu Cá · Linh Hồ',15,id=>id===5?'25% hụt · 45% nhận 1–2 Linh Thảo · 25% nhận 3–6 Nguyên Thạch · 5% nhận Địa Tủy':'40% hụt · 35% nhận 1–2 Linh Thảo · 20% nhận 3–6 Nguyên Thạch · 5% nhận Địa Tủy']);
+trips.push(['Câu Cá · Hồ tự nhiên',15,id=>id===5?'25% hụt · 45% nhận 1–2 Linh Thảo · 25% nhận 3–6 Nguyên Thạch · 5% nhận Địa Tủy':'40% hụt · 35% nhận 1–2 Linh Thảo · 20% nhận 3–6 Nguyên Thạch · 5% nhận Địa Tủy']);
 function prize(kind,r,skyId){
  if(kind===1){
   const v=r(100),wet=skyId===5;
@@ -4276,15 +4373,15 @@ function prize(kind,r,skyId){
 }
 function outing(k,active=false){
  const fish=k===1;
- const terrain=fish?'<path d="M0 61Q67 43 124 54T360 60V120H0Z" fill="#29525f"/><path d="M90 74H152M261 92H315M104 106H224M198 62H286M143 84H204" stroke="#80c6ca"/><path d="M0 79H132L102 88H0Z" fill="#7c5130"/><path d="M109 58Q166 16 236 31L241 83" stroke="#f1da96" fill="none"/><ellipse class="out-ripple" cx="241" cy="84" rx="25" ry="5" fill="none" stroke="#aacebf"/><path d="M241 73V86" stroke="#fc8d63" stroke-width="5"/>':
- '<path d="M0 0H174L140 22 72 38 0 121M360 0H275L216 48 172 101H360" fill="#18232e"/><path d="M0 79L83 71 139 82 247 50 360 64V120H0" fill="#393940"/><path d="M148 85L165 43 177 68 197 22 211 72 244 44 219 90Z" fill="#93c8ca" stroke="#b7f3df"/><path d="M161 82L165 43 176 69 196 22 202 79 242 46 210 91Z" fill="#48758b"/><g class="out-pick"><path d="M106 66L157 21" stroke="#ceb079" stroke-width="5"/><path d="M138 8Q161 9 177 48L154 28Z" fill="#b5c6c9"/></g>';
+ const terrain=fish?'<path d="M0 61Q67 43 124 54T360 60V120H0Z" fill="#29525f"/><path d="M90 74H152M261 92H315M104 106H224M198 62H286M143 84H204" stroke="#80c6ca"/><path d="M0 79H132L102 88H0Z" fill="#7c5130"/><g class="u-bob"><path d="M109 58Q166 16 236 31L241 83" stroke="#f1da96" fill="none"/><ellipse class="out-ripple" cx="241" cy="84" rx="25" ry="5" fill="none" stroke="#aacebf"/><path d="M241 73V86" stroke="#fc8d63" stroke-width="5"/></g><path d="M259 95q13 -9 26 0l10 -6v13l-10 -6q-13 10 -26 -1" fill="#66aab9" opacity=".5"/>':
+ '<path d="M0 0H174L140 22 72 38 0 121M360 0H275L216 48 172 101H360" fill="#18232e"/><path d="M0 79L83 71 139 82 247 50 360 64V120H0" fill="#393940"/><path d="M148 85L165 43 177 68 197 22 211 72 244 44 219 90Z" fill="#93c8ca" stroke="#b7f3df"/><path d="M161 82L165 43 176 69 196 22 202 79 242 46 210 91Z" fill="#48758b"/><g class="u-dust" fill="#ffe3a5"><circle cx="152" cy="77" r="4"/><circle cx="157" cy="83" r="6"/><circle cx="169" cy="77" r="2"/><path d="M153 79l-11 -14 8 -4Z M154 73l4 -15 3 8" fill="#abf4fe"/></g><g class="out-pick"><path d="M106 66L157 21" stroke="#ceb079" stroke-width="5"/><path d="M138 8Q161 9 177 48L154 28Z" fill="#b5c6c9"/></g>';
  return '<svg aria-hidden="true" class="out-land '+(active?'out-active':'')+'" viewBox="0 0 360 120"><path fill="#527982" d="M0 0H360V120H0Z"/><circle fill="#ffdaa1" cx="249" cy="26" r="17"/><path d="M0 45L51 5 109 42 168 13 224 54 309 15 360 47V120H0" fill="#345157"/>'+terrain+'<path d="M51 83L78 43Q66 26 92 29L97 45 92 48 114 59 106 66 86 61 101 82Z" fill="#122330" stroke="#dcbe86"/><path d="M54 45L84 21 115 40Z" fill="#69552e" stroke="#dfc085"/><path d="M78 48Q57 57 34 45L55 58 35 62Q66 62 81 53" fill="#b76045"/></svg>'
 }
 function field(s){
  const m=s.market,v=m.trip,left=v?Math.max(0,v.end-realNow()):0;
  return heading('Dã ngoại','<span>'+nat(m.fieldPass)+' lượt thêm</span>')+note('Mỗi hoạt động miễn phí một lần mỗi phiên. Mỗi 60 phút nhập định thêm một lượt dùng chung. Chỉ đi một chuyến cùng lúc.')+
  (v?'<article>'+outing(v.kind,left>0)+'<b>'+trips[v.kind][0]+'</b> · '+skies[v.sky][0]+'<progress style="display:block;width:100%" id="tripBar" max="'+(v.end-v.start)+'" value="'+(v.end-v.start-left)+'"></progress>'+(left?'<span id="tripTime">'+remainingTime(left)+'</span>':button('claimTrip:'+v.id,'Nhận thưởng',false,'bz-major'))+'</article>':'')+
- trips.map(([name,time,desc],k)=>{const free=m['tripFree'+k]!==m.period;
+ trips.map(([name,time,desc],k)=>{if(k!==Number(document.body.dataset.screen==='fish'))return '';const free=m['tripFree'+k]!==m.period;
  return '<article>'+(!v?outing(k):'')+'<h4>'+name+' · '+time+' phút</h4>'+note(typeof desc==='function'?desc(sky(m.period)):desc)+button('trip:'+k,'Bắt đầu · '+(free?'Miễn phí':'1 lượt'),!!v||!free&&!m.fieldPass)+'</article>'}).join('')+
  (m.lastTrip?note('Lần gần nhất · '+esc(m.lastTrip)):'')
 }
@@ -4343,8 +4440,8 @@ function transaction(s,op,args){
    check(y<=row.left,'Quầy không còn đủ hàng.');
    spend(y*row.ask,msg);bundle(s,x,y);row.left-=y;
   }else{
-   check(y<=row.limit&&total(row,op,y)>0&&total(row,op,y)<=session.remaining,'Quầy đã hết hạn mức thu mua.');
-   bundle(s,x,-y);earn(total(row,op,y),msg);row.limit-=y;session.remaining-=total(row,op,y);
+   check(total(row,op,y)>0&&(x==='lt'&&s.r>=1||y<=row.limit&&total(row,op,y)<=session.remaining),'Quầy đã hết hạn mức thu mua.');
+   bundle(s,x,-y);earn(total(row,op,y),msg);if(x!=='lt'||s.r<1){row.limit-=y;session.remaining-=total(row,op,y)}
   }
   return msg+' thành công.';
  }
@@ -4620,7 +4717,7 @@ function trade(s){
  const f=s.market.session;
  return `${book(s.market)}${heading('Giá trong phiên',`<span>Quỹ thu mua còn ${money(f.remaining)} / ${f.budget}</span>`)}
  <div class="bz-quotes">${K.map((k,i)=>{
- const q=f.stock[k],held=s.gu.res[k]||0,limit=capacity(q,f.remaining);
+ const q=f.stock[k],held=s.gu.res[k]||0,limit=k==='lt'&&s.r>=1?held:capacity(q,f.remaining);
  const hist=f.history.map(h=>h[i]).filter(Boolean);
  const d=hist.length<2?q.dir:q.ask-hist[hist.length-2][0];
  return `<article><div class="bz-line">${icon(k)}<h4>${GOODS[k][0]}</h4><span class="bz-trend">${d>0?'↗':d<0?'↘':'→'}</span></div>
@@ -4632,7 +4729,7 @@ function trade(s){
  ${lore('Giá mua / bán',hist.map((e,j)=>`<div class="bz-line"><small>Phiên ${f.cycle-hist.length+j+1}</small><b>${num(e[0])} / ${num(e[1])}</b></div>`).join(''))}</article>`
  }).join('')}</div>
  ${note('Giá niêm yết cho một đơn vị. Thay số lượng cạnh tồn kho để giao dịch nhiều món. Hạn mức thu mua dùng chung cho bốn quầy.')}
- ${heading('Trao đổi vật tư','<span>Hai lấy một · Luyện khí</span>')}`;
+ `;
 }
 function stone(s){
  const b=s.stone,m=s.market,free=b.lastFree==null||b.lastFree<rockPeriod(m);
@@ -4699,7 +4796,7 @@ function guild(s){
  }).join('');
  return heading('Bảng ủy thác','<span>'+standing(m.rep)+' · '+num(m.rep)+' danh vọng</span>')+
  `<div class="bz-tasks">${tasks}</div>${note('Mỗi phiên chọn một trong ba đơn. Trước khi giao có thể trả lại miễn phí để đổi đơn. Hoàn tất 3 ủy thác nhận cây phong nếu chưa sở hữu. Mốc 5 danh vọng mở Hắc Thị, mốc 12 mở tuyến Trung Châu. Đơn tìm cổ và hành thương tính từ lúc nhận. Đơn đã nhận được giữ khi sang phiên.')}
- ${heading('Kho thương hội',`<span>${num(m.seal)} cổ ấn · ${num(m.scroll)} mảnh truyền thừa</span>`)}${World.shop()}`;
+`;
 }
 
 
@@ -4721,8 +4818,8 @@ function trail(s,index){
  <path d="${repeat(75,()=>`M${r(640)} ${141+r(104)}l${r(72)} -1`)}" stroke="#578380" opacity=".52"/>
  <g opacity=".8">${mountains(4,243,5)}</g>
  <path d="M61 190Q112 133 175 161T251 72Q306 55 365 109T475 180Q569 180 584 57" fill="none" stroke="#efc382" stroke-width="2.2" stroke-dasharray="4 5"/>
- ${loc.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="${index===i?12:6}" fill="${index===i?'#f6d792':'#735340'}" stroke="#ffddac" stroke-width="2"/><circle r="3" fill="#892e23"/><text fill="${index===i?'#ffe8b2':'#dddbc7'}" text-anchor="middle" y="${i===5||i===2?-18:31}" stroke="#172321" stroke-width="4" paint-order="stroke" font-size="16" font-weight="bold" font-family="Georgia,serif">${routes[i][0]}</text></g>`).join('')}
- ${s.caravan.active?'<g id="bz-wagon" transform="'+wagon(index,distance(s.caravan.active,s.market)/(routes[index][1]*MIN))+'"><path d="M-18 -7V-19Q-8 -31 1 -19V-7Z" fill="#d78247" stroke="#ffe499" stroke-width="2"/><path d="M-20 -7H13L17 -15 23 -12" fill="none" stroke="#ffe6b9" stroke-width="4"/><circle cx="-11" cy="-5" r="5" fill="#19222b" stroke="#ffdf97" stroke-width="2"/><circle cx="4" cy="-5" r="4" fill="#16242c" stroke="#ffdf97" stroke-width="2"/></g>':''}
+ ${loc.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="${index===i?12:6}" fill="${index===i?'#f6d792':'#735340'}" stroke="#ffddac" stroke-width="2"/><circle r="3" fill="#892e23"/><text fill="${index===i?'#ffe8b2':'#dddbc7'}" text-anchor="middle" y="${i===5||i===2?-18:31}" stroke="#172321" stroke-width="4" paint-order="stroke" font-size="16" font-weight="bold" font-family="var(--font113,system-ui)">${routes[i][0]}</text></g>`).join('')}
+ ${s.caravan.active?'<g id="bz-wagon" transform="'+wagon(index,distance(s.caravan.active,s.market)/(routes[index][1]*MIN))+'"><g class="u-travel"><circle cx="11" cy="-21" r="4" fill="#ffdeb4"/><path d="M5 -24L12 -30 18 -23Z" fill="#dda253"/><path d="M7 -8V-18H14V-13L21 -10" stroke="#9bdabe" fill="#366f75"/></g><path d="M-18 -7V-19Q-8 -31 1 -19V-7Z" fill="#d78247" stroke="#ffe499" stroke-width="2"/><path d="M-20 -7H13L17 -15 23 -12" fill="none" stroke="#ffe6b9" stroke-width="4"/><circle cx="-11" cy="-5" r="5" fill="#19222b" stroke="#ffdf97" stroke-width="2"/><circle cx="4" cy="-5" r="4" fill="#16242c" stroke="#ffdf97" stroke-width="2"/></g>':''}
  </svg>`;
 }
 function caravan(s){
@@ -4754,7 +4851,8 @@ function caravan(s){
  ${choices('Lộ trình',3,['Quan lộ','Đường tắt'])}
  ${note('Nơi này chuộng '+cargo[r[5]].toLowerCase()+'. '+(idx===0?'Đường gần, không có thú triều.':'Đường tắt lãi cao, dễ tổn thất khi gặp thú triều hoặc tắc đường. Hộ vệ ngăn tổn thất.'))}
  <div class="bz-line"><span>Thu về nếu về thẳng</span><strong>${Math.min(...vals)}–${Math.max(...vals)}</strong></div>
- <div class="bz-actions">${button('travel','Khởi hành '+money(paid),false,'bz-major')}</div></div></div>${history}`;
+ <div class="bz-line"><span>Lãi sau vốn và hộ vệ</span><strong>${Math.min(...vals)-paid} đến ${Math.max(...vals)-paid} NT</strong></div>
+  <div class="bz-actions">${button('travel','Khởi hành '+money(paid),false,'bz-major')}</div></div></div>${history}`;
 }
 function night(s){
  const m=s.market,h=m.session.night;
@@ -4798,16 +4896,17 @@ function render(el){
  top=el;
  const m=S.market, f=m.session;
  const views={estate:()=>Estate.shop(),trade,stone,auction:auctionView,guild,caravan,black:night,field,ledger};
- const tabs=Object.entries(TABS).map(([k,v])=>button('tab:'+k,symbol(k)+`<span>${k==='estate'?'Quầy nông sản':v}</span>`,false,k===tab?'bz-active':'')).join('');
+ const page=document.body.dataset.screen,main=page==='pt'||!page;const tabs=Object.entries(TABS).filter(([k])=>main&&['trade','estate','ledger'].includes(k)).map(([k,v])=>button('tab:'+k,symbol(k)+`<span>${k==='estate'?'Quầy nông sản':v}</span>`,false,k===tab?'bz-active':'')).join('');
  stamp=String(f.cycle);
  el.innerHTML=`<div class="bz" data-tab="${tab}"><div class="bz-shopfront">${CITY}
- <div class="bz-board"><small>PHIÊN ${num(f.cycle)} · ${standing(m.rep).toLocaleUpperCase('vi')}</small><h2>Phường Thị</h2>
+ <div class="bz-board"><small>PHIÊN ${num(f.cycle)} · ${standing(m.rep).toLocaleUpperCase('vi')}</small><h2>${main?'Phường Thị':page==='prices'?'Sổ Giá':page==='fish'?'Câu Cá':page==='field'?'Đào Khoáng':TABS[tab]}</h2>
  <div class="bz-wallet">${icon('money')}<b id="bz-balance">${num(m.balance)}</b> Nguyên Thạch</div></div>
  <div class="bz-update">${button('rounds',symbol('refresh')+'Đổi đợt · <span id="bz-tokens">'+num(m.refreshes)+'</span>')}<small title="00, 06, 12, 18 giờ · UTC+7">Phiên mới · <span id="bz-next">${countdown(m)}</span></small></div>
  </div><div class="bz-tabs">${tabs}</div>
  ${consent==='rounds'?chooser(m):''}
  ${flash?`<div role="status" class="bz-flash">${esc(flash)}</div>`:''}
  ${skyView(m)}${views[tab](S)}</div>`;
+ if(page==='look')el.innerHTML='<div class="bz">'+World.shop()+'</div>';
  el.onclick=onAction;
  const panel=el.querySelector('.bz-book');if(panel)panel.ontoggle=()=>{if(panel.isConnected)bookOpen=panel.open};
  el.oninput=e=>{const key=e.target.id?.split('bz-qty-')[1];if(!K.includes(key))return;
@@ -4851,7 +4950,7 @@ function onAction(e){
  if(op==='watch'&&K[x]){watching=x;bookOpen=true;World.refresh();return}
  if(op==='rounds'){consent='rounds';World.refresh();document.querySelector('#rounds')?.scrollIntoView({block:'center'});return}
  consent='';
- if(op==='tab')return open(x);
+ if(op==='tab'){if(['guild','stone','auction','black','caravan','field'].includes(x))return Compass.go(x);return open(x)}
  if(op==='select')picked=x;
  else if(op==='group'){group=x;picked=[0,10,14][x]}
  else if(op==='route')route=x;
@@ -4994,18 +5093,72 @@ function swapHeroes(d){
  const old=options(d),next=shuffle(d,roster(d).filter(i=>!old.includes(i)),3);
  d.draft=next;d.swaps=(d.swaps||0)+1;d.crystals-=price;return true
 }
+const originItems=C.relics.length,relicPaths=[...C.schools,'Thổ','Mộng'],schoolBase=originItems+C.roles.length;
+const personal=[
+ ['Huyết khế','Địch chảy máu cho 3 giáp','bleed','shield',3],
+ ['Chính tâm','Có giáp thêm 4 phản','shield','counter',4],
+ ['Bình thuốc đất','Dưới nửa máu hồi 3 HP','low','heal',3],
+ ['Kim thời','Lượt lẻ thêm 1 hồn','odd','soul',1],
+ ['Túi gấm','Còn 12 Mộng Tệ thêm 3 giáp','rich','shield',3],
+ ['Ấn gia tộc','Địch trúng độc thêm 2 chảy máu','venom','bleed',2],
+ ['Nanh non','Có thú thêm 2 phản','pets','counter',2],
+ ['Mảnh gương','Có hồn thêm 4 giáp','soul','shield',4],
+ ['Tro hồng','Dưới nửa máu thêm 2 lực','low','pow',2],
+ ['Cát bạc','Lượt chẵn thêm 1 chân nguyên','even','ap',1],
+ ['Đèn gọi hồn','Địch yếu thêm 2 hồn','weak','soul',2],
+ ['Chỉ mộng','Lượt chẵn gây yếu 1 lượt','even','weak',1],
+ ['Sơn ấn','Có giáp thêm 2 giáp lượt sau','shield','carry',2],
+ ['Liên tâm','Địch chảy máu thêm 2 độc','bleed','venom',2],
+ ['Bút trận','Lượt lẻ thêm 3 phản','odd','counter',3],
+ ['Lò đồng','Lượt chẵn hồi 3 HP','even','heal',3]
+];
+for(const [i,[name,text]] of personal.entries())C.relics.push([name,'Tín vật · +2 giáp đầu trận. '+C.roles[i][0]+' đầu lượt · '+text+'.']);
+const boons=[
+ ['bleed','heal','counter'],['venom','weak','bleed'],['shield','pow','counter'],['weak','soul','shield'],['pets','carry','heal'],
+ ['carry','counter','ap'],['pow','shield','carry'],['soul','bleed','pow'],['counter','carry','shield'],['soul','weak','heal']
+];
+const amounts={shield:4,bleed:2,heal:2,counter:3,carry:3},term={shield:'giáp',counter:'phản',heal:'HP hồi',ap:'chân nguyên',carry:'giáp lượt sau',bleed:'chảy máu',venom:'độc',weak:'lượt yếu',pets:'thú',pow:'lực',soul:'hồn'};
+const when=['Đầu trận','Lượt chẵn','Đầu lượt dưới nửa HP','Đầu lượt lẻ','Lượt chia hết cho 3','Đầu trận','Lượt chẵn','Đầu mỗi lượt'];
+const effect=(p,i)=>boons[p][i%3],amount=(k,i)=>(amounts[k]||1)*(i===5?2:1);
+const benefit=(p,i)=>when[i]+' +'+amount(effect(p,i),i)+' '+term[effect(p,i)];
+relicPaths.forEach((s,p)=>['Phù','Linh Châu','Hộ Tâm','Bội','Chân Ấn'].forEach((name,j)=>C.relics.push([s+' '+name,s+' đạo · '+benefit(p,j)])));
+function resonate(r,p,extra=-1){
+ return seq(5).filter(i=>has(r,schoolBase+p*5+i)||extra===schoolBase+p*5+i).length
+}
+function resonance(r,extra=-1){
+ return relicPaths.map((s,p)=>{
+  const count=resonate(r,p,extra);if(!count||(extra>=0&&Math.floor((extra-schoolBase)/5)!==p))return '';
+  return '<p style="color:'+ (C.colors[p]||'#ecc57b')+'">'+s+' đạo · '+count+'/5</p>'+[2,3,5].map((m,i)=>'<small>'+(m<=count?'◆':'◇')+' '+m+' · '+benefit(p,i+5)+'</small>').join('<br>')
+ }).join('')
+}
+function relicTurn(r,f){
+ const first=f.turn===1,low=r.hp*2<r.max,even=f.turn%2===0,put=(k,n)=>{if(k==='heal')heal(r,n);else f[k]+=n};
+ for(let j=0;j<personal.length;j++)if(has(r,originItems+j)){
+   if(first)f.shield+=2;
+   if(j!==r.role)continue;
+   const [,,cond,k,n]=personal[j];if(({low,even,odd:!even,rich:r.coins>=12})[cond]??f[cond])put(k,n)
+ }
+ const active=[first,even,low,!even,f.turn%3===0,first,even,true];
+ for(let p=0;p<relicPaths.length;p++){
+   const count=resonate(r,p);if(!count)continue;
+   for(let j=0;j<8;j++)if(active[j]&&(j<5?has(r,schoolBase+p*5+j):count>=[2,3,5][j-5])){
+    const k=effect(p,j);put(k,amount(k,j))
+   }
+ }
+}
 function heroTurn(r){
  const f=r.fight;
- f.casts=0;
+ f.casts=0;if(r.endless)f.soul+=r.perks?.soul||0;
  if(r.role===8)f.counter+=r.hp*2<r.max?5:2;
  if(r.role===9&&f.turn%2===0){heal(r,2);const i=r.deck[0];if(f.cd[i])f.cd[i]--}
  if(r.role===11&&f.turn%4===0&&!f.focus)f.stun=1;
- if(r.role===12)f.shield+=3
+ if(r.role===12)f.shield+=3;
+ if(r.relics.some(i=>i>=originItems))relicTurn(r,f)
 }
 function pool(d){return seq(48).filter(i=>d.unlocked.includes('skills')||i%6!==5)}
 function learn(r,id,num=1){
-  if(r.deck.includes(id)){r.level[id]=Math.min(C.maxLevel,r.level[id]+num)}
-  else {r.deck.push(id);r.level[id]=1;add(r.owned,id)}
+  if(r.deck.includes(id)){r.level[id]=Math.min(r.endless?Number.MAX_SAFE_INTEGER:C.maxLevel,r.level[id]+num)}
+  else {if(r.evo)delete r.evo[id];r.deck.push(id);r.level[id]=1;add(r.owned,id)}
 }
 function heal(r,n){const priorHp=r.hp;if(r.hard)n=Math.ceil(n*(r.hard===2?.7:.8));r.hp=Math.min(r.max,r.hp+n+(has(r,11)?2:0));if(trace)trace.heal+=r.hp-priorHp}
 function potion(r){if(!r.potions||r.hp>=r.max)return false;r.potions--;heal(r,C.potion+(r.role===2?8+(r.heart||0):0));return true}
@@ -5148,7 +5301,7 @@ function newRun(d,role,theme,rebirth,period){
   });
   r.events=[-1,-2,...shuffle(r,seq(stories.length))];
   if(random(r,2))r.events.reverse(),r.events=r.events.slice(0,1).concat(-1,-2,r.events.slice(1,-2));
-  if(r.endless)r.routeSeed=r.seed;
+  if(r.endless){r.routeSeed=r.seed;changeLand(r)}
   delete d.draft;d.swaps=0;d.run=r;d.snapshot=null;d.summary=false;if(free)d.freePeriod=period;else d.tickets--;random(d,1);return true
 }
 function log(r,str){r.notes.unshift(str);r.notes.length=Math.min(5,r.notes.length)}
@@ -5156,13 +5309,13 @@ function mark(r,txt){add(r.combos,txt)}
 function hurt(r,n){if(trace)trace.loss+=Math.min(n,r.hp);r.hp=Math.max(0,r.hp-n);if(!r.hp&&has(r,5)&&!r.lamp){r.hp=12;if(trace)trace.heal+=12;r.lamp=true;log(r,'Mệnh đăng đã cứu ngươi.')}}
 function strike(r,n,pierce=false){
   let f=r.fight,shield=pierce?0:Math.min(f.guard,n); f.guard-=shield;
-  const actual=Math.min(f.hp,n-shield);if(trace){trace.hit+=actual;trace.guard+=shield}r.damage+=actual;f.hp-=actual;
+  const actual=Math.min(f.hp,n-shield);if(trace){trace.hit+=actual;trace.guard+=shield;if(actual||shield)(trace.hits??=[]).push([actual,shield])}r.damage+=actual;f.hp-=actual;
   if(actual>=12&&f.id===17&&f.pack&&!pierce)f.pack--;
   return actual
 }
 function intent(f,delay=0){
   const a=C.foes[f.id], pattern=f.stage===2?a[4]:a[3];
-  return pattern[(f.turn-1+delay)%pattern.length]
+  return pattern[(f.turn-1+delay+Number(!!f.forms?.includes(0)))%pattern.length]
 }
 function attack(f){return Math.max(0,f.atk+f.rage-(f.weak?5:0))}
 const lordPower=[2,4,8,9,10,9,6];
@@ -5171,11 +5324,19 @@ function pairings(r){
  return [[0,1,'Huyết Độc · Địch trúng 1 độc và 1 chảy máu'],[2,6,'Thiết Cốt · Nhận 3 giáp'],[3,5,'Tiên Tri · Địch yếu 1 lượt'],[4,7,'Linh Thú · Nhận 1 hồn']].filter(([a,b])=>set.has(a)&&set.has(b))
 }
 const sideHints=['','','Kỳ ngộ · đổi HP hoặc vật phẩm','Lửa trại · hồi phục hoặc ôn luyện','Thương nhân · mua nhiều món bằng Mộng Tệ','Lò luyện · tăng bậc hoặc hợp luyện','Truyền thừa · chọn cổ, tiền hoặc di vật','Bảo rương · chọn một chiến lợi phẩm','Cổ tích · lựa chọn có đánh đổi'];
+const twists=['Thạch trận · Địch +6 giáp, ta +1 lực','Huyết nguyệt · Địch +2 công, thắng +4 Mộng Tệ','Độc vụ · Địch +3 độc, ta +1 độc','Thú triều · Hai bên +1 thú','Linh tuyền · Ta +1 chân nguyên đầu trận, địch +4 giáp'];
+const forms=['Đảo thế · Chu kỳ bắt đầu ở chiêu 2','Hộ pháp · +5 giáp cuối lượt chẵn','Huyết ấn · Hồi 4 HP cuối lượt lẻ','Triệu tập · +1 thú mỗi 3 lượt','Cuồng nộ · +1 lực nếu ta cạn chân nguyên'];
+function changeLand(r){
+ const rng={seed:r.routeSeed^Math.imul(r.wins/10+1,76103)},last=r.land;
+ r.theme=random(rng,7);let mod=random(rng,twists.length);
+ if(last){if(r.theme===last.theme)r.theme=(r.theme+1)%7;if(mod===last.mod)mod=(mod+1)%twists.length}
+ r.land={theme:r.theme,mod,boss:15+random(rng,7),forms:shuffle(rng,seq(forms.length),1+Number(r.wins>=20)+Number(r.wins>=50))}
+}
 function routesFor(r){
  const n=r.wins+1,kind=endlessKind(n);
  const origin=r.routeSeed??r.seed;
  const rng={seed:origin^Math.imul(n,0x9e3779b1)};
- if(kind)return [{kind,id:kind===9?15+r.theme:10+random(rng,5)}];
+ if(kind)return [{kind,id:kind===9?(r.land?.boss??15+r.theme):10+random(rng,5)}];
  const [safe,risk]=shuffle(rng,seq(10),2);
  const paths=[{kind:0,id:safe},{kind:0,id:risk,risk:true}];
  if(!r.visited){
@@ -5219,11 +5380,19 @@ function battle(r,kind,route){
     if(key)f[key]+=r.heart
   }
   if(r.endless){
+    for(const k of ['shield','pets','pow'])f[k]+=r.perks?.[k]||0;
     const n=r.step+1;
     if(boss){f.max+=2*n;f.hp=f.max;f.atk+=Math.floor(n/5)}
     if(n>=10)f.guard+=Math.floor(n/10)*2;
     if(n>=20)f.pack+=Math.floor(Math.log2(1+n/20));
     if(n>=30)f.poison+=Math.floor(n/30);
+    if(n>30){f.pulse=Math.floor(n/5);f.max+=Math.floor((n-30)*Math.log2(n/30));f.hp=f.max}
+    if(r.land){
+      if(boss)f.forms=r.land.forms;
+      switch(r.land.mod){
+       case 0:f.guard+=6;f.pow++;break;case 1:f.atk+=2;f.prize=4;break;case 2:f.venom+=3;f.poison++;break;case 3:f.pack++;f.pets++;break;case 4:f.ap++;f.guard+=4
+      }
+    }
     if(route?.risk){f.risky=true;f.guard+=5;f.atk+=2}
     if(boss&&n>=20)f.tide=true
   }
@@ -5231,7 +5400,7 @@ function battle(r,kind,route){
   if(r.role===10)f.weak++;
   heroTurn(r);
   if(boss){
-    f.atk += lordPower[r.theme];
+    f.atk += lordPower[id-15];
     f.pack += r.theme?2:1;
     f.guard += 10;
     f.lordGuard=true;
@@ -5265,15 +5434,17 @@ function useSkill(r,id){
   let f=r.fight,s=skills[id];
   if(!r.deck.includes(id)||!s||f.cd[id]>0||f.ap<s[1]||(s[5]&&!s[5](f,r)))return false;
   const lead=r.balance&&r.role===3&&id===30&&f.last===-1?3:0;
-  let plus=rankBonus(r.level[id]),hit=(n,p=false)=>strike(r,Math.max(1,n+f.pow+plus+lead+(has(r,8)&&f.hp<f.max/2?3:0)+(has(r,14)&&plus?2:0)),p);
+  const evo=evolve(r,id);let plus=rankBonus(r.level[id])+(traits[id]?0:2*evo.a),hit=(n,p=false)=>strike(r,Math.max(1,n+f.pow+plus+lead+(has(r,8)&&f.hp<f.max/2?3:0)+(has(r,14)&&plus?2:0)),p);
   let kit={f,r,hit,bleed:n=>f.bleed+=n,venom:n=>f.venom+=n+(has(r,2)?1:0),
     hp:n=>heal(r,n),pay:n=>hurt(r,n),armor:n=>f.shield+=n+(has(r,12)?2:0),
     combo:t=>mark(r,t),summon:n=>f.pets+=n};
   add(f.schools??=[],C.schools[id/6|0]);
   const old=r.damage;f.ap-=s[1];f.cd[id]=s[2]+1;
   s[4](kit);if(f.focus)f.stun=0;if(r.role===14&&++f.casts===2)f.pow++;
-  enhance(r,id,plus);
+  enhance(r,id,plus+evo.a);
+  if(evo.b){const n=evo.b;if(evo.next==='guard')f.guard=Math.max(0,f.guard-n);else f[evo.next]+=n}
   if(r.balance&&((r.role===13&&id===3)||(r.role===12&&id===16)))f.shield+=5;
+  if(f.pulse&&f.hp>0&&((f.chain=(f.chain||0)+1)%5===0)){f.guard+=f.pulse;f.ap=Math.max(0,f.ap-1);if(!f.weak)f.poison+=2}
   f.last=id;log(r,s[0]+' Cổ'+(r.damage>old?' · Gây '+(r.damage-old)+' sát thương':' · Đã thi triển'));
   return true
 }
@@ -5358,6 +5529,12 @@ function endTurn(r){
       if(f.tribulation&&f.turn%3===0&&f.ap===0)f.rage+=1;
       strike(r,f.counter+(has(r,13)?3:0),true)
     }
+    if(f.forms&&!f.weak&&f.hp>0)for(const x of f.forms){
+      if(x===1&&f.turn%2===0)f.guard+=5;
+      if(x===2&&f.turn%2)f.hp=Math.min(f.max,f.hp+4);
+      if(x===3&&f.turn%3===0)f.pack++;
+      if(x===4&&!f.ap)f.rage++
+    }
     if(f.tide&&f.turn%3===0&&f.weak===0)f.pack++;
     if(t==='s')f.pack++;
     if(t==='g')f.guard+=f.id===15?17:9;
@@ -5378,10 +5555,11 @@ function endTurn(r){
   if(r.theme===5){f.pow++;f.rage++}
   if(f.turn>=8)f.rage+=2;
   log(r,act+' · Mất '+n+' HP'+(r.damage>damage?' · Địch mất '+(r.damage-damage)+' HP':''));
-  f.turn++;f.shield=f.carry;f.carry=f.counter=0;f.last=-1;
+  f.turn++;f.chain=0;f.shield=f.carry;f.carry=f.counter=0;f.last=-1;
   if(has(r,16)&&f.turn%2===0)f.pow++;
-  f.ap=r.energy+(r.theme===4&&f.ap>0?1:0)+(r.theme===3&&f.turn%3===0?1:0)+(has(r,19)&&f.turn%4===0?1:0)+(f.reserve||0);
-  f.reserve=0;for(let i in f.cd)f.cd[i]=Math.max(0,f.cd[i]-1);heroTurn(r)
+  f.saved=bank(r);
+  f.ap=r.energy+f.saved+(r.theme===4&&f.ap>0?1:0)+(r.theme===3&&f.turn%3===0?1:0)+(has(r,19)&&f.turn%4===0?1:0)+(f.reserve||0);
+  f.reserve=0;for(let k in f.cool)if(f.cool[k])f.cool[k]--;for(let i in f.cd)f.cd[i]=Math.max(0,f.cd[i]-1);heroTurn(r)
 }
 function intentText(f,offset=0){
   if(f.stun&&!offset)return 'Bị khống chế';
@@ -5416,6 +5594,33 @@ const stories=[
  ['Khách trọ','Ánh nến sau song cửa đang dần tắt.','Nghỉ đêm','rest','Làm thuê','labor'],
  ['Thú hỏa','Một đốm lửa biết nói muốn thoát khỏi bình đồng.','Hợp luyện','fuse','Đổi cổ','trade']
 ];
+const extraStories=[
+ ['Thương nhân sương mù','Hắn mở hộp ngọc chỉ bán cho khách đi đêm.','Mua bảo vật','rare','Gửi vốn','stake'],
+ ['Bến Vong Xuyên','Để lại huyết khí, mang theo một truyền thừa.','Đổi máu','vow','Rời bến','rest'],
+ ['Hỏa đàn','Lửa có thể chuyển bậc cổ cuối sang cổ đầu.','Hiến cổ','supply','Ôn luyện','train'],
+ ['Hộ pháp vô danh','Đánh bại tinh anh giữ kho để lấy di vật, có thể tử trận.','Thách đấu','duel','Dò đường','clue'],
+ ['Từ đường','Bức chân dung trên tường bỗng mang khuôn mặt của ngươi.','Nhận tín vật','personal','Cầu an','flask'],
+ ['Song đạo','Hai bóng người đan xen giữa vòng trận.','Học đạo khác','hybrid','Mua bí phổ','scroll'],
+ ['Thiên thư','Một trang công thức có thể giảm phí hợp luyện.','Giải mã','scroll','Bán trang','cache'],
+ ['Chuyến buôn đêm','Xe thồ sắp băng qua vùng sương độc.','Đầu tư','stake','Hộ tống','labor']
+];
+const firstExtra=stories.length;stories.push(...extraStories);
+function special(r,d,k,name){
+ const o={key:k,name,price:0,id:0,text:''};
+ if(k==='rare'){const t=offer(r,d,'keepsake','',12);return t}
+ if(k==='stake')Object.assign(o,{price:8,text:'50% nhận 20 Mộng Tệ, 50% mất vốn'})
+ else if(k==='supply')o.text='Mất '+skills[r.deck.at(-1)][0]+', tăng 3 bậc '+skills[r.deck[0]][0]+(r.endless?'':' (tối đa III)')
+ else if(k==='duel')o.text='Tinh anh · Thắng nhận di vật, không tăng tầng'
+ else if(k==='scroll'){
+  const ids=seq(spells.length).filter(i=>!r.spells?.[i]&&!r.scrolls?.includes(i));if(!ids.length)return offer(r,d,'flask','Thuốc');
+  o.id=shuffle(r,ids,1)[0];o.price=3;o.text=spells[o.id][0]+' · giảm 8 Mộng Tệ hợp luyện, phí tối thiểu 3'
+ }else if(k==='hybrid'||k==='vow'){
+  const ids=pool(d).filter(i=>!r.deck.includes(i)&&(k!=='hybrid'||!r.deck.some(x=>Math.floor(i/6)===Math.floor(x/6))));
+  if(!ids.length)return offer(r,d,'train','Ôn luyện');
+  o.id=shuffle(r,ids,1)[0];o.text=(k==='vow'?'Mất 9 HP · ':'')+skills[o.id][0]+' '+(k==='vow'?'III':'II')
+ }else return offer(r,d,k,name);
+ return o
+}
 const effects={
   blood:'Mất 6 HP, nhận một cổ',clue:'Lộ nhược điểm Mộng chủ, nếu đã biết thì nhận 6 Mộng Tệ',
   fare:'Tốn 5 Mộng Tệ, tăng 7 HP tối đa',labor:'Mất 4 HP, nhận 14 Mộng Tệ',
@@ -5432,14 +5637,16 @@ function offer(r,d,key,name='',price=0,id=0){
     if(key==='skill')spec.name=skills[spec.id][0]+' Cổ',spec.text=skillText(spec.id,1)
   }
   if(['relic','curse','aid','personal','keepsake'].includes(key)){
-    spec.id=shuffle(r,seq(C.relics.length).filter(i=>!has(r,i)),1)[0];
-    if(key==='personal')spec.id=[1,12,11,14,6,2,3,10,13,19,9,17,0,18,16,4][r.role];
-    if(spec.id==null)return offer(r,d,'flask','Thuốc');
+    const available=seq(C.relics.length).filter(i=>!has(r,i)&&(i<originItems||i>=schoolBase||i===originItems+r.role));
+    const suited=available.filter(i=>i===originItems+r.role||i>=schoolBase&&(relicPaths[Math.floor((i-schoolBase)/5)]===paths[r.role]||r.deck.some(id=>Math.floor(id/6)===Math.floor((i-schoolBase)/5))));
+    spec.id=shuffle(r,[...available,...suited,...suited],1)[0];
+    if(key==='personal')spec.id=originItems+r.role;
+    if(spec.id==null)return offer(r,d,'flask','Thuốc',price?C.potionPrice+Math.max(0,price-C.relicPrice):0);
     if(key==='keepsake') [spec.name,spec.text]=C.relics[spec.id];
     if(key==='personal')spec.text='Mất 3 HP, nhận '+C.relics[spec.id][0]+(has(r,spec.id)?' (đã có, nhận 10 Mộng Tệ)':'')
   }
   if(key==='train'||key==='upgrade'){
-    if(key==='train')spec.id=shuffle(r,r.deck.filter(i=>r.level[i]<C.maxLevel),1)[0];
+    if(key==='train')spec.id=shuffle(r,r.deck.filter(i=>r.endless||r.level[i]<C.maxLevel),1)[0];
     if(spec.id==null)return offer(r,d,'cache','Nhặt tiền');
     spec.text='Tăng bậc '+skills[spec.id][0]+' Cổ';
   }
@@ -5449,14 +5656,18 @@ function offer(r,d,key,name='',price=0,id=0){
 }
 function canAccept(r,o){
   if(!o||o.left===0||r.coins<o.price)return false;
-  return ({blood:r.hp>6,labor:r.hp>4,personal:r.hp>3,sac:r.deck.length>2,fuse:r.deck.length>3,aid:r.potions>0,
-    heal:r.hp<r.max,rest:r.hp<r.max,upgrade:r.level[o.id]<C.maxLevel})[o.key]??true
+  return ({vow:r.hp>9,supply:r.deck.length>2&&(r.endless||r.level[r.deck[0]]<3),blood:r.hp>6,labor:r.hp>4,personal:r.hp>3,sac:r.deck.length>2,fuse:r.deck.length>3,aid:r.potions>0,
+    heal:r.hp<r.max,rest:r.hp<r.max,upgrade:r.endless||r.level[o.id]<C.maxLevel})[o.key]??true
 }
 function applyOffer(r,o){
   if(!canAccept(r,o))return false;
   let k=o.key,i=o.id;
   const grow=n=>{r.max+=n;r.hp+=n};
   r.coins-=o.price;
+  if(k==='stake'){const n=random(r,2)*20;r.coins+=n;r.outcome=n?'Đầu tư thành công · nhận 20 Mộng Tệ':'Mất vốn · 8 Mộng Tệ'}
+  if(k==='supply'){r.deck.pop();learn(r,r.deck[0],3)}
+  if(k==='scroll')add(r.scrolls??=[],i);
+  if(k==='vow'||k==='hybrid'){if(k==='vow')hurt(r,9);learn(r,i);r.level[i]=k==='vow'?3:2}
   if(k==='blood')hurt(r,6);
   if(k==='clue'){if(r.flags.clue)r.coins+=6;r.flags.clue=true}
   if(k==='labor'){hurt(r,4);r.coins+=14}
@@ -5481,6 +5692,7 @@ function applyOffer(r,o){
 const inShop=r=>r.phase==='choice'&&r.trail.at(-1)?.kind===4;
 const shopFee=r=>3+2*(r.rolls||0)+Math.floor(r.wins/25);
 function stockRoom(r,d){
+ if(r.daily)d={...d,unlocked:['skills']};
  const tax=(r.role===4?2:0)+(r.endless?Math.floor(r.wins/15):0),a=(k,n,p,i)=>offer(r,d,k,n,p+tax,i);
  const pack=[a('skill','',C.skillPrice),a('keepsake','',C.relicPrice),a('flask','Thuốc',C.potionPrice),a('heal','Trị thương',5,14)];
  const upgrades=r.deck.filter(i=>r.endless||r.level[i]<3);
@@ -5488,8 +5700,9 @@ function stockRoom(r,d){
  return pack.filter(o=>o.key!=='cache').map(o=>({...o,left:o.key==='flask'?3:o.key==='heal'?2:1,stockLevel:o.key==='skill'&&r.endless?1+Math.floor(r.wins/20):1}))
 }
 function offers(r,d,kind){
+  if(r.daily)d={...d,unlocked:['skills']};
   let a=(...args)=>offer(r,d,...args);
-  let fee=r.role===4?2:0,up=r.deck.filter(i=>r.level[i]<C.maxLevel),camp=C.camp-(r.role===5?8:0);
+  let fee=r.role===4?2:0,up=r.deck.filter(i=>r.endless||r.level[i]<C.maxLevel),camp=C.camp-(r.role===5?8:0);
   r.phase='choice';r.prompt='';
   if(kind===2||kind===8){
     let i=r.events.shift(),b=i===-1?['Tiền duyên',C.roles[r.role][6],C.roles[r.role][7],'personal','Tìm dấu vết','clue']:
@@ -5497,6 +5710,8 @@ function offers(r,d,kind){
         ['Mở cửa','clue','Thắp hương','rest'],['Chèo qua','blood','Hiến tế','sac'],['Theo hươu','aid','Dò đường','cache'],
         ['Giải quẻ','train','Đọc quẻ cấm','curse'],['Mở thư','trade','Bán thư','labor'],['Treo cờ','risk','Hạ cờ','relic'],['Đi về ký ức','fuse','Gặp chính mình','personal']
       ][r.theme]]:stories[i];
+    r.scene=i;
+    if(i>=firstExtra){r.prompt=b[0]+' · '+b[1];return [special(r,d,b[3],b[2]),special(r,d,b[5],b[4])]}
     r.prompt=b[0]+' · '+b[1];return [a(b[3],b[2]),a(b[5],b[4])]
   }
   if(kind===3)return [a('heal','Nghỉ ngơi',0,camp),a('flask','Sắc thuốc'),a('train','Ôn luyện')];
@@ -5530,7 +5745,7 @@ function redraw(d,r){
  const picks=[offer(r,d,'gold','Nhận '+C.rewardCoins+' Mộng Tệ'),offer(r,d,'flask','Thuốc'),offer(r,d,'cache','Nhặt tiền')];
  if(r.hp<r.max)picks.push(offer(r,d,'heal','Nghỉ ngơi',0,12));
  if(r.relics.length<C.relics.length)picks.push(offer(r,d,'keepsake'));
- if(r.deck.some(i=>r.level[i]<3))picks.push(offer(r,d,'train','Ôn luyện'));
+ if(r.deck.some(i=>r.endless||r.level[i]<3))picks.push(offer(r,d,'train','Ôn luyện'));
  for(const id of shuffle(r,ids,2))picks.push({name:skills[id][0]+' Cổ',key:'skill',id,price:0,text:skillText(id,1)});
  const same=o=>old.some(t=>t.key===o.key&&t.id===o.id);
  r.offers=shuffle(r,picks).sort((a,b)=>Number(same(a))-Number(same(b))).slice(0,3);
@@ -5541,7 +5756,7 @@ function redraw(d,r){
 function next(r){
   if(r.endless&&r.trail.length>20)r.trail.shift();
   if(r.endless){
-    if(!r.side)r.visited=false;
+    if(!r.side){r.visited=false;if(r.wins&&r.wins%10===0)changeLand(r)}
     r.step=r.wins;r.side=false
   }else r.step++;
   r.phase='map';delete r.offers;delete r.fight;delete r.prompt
@@ -5588,9 +5803,26 @@ function recordView(d){
  d.history.map(h=>'<p>'+esc(h.role)+' · '+modes[h.hard||0]+' · '+esc(h.title)+' · '+(h.build||[]).map(esc).join(' / ')+'</p>').join('')).replace('<details ',goalsOpen?'<details open ':'<details ')
 }
 let goalsOpen=false;
+const dayKey=()=>Math.floor((Date.now()+25200000)/86400000);
+function dailyView(d){
+ const day=dayKey(),best=d.dailyBest;
+ return details('Thử thách ngày · UTC+7','<p>Cùng thân phận và bộ cổ mỗi ngày · miễn phí, chỉ tính kỷ lục. Ván chính được giữ riêng.</p><p>'+(best?'Kỷ lục '+best.wins+' trận · '+C.roles[best.role][0]+(best.win?' · Phá cảnh':''):'Chưa lập kỷ lục')+(d.dailyLast?.day===day?' · Gần nhất '+d.dailyLast.wins+' trận':'')+'</p>'+btn('daily',0,'Vào thử thách','dm-gold'))
+}
+function dailyStart(d){
+ if(d.run?.daily||d.parked)return false;
+ const day=dayKey(),rng={seed:Math.imul(day,3479111)>>>0};
+ const role=random(rng,C.roles.length),theme=random(rng,7),t={...rng,draft:[role],tickets:1,unlocked:['theme'+theme,'skills'],difficulty:0,wins:0,tree:{},selected:{}};
+ if(!newRun(t,role,theme,false,0))return false;
+ d.parked={run:d.run,snapshot:d.snapshot,summary:d.summary};d.run=t.run;d.snapshot=null;d.run.daily=day;
+ return true
+}
 function settle(s,win){
   if(!s.dream.run)return false;
   let d=s.dream,r=d.run,t=C.themes[r.theme],award=win?C.win+2*(r.hard||0):Math.max(1,Math.floor(r.wins/2));
+  if(r.daily){
+    const score=d.dailyLast={day:r.daily,role:r.role,wins:r.wins,win};if(!d.dailyBest||score.wins>d.dailyBest.wins||score.win&&!d.dailyBest.win)d.dailyBest=score;
+    Object.assign(d,d.parked);delete d.parked;return true
+  }
   const build=saveRecord(d,r,win);
   if(!win&&!r.wins)award=0;
   if(r.endless){
@@ -5614,6 +5846,57 @@ function settle(s,win){
   d.history.unshift(record);d.history=d.history.slice(0,C.maxHistory);d.summary=true;d.crystals+=award;d.runs++;
   d.run=null;d.snapshot=null;
 }
+// Gameplay recipes. Component levels are bound when synthesized.
+const spells=[
+ ['Vạn Ngã',14,24,2,6,3,n=>['Gọi 3 thú, đánh '+(24+4*n),r=>{r.fight.pets+=3;strike(r,24+4*n)}]],
+ ['Nghịch Lưu Hộ Thân Ấn',13,31,2,4,3,n=>['+'+(19+n*3)+' giáp, '+(10+2*n)+' phản',r=>{r.fight.shield+=19+3*n;r.fight.counter+=10+2*n}]],
+ ['Huyết Liên Tái Sinh',0,1,2,3,3,n=>['Hồi '+(10+2*n)+' HP cơ bản, +4 chảy máu',r=>{heal(r,10+2*n);r.fight.bleed+=4}]],
+ ['Đoạn Hồn',18,42,2,4,3,n=>['Xuyên giáp '+(15+4*n)+', gây yếu 2 lượt',r=>{strike(r,15+4*n,true);r.fight.weak+=2}]],
+ ['Vạn Độc Phệ Tâm',6,8,2,3,2,n=>['+'+(7+n*2)+' độc, phá 8 giáp',r=>{r.fight.venom+=7+2*n;r.fight.guard=Math.max(0,r.fight.guard-8)}]],
+ ['Phá Thiên',12,13,2,5,2,n=>['Đánh 2 lần × '+(17+3*n),r=>{strike(r,17+3*n);strike(r,17+3*n)}]],
+ ['Thời Không Tĩnh Chỉ',30,19,1,5,4,n=>['Đánh '+(22+4*n)+', choáng nếu chưa định thần',r=>{strike(r,22+4*n);if(!r.fight.focus)r.fight.stun=1}]],
+ ['Kim Lang Trận',36,24,1,3,3,n=>['Gọi 2 thú, +'+(9+2*n)+' giáp',r=>{r.fight.pets+=2;r.fight.shield+=9+2*n}]]
+];
+function formula(r,i){
+ const [name,a,b,min,cost,wait,fn]=spells[i];
+ const lv=r.deck.includes(a)&&r.deck.includes(b)?Math.min(r.level[a],r.level[b]):0,learned=r.spells?.[i]||0;
+ const price=Math.max(3,7+2*cost+Math.floor(r.wins/20)-(r.scrolls?.includes(i)?8:0));
+ const [text,cast]=fn(Math.max(min,lv,learned));
+ return {name,a,b,min,cost,wait,price,learned,text,cast,lv,ready:lv>=min&&r.deck.includes(a)&&r.deck.includes(b)}
+}
+function recipeView(r){
+ if(r.phase!=='map')return '';
+ const ids=seq(spells.length),score=i=>{const z=formula(r,i);return z.learned?-1:z.ready?4:Number(r.deck.includes(z.a))+Number(r.deck.includes(z.b))};
+ return details('Sát chiêu · '+ids.filter(i=>score(i)===4).length+' công thức đủ cổ','<small>Công thức cải biên · Giữ cổ thành phần. Lấy bậc thấp hơn của cặp, tối thiểu bằng khi luyện.</small><div class="dm-grid">'+ids.sort((a,b)=>score(b)-score(a)).map(i=>{
+ const z=formula(r,i);
+ return '<div class="es-card"><b>'+z.name+'</b><p>'+[z.a,z.b].map(k=>sigil(k,z.min)+skills[k][0]+' '+(ranks[r.level[k]]||'–')+'/'+ranks[z.min]+(r.deck.includes(k)&&r.level[k]>=z.min?' ✓':' ✗')).join(' + ')+'</p><small>'+z.text+' · '+z.cost+' chân nguyên · nghỉ '+z.wait+' lượt</small>'+(z.learned?'<b>Đã luyện</b>':btn('synth',i,'Hợp luyện · '+z.price+' Mộng Tệ','',!z.ready||r.coins<z.price))+'</div>'
+ }).join('')+'</div>')
+}
+function chargeInfo(r,i){
+ const z=formula(r,i),f=r.fight,paid=f.charge?.paid||0,left=z.cost-paid;
+ const fee=f.ap>=left?left:Math.min(2,f.ap);
+ return {...z,fee,paid,left,blocked:!fee||!z.learned||f.channelTurn===f.turn||f.cool?.[i]>0||!!f.charge&&f.charge.id!==i}
+}
+function castView(r){
+ const f=r.fight;return !r.spells?'':'<div class="dm-grid">'+Object.keys(r.spells).map(Number).map(i=>{
+ const z=chargeInfo(r,i),c=f.charge?.id===i;
+ return '<div>'+btn('cast',i,sigil(z.a,5)+'<b>'+z.name+' · '+(c?z.paid:0)+'/'+z.cost+'</b><small>'+z.text+' · nghỉ '+z.wait+' lượt</small>'+(c?bar(z.paid,z.cost):'')+(f.cool?.[i]?'Chờ '+f.cool[i]:f.channelTurn===f.turn?'Đợi lượt sau':(z.left<=f.ap?'Thi triển':'Tích lực')+' · '+z.fee+' chân nguyên'),'dm-card',z.blocked)+(c?btn('cancelCast',i,'Hủy · không hoàn chân nguyên'):'')+'</div>'
+ }).join('')+'</div>'
+}
+const gifts=[
+ ['Sinh mệnh','+16 HP hiện tại và tối đa','life',16,13],['Chân nguyên','+1 đầu trận và mỗi lượt','energy',1,10],
+ ['Hồn đăng','+1 hồn đầu mỗi lượt','soul',1,8],['Quyền pháp','+3 sát thương đánh thường','basic',3,0],
+ ['Ngự thú','+1 thú đầu trận','pets',1,1],['Kim giáp','+8 giáp đầu trận','shield',8,7],
+ ['Thần lực','+1 lực đầu trận','pow',1,9],['Khí hải','+1 trữ mỗi lượt, tối đa bằng hồi cơ bản','bank',1,5]
+];
+const giftCost=r=>4+3*r.boon.rolls+Math.floor(r.wins/20);
+const bank=r=>r.endless?Math.min(r.energy,r.fight.ap,Math.floor(r.fight.ap/2)+(r.perks?.bank||0)):0;
+function giftView(r){
+ const fee=giftCost(r);
+ return '<div class="dm-hero dm-enter">'+landscape(r.theme)+'<div><h3>Đại Boss · Tầng '+r.wins+'</h3><p>Chọn một phúc duyên cho phần còn lại của ván. Tiếp theo là chiến lợi phẩm.</p></div></div><div class="dm-grid">'+r.boon.ids.map(id=>{
+ const [name,desc,key,n,k]=gifts[id];return btn('gift',id,emblem(k)+'<b>'+name+'</b><small>'+desc+'</small>','dm-card')
+ }).join('')+'</div>'+flex(btn('giftRoll',0,'Đổi bộ ba · '+fee+' Mộng Tệ','',r.coins<fee),'<small>Đã đổi '+r.boon.rolls+' lần</small>')
+}
 function resolve(s){
   let d=s.dream,r=d.run;
   if(!r.hp){
@@ -5623,15 +5906,19 @@ function resolve(s){
   if(r.phase!=='fight')return;
   let f=r.fight;
   if(f.hp<=0){
+    if(f.challenge){
+     const o=offer(r,d,'keepsake');applyOffer(r,o);r.outcome='Hạ hộ pháp · '+o.name;d.snapshot=null;next(r);return
+    }
     if(f.kind===9)r.bossCount=(r.bossCount||0)+1;
     for(const school of f.schools||[])add(r.usedSchools??=[],school);
-    r.wins++;r.coins+=(f.risky?5:0)+(f.kind===1?C.elite:C.kill)+(has(r,6)?4:0);
+    r.wins++;r.coins+=(f.prize||0)+(f.risky?5:0)+(f.kind===1?C.elite:C.kill)+(has(r,6)?4:0);
     if(r.endless){
       r.offers=offers(r,d,r.wins%4===0?3:0);
       if(r.wins%5===2){
         r.prompt='Kỳ ngộ · Người luyện cổ giấu mặt đưa ra ba giao ước.';
         r.offers=[offer(r,d,'blood','Hiến máu đổi cổ'),offer(r,d,'trade','Đổi cổ cuối'),offer(r,d,'rest','Từ chối để hồi sức')]
       }
+      if(f.kind===9){d.snapshot=null;r.phase='boon';r.boon={at:r.wins,rolls:0,ids:shuffle(r,seq(gifts.length),3)}}
       r.prompt=(f.risky?'Hiểm lộ +5 Mộng Tệ · ':'')+'Đã qua tầng '+r.wins+' · Chọn một phần thưởng hoặc rút lui.'
     }else if(f.kind===9)settle(s,true);
     else {r.offers=offers(r,d,f.kind);r.prompt='Thắng '+C.foes[f.id][0]+' · Chọn một chiến lợi phẩm.'}
@@ -5647,7 +5934,9 @@ function resolve(s){
   }
 }
 function apply(s,act,i,theme,ms,xt){
-  const d=s.dream,r=d.run;
+  let d=s.dream,r=d.run;
+  if(act==='daily')return dailyStart(d);
+  if(r?.daily&&act==='redraw')return false;
   if(!r){
     if(act==='goal'){
       const g=goals(d)[i];if(!g?.[1]||d.claimed?.includes(i))return false;
@@ -5675,6 +5964,30 @@ function apply(s,act,i,theme,ms,xt){
     return false
   }
   r.elapsed+=ms;
+  if(r.phase==='boon'){
+   const b=r.boon;if(!r.endless||!b||b.at!==r.wins||b.claimed!=null)return false;
+   if(act==='giftRoll'){
+    const fee=giftCost(r);if(r.coins<fee)return false;r.coins-=fee;b.rolls++;
+    b.ids=shuffle(r,seq(gifts.length).filter(x=>!b.ids.includes(x)),3)
+   }else if(act==='gift'&&b.ids.includes(i)){
+    const [,,key,n]=gifts[i];b.claimed=i;r.perks??={};r.perks[key]=(r.perks[key]||0)+n;
+    if(key==='energy')r.energy+=n;
+    if(key==='life'){r.hp+=n;r.max+=n}
+    r.phase='choice'
+   }else return false;
+   d.snapshot=null;return true
+  }
+  if(act==='synth'&&r.phase==='map'&&spells[i]){
+    const z=formula(r,i);if(z.learned||!z.ready||r.coins<z.price)return false;
+    r.coins-=z.price;(r.spells??={})[i]=z.lv;d.snapshot=null;mark(r,z.name);return true
+  }
+  if(r.endless&&r.phase==='map'&&['refine','evolve'].includes(act)){
+   const k=act==='evolve'?Math.floor(i/2):i;if(!r.deck.includes(k))return false;
+   const z=evolve(r,k);
+   if(act==='refine'){const fee=refinePrice(r,k);if(z.n||r.coins<fee||!Number.isSafeInteger(r.level[k]+1))return false;r.coins-=fee;learn(r,k)}
+   else{if(z.n<=0)return false;((r.evo??={})[k]??=[0,0])[i%2]++}
+   d.snapshot=null;return true
+  }
   if(act==='shopRoll'&&inShop(r)){const price=shopFee(r);if(r.coins<price)return false;r.coins-=price;r.rolls=(r.rolls||0)+1;r.offers=stockRoom(r,d);d.snapshot=null;return true}
   if(act==='redraw')return redraw(d,r);
   if(act==='rewind'&&canRewind(d)){
@@ -5688,7 +6001,7 @@ function apply(s,act,i,theme,ms,xt){
     let kind=r.endless?route?.kind:r.path[r.step]?.[i];if(!Number.isInteger(kind))return false;
     // Capture the fifth location before entering, but unlock rewind only after confirming the choice.
     if(r.rebirth&&(!r.used||r.cicada===cicadaCost-1))d.snapshot=clone(r);
-    r.trail.push({index:i,kind});r.notes=[];
+    delete r.outcome;delete r.scene;r.trail.push({index:i,kind});r.notes=[];
     if([0,1,9].includes(kind))battle(r,kind,route);
     else {
       if(r.endless){
@@ -5700,7 +6013,9 @@ function apply(s,act,i,theme,ms,xt){
     return true
   }
   if(act==='choice'&&r.phase==='choice'){
+    const decision=r.offers[i]?.key;
     if(i!==-1&&!applyOffer(r,r.offers[i]))return false;
+    if(['stake','scroll','supply','duel','hybrid','vow'].includes(decision))d.snapshot=null;
     if(inShop(r)&&i!==-1){
      const o=r.offers[i];o.left=(o.left??1)-1;if(o.key==='skill'&&r.endless)r.level[o.id]=Math.max(r.level[o.id],o.stockLevel||1);
      d.snapshot=null;
@@ -5711,16 +6026,24 @@ function apply(s,act,i,theme,ms,xt){
       if(r.cicada>=cicadaCost){r.used=false;r.cicada=0}
     }
     if(inShop(r)&&i!==-1)return true;delete r.visitedShop;
+    if(decision==='duel'){battle(r,1);r.fight.challenge=true;return true}
     if(r.hp)next(r);else resolve(s);
     return true
   }
   if(r.phase!=='fight')return false;
   let f=r.fight;
-  if(act==='skill'){if(!useSkill(r,i))return false}
+  if(act==='cancelCast'&&f.charge?.id===i){delete f.charge;log(r,'Hủy tích lực')}
+  else if(act==='cast'&&spells[i]){
+    const z=chargeInfo(r,i);if(z.blocked)return false;
+    f.ap-=z.fee;f.channelTurn=f.turn;
+    if(z.fee===z.left){delete f.charge;(f.cool??={})[i]=z.wait+1;z.cast(r);log(r,z.name+' · '+z.text)}
+    else{f.charge={id:i,paid:z.paid+z.fee};log(r,'Tích lực · '+z.name)}
+  }
+  else if(act==='skill'){if(!useSkill(r,i))return false}
   else if(act==='end')endTurn(r);
   else if(act==='potion'){if(!potion(r))return false;log(r,'Đã uống thuốc.')}
   else if(act==='basic'&&f.ap>=1){
-    f.ap--;if(i)f.shield+=5;else strike(r,Math.max(1,5+f.pow));log(r,i?'Thủ · +5 giáp':'Đánh thường')
+    f.ap--;if(i)f.shield+=5;else strike(r,Math.max(1,5+f.pow+(r.perks?.basic||0)));log(r,i?'Thủ · +5 giáp':'Đánh thường')
   }else return false;
   resolve(s);return true
 }
@@ -5785,7 +6108,7 @@ function landscape(theme){
 // Transient trace exists only during a candidate action. Never stored on the run.
 let trace=null;
 const pathGlyph=['atk','venom','guard','star','pet','time','fire','soul'];
-function sigil(id,level){
+function sigil(id,level){level=Math.min(5,level);
  const a=id/6|0,k=id%6,shade=C.colors[a],wings=[
  'M17 18Q0 0 5 23L16 28Z','M17 19 6 5 4 16 13 30 18 25Z','M18 18Q4 8 3 21L6 31 15 25Z','M18 17 9 6 4 11 16 29 3 22 13 34Z','M18 17Q8 3 3 4L9 22 3 32 16 26Z','M17 18 4 10 8 20 2 22 13 32 17 25Z'][k];
  const wing='<path d="'+wings+'" fill="'+shade+'" fill-opacity=".45" stroke="'+shade+'"/><path d="M7 15L16 22 9 26" fill="none" stroke="'+shade+'"/>';
@@ -5828,7 +6151,7 @@ function duelHud(r,enemy,statuses){
  const f=r.fight,t=enemy?C.foes[f.id][0]+(f.kind===9?' · '+(f.stage===2?'II':'I'):f.kind===1?' · Tinh anh':''):C.roles[r.role][0];
  const u=enemy?f:r;
  return '<div><b>'+t+'</b><div class="duel-hp">'+glyphR('hp')+u.hp+' / '+u.max+'</div>'+bar(u.hp,u.max,enemy?'dm-enemybar':'')+
- '<div class="duel-numbers">'+glyphR('guard')+(enemy?f.guard:f.shield)+'　'+glyphR('atk')+(enemy?attack(f):Math.max(1,5+f.pow))+(enemy?'':'　'+glyphR('qi')+f.ap)+'</div>'+statuses+'</div>'
+ '<div class="duel-numbers">'+glyphR('guard')+(enemy?f.guard:f.shield)+'　'+glyphR('atk')+'ATK '+(enemy?attack(f):Math.max(1,5+f.pow+(r.perks?.basic||0)))+(enemy?'':'<span class="u-energy">'+many(Math.min(8,Math.max(0,f.ap)),()=>'<i></i>')+' '+f.ap+'</span>')+'</div>'+statuses+'</div>'
 }
 function patchTree(a,b){
  if(!a.isEqualNode(b)){
@@ -5842,11 +6165,11 @@ function patchTree(a,b){
 }
 function updateView(el,html,r){
  const key=r?.phase==='fight'?[r.role,r.theme,r.fight.id,r.wins].join('/'):'';
- if(key&&key===el.dataset.duel&&el.firstElementChild){
+ if(key&&key===el.dataset.dmDuel&&el.firstElementChild){
   const tmp=document.createElement('template');tmp.innerHTML=html;
   patchTree(el.querySelector(".dm-world"),tmp.content.firstElementChild)
  }else el.innerHTML=html;
- el.dataset.duel=key
+ el.dataset.dmDuel=key
 }
 function duelFx(el,x,action,id,r){
  if(action==='rewind'){Motion.show(glyphR('time')+'Xuân Thu Thiền · Trọng sinh',el,'rm-rewind');return}
@@ -5856,14 +6179,14 @@ function duelFx(el,x,action,id,r){
   if(f.hp<=0)Motion.show('<span class="duel-fall">'+figure(f.id)+'</span> Hạ '+C.foes[f.id][0]+' · '+x.hit+' HP',el,'rm-victory');
   return
  }
- const calm=Motion.calm(),school=action==='skill'?id/6|0:-1;
+ const calm=Motion.calm(),school=action==='skill'?id/6|0:action==='cast'?spells[id][1]/6|0:-1;
  const kind=school<0?'atk':pathGlyph[school];
  if(f.stage!==old.stage)Motion.show(glyphR('fire')+'Mộng chủ · Thế II',arena,'rm-break');
  const labels=(damage,heal,block,gain)=>[['hp',-damage],['heal',heal],['guard',gain],['guard',-block]].filter(([,n])=>n).map(([k,n])=>'<b>'+glyphR(k)+(n>0?'+':'')+n+'</b>').join('');
  const left=labels(x.loss,x.heal,x.block,Math.max(0,f.shield-old.shield));
- const right=labels(x.hit,x.drain,x.guard,Math.max(0,f.guard-old.guard+x.guard));
+ const right=(x.hits||[]).map(([hit,shield])=>labels(hit,0,shield,0)).join('')+labels(0,x.drain,0,Math.max(0,f.guard-old.guard+x.guard));
  const host=arena.querySelector('.duel-events');
- const spell=action==='skill'&&(x.hit||x.guard||f.venom>old.venom||f.weak>old.weak||f.stun>old.stun);
+ const spell=(action==='skill'||action==='cast')&&(x.hit||x.guard||f.venom>old.venom||f.weak>old.weak||f.stun>old.stun);
  const animated=!calm&&(spell||x.hit||x.guard||x.loss||x.block);
  const path=['M5 76Q62 28 96 20L80 34Q54 36 5 76','M10 44Q24 4 39 48T79 48L95 31 83 56Q51 97 35 54Z','M12 56L33 19 72 21 91 58 42 81Z','M3 67L61 34 90 7 79 42 59 41Z','M7 75L39 21 54 44 71 9 94 57 50 80Z','M7 44 86 16 55 40 92 44 10 69 37 47Z','M5 47Q23 64 56 9L54 36 93 17Q88 91 5 47','M7 81Q9 21 62 26L84 7 90 48Q77 86 56 61L48 85 39 56Z'][Math.max(0,school)];
  host.innerHTML='<div>'+left+(f.pets>old.pets?glyphR('pet')+'+'+(f.pets-old.pets):'')+'</div><div>'+right+(f.bleed>old.bleed?glyphR('hp')+'+'+(f.bleed-old.bleed)+' chảy máu':'')+(f.venom>old.venom?glyphR('venom')+'+'+(f.venom-old.venom):'')+'</div>'+
@@ -5907,7 +6230,29 @@ function figure(id,hero=false){
     else art+=p('M123 90L155 44 186 57 189 84 174 102ZM152 57L130 88 181 80 135 85Z',color);
     if(boss)art+=p('M73 62Q23 61 10 28L21 63 9 59 50 102 58 77 71 73Z M112 62Q158 31 179 36L157 48 180 44 141 82Z','#28343d',color);
   }
-  if(!beast)art+=costume(id,hero,color,p);
+  if(hero||!beast&&id!==8){
+   const hair=['#161c2a','#282338','#243334','#13232b'][id%4];
+   art=p('M87 56C36 42 65 102 17 102Q34 120 65 108Q68 132 32 149Q77 149 100 107L121 64Z',hair,color,1.4)+
+   p('M85 82Q40 90 25 130L57 136 76 120Q69 144 50 161Q91 183 145 161L126 121 158 130Q171 121 166 97L121 84Z','#142433',color,2)+
+   p('M92 82L75 101 105 136 122 91 107 80M59 109Q39 131 27 121L23 137 56 142 73 116M116 154L125 99 130 146 146 160 129 163Z',color)+
+   p('M85 92Q107 107 120 95L104 120Z','#f2ebd4')+
+   p('M72 116L124 111 125 121 74 127Z M94 123L80 158 98 143 108 166 111 123Z','#98443a','#ffce7d',2)+
+   p('M76 160L76 177 53 177Q52 170 65 168L64 161M116 161L121 177H143Q145 169 130 168L130 158','#10202b',color)+
+   '<ellipse cx="101" cy="57" rx="36" ry="35" fill="#f2c5a3" stroke="#382334" stroke-width="2"/>'+
+   p('M67 75Q46 34 82 22Q79 -1 103 6Q115 9 110 22Q150 22 141 68L126 43Q94 72 77 63L92 49Q75 58 67 75Z',hair,color,2)+
+   p('M89 18L123 12 122 17 84 24Z M73 43Q90 25 117 31L109 35Q87 34 73 43Z',color)+
+   p('M91 67L100 69M119 67L128 65M104 82Q111 86 118 80','none','#452436',2)+
+   '<ellipse cx="96" cy="72" rx="3.5" ry="5" fill="#241c29"/><ellipse cx="124" cy="70" rx="3" ry="5" fill="#241c29"/><circle cx="95" cy="70" r="1.4" fill="white"/><circle cx="123" cy="68" r="1.4" fill="white"/><circle cx="101" cy="120" r="5" fill="#ffe0a0"/>'+
+   p(id%3===0?'M141 128L173 34 185 20 184 40 149 127ZM137 96L166 108 164 113 135 101Z':id%3===1?'M148 167L168 61Q142 39 170 18Q194 37 174 61L153 168ZM168 33L162 44 171 52 178 43Z':'M151 115Q115 62 159 45Q203 49 193 91L151 115ZM152 99L146 67 160 87 181 71Z',color,'#fff0c7',1.4)+
+   '<circle cx="150" cy="108" r="8" fill="#efc09a" stroke="#583334"/>';
+  }
+  if((id>=6||!hero)&&!beast){
+   const crest=['M48 46Q72 39 96 14Q123 37 154 44Q108 39 48 46Z','M70 35L64 10 88 24 101 3 118 25 134 11 126 33Z','M67 74Q42 28 85 15Q125 2 143 48Q103 16 67 74Z','M61 41L30 13Q74 19 80 33L114 29 141 10 137 36Z'][id%4];
+   art+=p(crest,'#263844',color,2)+p('M84 76Q110 84 131 73L122 91 100 96Z','#183242',color);
+   if(id%2)art=p('M70 74Q26 26 8 56Q36 52 19 149Q54 132 73 99Z','#4a2733',color)+art
+  }
+  if(!beast&&!hero&&id===8)art+=costume(id,hero,color,p);
+  if(!hero&&boss)art='<circle cx="95" cy="87" r="78" fill="none" stroke="'+color+'" stroke-width="4" opacity=".6" stroke-dasharray="7 6"/>'+art;
   if(!hero&&id===9)art=many(5,i=>'<g transform="rotate('+i*22+' 60 109)">'+p('M78 110Q19 108 7 22Q47 40 78 110Z','#5c484d',color)+'</g>')+art;
   if(!hero&&id===15)art+=p('M56 98 81 109 55 105 M77 84 96 98 70 92 M107 63 115 85 98 64','#f9ce83');
   return '<svg class="dm-figure" aria-hidden="true" viewBox="0 0 200 190"><ellipse cx="98" cy="175" rx="73" ry="7" fill="#041018" opacity=".65"/>'+art+'</svg>'
@@ -5917,7 +6262,21 @@ const flex=(...a)=>'<div class="dm-flex">'+a.join('')+'</div>';
 const details=(label,body)=>'<details class="dm-details"><summary>'+label+'</summary>'+body+'</details>';
 let chosen=0,lastStamp=0,activated=0,frame=0;
 // {n} marks a direct hit's base value. {+} appends the rank bonus to a multiplier.
-const ranks=['','I','II','III'],rankBonus=l=>l-1;
+const ranks=new Proxy(['','I','II','III','IV','V','VI','VII','VIII','IX','X'],{get:(a,k)=>a[k]??String(k)}),rankBonus=l=>l-1;
+const refinePrice=(r,id)=>5+Math.ceil(2*Math.sqrt(r.level[id]))+Math.floor(r.wins/25);
+function evolve(r,id){
+ const [a,b]=r.evo?.[id]||[0,0],n=Math.floor(r.level[id]/5)-a-b;
+ const [key,amount]=traits[id]||['hit',2],secondary=['bleed','venom','shield','counter','pets','carry','guard','soul'][id/6|0],next=secondary===key?(key==='shield'?'counter':'shield'):secondary;
+ return {a,b,n,key,amount,next,desc:(traitNames[key]||'sát thương mỗi đòn'),alt:traitNames[next]||'thú'}
+}
+function ascendView(r){
+ if(!r.endless||r.phase!=='map')return '';
+ return details('Nâng cổ · Tiến hóa '+r.deck.reduce((n,k)=>n+evolve(r,k).n,0),'<div class="dm-grid">'+r.deck.map(id=>{
+ const l=r.level[id],z=evolve(r,id),fee=refinePrice(r,id);
+ return '<div class="es-card">'+sigil(id,l)+'<strong>'+skills[id][0]+' '+ranks[l]+'</strong><small>'+skillText(id,l)+'<br>Tiến hóa · '+z.desc+' × '+z.a+' · '+z.alt+' × '+z.b+'</small>'+
+ (z.n?btn('evolve',id*2,z.desc+' '+z.a*z.amount+' → '+(z.a+1)*z.amount)+btn('evolve',id*2+1,z.alt+' '+z.b+' → '+(z.b+1)):btn('refine',id,delta(id,l,l+1,true)+' · '+fee+' Mộng Tệ','',r.coins<fee))+'</div>'
+ }).join('')+'</div>')
+}
 const direct=id=>skills[id][3].includes('{');
 function skillText(id,l){
   const plus=rankBonus(l);
@@ -5928,14 +6287,14 @@ function costLine(id){
   const [,ap,cd]=skills[id];
   return ap+' chân nguyên · '+(cd?'Nghỉ '+cd+' lượt':'Dùng lại lượt sau')
 }
-function delta(id,l,to=l+1){
-  if(l>=C.maxLevel)return 'Đã đạt bậc III';
-  let n=to-l;
+function delta(id,l,to=l+1,inf=false){
+  if(!inf&&l>=C.maxLevel)return 'Đã đạt bậc III';
+  let n=rankBonus(to)-rankBonus(l);
   return '→ '+ranks[to]+' · '+growth(id,n)+(id===37&&l===1?' và +2 giáp do tự tính vào số cổ đã nâng':'')
 }
 function tiers(id,l){
   return '<div class="dm-tiers"><b>'+skills[id][0]+' · '+C.schools[Math.floor(id/6)]+' đạo</b><small>'+costLine(id)+'</small>'+
-    [1,2,3].map(v=>'<p class="'+(v===l?'dm-current':'')+'"><b>'+ranks[v]+'</b> '+skillText(id,v)+'</p>').join('')+'</div>'
+    (l>3?[l-1,l,l+1]:[1,2,3]).map(v=>'<p class="'+(v===l?'dm-current':'')+'"><b>'+ranks[v]+'</b> '+skillText(id,v)+'</p>').join('')+'</div>'
 }
 const glossary='Mỗi đòn của cổ cộng lực và di vật, tối thiểu 1 trước giáp. Xuyên giáp bỏ qua giáp địch. Thưởng theo bậc của cổ hỗ trợ áp dụng sau hiệu ứng gốc, không kích hoạt di vật lần hai. Chỉ số gốc chưa tính di vật.';
 const schools=['Gây chảy máu rồi kích nổ hoặc hồi HP.','Tích độc để đánh xuyên giáp hoặc hồi HP.','Tăng lực, tích giáp và phản đòn.','Đọc ý định để chặn hoặc đổi chiêu địch.','Gọi thú tấn công cuối lượt.','Điều chỉnh hồi chiêu, lượt và chân nguyên.','Tận dụng giáp, bậc cổ và số lưu phái.','Tích hồn để triệu hồi, gây sát thương hoặc chữa trị.'];
@@ -5975,24 +6334,24 @@ function preview(r,id,l){
 }
 function combatHelp(r,id){
   let l=r.level[id];
-  return tiers(id,l)+'<b>Nếu dùng ngay · thay đổi chính</b>'+
-    [l,l+1].filter(v=>v<=3).map(v=>'<p>'+ranks[v]+' · '+(preview(r,id,v)||'Chỉ áp dụng hiệu ứng ghi trên cổ')+'</p>').join('')+
+  const z=evolve(r,id);return tiers(id,l)+(z.a||z.b?'<p>Tiến hóa · +'+z.a*z.amount+' '+z.desc+' · +'+z.b+' '+z.alt+'</p>':'')+'<b>Nếu dùng ngay · thay đổi chính</b>'+
+    [l,l+1].filter(v=>r.endless||v<=3).map(v=>'<p>'+ranks[v]+' · '+(preview(r,id,v)||'Chỉ áp dụng hiệu ứng ghi trên cổ')+'</p>').join('')+
     '<p>'+glossary+'</p>'+dictionary
 }
 function offerView(r,o,i,kind){
   const key=o.key,id=o.id,up=['train','upgrade'].includes(key);
   let desc=esc(o.text),info='';
   if(up||['skill','trade','blood','fuse'].includes(key)){
-    const from=up?r.level[id]:0,l=up?Math.min(3,from+(kind===5&&r.role===3?2:1)):key==='fuse'?3:o.stockLevel||1;
+    const from=up?r.level[id]:0,l=up?Math.min(r.endless?Number.MAX_SAFE_INTEGER:3,from+(kind===5&&r.role===3?2:1)):key==='fuse'?3:o.stockLevel||1;
     desc=(up||key==='skill'?'':esc(o.text)+'<br>')+'<b>'+skills[id][0]+' '+(up?ranks[from]+' → ':'')+ranks[l]+'</b><small>'+costLine(id)+'</small>'+skillText(id,l)+
-      (up?'<small>'+delta(id,from,l)+'</small>':l<3?'<small>'+delta(id,l)+'</small>':'');
+      (up?'<small>'+delta(id,from,l,r.endless)+'</small>':l<3?'<small>'+delta(id,l)+'</small>':'');
     info=tiers(id,l)+'<p>'+glossary+'</p>'+dictionary
   }else if(['keepsake','personal','relic','curse','aid'].includes(key)){
     const [name,text]=C.relics[id];
     desc=(key==='keepsake'?'':esc(o.text)+'<br><b>'+name+'</b> · ')+text;
-    info='<b>'+name+'</b><p>'+text+'</p>'+(key==='curse'?'<p>Mộng chủ thêm 12 HP và 2 lực.</p>':'')+dictionary
+    info='<b>'+name+'</b><p>'+text+'</p>'+resonance(r,id)+(key==='curse'?'<p>Mộng chủ thêm 12 HP và 2 lực.</p>':'')+dictionary
   }else if(key==='heal'||key==='rest')desc='Hồi '+Math.min(r.max-r.hp,Math.ceil((key==='heal'?id:12)*(r.hard===2?.7:r.hard?.8:1))+(has(r,11)?2:0))+' HP';
-  const card=btn('choice',i,(up||['skill','trade','blood','fuse'].includes(key)?sigil(id,up?r.level[id]:1):emblem(key==='flask'?14:key==='heal'?13:kind))+'<strong>'+esc(o.name)+(o.left==null?'':o.left?' · Còn '+o.left:' · Hết hàng')+'</strong><span>'+desc+'</span>'+(o.price?'<b>'+o.price+' Mộng Tệ</b>':''),'dm-offer',!canAccept(r,o));
+  const card=btn('choice',i,(up||['skill','trade','blood','fuse'].includes(key)?sigil(id,up?r.level[id]:1):emblem(['keepsake','personal','relic','curse','aid'].includes(key)?(id>=schoolBase?7:id>=originItems?8:6):['gold','cache','stake'].includes(key)?11:key==='flask'?14:key==='heal'?13:kind))+'<strong>'+esc(o.name)+(o.left==null?'':o.left?' · Còn '+o.left:' · Hết hàng')+'</strong><span>'+desc+'</span>'+(o.price?'<b>'+o.price+' Mộng Tệ</b>':''),'dm-offer',!canAccept(r,o));
   return withHelp(card,info||'<b>'+esc(o.name)+'</b><p>'+desc+'</p><p>Thương nhân bán nhiều món. Chặng thường chọn một phương án. Mộng Tệ và thuốc chỉ dùng trong ván.</p>'+dictionary)
 }
 function vista(i){
@@ -6003,14 +6362,14 @@ function vista(i){
 function lobby(d){
   const free=S.market?.period&&d.freePeriod!==S.market.period;
   if(!C.themes[chosen]||(chosen>1&&!d.unlocked.includes('theme'+chosen)))chosen=0;
-  const t=C.themes[chosen];
+  if(d.endless)chosen=0;const t=C.themes[chosen];
   const h=difficulty(d);
-  return guide()+treeView(d)+catalog(d)+wishing(d)+recordView(d)+flex(btn('infinite',0,'Vượt ải',!d.endless?'dm-gold':'',!d.wins),btn('infinite',1,d.wins?'Mộng Cảnh Vô Tận':'Vô Tận · Thắng Thường để mở',d.endless?'dm-gold':'',!d.wins))+
+  return dailyView(d)+guide()+
     (d.endless?'<p>Mỗi trận thắng nhận 1, tinh anh 2, Mộng chủ 3 Mộng Tinh. Hệ số ×'+[1,'1,25','1,5'][h]+' trên tổng, làm tròn đến số nguyên gần nhất. Tinh anh mỗi 5 tầng, Mộng chủ mỗi 10 tầng. Kỷ lục '+(d.depth?.[h]||0)+'.</p>':'')+flex(...modes.map((name,i)=>btn('mode',i,many(i+1,()=>glyphR(i?'fire':'star'))+name,h===i?'dm-gold':'',i>(d.nightWin?2:d.wins?1:0))))+
    '<p class="dm-sub">'+(d.endless?'':('Thắng nhận '+(5+2*h)+' Mộng Tinh · '))+'Thắng Thường mở Ác Mộng, thắng Ác Mộng mở Thiên Kiếp.</p>'+
-   (h?'<p>'+curses[chosen]+'. Hồi phục cơ bản còn '+(h===1?80:70)+'% (làm tròn lên). Đòn đánh thường xuyên được giáp gây thêm 1 độc.'+(h===2?' Mộng chủ đánh thiên lôi +7 mỗi lượt thứ ba, thêm 1 lực nếu ta cạn chân nguyên. Giữ lại 1 hoặc khống chế.':'')+'</p>':'')+'<div class="dm-hero">'+landscape(chosen)+'<div><span class="dm-kicker">MỘNG CẢNH &nbsp; · &nbsp; '+(chosen+1).toString().padStart(2,'0')+'</span>'+
-   '<h3>'+t[0]+'</h3><p>'+t[4]+'</p></div></div>'+
-   flex(...C.themes.map((a,i)=>i<2||d.unlocked.includes('theme'+i)?btn('theme',i,vista(i)+'<b>'+a[0]+'</b>',chosen===i?'dm-gold':''):''),
+   (d.endless?'<div class="dm-hero">'+landscape(6)+'<div><h3>Vô Tận · Bảy cõi luân chuyển</h3><p>Mỗi 10 tầng đổi địa hình, dị biến và gặp Mộng chủ ngẫu nhiên.</p></div></div>':(h?'<p>'+curses[chosen]+'. Hồi phục cơ bản còn '+(h===1?80:70)+'% (làm tròn lên). Đòn đánh thường xuyên được giáp gây thêm 1 độc.'+(h===2?' Mộng chủ đánh thiên lôi +7 mỗi lượt thứ ba, thêm 1 lực nếu ta cạn chân nguyên. Giữ lại 1 hoặc khống chế.':'')+'</p>':'')+'<div class="dm-hero">'+landscape(chosen)+'<div><span class="dm-kicker">MỘNG CẢNH &nbsp; · &nbsp; '+(chosen+1).toString().padStart(2,'0')+'</span>'+
+   '<h3>'+t[0]+'</h3><p>'+t[4]+'</p></div></div>')+
+   flex(...C.themes.map((a,i)=>d.endless?'':i<2||d.unlocked.includes('theme'+i)?btn('theme',i,vista(i)+'<b>'+a[0]+'</b>',chosen===i?'dm-gold':''):''),
     '<span class="dm-currency">'+emblem(10)+d.tickets+' Mộng Thạch &ensp;'+emblem(11)+d.crystals+' Mộng Tinh</span>')+
    '<h4>Chọn thân phận</h4>'+flex(btn('swapHeroes',0,'Đổi nhân vật · '+rerollPrice(d)+' Mộng Tinh','',d.crystals<rerollPrice(d)),'Còn '+d.crystals+' Mộng Tinh')+'<p class="dm-sub">'+(free?'Ván đầu phiên miễn phí. Lượt mới mỗi 6 giờ (UTC+7).':d.tickets?'Đã dùng lượt miễn phí. Ván tiếp theo tốn 1 Mộng Thạch.':'Chờ phiên mới hoặc nhập định đủ 30 phút để tích thêm 1 Mộng Thạch.')+' Ván đang chơi tự lưu sau mỗi lựa chọn.</p>'+
    '<div class="dm-grid">'+options(d).map(id=>{
@@ -6033,27 +6392,33 @@ function guide(){
   ['Hiệu ứng Cổ Trùng',glossary+dictionary],
   ['Di vật','Di vật tự kích hoạt trong ván, không cộng dồn bản trùng.'+rows(C.relics,([k,v])=>'<b>'+k+'</b> · '+v)],
   ['Sự kiện','Kỳ ngộ có thể liên quan đến thân phận hoặc bản đồ. Chọn một phương án hoặc rời đi. Manh mối khiến Mộng chủ mất 15 HP và yếu 2 lượt đầu. Lấy thêm manh mối nhận 6 Mộng Tệ. Lời nguyền tăng 12 HP và 2 lực cho Mộng chủ.'],
-  ['Bản đồ','Mỗi ván có 12 chặng. Bấm một điểm sáng hoặc tên đường đi bên dưới. Dấu hỏi che các chặng xa. Lửa trại giúp hồi phục, lấy thuốc hoặc ôn luyện. Thương nhân chỉ bán một món mỗi lần ghé.'+rows(C.themes,(t,i)=>'<b>'+t[0]+'</b> · '+t[4]+' Mộng chủ '+t[6]+' có '+(C.foes[i+15][2]+lordPower[i])+' công cơ bản, '+(i===6?16:10)+' giáp và '+(i===0?1:i===2?3:2)+' thú.')],
+  ['Bản đồ','Mỗi ván có 12 chặng. Bấm một điểm sáng hoặc tên đường đi bên dưới. Dấu hỏi che các chặng xa. Lửa trại giúp hồi phục, lấy thuốc hoặc ôn luyện. Mua đến khi hết hàng hoặc hết Mộng Tệ. Đổi hàng tăng phí mỗi lần. Rời quầy để đi tiếp.'+rows(C.themes,(t,i)=>'<b>'+t[0]+'</b> · '+t[4]+' Mộng chủ '+t[6]+' có '+(C.foes[i+15][2]+lordPower[i])+' công cơ bản, '+(i===6?16:10)+' giáp và '+(i===0?1:i===2?3:2)+' thú.')],
   ['Mở khóa','Hai cõi đầu có sẵn. Ở sảnh, dùng Mộng Tinh để mở từng cõi còn lại ('+C.themeCost+' mỗi cõi), hai thân phận ('+C.roleCost+') hoặc thêm tám bí cổ vào kho thưởng ('+C.skillCost+'). Mở khóa được giữ qua các ván.'],
-  ['Nâng cấp','Ôn luyện hoặc chọn cổ tại lò để lên một bậc, tối đa III. Luyện cổ sư tăng hai bậc tại lò. Hợp luyện cần ít nhất bốn cổ, tiêu hai cổ cuối bộ để nhận một cổ mới bậc III.<br>Cổ tấn công tăng mỗi bậc 1 sát thương mỗi đòn trực tiếp. Cổ hỗ trợ tăng chỉ số riêng theo bảng từng phái. Ví dụ, Thiết Bì cho 9, 11, 13 giáp và luôn phản 2. Chi phí và thời gian hồi không đổi.'],
+  ['Vô Tận và thử thách','Vô Tận luân chuyển địa hình sau 10 tầng. Mỗi Đại Boss cho 1 nâng cấp và chiến lợi phẩm. Giữ nửa chân nguyên dư làm tròn xuống, tối đa bằng mức hồi cơ bản. Từ tầng 31, mỗi 5 cổ trong lượt kích hoạt phản chấn. Thử thách theo ngày UTC+7 lưu kỷ lục riêng.'],
+  ['Tiến hóa và sát chiêu','Mỗi 5 bậc ở Vô Tận được chọn một nhánh tiến hóa. Luyện sát chiêu trên bản đồ bằng Mộng Tệ, không mất cổ. Nếu thiếu chân nguyên có thể nạp tối đa 2 mỗi lượt. Hủy hoặc hết trận mất phần đã tích. Mỗi lượt chỉ nạp hoặc thi triển một lần.'],
+  ['Nâng cấp','Ôn luyện hoặc chọn cổ tại lò để lên một bậc, tối đa III trong Vượt ải. Luyện cổ sư tăng hai bậc tại lò. Hợp luyện cần ít nhất bốn cổ, tiêu hai cổ cuối bộ để nhận một cổ mới bậc III.<br>Cổ tấn công tăng mỗi bậc 1 sát thương mỗi đòn trực tiếp. Cổ hỗ trợ tăng chỉ số riêng theo bảng từng phái. Ví dụ, Thiết Bì cho 9, 11, 13 giáp và luôn phản 2. Chi phí và thời gian hồi không đổi.'],
   ['Chiến thắng và thất bại','Hạ Mộng chủ chặng 12 để thắng. Khi còn nửa HP trở xuống, Mộng chủ chuyển thế, thêm 6 lực và 10 giáp. Hãy chuẩn bị khống chế hoặc tích độc và chảy máu để xuyên giáp. Hết HP hoặc chủ động kết thúc ván tính là thua. Nếu có Xuân Thu Thiền khi vào ván, bắt đầu với 1 lượt quay về trước lúc chọn địa điểm gần nhất. Sau khi dùng, chốt 5 lựa chọn ở sự kiện hoặc phần thưởng để hồi 1 lượt, tối đa giữ 1. Rời đi, đổi thưởng và chọn đường không tính.'],
   ['Phần thưởng','Thắng trận thường nhận '+C.kill+' Mộng Tệ, cường địch '+C.elite+'. Tệ, thuốc, cổ và di vật chỉ dùng trong ván. Thắng Vượt ải nhận 5 / 7 / 9 Mộng Tinh theo độ khó, danh hiệu và mở ngoại hình tương ứng nếu chưa có. Vượt ải thất bại nhận 1 Mộng Tinh mỗi hai trận thắng, tối thiểu 1 nếu đã thắng trận. Chưa thắng trận nào nhận 0. Vô Tận nhận 1 / 2 / 3 Mộng Tinh mỗi trận thường / tinh anh / Mộng chủ. Nhân tổng với 1 / 1,25 / 1,5 rồi làm tròn. Thua hoặc rút vẫn nhận đủ. Đồ giám ghi lại cổ và địch đã gặp khi kết thúc ván.']
  ];
  return '<details class="dm-details dm-manual"><summary>Hướng dẫn</summary><div>'+sections.map(([name,body],i)=>details((i+1)+'. '+name,'<div class="dm-prose">'+body+'</div>')).join('')+'</div></details>'
 }
 function runHeader(r){
-  return (r.rebirth?'<small>'+cicadaStatus(r)+'</small>':'')+moonText(S.dream,r)+(r.endless?flex('<b>'+payLine(r)+' · Kỷ lục '+Math.max(S.dream.depth?.[r.hard]||0,r.wins)+' · '+r.energy+' chân nguyên/lượt</b>',details('Rút lui',btn('retire',0,'Nhận thưởng và kết thúc'))):'')+'<div class="dm-head"><span><b>'+modes[r.hard||0]+' · '+C.themes[r.theme][0]+'</b><small>'+(r.endless?'Tầng '+(r.step+1):'Chặng '+(r.step+1)+' / '+r.path.length)+' · '+C.roles[r.role][0]+'</small></span>'+
+  return (r.outcome?'<p>'+esc(r.outcome)+'</p>':'')+(r.daily?'<b>Thử thách · Không tốn vé</b>':'')+(r.rebirth?'<small>'+cicadaStatus(r)+'</small>':'')+moonText(S.dream,r)+(r.endless?flex('<b>'+payLine(r)+' · Kỷ lục '+Math.max(S.dream.depth?.[r.hard]||0,r.wins)+' · '+r.energy+' chân nguyên/lượt</b>',r.phase==='boon'?'':details('Rút lui',btn('retire',0,'Nhận thưởng và kết thúc'))):'')+'<div class="dm-head"><span><b>'+modes[r.hard||0]+' · '+C.themes[r.theme][0]+'</b><small>'+(r.endless?'Tầng '+(r.step+1):'Chặng '+(r.step+1)+' / '+r.path.length)+' · '+C.roles[r.role][0]+'</small></span>'+
      '<div class="dm-res"><span>'+emblem(13)+r.hp+'/'+r.max+' HP</span><span>'+emblem(11)+r.coins+' Mộng Tệ</span><span>'+emblem(14)+r.potions+' thuốc</span></div></div>'
 }
 function mapView(r,n){
  if(r.endless){
   const floor=r.wins+1;
-  return '<div class="dm-hero">'+landscape(r.theme)+'<div><h3>Tầng '+floor+' · '+C.places[endlessKind(floor)]+'</h3><p>Từ tầng 10 thêm giáp, 20 thêm thú, 30 thêm độc. Từ tầng 20 Mộng chủ gọi thú mỗi lượt thứ ba nếu không bị yếu hoặc khống chế.</p></div></div>'+
+  return '<div class="dm-hero">'+landscape(r.theme)+'<div><h3>Tầng '+floor+' · '+C.places[endlessKind(floor)]+'</h3><p>'+(r.land?twists[r.land.mod]+' · Đến hết tầng '+(Math.ceil(floor/10)*10)+'<br>'+C.themes[r.theme][4]+' · ':'')+'Từ tầng 10 thêm giáp, 20 thêm thú, 30 thêm độc. Từ tầng 20 Mộng chủ gọi thú mỗi lượt thứ ba nếu không bị yếu hoặc khống chế.</p></div></div>'+
     '<div class="dm-horizon">'+many(5,j=>{const n=floor+j,k=endlessKind(n);return '<span>'+emblem(k)+'<b>'+n+'</b><small>+'+(k===9?3:k===1?2:1)+'</small></span>'})+'</div><div class="dm-grid">'+routesFor(r).map(({kind,id,risk},i)=>{
      const side=id==null;
      const label=side?'Ghé một lần · Không tăng tầng':kind?'Bắt buộc · '+C.places[kind]:risk?'Hiểm lộ · +2 công, +5 giáp':'Đường an toàn';
-     const hint=side?sideHints[kind]:C.foes[id][0]+' · '+((kind===1?C.elite:C.kill)+(risk?5:0)+(has(r,6)?4:0))+' Mộng Tệ và chọn thưởng';
-     return btn('node',i,emblem(kind)+'<strong>'+label+'</strong><span>'+hint+'</span>','dm-offer')
+     const hint=side?sideHints[kind]:C.foes[id][0]+' · '+((kind===1?C.elite:C.kill)+(risk?5:0)+(r.land?.mod===1?4:0)+(has(r,6)?4:0))+' Mộng Tệ và chọn thưởng';
+     let preview='';if(!side){
+       const q=clone(r);battle(q,kind,{kind,id,risk});const f=q.fight;
+       preview='<small>'+glyphR('atk')+intentText(f)+' · '+f.hp+' HP · '+f.guard+' giáp</small>'+(kind===9?'<small>'+C.foes[id][5]+' '+(f.forms||[]).map(x=>forms[x]).join(' · ')+' · Yếu hoặc choáng chặn phản ứng biến thể.</small>':'')
+     }
+     return btn('node',i,emblem(kind)+'<strong>'+label+'</strong><span>'+hint+'</span>'+preview,'dm-offer')
     }).join('')+'</div><p>'+r.deck.map(id=>skills[id][0]+' '+ranks[r.level[id]]).join(' · ')+'</p>'
  }
   let coords=r.path.map((parts,j)=>{
@@ -6074,8 +6439,8 @@ function mapView(r,n){
 }
 function choiceView(r){
   const kind=r.trail.at(-1).kind;
-  return '<div class="dm-hero dm-enter">'+landscape(r.theme)+'<div class="dm-vignette">'+(r.fight?figure(r.fight.id):emblem(kind))+'</div><div><span class="dm-kicker">'+(r.fight?'CHIẾN THẮNG':'CHẶNG '+(r.step+1))+'</span><h3>'+ (r.fight?C.foes[r.fight.id][0]:C.places[kind])+'</h3><p>'+(esc(r.prompt)||'Chọn một phương án trước khi tiếp tục hành trình.')+'</p></div></div>'+
-    (rewardScreen(r)?flex((r.redraws||0)<3?btn('redraw',0,'Đổi thưởng · '+((r.redraws||0)+1)+' Mộng Tinh','',S.dream.crystals<((r.redraws||0)+1)):'Đã hết lượt đổi','Còn '+(3-(r.redraws||0))+' lượt · '+S.dream.crystals+' Mộng Tinh'):'')+
+  return '<div class="dm-hero dm-enter">'+landscape(r.theme)+'<div class="dm-vignette">'+(r.fight?figure(r.fight.id):emblem(r.scene>=firstExtra?r.scene-firstExtra:kind))+'</div><div><span class="dm-kicker">'+(r.fight?'CHIẾN THẮNG':'CHẶNG '+(r.step+1))+'</span><h3>'+ (r.fight?C.foes[r.fight.id][0]:C.places[kind])+'</h3><p>'+(esc(r.prompt)||'Chọn một phương án trước khi tiếp tục hành trình.')+'</p></div></div>'+
+    (!r.daily&&rewardScreen(r)?flex((r.redraws||0)<3?btn('redraw',0,'Đổi thưởng · '+((r.redraws||0)+1)+' Mộng Tinh','',S.dream.crystals<((r.redraws||0)+1)):'Đã hết lượt đổi','Còn '+(3-(r.redraws||0))+' lượt · '+S.dream.crystals+' Mộng Tinh'):'')+
     '<div class="dm-grid">'+r.offers.map((o,i)=>offerView(r,o,i,kind)).join('')+'</div>'+(inShop(r)?flex(btn('shopRoll',0,'Làm mới · '+shopFee(r)+' Mộng Tệ','',r.coins<shopFee(r)),btn('choice',-1,'Rời cửa hàng','dm-gold')):btn('choice',-1,'Rời đi','dm-skip'))
 }
 function bar(n,max,cls=''){return '<div class="dm-bar '+cls+'"><span style="width:'+Math.max(0,Math.min(100,100*n/max))+'%"></span></div>'}
@@ -6090,11 +6455,11 @@ function battleView(r,fx){
    '<div class="dm-line">'+duelHud(r,false,stats)+duelHud(r,true,opp)+'</div><div class="duel-events" aria-live="polite"></div>'+
    '<div class="dm-team">'+figure(r.role,true)+'</div><div class="dm-team dm-enemy '+(boss?'dm-lord':'')+'">'+figure(f.id)+'</div>'+
    '<div class="dm-order"><span>Lượt '+f.turn+' &nbsp;·&nbsp; Ta đi trước</span><b>Địch sắp làm gì?</b><strong>'+glyphR(({a:'atk',d:'heal',g:'guard',v:'venom',s:'pet'})[intent(f)]||'star')+intentText(f)+'</strong></div></div>'+
-   '<div class="dm-tools"><strong>'+emblem(10)+' '+f.ap+' chân nguyên</strong>'+
+   '<div class="dm-tools"><strong>'+emblem(10)+' '+f.ap+' chân nguyên</strong>'+(r.endless?'<small>Hồi '+r.energy+' · Đã trữ '+(f.saved||0)+' · Kết lượt giữ '+bank(r)+'/'+r.energy+'</small>':'')+
     tip('Chỉ số','<b>Ý định và hiệu ứng</b><p>'+glossary+'</p>'+dictionary)+
-    btn('basic',0,'Đánh '+Math.max(1,5+f.pow)+' · 1','',!f.ap)+btn('basic',1,'Thủ 5 · 1','',!f.ap)+
+    btn('basic',0,'Đánh '+Math.max(1,5+f.pow+(r.perks?.basic||0))+' · 1','',!f.ap)+btn('basic',1,'Thủ 5 · 1','',!f.ap)+
     btn('potion',0,emblem(14)+'Hồi '+Math.min(r.max-r.hp,Math.ceil((C.potion+(r.role===2?8+(r.heart||0):0))*(r.hard===2?.7:r.hard?.8:1))+(has(r,11)?2:0))+' HP ('+r.potions+')','',!r.potions||r.hp===r.max)+btn('end',0,'Kết thúc lượt','dm-gold')+'</div>'+
-   '<div class="dm-cards">'+r.deck.map(id=>{
+   (f.pulse?'<small>Phản chấn · '+((f.chain||0)%5)+'/5 cổ trong lượt → địch +'+f.pulse+' giáp, ta mất 1 chân nguyên còn dư và +2 độc nếu địch chưa yếu.</small>':'')+castView(r)+(f.forms?'<small>'+f.forms.map(i=>forms[i]).join(' · ')+' · Làm yếu hoặc choáng để chặn phản ứng.</small>':'')+'<div class="dm-cards">'+r.deck.map(id=>{
      let a=skills[id],school=Math.floor(id/6),cd=f.cd[id],blocked=a[5]&&!a[5](f,r);
      return withHelp(btn('skill',id,'<span class="dm-school">'+sigil(id,r.level[id])+glyphR('qi')+C.schools[school]+' đạo <b>'+a[1]+'</b></span>'+
        '<strong>'+a[0]+' '+ranks[r.level[id]]+'</strong><span>'+skillText(id,r.level[id])+'</span>'+
@@ -6119,8 +6484,8 @@ function footer(d,r){
      '<p>'+C.roles[r.role][4]+' '+C.roles[r.role][5]+' '+C.themes[r.theme][4]+'</p>'+
      '<p>Phối hợp đầu trận · '+(pairings(r).map(a=>a[2]).join(' / ')||'Chưa kích hoạt')+'</p>'+
      r.deck.map(i=>tiers(i,r.level[i])).join('')+
-     r.relics.map(i=>'<p><b>'+C.relics[i][0]+'</b> · '+C.relics[i][1]+'</p>').join('')),
-    guide(),details('Rời ván','<p>Chuyển mục hoặc đóng trang để tiếp tục sau. Tỉnh mộng ngay sẽ kết thúc ván và xóa sức mạnh tạm thời.</p>'+btn('retire',0,'Kết thúc ván này','dm-red')))
+     resonance(r)+r.relics.map(i=>'<p>'+emblem(i>=schoolBase?7:i>=originItems?8:6)+'<b>'+C.relics[i][0]+'</b> · '+C.relics[i][1]+'</p>').join('')),
+    guide(),r.daily?'':dailyView(d),details('Rời ván','<p>Chuyển mục hoặc đóng trang để tiếp tục sau. Tỉnh mộng ngay sẽ kết thúc ván và xóa sức mạnh tạm thời.</p>'+btn('retire',0,'Kết thúc ván này','dm-red')))
 }
 function render(el){
   tipNo=0;
@@ -6128,10 +6493,16 @@ function render(el){
   if(!lastStamp)lastStamp=performance.now();
   let fx='';
   let html;
-  if(!r)html=d.summary&&d.history[0]?ending(d.history[0]):lobby(d);
+  const page=document.body.dataset.screen;
+  if(['gallery','records','tree'].includes(page)){
+   const body=page==='tree'?treeView(d):page==='records'?recordView(d):catalog(d)+wishing(d);
+   html=(r?'<p>Ván đang chơi được giữ nguyên. Kết thúc ván để thay đổi bộ khởi đầu và nhận thưởng.</p><button class="b" data-hop="dream">Về ván</button>':'')+body.replace('<details ','<details open ')
+  }
+  else if(!r)html=d.summary&&d.history[0]?ending(d.history[0]):lobby(d);
   else if(r.phase==='fallen')html='<div class="dm-hero dm-enter">'+landscape(r.theme)+'<div><h3>Hơi thở cuối</h3><p>Xuân Thu Thiền có thể đưa ngươi về lúc chọn địa điểm. Sau khi dùng, chốt 5 lựa chọn để hồi lại.</p></div></div>'+flex(btn('rewind',0,'Trọng sinh','dm-gold'),btn('finish',0,'Tỉnh mộng'));
-  else html=runHeader(r)+(r.phase==='map'?mapView(r,el.clientWidth<530?3:4):r.phase==='fight'?battleView(r,fx):choiceView(r))+footer(d,r);
+  else html=runHeader(r)+ascendView(r)+recipeView(r)+(r.phase==='boon'?giftView(r):r.phase==='map'?mapView(r,el.clientWidth<530?3:4):r.phase==='fight'?battleView(r,fx):choiceView(r))+footer(d,r);
   updateView(el,'<div class="dm-world">'+html+'</div>',r);
+  if(r&&['gallery','records','tree'].includes(page))for(const b of el.querySelectorAll('button[data-dm]'))if(!['pickRole','heroTab'].includes(b.dataset.dm))b.disabled=true;
   el.onchange=e=>{const k=e.target.dataset.filter;if(k!=null){filters[+k]=e.target.value;catalogOpen=true;render(el)}};
   el.onclick=e=>{
     let target=e.target.closest('button[data-dm]');
@@ -6145,8 +6516,10 @@ function render(el){
     treeOpen=action==='improve';
     if(action==='theme'){chosen=i;render(el);return}
     if(!Number.isInteger(i)||now-activated<120)return;
+    if(['shopRoll','giftRoll'].includes(action)&&!confirm('Dùng '+(action==='shopRoll'?shopFee(r):giftCost(r))+' Mộng Tệ để đổi '+(action==='shopRoll'?'hàng tại quầy':'ba lựa chọn Đại Boss')+'?'))return;
+    if(action==='choice'&&['trade','fuse','sac','supply'].includes(r?.offers?.[i]?.key)&&!confirm('Xác nhận mất '+r.deck.slice(r.offers[i].key==='fuse'?-2:-1).map(id=>skills[id][0]).join(' và ')+'?'))return;
     let ms=r?Math.round(Math.max(0,Math.min(now-lastStamp,C.maxActiveGap))):0;
-    const events=r?.phase==='fight'?{old:clone(r.fight),f:r.fight,heal:0,loss:0,guard:0,block:0,drain:0,hit:0}:null;
+    const oldRelics=r?.relics.length||0;const events=r?.phase==='fight'?{old:clone(r.fight),f:r.fight,heal:0,loss:0,guard:0,block:0,drain:0,hit:0}:null;
     let ok=World.tx('Mộng Cảnh · '+target.textContent.trim().slice(0,36),()=>{
       trace=events;try{if(S.dream.serial!==serial||!apply(S,action,i,chosen,ms,typeof xtOn==='function'&&xtOn()))return false;
       S.dream.serial++;return true}finally{trace=null}
@@ -6155,7 +6528,8 @@ function render(el){
       activated=lastStamp=now;
       World.refresh();
       if(frame===token)render(el);
-      if(action==='draw')Motion.show(glyphR('star')+esc(S.dream.drawResult),el.querySelector('.dm-draw'),'rm-break');
+      if(action==='gift')Motion.show(emblem(gifts[i][4])+gifts[i][0],el,'rm-victory');if(action==='synth'||action==='cast')Motion.show(sigil(spells[i][1],5)+(r.fight?.charge?' Tích lực · ':' ')+spells[i][0],el,'rm-break');if(action==='choice'&&r?.relics.length>oldRelics)Motion.show(glyphR('star')+' '+C.relics[r.relics.at(-1)][0],el,'rm-break');
+      if(action==='evolve'||action==='refine')Motion.show(glyphR('star')+' Đã nâng cổ',el,'rm-break');if(action==='draw')Motion.show(glyphR('star')+esc(S.dream.drawResult),el.querySelector('.dm-draw'),'rm-break');
       duelFx(el,events,action,i,r);
       if(!['basic','skill','end','potion'].includes(action)||!S.dream.run?.fight){
         if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:'instant'})
@@ -6163,6 +6537,7 @@ function render(el){
     }
   }
 }
+window.DreamArt={figure,landscape};
 return {init,render};
 })();
 
@@ -6537,7 +6912,7 @@ window.Inventory=(()=>{
    coin('money','Nguyên Thạch',m.balance,'Nhập định, Phường Thị','Mua hàng, đấu giá và đầu tư thương đội');
    coin('ticket','Mộng Thạch',d.tickets,'Nhập định','Mở thêm ván Mộng Cảnh');
    coin('crystal','Mộng Tinh',d.crystals,'Tỉnh mộng','Mở nội dung Mộng Cảnh');
-   coin('dreamcoin','Mộng Tệ',d.run?.coins,'Trong mộng','Chỉ tiêu trong ván này');
+   add('Trong ván','dreamcoin','Mộng Tệ',d.run?.coins,'Không chuyển ra ngoài','Mộng Cảnh','Chỉ tiêu trong ván này');
    coin('refresh','Lượt đổi phiên',m.refreshes,'Nhập định','Đổi phiên chợ');
    if(Bazaar.sim?.nightPasses)coin('night','Tín vật Hắc Thị',Bazaar.sim.nightPasses(m),'Nhập định và phiên thế giới','Dùng tại Hắc Thị khi đủ danh vọng, ưu tiên lượt miễn phí');
    for(const r of RS)add('Tài nguyên',r.id,r.n,s.gu.res[r.id],r.d,'Cổ trùng, Phúc Địa, Bí Cảnh, chợ','Xây dựng, mua bán, tăng '+r.b+'% tỷ lệ đột phá đại cảnh giới');
@@ -6578,10 +6953,20 @@ window.Inventory=(()=>{
    if(order.selectedIndex)rows.sort((a,b)=>order.selectedIndex===1?a.name.localeCompare(b.name,'vi'):b.q-a.q);
    el.querySelector('.ivCount').textContent=rows.length+' / '+all.length+' loại · Chỉ tính vật phẩm đã vào kho';
    const grid=el.querySelector('.ivGrid'),expanded=new Set([...grid.querySelectorAll('details[open]')].map(d=>d.dataset.item));
-   const html=rows.map(x=>{
+   const grouped=new Map();
+   for(const x of rows){
+    const key=['Đan dược','Pháp khí','Cổ trùng'].includes(x.group)?x.name.split(' · ')[0]:x.k;
+    const list=grouped.get(key)||[];list.push(x);grouped.set(key,list)
+   }
+   const itemCard=x=>{
      const glow=seen&&x.q>(seen[x.k]||0),rare=/Cực hiếm|Tiên phẩm/.test(x.grade)?2:/Hiếm|Khoáng/.test(x.grade)?1:0;
-     const target=({'Cổ trùng':'gu','Vật liệu rèn':'fg','Trang bị':'fg','Tiên vật':'tc','Tiên Cổ':'tc','Phúc Địa':'farm','Tài nguyên':'nt'})[x.group];
+     const target=({'Cổ trùng':'gu','Vật liệu rèn':'fg','Trang bị':'fg','Tiên vật':'tc','Tiên Cổ':'tc','Phúc Địa':'farm','Nông sản':'farm','Tài nguyên':'nt'})[x.group];
      return '<article class="iv-r'+rare+'"><details data-item="'+esc(x.k)+'" '+(expanded.has(x.k)?'open':'')+'><summary><figure>'+x.pic+'</figure><h3>'+esc(x.name)+' <em>× '+nf(x.q)+'</em></h3><b>'+esc(x.grade)+'</b>'+(glow?'<small>+ '+nf(x.q-(seen[x.k]||0))+'</small>':'')+'</summary><p>'+esc(x.usage)+'</p><small>Nguồn · '+esc(x.origin)+'</small>'+(target?'<button class="b" data-world-go="'+target+'">Tới nơi dùng</button>':'')+(window.Estate?.useButton(x.k)||'')+(window.Estate?.link(x.k,'sell')||'')+'</details>'+x.action+'</article>'
+   };
+   const html=[...grouped].map(([key,list])=>{
+    if(list.length===1)return itemCard(list[0]);
+    const id='group-'+key;
+    return '<article class="u-stack"><details data-item="'+esc(id)+'" '+(expanded.has(id)?'open':'')+'><summary><figure>'+list[0].pic+'</figure><h3>'+esc(key)+' × '+nf(list.reduce((q,x)=>q+x.q,0))+'</h3><b>'+list.length+' bậc · Xem từng bậc</b></summary>'+list.map(itemCard).join('')+'</details></article>'
    }).join('')||'<p>Không tìm thấy vật phẩm.</p>';
    seen=Object.fromEntries(all.map(x=>[x.k,x.q]));
    if(grid.last!==html){grid.innerHTML=html;grid.last=html}
@@ -6739,7 +7124,7 @@ function shop(){
   Object.entries(C.shop).map(([kind,goods],i)=>'<h3>'+['Đạo Tràng','Ánh linh','Tiểu cảnh Phúc Địa'][i]+'</h3><div class="shelf113">'+Object.entries(goods).map(([key,[name,price,rgb]])=>{
     const have=c[['scenes','auras','ownedDecor'][i]].includes(key),on=kind==='decor'?c.decor.includes(key):c[kind]===key;
     const art=kind==='aura'?'<i style="--t:'+(rgb||'100,120,125')+'"></i>':window.Art?.preview?.(kind+':'+key)||'';
-    return '<button class="b" data-fashion="'+kind+':'+key+'" '+(on&&i!==2?'disabled':'')+'>'+art+'<b>'+name+'</b><small>'+(on?(i===2?'Thu lại':'Đang dùng'):have?'Sử dụng':icon('money')+price)+'</small></button>';
+    return '<div class="u-look-item"><button class="b" data-preview="'+kind+':'+key+'">'+art+'<b>'+name+'</b><small>Thử trước</small></button><button class="b" data-fashion="'+kind+':'+key+'" '+(on&&i!==2?'disabled':'')+'><small>'+(on?(i===2?'Thu lại':'Đang dùng'):have?'Sử dụng':icon('money')+price)+'</small></button></div>';
   }).join('')+'</div>').join('')+'</details>';
 }
 function equip(kind,key){
@@ -6825,7 +7210,7 @@ return {init,observe,persist,tx,money,study,summary,elapsed,anchor,icon,shop,jou
 ;
 window.Estate=(()=>{
 'use strict';
-const specs=[' đơn bổ sung mỗi phiên','% giảm thời gian khai thác','% tăng lượng thành phẩm','% giảm chu kỳ Linh Hồ','% giảm thời gian cây chín','% tăng sản vật linh thú'];
+const specs=[' đơn bổ sung mỗi phiên','% giảm thời gian khai thác','% tăng lượng thành phẩm','% giảm chu kỳ nuôi thú','% giảm thời gian cây chín','% tăng sản vật linh thú'];
 const tier=s=>Math.floor((Object.values(S.farm.tiles).find(b=>b.t===0&&b.s===s)?.l||0)/5);
 function spec(b){
  const n=Math.floor(b.l/5),amount=b.s===0?n:n*3;
@@ -6865,6 +7250,26 @@ function restore(st,d){
   }
   if(count){f.report={count,merged,refund,estimate};f.pending=refund}
  }
+ // U1. Restore from the original snapshot only. Old ponds used all four materials.
+ const m=st.market;
+ if(!m.u1){
+  let removed=0,nt=0;
+  function refundPond(b){
+   if(b.t!==18)return false;
+   removed++;
+   f.pending+=Number.isSafeInteger(b.paid)&&b.paid>0?b.paid:6*b.l*(b.l+1);
+   if(b.job){nt+=batches[b.job.id]?.[4]||0}
+   return true
+  }
+  for(const [k,b] of Object.entries(f.tiles))if(refundPond(b))delete f.tiles[k];
+  if(f.reserve)f.reserve=f.reserve.filter(b=>!refundPond(b));
+  for(const [i,cost,ins] of [[1,12,{rice:8,lt:3}],[2,24,{rice:10,fruit:4}],[3,32,{fur:6,grain:2}]]){
+    if(!(m.projects>=i))continue;
+    nt+=cost;for(const [id,n] of Object.entries(ins)){const bag=id==='lt'?st.gu.res:st.gu.goods;bag[id]=(bag[id]||0)+n}
+  }
+  m.balance+=nt;m.u1={removed,nt};m.projects=m.projects>=4?4:0
+ }
+ delete m.refill;delete m.irrigate;delete m.stars;
  if(f.pending>0){
   const n=Math.max(0,Math.min(f.pending,...RS.map(r=>stockCap92-(st.gu.res[r.id]||0))));
   for(const r of RS)st.gu.res[r.id]=(st.gu.res[r.id]||0)+n;
@@ -6874,7 +7279,7 @@ function restore(st,d){
 }
 function summary(){
  const {report:r,pending}=S.farm;
- return (S.farm.reserve?.length?'<p>Đang giữ an toàn '+S.farm.reserve.length+' công trình. Tải lại khi có đất trống để bố trí.</p>':'')+(r?'<div class="es-note">Đã chuyển '+(+r.count)+' công trình thành '+(+r.merged)+' Đạo Trường · Hoàn '+(+r.refund-pending)+' mỗi loại vật liệu'+(pending?' · Chờ chỗ trống khi tải lại +'+pending:'')+(r.estimate?' · Ước tính phần thiếu lịch sử vốn':'')+'</div>':'')
+ return ((S.market.u1?.removed||S.market.u1?.nt)?'<small>Đã hoàn vốn · '+S.market.u1.removed+' hồ và '+S.market.u1.nt+' NT cùng vật liệu.</small>':'')+(S.farm.reserve?.length?'<p>Đang giữ an toàn '+S.farm.reserve.length+' công trình. Tải lại khi có đất trống để bố trí.</p>':'')+(r?'<div class="es-note">Đã chuyển '+(+r.count)+' công trình thành '+(+r.merged)+' Đạo Trường · Hoàn '+(+r.refund-pending)+' mỗi loại vật liệu'+(pending?' · Chờ chỗ trống khi tải lại +'+pending:'')+(r.estimate?' · Ước tính phần thiếu lịch sử vốn':'')+'</div>':'')
 }
 const herds={deer:['fur','stag',60,60,1],crane:['milk','bird',240,120,3]};
 const batches={hq:[15,90,2,1,1],tk:[15,240,3,3,2],fish:[18,120,4,1,1],pearl:[18,360,3,4,3]};
@@ -6889,7 +7294,7 @@ const items={
  herbSeed:['Hạt Linh Thảo',2,'Linh Điền'],riceSeed:['Hạt Linh Mễ',2,'Linh Điền'],fruitSeed:['Hạt Huyết Linh Quả',5,'Linh Điền'],lotusSeed:['Hạt Nguyệt Liên',9,'Linh Điền'],compost:['Linh Phì',2,'Giảm 30% thời gian còn lại, một lần mỗi vụ']
 };
 Object.assign(items,{charm:['Nguyệt Bội',22,'Tăng hiệu suất tu vi'],spirit:['Tụ Linh Đan',19,'Tu vi khi nhập định'],ascend:['Phá Cảnh Đan',27,'Tăng tỷ lệ đột phá'],ward:['Hộ Thể Đan',18,'HP trước khi xuất chiến'],rage:['Phá Quân Đan',19,'ATK trước khi xuất chiến'],grain:['Hồi Nguyên Đan',13,'Hồi chân nguyên'],armor:['Lộc Giáp',19,'Tăng HP'],sword:['Hạc Kiếm',25,'Tăng ATK']});
-const crops={herbSeed:['lt',15,2,1],riceSeed:['rice',30,3,1],fruitSeed:['fruit',120,3,2],lotusSeed:['lotus',480,4,4]};
+const crops={herbSeed:['lt',15,2,1],riceSeed:['rice',30,4,1],fruitSeed:['fruit',120,3,2],lotusSeed:['lotus',480,4,4]};
 const name=k=>items[k][0],base=k=>items[k][1],now=()=>Math.max(Math.floor(Bazaar.realNow()),S.market.lastEstateTime||0);
 const bag=k=>legacy.includes(k)?S.gu.res:['hq','tk'].includes(k)?S.fg:(S.gu.goods??={}),qty=k=>bag(k)[k]||0;
 const tiles=()=>Object.entries(S.farm.tiles);
@@ -6928,7 +7333,7 @@ function pic(k){
  return '<svg class="es-pic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#112427" stroke="'+c+'"/><path fill-rule="evenodd" fill="'+c+'" d="'+(shape|| (crops[k]?'M11 26Q7 16 26 8Q36 28 16 31L24 15Z':'M9 30Q18 23 16 11Q6 10 9 21L14 24Q18 24 21 11Q25 6 33 8Q31 20 19 20L17 25Q27 18 32 27Q23 34 15 27Z'))+'"/></svg>'
 }
 function inventory(s,add){
- for(const [k,n] of Object.entries(s.gu.goods||{}))if(Object.hasOwn(items,k))add('Phúc Địa',k,name(k),n,recipes[root(k)]?grades[quality(k)]+' phẩm':'Sản xuất','Phúc Địa · Phường Thị',items[k][2],pic(k))
+ for(const [k,n] of Object.entries(s.gu.goods||{}))if(Object.hasOwn(items,k))add(recipes[root(k)]?(gear[root(k)]?'Pháp khí':'Đan dược'):'Nông sản',k,name(k),n,recipes[root(k)]?grades[quality(k)]+' phẩm':'Sản xuất','Phúc Địa · Phường Thị',items[k][2],pic(k))
 }
 function job(v){
  const j=v.job;
@@ -6962,8 +7367,8 @@ function animal(op,k,id,n,t){
  const b=S.farm.tiles[k];
  if(op==='raise'&&lanes().served.has(k)&&b?.t===17&&!b.job&&Object.hasOwn(herds,id)&&b.l>=herds[id][4]&&n<=capacity(b)){
   const capital=cost(id,n);change(id,-n);const end=t+60000*herds[id][2];
-  b.job={id,n,capital,road:true,start:t,end,from:end,waitFeed:true,food:'feed',feed:0,cycle:Math.round(herds[id][3]*60000*(1-aura(k,20)/100))};
-   if(phase()>=3&&S.market.refill&&qty('feed')>=n)animal('feed',k,'feed',1,t);record('Nuôi '+name(id)+' × '+n);return true
+  b.job={id,n,capital,road:true,start:t,end,from:end,waitFeed:true,food:'feed',feed:0,cycle:Math.round(herds[id][3]*60000*(1-(aura(k,20)+3*tier(3))/100))};
+   record('Nuôi '+name(id)+' × '+n);return true
  }
  if(op==='feed'){
   if(id&&id!=='feed')return false;let total=0;const food='feed';
@@ -6976,7 +7381,7 @@ function animal(op,k,id,n,t){
     if(h.hungry)j.from=Math.max(j.from,t-h.done*h.cycle);
    const v=cost(food,extra*j.n);j.foodCost=v==null||j.feed&&!Number.isFinite(j.foodCost)?null:(j.foodCost||0)+v;j.food=food;j.feed+=extra;change(food,-extra*j.n);total+=extra*j.n
   }
-  if(!total&&phase()>=3&&S.market.refill)return false;
+  
    if(!total)throw Error('Máng đầy, còn thức ăn khác hoặc thiếu '+name(food)+' · '+source(food)+' · Cần 1 mỗi con mỗi kỳ.');
   record('Cho ăn · '+name(food)+' × '+total);return true
  }
@@ -7061,46 +7466,21 @@ function outfit(){
 }
 
 for(const id of Object.keys(recipes))for(let i=1;i<4;i++)items[variant(id,i)]=[items[id][0]+' · '+grades[i]+' phẩm',Math.round(items[id][1]*factor[i]*10)/10,items[id][2]];
-const projects=[
- ['Thủy lợi',12,{rice:8,lt:3},'Tự tưới khi gieo'],
- ['Mở xưởng',24,{rice:10,fruit:4},'Mở ba kỳ quan 3×3 theo cảnh giới'],
- ['Máng liên hoàn',32,{fur:6,grain:2},'Tự nạp Thú lương khi thả hoặc thu'],
- ['Linh hỏa',45,{milk:4,lotus:4},'Thêm 3 điểm phẩm chất']];
 const phase=()=>S.market.projects||0;
 function develop(op,id){
- const m=S.market,p=phase();
- if(op==='toggle'){
-  if(id!=='irrigate'&&id!=='refill'||p<(id==='irrigate'?1:3))return false;
-  m[id]=!m[id];return true
- }
- if(String(p)!==id||!projects[p])return false;
- const [title,c,ins]=projects[p];if(m.balance<c)return false;
- for(const [k,n] of Object.entries(ins))change(k,-n);
- record('Dự án '+title,-c,'Hạ tầng');m.projects=p+1;return true
+ if(op!=='project'||id!=='3'||phase()>=4||S.r<3||S.market.balance<45)return false;
+ change('milk',-4);change('lotus',-4);record('Linh hỏa',-45,'Hạ tầng');S.market.u1??={nt:0,removed:0};S.market.projects=4;return true
 }
 function projectUI(){
- const p=phase(),[title,c,ins,desc]=projects[p]||[];
- return '<details class="es-list" id="e-project"><summary>'+Motion.icon('dao')+' Phát triển Tiên Khiếu · '+p+'/4 · '+(title||'Hoàn thành')+'</summary><div class="es-card"><progress max="4" value="'+p+'"></progress>'+
- (p?btn('toggle','Tự tưới · '+(S.market.irrigate?'Bật':'Tắt'),'','irrigate'):'')+(p>=3?btn('toggle','Tự cho ăn · '+(S.market.refill?'Bật':'Tắt'),'','refill'):'')+
- (!title?'Linh hỏa +3 điểm phẩm chất':'<strong>'+title+' · '+desc+'</strong><p>'+Motion.icon('coin')+S.market.balance+'/'+c+' NT　'+Object.entries(ins).map(([k,n])=>pic(k)+name(k)+' '+qty(k)+'/'+n+(qty(k)<n?link(k):'')).join('　')+'</p>'+btn('project','Đầu tư · '+c+' NT','',p,S.market.balance<c||Object.entries(ins).some(([k,n])=>qty(k)<n)))+'</div></details>'
+ return phase()>=4?'<small>Linh hỏa · +3 điểm phẩm chất</small>':btn('project',S.r<3?'Linh hỏa · Tứ chuyển':'Linh hỏa +3 phẩm chất · 45 NT, 4 Linh Đan Hạc, 4 Nguyệt Liên','','3',S.r<3)
 }
 const effect=l=>6+2*l;
 function aura(k,type){
- if(!k)return 0;
- const [x,y]=k.split(',').map(Number);let high=0;
- for(const [p,b] of tiles())if(b.t===type){const [a,z]=p.split(',').map(Number);if(Math.max(Math.abs(x-a),Math.abs(y-z))<=3)high=Math.max(high,effect(b.l))}
- return high
-}
-function range(k,n,low){
- const [x,y]=k.split(',').map(Number);let d='';
- for(let a=Math.max(0,x-3);a<=Math.min(n-1,x+3);a++)for(let z=Math.max(0,y-3);z<=Math.min(n-1,y+3);z++){
-  d+=low?'M'+(a*70)+' '+(z*70)+'h70v70h-70Z':'M'+(n*36+(a-z)*36)+' '+(30+(a+z)*20)+'l36 20 -36 20 -36 -20Z'
- }
- return '<path data-range="1" d="'+d+'" stroke="#81fad1" fill="#31cb9c" fill-opacity=".17" stroke-opacity=".55" pointer-events="none"/>'
+ let high=0;for(const [,b] of tiles())if(b.t===type)high=Math.max(high,effect(b.l));return high
 }
 function wonder(t){
  const c=['#79ebeb','#ffa56a','#ffc452'][t-19],sig=['M0 -73Q-26 -44 0 -42Q26 -44 0 -73','M-19 -63L-6 -58 0 -67 6 -58 19 -63 10 -43H-10Z','M-16 -44Q-26 -62 -7 -65L-6 -52 4 -77 17 -48 9 -42Z'][t-19];
- return '<path d="M-95 0L0 -51 95 0 0 51Z" fill="#224741" stroke="'+c+'" stroke-width="3"/><ellipse rx="68" ry="33" stroke="'+c+'" fill="#132934"/><path d="M-47 -3V-28H47V-3L0 19Z" fill="#793d30" stroke="#ffdb98"/><path d="M-66 -34Q-37 -22 0 -65Q37 -22 66 -34L42 -19H-42Z" fill="'+c+'" stroke="#f9d288" stroke-width="3"/><path d="M-40 -3V-23M40 -3V-23M-18 7V-17H18V7" stroke="#ffd991" stroke-width="5"/><circle cy="-56" r="24" stroke="'+c+'" fill="#172639"/><path fill="'+c+'" d="'+sig+'"/>'+[-1,1].map(i=>'<g transform="translate('+i*62+' 7) scale(.86)">'+temple(t-18)+'</g>').join('')
+ return (t===19?'<path d="M0 -84C-51 -18 -45 6 0 18C45 6 51 -18 0 -84" fill="#206069"/>':t===20?'<path d="M-77 -72L-36 -47H36L77 -72L59 -21H-59Z" fill="#854b2c" stroke="#da9e64"/>':'<path d="M-45 -18Q-71 -79 -37 -70L0 -49 37 -70Q71 -79 45 -18" fill="#76462c" stroke="#dfbb5b" stroke-width="5"/>')+'<path d="M-95 0L0 -51 95 0 0 51Z" fill="#224741" stroke="'+c+'" stroke-width="3"/><ellipse rx="68" ry="33" stroke="'+c+'" fill="#132934"/><path d="M-47 -3V-28H47V-3L0 19Z" fill="#793d30" stroke="#ffdb98"/><path d="M-66 -34Q-37 -22 0 -65Q37 -22 66 -34L42 -19H-42Z" fill="'+c+'" stroke="#f9d288" stroke-width="3"/><path d="M-40 -3V-23M40 -3V-23M-18 7V-17H18V7" stroke="#ffd991" stroke-width="5"/><circle cy="-56" r="24" stroke="'+c+'" fill="#172639"/><path fill="'+c+'" d="'+sig+'"/>'+[-1,1].map(i=>'<g transform="translate('+i*62+' 7) scale(.86)">'+temple(t-18)+'</g>').join('')
 }
 function probabilities(id){
  const loc=tiles().find(([,b])=>b.t===0&&b.s===2)?.[0];
@@ -7158,13 +7538,13 @@ const botPic='<svg class="es-pic" viewBox="-20 -22 40 44"><path d="M-10 8L-14 18
 const workTime=1800000;
 function botUI(){
  const m=S.market;
- return '<details class="es-list" id="kt-bots"><summary>'+botPic+'Linh Khôi · '+(phase()<2?'Cần dự án Mở xưởng':'30 phút / lượt')+'</summary><small>1 NT mỗi chuyên môn làm việc thành công. Đi theo đường đã nối, chỉ dùng hàng trong kho. Gieo lại đúng giống vừa thu. Hết vốn hoặc hàng thì nghỉ.</small><div class="es-grid">'+Object.entries(duties).map(([id,title])=>{
+ return '<details class="es-list" id="kt-bots"><summary>'+botPic+'Linh Khôi · '+(S.r<2?'Mở từ Tam chuyển':'30 phút / lượt')+'</summary><small>1 NT mỗi chuyên môn làm việc thành công. Đi theo đường đã nối, chỉ dùng hàng trong kho. Gieo lại đúng giống vừa thu. Hết vốn hoặc hàng thì nghỉ.</small><div class="es-grid">'+Object.entries(duties).map(([id,title])=>{
  const d=m.bots?.[id],l=d?.l||0;
- return '<div class="es-card">'+botPic+'<b>'+title+' · '+(l?'Cấp '+l:'Chưa có')+'</b><small>'+((l||1)*4)+' ô / lượt · '+(d?.count||0)+' ô đã làm</small>'+(l?btn('active',d.on?'Đang bật · Tắt':'Bật','',id):'')+(l<3?btn('robot',(l?'Nâng':'Tạo')+' · '+12*(l+1)+' NT + '+(l+1)+' Đan Lộc','',id,phase()<2):'')+'</div>'
+ return '<div class="es-card">'+botPic+'<b>'+title+' · '+(l?'Cấp '+l:'Chưa có')+'</b><small>'+((l||1)*4)+' ô / lượt · '+(d?.count||0)+' ô đã làm</small>'+(l?btn('active',d.on?'Đang bật · Tắt':'Bật','',id):'')+(l<3?btn('robot',(l?'Nâng':'Tạo')+' · '+12*(l+1)+' NT + '+(l+1)+' Đan Lộc','',id,S.r<2):'')+'</div>'
  }).join('')+'</div></details>'
 }
 function makeBot(op,id,t){
- const m=S.market,bots=m.bots??={};if(!Object.hasOwn(duties,id)||phase()<2)return false;
+ const m=S.market,bots=m.bots??={};if(!Object.hasOwn(duties,id)||S.r<2&&!bots[id]?.l)return false;
  const b=bots[id]??={l:0,on:false,count:0};
  if(op==='active'&&b.l){b.on=!b.on;b.at=t;return true}
  if(op!=='robot'||b.l>=3)return false;
@@ -7200,10 +7580,10 @@ function work(t){
  return true
 }
 function botTick(){
- const t=now(),m=S.market;if(!m.bots||!Object.values(m.bots).some(b=>b.on&&b.at+workTime<=t)||!cloudAllowed())return;
+ const t=now(),m=S.market;if(document.hidden||!m.bots||!Object.values(m.bots).some(b=>b.on&&b.at+workTime<=t)||!cloudAllowed())return;
  const money=m.balance;
  if(World.tx('Linh Khôi',()=>work(t))&&money!==m.balance){
-  World.refresh();if(document.body.dataset.tab==='farm'){
+  World.refresh();if(document.body.dataset.screen==='farm'){
    tkRender.last=null;tkRender();const {k,id}=m.lastBot;
    Motion.show(botPic+duties[id],document.querySelector('[data-plot="'+k+'"]'),'rm-water');
    if(!document.documentElement.classList.contains('uxlow')){
@@ -7243,36 +7623,97 @@ function road(k){
  else map[k]={t:22,paid:0,s:0,l:1,q:0,at:Date.now(),care:0};
  reconnect();return true
 }
-function pave(k){if(!paving)return false;act('road',k);return true}
+let draft=[],painting=null,erase=false;
+function paintCell(k){
+ if(!k||k===draft.at(-1))return;
+ const map=S.farm.tiles,owner=tkOwners(S.farm);
+ if(!draft.length)erase=map[k]?.t===22;
+ let [x,y]=(draft.at(-1)||k).split(',').map(Number),[a,b]=k.split(',').map(Number);
+ do{
+  if(x!==a)x+=Math.sign(a-x);else y+=Math.sign(b-y);
+  const key=x+','+y;
+  if(erase?map[key]?.t!==22:owner[key]&&map[key]?.t!==22)break;
+  if(!draft.includes(key))draft.push(key)
+ }while(x!==a||b!==y);
+ const label=document.getElementById('road-commit');
+ if(label){label.disabled=!draft.length;label.textContent=(erase?'Gỡ ':'Lát ')+draft.length+' ô · Xác nhận'}
+ const overlay=document.getElementById('tkOverlay');
+ if(overlay)overlay.innerHTML=draft.map(p=>highlight(p,erase?'#ed8875':'#69dfbd')).join('')
+}
+function highlight(k,c){
+ const [x,y]=k.split(',').map(Number),n=TKF.sizes[S.r],low=document.documentElement.classList.contains('uxlow');
+ return '<path pointer-events="none" stroke="'+c+'" stroke-width="2" fill="'+c+'" fill-opacity=".38" d="M'+(low?(x*70)+' '+(y*70)+'h70v70h-70Z':(n*36+(x-y)*36)+' '+(30+(x+y)*20)+'l36 20 -36 20 -36 -20Z')+'"/>'
+}
+function routeGlow(k){
+ if(![16,17].includes(S.farm.tiles[k]?.t))return '';
+ const live=lanes().live,queue=adjacent(k).filter(p=>live.has(p)),parents=new Map(queue.map(p=>[p,null]));
+ for(const p of queue){
+  if(p.split(',').includes('0')){let path='';for(let x=p;x;x=parents.get(x))path+=highlight(x,'#70e2c3');return path}
+  for(const q of adjacent(p))if(live.has(q)&&!parents.has(q)){parents.set(q,p);queue.push(q)}
+ }
+ return highlight(k,'#ef7968')
+}
+function pavingInput(e){
+ if(!paving)return;
+ if(e.type==='pointerdown'){if(painting!=null)return;painting=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId)}
+ if(painting!==e.pointerId)return;
+ e.stopImmediatePropagation();e.preventDefault();
+ if(e.type==='pointerup'||e.type==='pointercancel'){painting=null;return}
+ paintCell(document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ground]')?.dataset.ground)
+}
+function bindPaving(box){
+ for(const x of ['pointerdown','pointermove','pointerup','pointercancel'])box.addEventListener(x,pavingInput,true);
+ box.addEventListener('click',e=>{if(paving&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},true)
+}
+function pave(k){if(!paving)return false;paintCell(k);return true}
+function commitPath(){
+ if(!draft.length||!paving)return;
+ const ok=World.tx('Đường Linh Khôi',()=>{
+  const map=S.farm.tiles,owners=tkOwners(S.farm),n=TKF.sizes[S.r];
+  for(const k of draft){
+   if(k.split(',').some(a=>+a>=n)|| (erase?map[k]?.t!==22:owners[k]&&map[k]?.t!==22))return false;
+   if(erase)delete map[k];else map[k]??={t:22,paid:0,s:0,l:1,q:0,at:Date.now(),care:0}
+  }
+  reconnect();return true
+ });
+ if(ok){draft=[];tkRender.last=null;tkRender();World.refresh()}
+}
 function laneArt(k,low){
- const {live,road,n}=lanes(),color=live.has(k)?'#edcc8b':'#d18b74',edge=k.split(',').some(x=>+x===0);
- const path=adjacent(k).map((p,i)=>road.has(p)?'M0 0L'+(low?['36 0','-36 0','0 36','0 -36']:['19 11','-19 -11','-19 11','19 -11'])[i]:'').join('')||'M-8 0H8';
- return '<g stroke-linejoin="round"><path d="'+path+'" stroke="#564533" stroke-width="21"/><path d="'+path+'" stroke="'+color+'" stroke-width="16"/><path d="'+path+'" stroke="#856543" stroke-width="11" stroke-dasharray="1 6"/><circle r="6" fill="'+color+'"/>'+(edge?'<path d="M-12 2V-17H12V2" stroke="#a14332" fill="none" stroke-width="4"/><path d="M-18 -20L0 -26 18 -20 13 -15H-13Z" stroke="#ebb967" fill="#304c49"/>':live.has(k)?'':'<text fill="#fff" text-anchor="middle">!</text>')+'</g>'
+ const {live,road}=lanes(),c=live.has(k)?'#859d9f':'#756864',unit=low?36:19;
+ const path=adjacent(k).map((p,i)=>road.has(p)?'M0 0L'+(low?['36 0','-36 0','0 36','0 -36']:['19 11','-19 -11','-19 11','19 -11'])[i]:'').join('')||'M-3 0H3';
+ return '<g fill="none" stroke-linecap="round"><path d="'+path+'" stroke="#48503e" stroke-width="23"/><path d="'+path+'" stroke="#33474a" stroke-width="17"/><path d="'+path+'" stroke="'+c+'" stroke-width="15"/><path d="'+path+'" stroke="#42595b" stroke-width="13" stroke-linecap="butt" stroke-dasharray="1 7"/><path d="M-6 0L0 -4 6 0 0 4Z" fill="#b5c4bf" stroke="#536869"/><path d="M-13 7l-2 -4 4 3 2 -4m19 -7l1 -4 2 3 3 -2" stroke="#82a859" stroke-width="2"/>'+(live.has(k)?'':'<text fill="#fff" text-anchor="middle">!</text>')+'</g>'
 }
 function streets(){
  const a=lanes(),missing=tiles().filter(([k,b])=>[16,17].includes(b.t)&&!a.served.has(k)).length;
- return '<div class="es-road">'+btn('pave',paving?'Xong · Đóng lát đường':'Lát / gỡ đường')+' '+a.live.size+'/'+a.road.size+' ô thông tuyến'+(missing?' · <b>'+missing+' nhà thiếu đường</b>':'')+(paving||missing?'<small> Lát từ hàng hoặc cột đầu tới cạnh ruộng, chuồng. Ô đường ở hai cạnh này là cổng. Nối ngang hoặc dọc, miễn phí. Bấm lại để gỡ.</small>':'')+'</div>'
+ return '<div class="es-road">'+btn('pave',paving?'Hủy':'Lát / gỡ đường')+' '+a.live.size+'/'+a.road.size+' ô thông tuyến'+(missing?' · <b>'+missing+' nhà thiếu đường</b>':'')+(paving?'<button class="b pri" id="road-commit" disabled>Xác nhận</button><small>Kéo từ đất trống để lát, từ đường để gỡ. Nối từ hàng hoặc cột đầu.</small>':'')+'</div>'
 }
-let crafting=false,skipFx=false;
+let crafting=false,skipFx=false;const recipePick={};
 function furnace(id,ins){
  const forge=gear[id],flame='<path class="e-flame" d="M26 64Q9 45 33 28L31 43Q50 30 49 6Q76 30 65 42L78 33Q88 61 65 68Z" fill="#ee713b"/><path d="M40 66Q29 53 54 31Q54 46 63 52L58 66Z" fill="#ffdc72"/>';
  const art=forge?'<path fill="#415465" d="M7 52H85L92 45L78 66H64V77L79 85H23L37 75V66Z"/><path class="e-hammer" d="M49 20L84 5 93 26 58 41Z M76 28L95 67 89 71 68 32Z" fill="#b87a45"/>':'<path d="M30 80L24 90M68 80L74 90" stroke-width="6"/><path d="M15 48H85Q84 85 50 85T15 48M24 39L42 32 50 23 58 32 76 39Z" fill="#325453"/><path d="M23 62L50 75 77 62M50 51L61 61 50 71 39 61Z" fill="#ac6532"/>';
  return '<div class="e-lab"><div>'+Object.keys(ins).map(k=>'<span>'+pic(k)+'×'+ins[k]+'</span>').join('')+'</div><svg viewBox="0 0 100 96" stroke="#f2c881" stroke-width="2">'+flame+art+'</svg><b>→</b>'+pic(id)+'</div>'
 }
-function kitchen(){
- const last=S.market.lastBatch;
- return '<div id="kt-shop">'+outfit()+'<div class="es-grid">'+Object.entries(recipes).map(([id,[ins,n,r]])=>{
+function studio(k){
+ if(!access())return '<p>Mở từ Nhị chuyển.</p>';
+ if(k==='bots')return botUI().replace('<details ','<details open ');
+ return '<div class="es-tools">'+btn('skip',skipFx?'Hiệu ứng tắt':'Bỏ qua hiệu ứng')+'<p>Luyện đạo +'+3*tier(2)+'% thành phẩm · Làm tròn xuống theo mẻ</p>'+kitchen(k)+'</div>'
+}
+function kitchen(k=document.body.dataset.screen){
+ const last=S.market.lastBatch,ids=Object.keys(recipes).filter(id=>!!gear[id]===(k==='smith'));
+ const selected=ids.includes(recipePick[k])?recipePick[k]:ids.includes(last?.id)?last.id:ids[0];
+ const strip='<div class="u-recipes">'+ids.map(id=>'<button class="b" data-est="formula" data-id="'+id+'" aria-pressed="'+(selected===id)+'">'+pic(id)+name(id)+'<small>'+(learned(id)?'× '+maximum(id):'Chưa học')+'</small></button>').join('')+'</div>';
+ return '<div id="kt-shop">'+strip+projectUI()+(k==='smith'?outfit():'')+'<div class="es-grid">'+Object.entries(recipes).filter(([id])=>id===selected).map(([id,[ins,n,r]])=>{
  const max=maximum(id),locked=S.r<r||!learned(id)||max<1,slot=gear[id],p=probabilities(id),batch=last?.id===id?last.counts:null;
  return '<div class="es-card es-formula" data-lab="'+id+'"><strong>'+(slot?'Luyện khí':'Luyện đan')+' · '+name(id)+'</strong>'+furnace(id,ins)+
  '<small>'+RN[r]+' chuyển · '+Object.entries(ins).map(([k,x])=>name(k)+' '+qty(k)+'/'+x+(qty(k)<x?' '+link(k):'')).join(' · ')+'</small>'+
- '<div class="e-grades">'+grades.map((g,i)=>'<span style="color:'+colors[i]+'">'+g+'<br>'+p[i]+'%'+(batch?'<br><b>+'+batch[i]+'</b>':'')+'</span>').join('')+'</div>'+
+ '<div class="e-grades">'+grades.map((g,i)=>'<span class="'+(batch?.[i]?'u-won':'')+'" style="color:'+colors[i]+'">'+g+'<br>'+p[i]+'%'+(batch?'<br><b>+'+batch[i]+'</b>':'')+'</span>').join('')+'</div>'+
  (learned(id)?'<small>Đã học</small>':btn('learn',(slot?'Khí Phổ':'Đan Phương')+' · '+books[id]+' NT','',id,S.r<r||S.market.balance<books[id]))+input(max||1)+btn('craft','Luyện','',id,locked)+btn('one','Luyện 1','',id,locked)+btn('max','Tối đa × '+output(id,max),'',id,locked)+
  '<small>'+(slot?statLabel[slot]+' +5–14%':pillText(id))+' · Gốc '+base(id)+' NT</small>'+
- grades.map((g,i)=>{const k=variant(id,i);return !qty(k)?'':'<div style="color:'+colors[i]+'">'+pic(k)+g+' × '+qty(k)+' · '+ +quote(k).bid.toFixed(3)+' NT '+useButton(k)+link(k,'sell')+'</div>'}).join('')+'</div>'
+ grades.map((g,i)=>{const k=variant(id,i);return !qty(k)?'':'<div style="color:'+colors[i]+'">'+pic(k)+g+' × '+qty(k)+' · '+ +quote(k).bid.toFixed(2)+' NT '+useButton(k)+link(k,'sell')+'</div>'}).join('')+'</div>'
  }).join('')+'</div></div>'
 }
 function source(k){
- return k==='feed'?'Phường Thị':Object.hasOwn(recipes,root(k))?'Chế biến':batches[k]?TKF.types[batches[k][0]]:['fur','milk'].includes(k)?'Thú Uyển':'Linh Điền'
+ return ['fish','pearl'].includes(k)?'Phường Thị':k==='feed'?'Phường Thị':Object.hasOwn(recipes,root(k))?'Chế biến':batches[k]?TKF.types[batches[k][0]]:['fur','milk'].includes(k)?'Thú Uyển':'Linh Điền'
 }
 function perform(op,k='',id='',n=1){
  if(!access()||!Number.isSafeInteger(n)||n<1||n>1000000)return false;
@@ -7291,11 +7732,7 @@ function perform(op,k='',id='',n=1){
  if(['equip','off','promote','wash','keep','apply'].includes(op))return equip(op,id);
  if(op==='use')return useItem(id);
  if(op==='craft'||op==='one'||op==='max')return craft(id,op==='max'?maximum(id):op==='one'?1:n);
- if(op==='start'&&b&&b.t===18&&!b.job&&batches[id]?.[0]===b.t){
-  const a=batch(b,id);if(b.l<a.l)return false;
-  record('Khai thác '+name(id),-a.c,'Vật liệu');
-  b.job={id,n:a.n,capital:a.c,start:t,end:t+a.min*60000};return true
- }
+
  if(op==='water'||op==='fertilize'){
   let count=0;
   for(const [cell,x] of tiles()){
@@ -7314,7 +7751,7 @@ function perform(op,k='',id='',n=1){
   const count=Math.min(rows.length,qty(id));if(!count)throw Error(need(id,1));
   const capital=basis(id);change(id,-count);
   for(const [cell,x] of rows.slice(0,count)){
-   const a=plan(x,id);x.job={id,capital,road:true,dry:!(phase()&&S.market.irrigate),start:t,end:t+Math.round(a.ms*(1-aura(cell,19)/100)),n:a.n}
+   const a=plan(x,id);x.job={id,capital,road:true,dry:true,start:t,end:t+Math.round(a.ms*(1-aura(cell,19)/100)),n:a.n}
   }
   record('Gieo '+name(id)+' × '+count);return true
  }
@@ -7323,7 +7760,7 @@ function perform(op,k='',id='',n=1){
   for(const [cell,x] of tiles()){
    if(k&&cell!==k||state(x,t)!==2)continue;
    if(x.t===15||x.t===18){change(x.job.id,x.job.n,x.job.capital);delete x.job;count++}
-   if(x.t===17){gather(x,t);x.job.road=true;if(!lanes().served.has(cell))x.job.stop=t;else if(phase()>=3&&S.market.refill&&qty('feed')>=x.job.n)animal('feed',cell,'feed',1,t);count++}
+   if(x.t===17){gather(x,t);x.job.road=true;if(!lanes().served.has(cell))x.job.stop=t;count++}
    if(x.t===16){x.seed=x.job.id;countWork("harvested",x.job.n);change(crops[x.job.id][0],x.job.n,x.job.capital);delete x.job;count++}
   }
   if(!count)throw Error('Chưa có sản lượng để thu.');
@@ -7334,19 +7771,27 @@ function perform(op,k='',id='',n=1){
 function act(...args){
  Bazaar.cycle();
  const old=codes.map(qty);
- const ok=World.tx('Phúc Địa · Sản xuất',()=>{const ok=perform(...args);if(ok)S.market.stars=rating().stars;return ok});
+ const ok=World.tx('Phúc Địa · Sản xuất',()=>{return perform(...args)});
  if(ok){render();World.refresh();if(document.body.dataset.tab==='farm'){
    if(['road','project','robot','active','learn','gear','take'].includes(args[0]))tkRender.last=null;
    tkRender();last=0;tick();
-   const star=document.getElementById('kt-star');if(star)star.outerHTML=progressUI().replace('<details ',star.open?'<details open ':'<details ');
+
    if(['robot','active'].includes(args[0])){const el=document.getElementById('kt-bots');if(el)el.outerHTML=botUI().replace('<details ','<details open ')}
    if(['project','toggle'].includes(args[0])){const el=document.getElementById('e-project');if(el)el.outerHTML=projectUI().replace('<details ','<details open ')}
-   if(crafting){const block=document.querySelector('#farmui #kt-shop');if(block){block.outerHTML=kitchen();if(!skipFx&&['one','craft','max'].includes(args[0]))document.querySelector('[data-lab="'+args[2]+'"]')?.classList.add('e-play')}}
+   if(document.getElementById('u-estate')){const block=document.querySelector('#u-estate #kt-shop');if(block){block.outerHTML=kitchen();if(!skipFx&&!document.documentElement.classList.contains('uxlow')&&['one','craft','max'].includes(args[0]))document.querySelector('[data-lab="'+args[2]+'"]')?.classList.add('e-play')}}
   }
   if(!window.Motion)return ok;
   const parts=codes.map((k,i)=>{const n=qty(k)-old[i];return n?pic(k)+(n>0?'+':'')+nf(n):''}).filter(Boolean);
   if(parts.length&&args[0]==='take'){
-   const menu=document.querySelector('.es-tools');menu?.querySelector('.es-post')?.remove();
+   if(!document.hidden&&!document.documentElement.classList.contains('uxlow')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const from=document.querySelector('.tkstage')?.getBoundingClientRect(),to=document.getElementById('tkInv')?.getBoundingClientRect();
+    if(from&&to)parts.slice(0,4).forEach((part,i)=>{
+     const e=document.createElement('div');e.className='u-loot';e.innerHTML=part;document.body.append(e);
+     const loc=(x,y)=>'translate('+x+'px,'+y+'px)';
+     e.animate([{transform:loc(from.left+from.width*.35+i*35,from.top+from.height*.38),opacity:1},{transform:loc(to.left+to.width*.45,to.top),opacity:.1}],{duration:340,delay:i*45,easing:'ease-in'}).onfinish=()=>e.remove()
+    })
+   }
+   const menu=document.querySelector('#farmui .es-tools');menu?.querySelector('.es-post')?.remove();
    const out=codes.filter((k,i)=>qty(k)>old[i]);
    menu?.insertAdjacentHTML('afterbegin','<div class="es-post">'+out.map(k=>pic(k)+link(k,'sell')).join('')+'</div>')
   }
@@ -7360,6 +7805,7 @@ function act(...args){
  return ok
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('#road-commit'))return commitPath();
  const a=e.target.closest('button[data-est]');if(!a||a.disabled)return;
  const {est,cell,id}=a.dataset;
  if(['section','side','watch'].includes(est)){
@@ -7368,9 +7814,10 @@ document.addEventListener('click',e=>{
  }
  if(est==='jump'){jump(id,cell);return}
  if(est==='locate'){tkCategory=3;tkPlan=-1;tkSelect(cell);document.querySelector('.tkinfo')?.scrollIntoView({block:'nearest'});return}
- if(est==='pave'){paving=!paving;tkPanel=false;tkMove=false;tkPlan=-1;tkRender.last=null;tkRender();return}
+ if(est==='pave'){draft=[];painting=null;paving=!paving;tkPanel=false;tkMove=false;tkPlan=-1;tkRender.last=null;tkRender();return}
+ if(est==='formula'){const k=document.body.dataset.screen;recipePick[k]=id;document.getElementById('kt-shop').outerHTML=kitchen(k);return}
  if(est==='skip'){skipFx=!skipFx;a.textContent=skipFx?'Hiệu ứng tắt':'Bỏ qua hiệu ứng';return}
- if(est==='kitchen'){crafting=!crafting;a.closest('.es-tools').outerHTML=tools();return}
+ if(est==='kitchen'){Compass.go('craft');return}
  const field=a.closest('.es-card')?.querySelector('input');
  if(['list','craft','raise','ship','buy','sell'].includes(est)&&field&&!["one","max"].includes(est)&&!field.reportValidity())return;
  if(est==='buy'||est==='sell'){
@@ -7380,25 +7827,15 @@ document.addEventListener('click',e=>{
  if(act(est,cell,id,field&&!["one","max"].includes(est)?field.valueAsNumber:1))say('Đã cập nhật · '+a.textContent)
 });
 function label(t,l){
- if(t>=19)return ['Rút ngắn vụ cây','Rút ngắn kỳ nuôi','Linh lực cho Đạo Trường Luyện đạo'][t-19]+' · '+effect(l)+'%'+(l<10?' → '+effect(l+1)+'%':'')+' · Vùng 7×7, lấy mức cao nhất';
+ if(t>=19)return ['Rút ngắn vụ cây','Rút ngắn kỳ nuôi','Linh lực cho Đạo Trường Luyện đạo'][t-19]+' · '+effect(l)+'%'+(l<10?' → '+effect(l+1)+'%':'')+' · Toàn bản đồ, lấy mức cao nhất';
  if(t===18)return 'Nuôi thủy sản · Cấp 3, 6, 9 thêm một sản phẩm';
  if(t===17)return 'Tối đa '+capacity({l})+' con cùng giống · Tích '+slots({l})+' chu kỳ'+(l<10?' · Cấp sau '+capacity({l:l+1})+' con / '+slots({l:l+1})+' kỳ':'');
  return 'Gieo theo vụ · Cấp 2 mở Huyết Linh Quả, cấp 4 mở Nguyệt Liên · Cấp 5 và 10 thêm 1 sản phẩm mỗi vụ'}
-function rating(){
- const m=S.market,tilesNow=tiles().filter(([,b])=>b.t!==22);
- const values=[Math.min(25,tilesNow.reduce((a,[,b])=>a+b.l,0)),Math.min(25,Math.floor((m.harvested||0)/10)+tilesNow.filter(([,b])=>[16,17,18].includes(b.t)).length),Math.min(25,(m.bestGrade||0)*5+Math.floor((m.madeN||0)/10)),Math.min(25,phase()*4+Math.floor((m.business?.income||0)/60))];
- const sum=values.reduce((a,b)=>a+b,0),stars=Math.max(1,m.stars||0,Math.min(5,1+Math.floor(sum/20)));
- return {values,sum,stars}
-}
 function season(){const i=Math.floor(S.market.period/12);return {i,open:S.market.period%12<8,end:(12*i+8)*6*hour-7*hour,key:['harvested','madeN','fineN'][i%3],label:['Sản lượng','Luyện chế','Thượng phẩm trở lên'][i%3]}}
 function contest(){
  const m=S.market,d=season(),c=m.contest;
  if(c&&!c.claimed)return '<b>'+c.label+' · '+date(c.end)+'</b><br>'+[...c.npc,['Bạn',c.score]].sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>(i+1)+'. '+n+' '+v).join(' · ')+btn('prize',now()>=c.end?'Nhận kết quả':'Đang thi','',c.i,now()<c.end);
  return (c?'Kỳ trước · Hạng '+c.rank+' · +'+c.reward+' NT　':'')+(d.open&&c?.i!==d.i?btn('join','Dự thi · '+d.label,'',d.i):'Chờ hội thi mới')
-}
-function progressUI(){
- const {sum,stars,values}=rating();
- return '<details id="kt-star" class="es-list"><summary><b>'+('★'.repeat(stars))+'</b> '+['Khai hoang','Lập ấp','Phồn thịnh','Linh cảnh','Động thiên'][stars-1]+' · '+sum+'/100 · Hội thi</summary><div class="es-grid">'+values.map((v,i)=>'<div>'+['Cấp công trình','Sản lượng','Phẩm chất','Doanh thu & dự án'][i]+' '+v+'/25<progress max="25" value="'+v+'"></progress></div>').join('')+'</div>'+(stars<5?'Cần '+(stars*20-sum)+' điểm lên sao. ':'')+'Thành tích cao nhất được giữ.<div class="es-card">'+contest()+'<small>NPC mô phỏng · Chỉ tính sản lượng sau đăng ký. Không mất vật phẩm. Hạng nhất nhận danh hiệu Quán quân và 18 NT, các hạng sau 10 / 6 / 3 NT.</small></div></details>'
 }
 function countWork(k,n){
  const m=S.market;m[k]=(m[k]||0)+n;
@@ -7451,14 +7888,14 @@ function progress(b){
 }
 function panel(b,k){
  if([16,17].includes(b.t)&&!lanes().served.has(k)&&!b.job)return '<div class="es-note">Cần đường liền cạnh nối về cổng. '+btn('pave','Lát đường')+'</div>';
- if(b.t>=19)return b.t===21?'<small>Đặt Đạo Trường Luyện đạo trong vùng xanh · +'+Math.floor(effect(b.l)/3)+' điểm phẩm chất</small>':'<small>'+tiles().filter(([p,x])=>x.t===b.t-3&&aura(p,b.t)).length+' nhà đang được hỗ trợ · Tính từ vụ hoặc đàn mới trong vùng xanh.</small>';
+ if(b.t>=19)return b.t===21?'<small>Luyện chế toàn bản đồ · +'+Math.floor(effect(b.l)/3)+' điểm phẩm chất</small>':'<small>'+tiles().filter(([p,x])=>x.t===b.t-3&&aura(p,b.t)).length+' nhà đang được hỗ trợ · Tính từ vụ hoặc đàn mới.</small>';
  if(b.t===15&&!b.job)return '<small>Nguyên Thạch tự tích · Tối đa '+(3+b.l)+' viên</small>';
  if(b.t===18&&!b.job)return '<p>'+(b.t===15?'Khai thác thêm · Không ảnh hưởng Nguyên Thạch · Cấp 3, 6, 9 tăng sản lượng':'Thủy sản · Tách riêng lượt Câu Cá')+'</p>'+Object.keys(batches).filter(id=>batches[id][0]===b.t).map(id=>{
   const a=batch(b,id);return '<div class="es-card"><strong>'+name(id)+' × '+a.n+'</strong><small>'+a.min+' phút · Cấp '+a.l+' · '+a.c+' NT</small>'+btn('start','Bắt đầu',k,id,b.l<a.l)+'</div>'
  }).join('');
  if(b.t===17){
   if(b.job)return '<div class="es-card"><div data-time="'+k+'">'+progress(b)+'</div>'+btn('take','Thu sản vật',k,'',state(b)!==2)+(qty('feed')?btn('feed','Cho ăn',k):link('feed'))+btn('retire','Đưa về kho để bán',k)+'<small>1 Thú lương mỗi con mỗi kỳ. Hết thức ăn thì ngừng. Đưa về kho khi trưởng thành, nhận lại thức ăn thừa.</small></div>';
-  return Object.entries(herds).map(([id,[out,,age,cycle,l]])=>'<div class="es-card">'+pic(id)+'<strong>'+name(id)+' · Kho '+qty(id)+'</strong><small>Cấp '+l+' · Lớn sau '+age+' phút · 2 '+name(out)+' / '+ +(cycle*(1-aura(k,20)/100)).toFixed(1)+' phút · Mua ở Phường Thị</small>'+input(capacity(b))+(qty(id)?btn('raise','Thả nuôi',k,id,l>b.l):link(id))+'</div>').join('')
+  return Object.entries(herds).map(([id,[out,,age,cycle,l]])=>'<div class="es-card">'+pic(id)+'<strong>'+name(id)+' · Kho '+qty(id)+'</strong><small>Cấp '+l+' · Lớn sau '+age+' phút · 2 '+name(out)+' / '+ +(cycle*(1-(aura(k,20)+3*tier(3))/100)).toFixed(1)+' phút · Mua ở Phường Thị</small>'+input(capacity(b))+(qty(id)?btn('raise','Thả nuôi',k,id,l>b.l):link(id))+'</div>').join('')
  }
  if(b.job)return '<div class="es-card"><div data-time="'+k+'">'+progress(b)+'</div>'+btn('take','Thu hoạch',k,'',state(b)!==2)+(b.t!==16||state(b)===2?'':b.job.dry?btn('water','Tưới miễn phí',k):b.job.fed?'Đã bón':qty('compost')?btn('fertilize','Bón phân −30%',k):link('compost'))+'</div>';
  return '<p>Chọn giống · Mua ở Phường Thị</p>'+Object.keys(crops).map(id=>{
@@ -7475,12 +7912,12 @@ document.addEventListener('change',e=>{
  if(e.target.id==='es-filter'){filter=Number(e.target.value);document.getElementById('es-found').innerHTML=plots()}
 });
 function tools(){
- return access()?'<div class="es-tools">'+streets()+progressUI()+projectUI()+botUI()+'<b>Sản xuất</b> '+btn('take','Thu hoạch tất cả')+btn('water','Tưới tất cả')+btn('fertilize','Bón tất cả · '+qty('compost'))+link('compost')+btn('feed','Cho ăn tất cả')+link('feed')+btn('kitchen',crafting?'Đóng lò':'Luyện chế')+'<details class="es-list"><summary>Tìm công trình · '+tiles().filter(([,x])=>x.t>=15&&x.t<=18).length+' ô sản xuất</summary><select id="es-filter" aria-label="Trạng thái công trình">'+['Tất cả','Trống','Đang sản xuất','Đã hoàn thành'].map((s,i)=>'<option value="'+(i-1)+'" '+(filter===i-1?'selected':'')+'>'+s+'</option>').join('')+'</select><div id="es-found">'+plots()+'</div></details>'+(crafting?btn('skip',skipFx?'Hiệu ứng tắt':'Bỏ qua hiệu ứng')+'<p>Luyện đạo +'+3*tier(2)+'% thành phẩm · Làm tròn xuống theo mẻ</p>'+kitchen():'')+'</div>':''
+ return access()?streets()+'<div class="es-tools"><b>Sản xuất</b> '+btn('take','Thu hoạch tất cả')+btn('water','Tưới tất cả')+btn('fertilize','Bón tất cả · '+qty('compost'))+link('compost')+btn('feed','Cho ăn tất cả')+link('feed')+'<button class="b" data-hop="craft">Luyện Đan</button><button class="b" data-hop="smith">Luyện Khí</button>'+'<details class="es-list"><summary>Tìm công trình · '+tiles().filter(([,x])=>x.t>=15&&x.t<=18).length+' ô sản xuất</summary><select id="es-filter" aria-label="Trạng thái công trình">'+['Tất cả','Trống','Đang sản xuất','Đã hoàn thành'].map((s,i)=>'<option value="'+(i-1)+'" '+(filter===i-1?'selected':'')+'>'+s+'</option>').join('')+'</select><div id="es-found">'+plots()+'</div></details>'+(crafting?btn('skip',skipFx?'Hiệu ứng tắt':'Bỏ qua hiệu ứng')+'<p>Luyện đạo +'+3*tier(2)+'% thành phẩm · Làm tròn xuống theo mẻ</p>'+kitchen():'')+'</div>':''
 }
 function ore(){return '<path d="M-52 9L-34 -26 -5 -30 -21 -6 19 -20 41 4 25 13 5 8 -24 18Z" fill="#526276" stroke="#afc2c9"/><path d="M-36 5L-27 -15 -21 2 -9 -4 -13 12Z M22 3L30 -6 36 8Z" fill="#f3be5c"/><path d="M-3 4L4 13 38 24M8 0L16 9 50 18M9 11L17 5M21 18L29 10M33 21L41 15" stroke="#c39c64" stroke-width="2"/>'}
 function temple(s){
  const c=TKF.colors[s],rune=['M-5 0L0 -5 5 0 0 5Z','M-5 4L5 -4M-4 -1L1 4','M-5 1L0 -5 5 1V4H-5Z','M-6 2Q-3 -6 0 0T6 -2','M-5 -4L5 4M-5 4L5 -4','M-4 4Q-7 -3 4 -5Q7 2 -4 4'][s];
- return '<path d="M-32 0L0 -16 32 0 0 16Z" stroke="'+c+'" fill="#42545a"/><ellipse rx="24" ry="10" stroke="#efcb80" fill="#253743"/><path d="M-17 -2V-19H17V-2L0 5Z" fill="#362829" stroke="#bd9457"/><path d="M-14 -2V-17M14 -2V-17M-6 2V-12H6V2" stroke="'+c+'" stroke-width="3"/><path d="M-25 -22Q-15 -18 0 -35Q12 -19 25 -22L16 -14H-16Z" fill="'+c+'" stroke="#ffd983"/><path d="M-25 -22Q0 -14 25 -22M0 -34V-39M-20 4V-8H20V4M-23 -10H23" stroke="#ffd285" stroke-width="2" fill="none"/><circle cy="-19" r="7" fill="#15232c"/><path transform="translate(0 -19)" d="'+rune+'" fill="none" stroke="#ffebae" stroke-width="1.6"/>'
+ return '<path d="M-32 0L0 -16 32 0 0 16Z" stroke="'+c+'" fill="#42545a"/><ellipse rx="24" ry="10" stroke="#efcb80" fill="#253743"/><path d="M-17 -2V-19H17V-2L0 5Z" fill="#362829" stroke="#bd9457"/><path d="M-14 -2V-17M14 -2V-17M-6 2V-12H6V2" stroke="'+c+'" stroke-width="3"/><path d="M-25 -22Q-15 -18 0 -35Q12 -19 25 -22L16 -14H-16Z" fill="'+c+'" stroke="#ffd983"/><path d="M-25 -22Q0 -14 25 -22M0 -34V-39M-20 4V-8H20V4M-23 -10H23" stroke="#ffd285" stroke-width="2" fill="none"/><path d="M-17 -17Q0 -19 0 -33Q0 -18 17 -17M-12 -16L-5 -24M12 -16L5 -24M-7 5H7M-10 8H10M-12 11H12" fill="none" stroke="#ffebb9" opacity=".64"/><path d="M-19 0V-12M18 0V-12" stroke="#d57955" stroke-width="3"/><circle cy="-19" r="7" fill="#15232c"/><path transform="translate(0 -19)" d="'+rune+'" fill="none" stroke="#ffebae" stroke-width="1.6"/>'
 }
 function school(b,low){
  return '<text text-anchor="middle" x="0" y="'+(low?26:10)+'" fill="'+TKF.colors[b.s]+'" stroke="#0a1719" stroke-width="3" paint-order="stroke" font-size="11">'+TKF.schools[b.s]+' '+b.l+'</text>'
@@ -7519,17 +7956,19 @@ function mark(b,k){
   if(j.dry)sprite='<path d="M0 -30Q-19 -6 0 -5Q19 -6 0 -30" stroke="#abefff" fill="#47a9eb"/><path d="M-18 0h6M10 0h6M-3 6h6" stroke="#ffcb75" stroke-width="4"/>';
   else if(b.t===16){
    const stage=ready?3:pct>=35?2:1,draw='<use href="#rm-'+j.id+stage+'"/>';
-   sprite=[[-22,-2],[0,-12],[22,-2],[0,10]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale('+(stage===1?.57:.92)+')">'+draw+'</g>').join('')
+   sprite=[[-17,3],[0,-7],[17,3],[0,10]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale('+(stage===1?.38:stage===2?.51:.69)+')">'+draw+'</g>').join('')
   }else if(h)sprite=animalArt(j,h);
   else if(b.t===18)sprite='<ellipse rx="19" ry="6" stroke="#9df3f2" fill="none"/><path d="M-23 1Q-8 -12 7 1Q-5 13 -23 1L-30 9V-6Z" fill="'+(j.id==='fish'?'#f4ba70':'#ebdcfe')+'"/>'
  }
  const title=[16,17].includes(b.t)&&!lanes().served.has(k)&&!ready?'! Đường':!j?b.t===15?'Tích NT':'Trống':(j.dry?'Tưới':ready?'Thu':h?.hungry?'Đói':Math.ceil((h?h.left:j.end-t)/60000)+'p'),yy=low?38:21;
+ if(j&&low)sprite='<circle cy="-14" r="7" fill="'+({riceSeed:'#e8c765',herbSeed:'#8ddd7d',lotusSeed:'#dd9fe4',fruitSeed:'#f49873',deer:'#c89960',crane:'#d6effe'}[j.id]||'#688')+'"/>';
+ if(j&&!low&&pct>0)sprite+='<g transform="translate(23 -19)"><circle r="8" fill="#142526" stroke="#243d40" stroke-width="3"/><circle r="8" pathLength="100" stroke-dasharray="'+pct+' 100" fill="none" stroke="'+(ready?'#f4d46d':'#68d7ba')+'" transform="rotate(-90)" stroke-width="3"/></g>';
  return sprite+'<g transform="translate(0 '+yy+')"><rect x="-25" y="-10" width="50" height="16" rx="5" fill="'+(ready?'#815018':'#0b2024')+'" stroke="'+(ready?'#ffe389':'#739980')+'"/><text text-anchor="middle" fill="#fff4cf" font-size="10" y="1">'+(ready?'◆ ':'')+title+'</text><path d="M-21 4h'+(.42*pct)+'" stroke="'+(ready?'#ffce6b':'#74d4bc')+'" stroke-width="2"/></g>'
 }
 function badge(b,k){return '<g transform="scale('+(b.t===16||b.t===17?.76:1)+')" data-plot="'+k+'">'+mark(b,k)+'</g>'}
 let last=0;
 function tick(){
- const t=now();if(t-last<950)return;last=t;
+ if(document.hidden||document.body.dataset.screen!=='farm')return;const t=now();if(t-last<950)return;last=t;
  const found=document.querySelector('.es-list[open] #es-found');
  if(found){const html=plots();if(found._prev!==html){found.innerHTML=html;found._prev=html}}
  for(const el of document.querySelectorAll('[data-plot],[data-time]')){
@@ -7563,16 +8002,18 @@ const templates=[
  ['Dược sư',{lt:4,milk:2}],['Đoàn thương Tây Mạc',{steel:2}],['Ngự thú sư',{feed:5,fur:3}],
  ['Tửu lâu',{rice:6,fish:4}],['Đan sư',{fruit:3,lotus:1}],['Vân Y Phường',{silk:2}],['Luyện khí sư',{tk:3,hq:4}],['Hồ chủ',{pearl:2,fish:2}],['Chủ các',{elixir:2}]
 ];
+const bulk=k=>!!(crops[k]||herds[k]||k==='feed'||k==='compost');
+const ordinary=k=>!['nt','tt','dt'].includes(k);
 function notices(p,roll){
  const rng=Bazaar.sim.random(Math.imul(p,7933)^Math.imul(roll,17713)^9227);
  const pool=['lt','rice','grain','fruit','fur','pill','armor','milk','lotus','sword','elixir','rage','ward','spirit','charm','ascend'],list=[];
- if(rng(100)<29)return list;
+ rng(100);
  for(let i=0;i<8;i++){
-  const ix=rng(Math.min(pool.length,i<2?3+i:pool.length)),id=pool.splice(ix,1)[0];
+  const ix=rng(Math.min(pool.length,i<2?3+i:pool.length)),id=pool.splice(i===0?pool.indexOf('rice'):ix,1)[0];
   const g=recipes[id]&&i>1?Math.min(i-1,rng(4)):0;
   const item=variant(id,g),rank=Math.max(g?g+2:1,recipes[id]?.[2]||({milk:3,lotus:3,fruit:2,fur:2}[id]||1));
-  const unit=Math.ceil(base(item)*(.8+rng(16)/100)),count=Math.max(3,Math.ceil((70+rng(65))*(1+rank/4)/unit));
-  list.push({id:[p,roll,i].join('-'),p,rank,item,unit,count,left:count,idx:rng(templates.length),end:(p+2)*6*hour-7*hour})
+  const unit=Math.ceil(base(item)*(1.12+rng(22)/100)),count=Math.max(3,Math.ceil((70+rng(65))*(1+rank/4)/unit));
+  list.push({id:[p,roll,i].join('-'),p,rank,item,unit,count,left:count,idx:[0,1,2,3,4,5,7,8][rng(8)],end:(p+2)*6*hour-7*hour})
  }
  return list
 }
@@ -7585,10 +8026,10 @@ function board(p,roll=0){
   const mult=Math.max(.5,Math.min(1.5,1+(rng(81)-40)/100+(demand-supply)*.05));
   const ask=quality(k)?Math.round(base(k)*rows[root(k)].ask/base(root(k))*10000)/10000:Math.round(base(k)*mult*100)/100;
   const bid=ask/2,cap=Math.round(1.28*Math.min(demand,Math.ceil(14/bid)));
-  rows[k]={ask,bid,left:adults.includes(k)?0:crops[k]||k==='feed'?supply+15:supply,limit:cap,budget:sky===1?31:26}
+  rows[k]={ask,bid,left:adults.includes(k)?0:bulk(k)?1000000:supply,limit:cap,budget:sky===1?31:26}
  }
  const orders=notices(p,roll);
- return {p,rows,orders,e7:true,e1:true,remaining:sky===1?78:65}
+ return {p,rows,orders,u1:true,e7:true,e1:true,remaining:sky===1?78:65}
 }
 function syncMarket(m){
  if(!m.period)return;
@@ -7601,6 +8042,11 @@ function syncMarket(m){
    f.orders=f.orders.filter(o=>o.idx!==6);m.jobs=(m.jobs||[]).filter(o=>o.idx!==6);
   }
   if(!f.e7){f.e7=true;f.orders=notices(m.period,m.session.rolls?.orders||0)}
+  if(!f.u1){
+   for(const [k,q] of Object.entries(f.rows))if(bulk(k))q.left=1000000;
+   if(!f.orders.some(o=>o.p===m.period))f.orders.push(...notices(m.period,m.session.rolls?.orders||0));
+   f.u1=true
+  }
   const fill=codes.filter(k=>!legacy.includes(k)&&!f.rows[k]);if(fill.length){const fresh=board(m.period);for(const k of fill)f.rows[k]=fresh.rows[k]}
   return
  }
@@ -7624,8 +8070,8 @@ function budget(){
  return S.r>=5?f.remaining:Math.max(0,f.remaining-(Bazaar.sky(f.p)===1?48:40))
 }
 const capFor=k=>legacy.includes(k)?S.market.session.remaining:Math.min(budget(),quote(k).budget);
-const canSell=k=>Bazaar.capacity(quote(k),capFor(k));
-const offered=()=>fair().orders.filter(o=>o.left&&o.end>now()&&o.rank<=S.r&&(o.left<o.count||+o.id.split('-')[2]<Math.min(8,1+Math.floor(S.r/2)+tier(0))));
+const canSell=k=>ordinary(k)?qty(k):Bazaar.capacity(quote(k),capFor(k));
+const offered=()=>fair().orders.filter(o=>o.left&&o.end>now()&&o.rank<=S.r&&(o.left<o.count||+o.id.split('-')[2]<Math.min(8,3+Math.floor(S.r/2)+tier(0))||tiles().some(([,b])=>b.job&&(crops[b.job.id]?.[0]===o.item||herds[b.job.id]?.[0]===o.item))));
 function basis(k){
  const v=S.market.business?.basis?.[k];
  return v&&v.n===qty(k)&&v.n>0&&Number.isFinite(v.sum)?v.sum/v.n:null
@@ -7659,9 +8105,8 @@ function trade(op,k,id,n,t){
   change(id,n,total);q.left-=n;record('Mua '+name(id)+' × '+n,-total,crops[id]?'Hạt giống':herds[id]?'Con giống':id==='feed'?'Thức ăn':'Vật liệu')
  }else{
   if(n>canSell(id))throw Error('Đã vượt nhu cầu hoặc ngân sách thu mua.');
-  const total=Bazaar.total(q,op,n);if(!total)throw Error("Tăng số lượng để nhận ít nhất 1 NT.");change(id,-n);q.limit-=n;
-  if(legacy.includes(id))m.session.remaining-=total;
-  else{q.budget-=total;f.remaining-=total}
+  const total=Bazaar.total(q,op,n);if(!total)throw Error("Tăng số lượng để nhận ít nhất 1 NT.");change(id,-n);if(!ordinary(id))q.limit-=n;
+  if(!ordinary(id))m.session.remaining-=total
   record('Bán '+name(id)+' × '+n,total)
  }
  return true
@@ -7669,12 +8114,13 @@ function trade(op,k,id,n,t){
 function openAt(k,op){
  k=root(k);if(k==='compost')return 1;if(crops[k])return k==='lotusSeed'?3:k==='fruitSeed'?2:1;
  if(op==='buy'&&recipes[k])return Math.max(5,recipes[k][2]);if(op==='buy')return crops[k]||herds[k]||['rice','feed','fish','lt','nt','hq'].includes(k)?1:5;
- if(['deer','crane'].includes(k))return 1;
+ if(['deer','crane','fish','pearl'].includes(k))return 1;
  if(Object.hasOwn(recipes,k))return recipes[k][2];
  return ['hq','tk','fish','pearl','fur','milk','stag','bird'].includes(k)?2:1
 }
 function jump(k,op='buy'){
  if(!access())return;
+ if(k==='prices'||k==='orders')return Compass.go(k==='prices'?'prices':'treasure');
  if(k==='ledger'||k==='prices'||k==='orders')section=k==='ledger'?6:k==='orders'?4:5;
  else{section=group(k);side=op}
  document.querySelector('nav [data-v=pt]').click();Bazaar.open('estate');
@@ -7697,7 +8143,7 @@ function production(k){
  const seed=Object.keys(crops).find(s=>crops[s][0]===k)||(crops[k]?k:null);
  if(!seed)return '';
  const l=Math.max(1,...tiles().filter(([,b])=>b.t===16).map(([,b])=>b.l)),a=plan({l},seed);
- return '<small>Linh Điền cấp '+a.l+'+ · '+a.n+' '+name(a.out)+' / '+(a.ms/60000).toFixed(1)+' phút · Vốn '+price(seed)+' NT · Lãi dự kiến '+(Bazaar.total(quote(a.out),'sell',a.n)-Math.ceil(price(seed)))+' NT nếu bán hết</small>'
+ return '<small>Linh Điền cấp '+a.l+'+ · '+a.n+' '+name(a.out)+' / '+(a.ms*(1-aura('',19)/100)/60000).toFixed(1)+' phút · Vốn '+Math.ceil(price(seed))+' NT · Thu '+Bazaar.total(quote(a.out),'sell',a.n)+' NT · Lãi dự kiến '+(Bazaar.total(quote(a.out),'sell',a.n)-Math.ceil(price(seed)))+' NT nếu bán hết</small>'
 }
 let section=0,side='buy',watch='rice';
 const sections=['Hạt giống','Con giống và thức ăn','Nguyên liệu','Thành phẩm','Bảo Hoàng Thiên','Sổ Giá','Sổ kinh doanh'];
@@ -7710,7 +8156,7 @@ function estimate(op,id,n){
 }
 function card(k,op){
  const q=quote(k),buy=op==='buy',max=S.r<openAt(k,op)?0:buy?q.left:Math.min(qty(k),canSell(k));
- return '<div class="es-card" data-quote="'+k+'">'+pic(k)+'<strong>'+name(k)+'</strong> · Kho '+qty(k)+production(k)+(S.r<openAt(k,op)?'<small>Mở từ '+RN[openAt(k,op)]+' chuyển</small>':'')+'<small>'+items[k][2]+'<br>Mua '+ +q.ask.toFixed(4)+' · Bán '+ +q.bid.toFixed(5)+' NT · Gốc '+base(k)+' × '+ +(q.ask/base(k)).toFixed(3)+'<br>'+(buy?'Còn '+q.left:'Cần '+canSell(k)+' · Quỹ '+capFor(k)+' NT'+(!qty(k)?' · Kiếm tại '+source(k):''))+'</small>'+input(max||1)+btn(op,buy?'Mua':'Bán',S.market.period+'.'+(S.market.session.rolls?.trade||0),k,!max)+(buy&&S.market.balance<q.ask?'<button class="rm-link" data-hop="field">Thiếu '+(q.ask-S.market.balance)+' NT · Đào khoáng / Câu cá</button>':'')+'<small class="es-price">'+estimate(op,k,1)+'</small></div>'
+ return '<div class="es-card" data-quote="'+k+'">'+pic(k)+'<strong>'+name(k)+'</strong> · Kho '+qty(k)+production(k)+(S.r<openAt(k,op)?'<small>Mở từ '+RN[openAt(k,op)]+' chuyển</small>':'')+'<small>'+items[k][2]+'<br>Mua '+ +q.ask.toFixed(2)+' · Bán '+ +q.bid.toFixed(2)+' NT · Gốc '+base(k)+' × '+ +(q.ask/base(k)).toFixed(3)+'<br>'+(buy?(bulk(k)?'Mua theo lô':'Còn '+q.left):ordinary(k)?'Bán theo số lượng trong kho':'Cần '+canSell(k)+' · Quỹ '+capFor(k)+' NT'+(!qty(k)?' · Kiếm tại '+source(k):''))+'</small>'+input(max||1)+btn(op,buy?'Mua':'Bán',S.market.period+'.'+(S.market.session.rolls?.trade||0),k,!max)+(buy&&S.market.balance<q.ask?'<button class="rm-link" data-hop="field">Thiếu '+(q.ask-S.market.balance)+' NT · Đào khoáng / Câu cá</button>':'')+'<small class="es-price">'+estimate(op,k,1)+'</small></div>'
 }
 function orders(){
  const jobs=(S.market.jobs||[]).filter(o=>o.end>now());
@@ -7748,9 +8194,13 @@ function shop(){
  if(!access())return '<p>Mở Phúc Địa từ Nhị chuyển.</p>';
  if(!fair())return 'Đang chờ phiên giao dịch.';
 
- const tabs='<div class="es-tools">'+sections.map((n,i)=>btn('section',n,'',i,i===section)).join('')+'</div>';
+ const page=document.body?.dataset?.screen;
+ if(page==='treasure')return '<h3>Đơn Bảo Hoàng Thiên</h3>'+orders()+'<details class="es-list"><summary>Hội thi tự chọn</summary>'+contest()+'</details>';
+ if(page==='prices')return '<h3>Sổ Giá</h3>'+prices();
+ if([4,5].includes(section))section=0;
+ const tabs='<div class="es-tools">'+sections.map((n,i)=>[4,5].includes(i)?'':btn('section',n,'',i,i===section)).join('')+'</div>';
  const grid='<div class="es-tools">'+btn('side','Mua','','buy',side==='buy')+btn('side','Bán','','sell',side==='sell')+'</div>';
- return '<h3>'+(section===4?'Bảo Hoàng Thiên':'Quầy nông sản')+'</h3>'+(S.r>=5?'':'<small>Lục chuyển mở hàng hiếm và quỹ lớn hơn.</small>')+'<small> Mua làm tròn lên, bán xuống theo tổng. Đổi phiên 00, 06, 12, 18 giờ UTC+7 · Quỹ còn '+budget()+' NT · Vật liệu đột phá dùng chung hạn mức Giao Dịch Các</small>'+tabs+(section===4?orders():section===5?prices():section===6?ledger():grid+'<div class="es-grid">'+(codes.filter(k=>group(k)===section&&!(side==='buy'&&adults.includes(k))&&(S.r>=openAt(k,side)||qty(k)>0)).map(k=>card(k,side)).join('')||'<p>Chưa mở mặt hàng này. Mua hàng cao cấp từ Lục chuyển, bán thành phẩm khi mở công thức.</p>')+'</div>')
+ return '<h3>'+(section===4?'Bảo Hoàng Thiên':'Quầy nông sản')+'</h3>'+(S.r>=5?'':'<small>Lục chuyển mở hàng hiếm và quỹ lớn hơn.</small>')+'<small> Mua làm tròn lên, bán xuống theo tổng. Đổi phiên 00, 06, 12, 18 giờ UTC+7 · Bán nông sản theo kho. Huyền Ngọc, Thiên Tinh và Địa Tủy dùng hạn mức Giao Dịch Các</small>'+tabs+(section===4?orders()+'<details class="es-list"><summary>Hội thi tự chọn</summary>'+contest()+'</details>':section===5?prices():section===6?ledger():grid+'<div class="es-grid">'+(codes.filter(k=>group(k)===section&&!(side==='buy'&&adults.includes(k))&&(S.r>=openAt(k,side)||qty(k)>0)).map(k=>card(k,side)).join('')||'<p>Chưa mở mặt hàng này. Mua hàng cao cấp từ Lục chuyển, bán thành phẩm khi mở công thức.</p>')+'</div>')
 }
 document.addEventListener('input',e=>{
  const order=e.target.closest('[data-order]');
@@ -7759,7 +8209,7 @@ document.addEventListener('input',e=>{
  box.querySelector('.es-price').textContent=estimate(box.querySelector('button').dataset.est,box.dataset.quote,e.target.valueAsNumber)
 });
 
-return {podium,rating,season,botTick,work,lanes,pave,laneArt,reconnect,strength,buffs,useButton,phase,range,aura,probabilities,temple,rotate,budget,orchard,jump,link,ore,school,board,quote,basis,syncMarket,fair,canSell,offered,restore,tier,spec,summary,job,inventory,shop,act,label,panel,tools,art,badge,tick,state,plan,herd,recipes,maximum,output}
+return {bindPaving,routeGlow,studio,podium,season,botTick,work,lanes,pave,laneArt,reconnect,strength,buffs,useButton,phase,aura,probabilities,temple,rotate,budget,orchard,jump,link,ore,school,board,quote,basis,syncMarket,fair,canSell,offered,restore,tier,spec,summary,job,inventory,shop,act,label,panel,tools,art,badge,tick,state,plan,herd,recipes,maximum,output}
 })();
 
 ;
@@ -7817,34 +8267,67 @@ return {beast,icon,show,calm,realm,dao}
 window.Compass=(()=>{
 'use strict';
 const $=q=>document.querySelector(q);
-const routes={
- daily:['dp',2],boost:['dp',1],schools:['farm',1],field:['pt','field'],guild:['pt','guild'],treasure:['pt','estate'],caravan:['pt','caravan'],look:['pt','guild'],craft:['farm',0],prices:['pt','estate'],hunt:['pt','guild']
-};
 const groups=[
  ['Tu luyện','dp','nt','schools','gu'],
- ['Khám phá','bc','field','guild'],
- ['Kinh doanh','farm','pt','treasure','craft','caravan','prices'],
- ['Mộng Cảnh','dream'],
- ['Kho & trang bị','vault','fg','tc','look'],
- ['Hồ sơ','nk','cfg']
+ ['Tiên Khiếu','farm','bots'],
+ ['Luyện chế','craft','smith','fg'],
+ ['Thương mại','pt','treasure','stone','auction','guild','caravan','black','prices'],
+ ['Khám phá','bc','tower','field','fish'],
+ ['Mộng Cảnh','dream','endless','tree','gallery','records'],
+ ['Kho và ngoại hình','vault','tc','look'],
+ ['Hồ sơ','nk','daily','cfg','sk']
 ];
-const extra={schools:['dao','Lưu phái'],field:['time','Đào mỏ · Câu cá'],guild:['atk','Ủy thác'],treasure:['coin','Nông sản'],craft:['fire','Luyện chế'],caravan:['guard','Thương đội'],prices:['star','Sổ Giá'],look:['soul','Vân Y Các']};
+const titles={dp:'Động Phủ',nt:'Nội Thị',schools:'Lưu Phái',gu:'Cổ Trùng',farm:'Phúc Địa Động Thiên',bots:'Linh Khôi',craft:'Luyện Đan',smith:'Luyện Khí',fg:'Lò Rèn Tiên Khí',pt:'Phường Thị',treasure:'Bảo Hoàng Thiên',stone:'Đổ Thạch Phường',auction:'Đấu Giá Lâu',guild:'Thương Hội · Ủy thác',caravan:'Thương Đội',black:'Hắc Thị',prices:'Sổ Giá',bc:'Bí Cảnh Thiên Địa',tower:'Thông Thiên Tháp',field:'Đào Khoáng',fish:'Câu Cá',dream:'Vượt ải',endless:'Vô Tận',tree:'Mộng Các',gallery:'Bộ sưu tập',records:'Kỷ lục',vault:'Tàng Bảo Các',tc:'Tiên Cổ Lâu',look:'Vân Y Các',nk:'Nhật ký',daily:'Nhiệm vụ',cfg:'Thiết lập',sk:'Sổ tay'};
+const pages={schools:'farm',bots:'farm',craft:'farm',smith:'farm',treasure:'pt',prices:'pt',stone:'pt',auction:'pt',guild:'pt',caravan:'pt',black:'pt',field:'pt',fish:'pt',look:'pt',tower:'bc',endless:'dream',tree:'dream',gallery:'dream',records:'dream',daily:'dp',boost:'dp',hunt:'pt'};
+const pane=()=>document.body.dataset.screen;
+let pending=false,group=0;
+function fold(i){
+ group=i;try{Store113.setItem('cotu-fold',String(i))}catch{}
+ for(const x of document.querySelectorAll('[data-fold]'))x.setAttribute('aria-expanded',String(i===+x.dataset.fold));
+ for(const x of document.querySelectorAll('[data-family]'))x.classList.toggle('u-closed',i!==+x.dataset.family)
+}
+function choose(k){
+ const available=k==='endless'&&(!S.dream.wins||S.dream.run&&!S.dream.run.endless);
+ if(available){k='dream';say(S.dream.wins?'Kết thúc ván hiện tại trước khi đổi chế độ.':'Thắng Vượt ải để mở Vô Tận.')}
+ if(k==='dream'&&S.dream.run?.endless)k='endless';
+ if(['dream','endless'].includes(k)&&!S.dream.run&&!!S.dream.endless!==(k==='endless')){
+  if(!World.tx('Chọn chế độ Mộng Cảnh',()=>{S.dream.endless=k==='endless';return true}))k=S.dream.endless?'endless':'dream'
+ }
+ document.body.dataset.screen=k;
+ for(const x of document.querySelectorAll('[data-screen-key]')){const on=x.dataset.screenKey===k;x.classList.toggle('u-selected',on);x.setAttribute('aria-current',on?'page':'false')}
+ const n=groups.findIndex(g=>g.includes(k));if(n>=0&&group!==n)fold(n)
+}
 function go(k){
- const [tab,pane]=routes[k]||[k];
- const b=$('nav [data-v="'+tab+'"]');if(!b)return;
+ if(k==='hunt')k='guild';
+
+ const tab=pages[k]||k,b=$('nav [data-v="'+tab+'"]');if(!b)return;
  if(!$('#uxmenu').hidden)$('#uxmore').click();
- b.click();
- if(typeof pane==='string')Bazaar.open(pane);
- if(typeof pane==='number'){
-  $('#'+tab+' .modes [data-p="'+pane+'"]')?.click();
-  if(tab==='dp')$('#dp .tools69 button:nth-child('+(pane===2?2:1)+')')?.click()
+ pending=true;try{choose(k);b.click()}finally{pending=false}
+ if(tab==='pt')Bazaar.open(({treasure:'estate',prices:'estate',look:'guild',fish:'field',pt:'trade'})[k]||k);
+ else{
+ if(tab==='farm')$('#farm .modes [data-p="'+Number(k==='schools')+'"]')?.click();
+ if(tab==='dp'&&k!=='dp'){
+  $('#dp .modes [data-p="'+(k==='daily'?2:1)+'"]')?.click();
+  $('#dp .tools69 button:nth-child('+(k==='daily'?2:1)+')')?.click()
  }
- if(k==='prices')Estate.jump('prices');if(k==='treasure')Estate.jump('orders');
- if(k==='craft'&&S.r>0){
-  const toggle=$('[data-est=kitchen]');if(toggle&&!$('.es-tools .es-formula'))toggle.click()
+ World.refresh()
  }
- const target=({craft:'.es-formula',daily:'#dq',boost:'#st2',look:'#costume113',schools:'.tkcards',treasure:'.bz-tabs',field:'.out-land',guild:'.bz-tasks',caravan:'.bz-trail'})[k];
- if(target){const el=$(target);if(k==='look'&&el)el.open=true;el?.scrollIntoView({block:'center'})}
+ window.scrollTo(0,0)
+}
+function mount(){
+ const tab=document.body.dataset.tab;
+ if(!pane()||(pages[pane()]||pane())!==tab)choose(tab);
+ const k=pane();
+ const old=$('#u-estate');
+ if(tab==='farm'&&['bots','craft','smith'].includes(k)){
+   const host=old||document.createElement('div');host.id='u-estate';
+   if(!old)$('#farm').append(host);
+   host.innerHTML='<h2>'+titles[k]+'</h2>'+Estate.studio(k)
+ }else old?.remove();
+ if(k==='look'){const el=$('#costume113');if(el&&!el.open)el.open=true}
+ if(k==='bc')Duel.view();
+ if(k==='tower'){Duel.view();const t=$('#kt-duel');if(t?.hidden){t.hidden=false;t.innerHTML='<h2>Thông Thiên Tháp</h2><p>Hoàn tất chuyến Bí Cảnh đang diễn ra trước khi vào tháp.</p>'}}
+ if(k==='daily')$('#dq')?.closest('details')?.setAttribute('open','')
 }
 const jump=(k,name,i)=>'<button class="rm-link" data-hop="'+k+'">'+Motion.icon(i)+name+'</button>';
 const guides={
@@ -7885,7 +8368,7 @@ function overview(){
  const support=i<35&&S.s===3?RS.map(r=>[r.n,Math.max(0,btCost()-(S.gu.res[r.id]||0))]).filter(x=>x[1]).map(([n,v])=>n+' −'+nf(v)):[];
  const ready=Object.entries(S.farm.tiles).filter(([k,b])=>Estate.state(b,t)===2||b.t<=15&&Math.floor(tkProjected(k,b,Date.now()))>0).length;
  const html=(ready?jump('farm',ready+' nhà có thể thu','dao'):'')+
- (m.trip?.end<=t?jump('field',m.trip.kind?'Thu cá':'Thu khoáng','star'):'')+
+ (m.trip?.end<=t?jump(m.trip.kind?'fish':'field',m.trip.kind?'Thu cá':'Thu khoáng','star'):'')+
  (Bazaar.home(S)?jump('caravan','Đoàn xe đã về','guard'):'')+
  jump('boost',i>=35?'Cực hạn':missing?'Thiếu '+nf(missing)+' tu vi':'Có thể đột phá','qi')+
  (p?jump(S.r?'treasure':'pt','Phiên '+new Date(p*21600000).toISOString().slice(11,16)+'–'+new Date((p+1)*21600000).toISOString().slice(11,16),'coin'):'')+
@@ -7894,6 +8377,7 @@ function overview(){
  if(target.last!==html){target.innerHTML=html;target.last=html}
 }
 function sync(){
+ mount();
  for(const el of document.querySelectorAll('[data-hop=treasure].rm-sub')){
   const label='Bảo Hoàng Thiên';
   if(el.lastChild.nodeValue!==label)el.lastChild.nodeValue=label
@@ -7901,32 +8385,58 @@ function sync(){
  guide(document.body.dataset.tab);
  overview()
 }
-function fitting(id=S.pf.look){
+let trialLook;
+function fitting(id=S.pf.look,preview){
+ if(!preview)trialLook={id,scene:S.cosmetics.scene,aura:S.cosmetics.aura,decor:S.cosmetics.decor?.[0]};
+ if(preview){const [k,v]=preview.split(':');trialLook[k]=v}
+ const {scene,aura,decor}=trialLook;
+ const halo=CultivationRules.shop.aura[aura]?.[2]||'0,0,0';
+ const bg='<div class="u-scenery">'+Art.preview('scene:'+scene)+'</div>'+(decor?'<div class="u-decor">'+Art.preview('decor:'+decor)+'</div>':'');
  const stage=$('#rm-dress');if(!stage)return;
- const chosen=look88(id);
- stage.innerHTML='<div class="rm-model"><img alt="'+chosen.name+'" src="'+lookData88[chosen.id].mini+'"><b>'+chosen.name+'</b></div><div><small>Xem trước ngoại hình</small><div>'+looks88.map((x,i)=>'<button class="rm-link" data-fit="'+i+'" aria-pressed="'+(chosen===x)+'">'+x.name+'</button>').join('')+'</div><button class="b" data-wear="'+looks88.indexOf(chosen)+'" '+(chosen.id===S.pf.look?'disabled>Đang mặc':'>Mặc bộ này')+'</button><small role="alert" class="lookError"></small></div>'
+ const chosen=look88(trialLook.id);
+ stage.innerHTML='<div class="rm-model" style="--halo:'+halo+'">'+bg+'<img alt="'+chosen.name+'" src="'+lookData88[chosen.id].mini+'"><b>'+chosen.name+'</b></div><div><small>Xem trước ngoại hình</small><div>'+looks88.map((x,i)=>'<button class="rm-link" data-fit="'+i+'" aria-pressed="'+(chosen===x)+'">'+x.name+'</button>').join('')+'</div><button class="b" data-wear="'+looks88.indexOf(chosen)+'" '+(chosen.id===S.pf.look?'disabled>Đang mặc':'>Mặc bộ này')+'</button><small role="alert" class="lookError"></small></div>'
 }
 function init(){
+ const pause=()=>document.body.classList.toggle('u-asleep',document.hidden);pause();document.addEventListener('visibilitychange',pause);
  document.addEventListener('toggle',e=>{if(e.target.id==='costume113'&&e.target.open)fitting()},true);
  document.addEventListener('click',e=>{
+  const item=e.target.closest('[data-preview]');
+  if(item&&item.closest('#costume113')){
+   for(const b of item.closest('.shelf113').querySelectorAll('[data-preview]'))b.setAttribute('aria-pressed',String(item===b));
+   fitting(S.pf.look,item.dataset.preview);$('#rm-dress')?.scrollIntoView({block:'center'});return
+  }
   const x=e.target.closest('#rm-dress button');if(!x)return;
   if(x.dataset.fit!=null)fitting(looks88[Number(x.dataset.fit)].id);
   if(x.dataset.wear!=null){chooseLook88(looks88[Number(x.dataset.wear)].id,$('#rm-dress'));if(!$('#rm-dress .lookError').textContent)fitting()}
  });
  for(const menu of [$('#uxmenu'),$('nav')]){
-  const mobile=menu.id==='uxmenu',tail=menu.querySelector(mobile?'[data-menu-tab=sk]':'[data-a=sk]');
-  for(const [heading,...keys] of groups){
-   const label=document.createElement('small');label.className='rm-group';label.textContent=heading;
-   menu.insertBefore(label,tail);
+  const mobile=menu.id==='uxmenu',anchor=document.createComment('Mục');
+  const first=menu.querySelector(mobile?'[data-menu-tab]':'[data-v]');menu.insertBefore(anchor,first);
+  groups.forEach(([heading,...keys],i)=>{
+   const h=document.createElement('button');h.type='button';h.className='u-fold';h.dataset.fold=i;h.textContent=heading;
+   h.onclick=()=>fold(group===i?-1:i);menu.insertBefore(h,anchor);
    for(const k of keys){
-    let b=menu.querySelector(mobile?'[data-menu-tab="'+k+'"]':'[data-v="'+k+'"]');
-    if(!b&&extra[k]){
-     const [i,text]=extra[k];b=document.createElement('button');b.type='button';b.dataset.hop=k;b.className='rm-sub'+(mobile?' b':'');b.innerHTML=Motion.icon(i)+text
+    const sel=mobile?'[data-menu-tab="'+k+'"]':k==='sk'?'[data-a=sk]':'[data-v="'+k+'"]';
+    let b=menu.querySelector(sel);
+    if(!b){
+     b=document.createElement('button');b.type='button';b.dataset.hop=k;b.className='rm-sub'+(mobile?' b':'');
+     b.innerHTML=Motion.icon(['qi','dao','fire','coin','atk','soul','guard','time'][i])+titles[k]
+    }else{
+     const svg=b.querySelector('svg');b.textContent=titles[k];if(svg)b.prepend(svg)
     }
-    if(b)menu.insertBefore(b,tail)
+    b.dataset.family=i;b.dataset.screenKey=k;menu.insertBefore(b,anchor)
    }
-  }
+  })
  }
+ let saved;try{saved=Store113.getItem('cotu-fold')}catch{}
+ choose(document.body.dataset.tab||'dp');fold(saved==null?0:+saved);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('nav [data-v]');if(!b||pending)return;
+  const k=b.dataset.v;choose(k);if(k==='dp')$('#dp .modes [data-p="0"]')?.click();
+  if(k==='pt')Bazaar.open('trade');
+  if(k==='farm')$('#farm .modes [data-p="0"]')?.click();
+  queueMicrotask(()=>{if(document.body.dataset.tab===k)World.refresh()})
+ },true);
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-hop]');if(!b)return;
   const k=b.dataset.hop;
@@ -8018,19 +8528,30 @@ function portrait(i){
 function view(){
  const el=document.getElementById('kt-duel');if(!el)return;
  const m=S.market,d=m.tower||{best:0},b=d.fight,s=stats(),z=m.zone||0,n=m.cleared?.[z]||0;
+ let area=document.getElementById('u-zones');
+ if(!area){area=document.createElement('div');area.id='u-zones';el.after(area)}
+ area.hidden=document.body.dataset.screen==='tower';
+ const region=S.bc.active?S.bc.zone||0:z;
+ const key=[region,S.bc.active,b?.floor,n,m.sweep>Date.now(),m.sweepResult].join('|');
+ if(area.dataset.k!==key){
+  area.dataset.k=key;
+  area.innerHTML='<div class="u-landscape">'+DreamArt.landscape([3,2,6,5][region])+'<b>'+zones[region]+'</b><small>Thủ lĩnh mỗi 10 tầng</small></div>'+
+   (S.bc.active?'':b?'<button class="b" data-hop="tower">Về trận đấu pháp đang diễn ra</button>':'<div>'+zones.map((v,i)=>button('zone',i,v,z===i)).join('')+button('sweep',n,'Quét tầng '+n+' · 8 chân nguyên',!n||m.sweep>Date.now())+'<small>Hồi 15 phút · '+(m.sweepResult||'Chỉ quét tầng đã vượt')+' · '+(z?[0,70,55,45][z]+'% chuyển sự kiện thường thành tài nguyên vùng':'Giữ tỷ lệ gốc')+'</small></div>')
+ }
  el.hidden=!!S.bc.active;if(el.hidden)return;
- const hero=(i,title,hp,max,atk)=>'<div>'+portrait(i)+'<br><b>'+title+'</b><progress max="'+max+'" value="'+hp+'"></progress>'+hp+'/'+max+' HP · '+atk+' ATK</div>';
- el.innerHTML='<div class="es-card">'+(b?'<b>Thông Thiên Tháp · '+b.floor+'</b><div class="e-duel">'+hero(0,'Bạn',b.hp,b.max,s.atk)+hero((b.floor-1)%5+1,foe(b.floor)+' · '+RN[Math.min(8,Math.floor(b.floor/5))]+' chuyển · '+['Lực','Quang','Phong','Thổ','Trí'][b.floor%5]+' đạo',b.enemy,b.life,b.atk)+'</div><div class="es-note">'+b.text+'</div>Phòng '+s.armor+' · Khí '+b.qi+'/'+b.cap+' · Địch sắp '+intent(b)+' · Giáp '+b.shield+'<div class="es-grid">'+moves().map(([title,icon,c,cd,,,text,g],i)=>button('cast',i,Motion.icon(icon)+title+' · '+c+' khí<br>'+text+' · '+(g&&!gu(g)?'Cần '+GT.find(x=>x.id===g).n:b.cd[i]>b.turn?'Chờ '+(b.cd[i]-b.turn):'Hồi '+cd),g&&!gu(g)||b.qi<c||b.cd[i]>b.turn)).join('')+'</div>'+button('yield',0,'Rút lui'):
+ const hero=(i,title,hp,max,atk)=>'<div>'+(i?DreamArt.figure(i+6,true):DreamArt.figure(Math.max(0,looks88.findIndex(x=>x.id===S.pf.look)),true))+'<br><b>'+title+'</b><progress max="'+max+'" value="'+hp+'"></progress>'+hp+'/'+max+' HP · '+atk+' ATK</div>';
+ const track=Array.from({length:5},(_,i)=>Math.floor((b?b.floor-1:d.best)/5)*5+i+1);
+ el.innerHTML='<div class="u-tower">'+DreamArt.landscape((b?.floor||d.best+1)%7)+'<div class="u-track">'+track.map(x=>'<span>'+Motion.icon(x%5?'atk':'fire')+'<b>'+x+'</b><small>'+(x<=d.best?'Đã qua':x%5?'+3 NT':'Boss +12 NT')+'</small></span>').join('')+'</div>'+(b?'<b class="u-floor">'+(b.floor%5?'Thông Thiên Tháp · ':'Đại Boss · ')+b.floor+'</b><div class="e-duel">'+hero(0,'Bạn',b.hp,b.max,s.atk)+hero((b.floor-1)%5+1,foe(b.floor)+' · '+RN[Math.min(8,Math.floor(b.floor/5))]+' chuyển · '+['Lực','Quang','Phong','Thổ','Trí'][b.floor%5]+' đạo',b.enemy,b.life,b.atk)+'</div><div class="es-note">'+b.text+'</div>Phòng '+s.armor+' · Khí '+b.qi+'/'+b.cap+' · Địch sắp '+intent(b)+' · Giáp '+b.shield+'<div class="es-grid">'+moves().map(([title,icon,c,cd,,,text,g],i)=>button('cast',i,Motion.icon(icon)+title+' · '+c+' khí<br>'+text+' · '+(g&&!gu(g)?'Cần '+GT.find(x=>x.id===g).n:b.cd[i]>b.turn?'Chờ '+(b.cd[i]-b.turn):'Hồi '+cd),g&&!gu(g)||b.qi<c||b.cd[i]>b.turn)).join('')+'</div>'+button('yield',0,'Rút lui'):
  '<strong>Thông Thiên Tháp · Kỷ lục '+d.best+'</strong> '+(d.last||'')+'<br>'+button('climb',d.best+1,'Đấu tầng '+(d.best+1))+(d.best?'<input id="kt-retry" type="number" min="1" max="'+d.best+'" value="'+d.best+'">'+button('climb',0,'Đấu lại'):'')+
- '<small>Khí đấu pháp hồi riêng từng trận. Kỹ năng Cổ chỉ dùng tại Tháp. Tầng thứ 5 có thủ lĩnh. Chỉ nhận NT lần đầu.</small><hr>'+zones.map((v,i)=>button('zone',i,v,z===i)).join('')+'<small>'+zones[z]+' · '+(z?[0,70,55,45][z]+'% chuyển sự kiện thường thành tài nguyên vùng':'Giữ tỷ lệ gốc')+' · Boss mỗi 10 tầng</small>'+button('sweep',n,'Quét tầng '+n+' · 8 chân nguyên',!n||m.sweep>Date.now())+'<small>Hồi 15 phút · '+(m.sweepResult||'Chỉ quét tầng đã vượt')+'</small>')+'</div>'
+ '<small>Khí đấu pháp hồi riêng từng trận. Kỹ năng Cổ chỉ dùng tại Tháp. Tầng thứ 5 có thủ lĩnh. Chỉ nhận NT lần đầu.</small>')+'</div>'
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-duel]');if(!el||el.disabled)return;
+ const el=e.target.closest('button[data-duel]');if(!el||el.disabled)return;
  const op=el.dataset.duel,i=+el.dataset.n||(op==='climb'?+document.querySelector('#kt-retry')?.value:0);
- if(World.tx('Đấu pháp',()=>fight(op,i))){render();World.refresh();view();Motion.show(Motion.icon('atk')+(S.market.tower?.fight?.text||S.market.tower?.last||zones[i]||'Đã lưu'),document.querySelector('#kt-duel'),'rm-craft')}
+ if(World.tx('Đấu pháp',()=>fight(op,i))){render();World.refresh();view();if(op==='cast'&&!Motion.calm()){const a=document.querySelectorAll('.u-tower .e-duel>div');a[0]?.animate([{translate:'0'},{translate:'13% 0'},{translate:'0'}],{duration:260});a[1]?.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:300})}Motion.show(Motion.icon('atk')+(S.market.tower?.fight?.text||S.market.tower?.last||zones[i]||'Đã lưu'),document.querySelector('#kt-duel'),'rm-craft')}
 });
 function live(){
- const b=S.market.tower?.fight;if(!b&&S.market.sweep&&S.market.sweep<=Date.now()&&document.querySelector('[data-duel=sweep]:disabled')&&S.market.cleared?.[S.market.zone||0])view()
+ const b=S.market.tower?.fight;if(!b&&S.market.sweep&&S.market.sweep<=Date.now()&&document.querySelector('button[data-duel=sweep]:disabled')&&S.market.cleared?.[S.market.zone||0])view()
 }
 return {event,clear,loot,stats,view,fight,live}
 })();
@@ -9097,7 +9618,7 @@ function bcEvHtml(ev, fresh) {
   if (ev.type === 'none') return '<div class="bcv t-none' + bn + '" style="--k:140,150,160"><div class="bcvi">空</div><h3>Không nhận được gì</h3><p>Tầng này không có cơ duyên, không phát hiện tài nguyên hay yêu thú.</p></div>';
   if (ev.type === 'monster') {
     const m = ev.monster;
-    return '<div class="bcv t-monster' + bn + '" style="--k:201,100,90"><div class="bcvi">' + esc(m.i) + '</div><h3>Gặp yêu thú</h3><div class="bcvq"><b>' + esc(m.n) + '</b></div><small>Xuất hiện ở tầng ' + nf(ev.floor) + '</small><p>' + (ev.done ? esc(m.n) + ' đã bị tiêu diệt, đường phía trước đã thông.' : 'Phát hiện yêu thú! ' + esc(m.n) + ' đang chắn đường phía trước.') + '</p></div>';
+    return '<div class="bcv t-monster' + bn + '" style="--k:201,100,90"><div class="bcvi">' + DreamArt.figure(ev.floor%10===0?15+(ev.floor/10%7):ev.floor%5===0?10+ev.floor%4:BC.MON.findIndex(x=>x.id===m.id)%10) + '</div><h3>Gặp yêu thú</h3><div class="bcvq"><b>' + esc(m.n) + '</b></div><small>Xuất hiện ở tầng ' + nf(ev.floor) + '</small><p>' + (ev.done ? esc(m.n) + ' đã bị tiêu diệt, đường phía trước đã thông.' : 'Phát hiện yêu thú! ' + esc(m.n) + ' đang chắn đường phía trước.') + '</p></div>';
   }
   const bt = ev.type === 'breakthrough', d = bt ? RI[ev.res].d + ' Tăng ' + RI[ev.res].b + '% tỷ lệ đột phá đại cảnh giới.' : 'Dùng để rèn ' + bcUse(ev.res) + ' ở Lò Rèn Tiên Khí.';
   return '<div class="bcv t-' + ev.type + bn + '" style="--k:' + BC.COL[ev.res] + '"><div class="bcvi">' + bcGlyph(ev.res) + (fresh ? '<span class="bcfy">+' + bcQ(ev) + '</span>' : '') + '</div>' +
@@ -9747,7 +10268,9 @@ function gUI() {
   if (sg === gs) return;
   gs = sg;
   const en = energyName();
-  $('#gi').innerHTML = ks.length ? ks.map(k => {
+  $('#gi').innerHTML = ks.length ? Array.from(new Set(ks.map(k=>gl(k).g.id))).map(type=>{
+  const keys=ks.filter(k=>gl(k).g.id===type),g=gl(keys[0]).g;
+  const cards=keys.map(k=>{
     const { g, r } = gl(k), n = hv(k);
     const cost = huntCost(r);
     const probs = huntProbs(r);
@@ -9765,7 +10288,9 @@ function gUI() {
       '<button class="b" data-a="gsel" data-k="' + k + '"' + (canFuse ? '' : ' disabled') + '>Hợp thể</button> ' +
       '<button class="b" data-a="hunt" data-k="' + k + '"' + (canHunt ? '' : ' disabled') + '>Kích hoạt (' + nf(cost) + ')</button>' +
       '</div>';
-  }).join('') : (gTot() ? '<p>Không có cổ trùng phù hợp bộ lọc.</p>' : '<p>Chưa có cổ trùng. Nhập định đủ ' + guTime99(guCycle99(e)) + ' để nhận con đầu tiên.</p>');
+  }).join('');
+  return keys.length===1?cards:'<details class="u-gu" '+(keys.includes(SEL)?'open':'')+'><summary>'+Inventory.icon(type)+'<b>'+g.n+' × '+keys.reduce((q,k)=>q+hv(k),0)+'</b><small>'+keys.length+' bậc · Mở để dùng</small></summary>'+cards+'</details>'
+ }).join('') : (gTot() ? '<p>Không có cổ trùng phù hợp bộ lọc.</p>' : '<p>Chưa có cổ trùng. Nhập định đủ ' + guTime99(guCycle99(e)) + ' để nhận con đầu tiên.</p>');
   $('#gr').innerHTML = RS.map(r => '<div class="row"><span>'+World.icon(r.id)+'<b>' + r.n + '</b> ×' + (S.gu.res[r.id] || 0) + '<br><small>' + r.d + ' Tăng ' + r.b + '% tỷ lệ đột phá đại cảnh giới. Kiếm bằng cách kích hoạt cổ trùng.</small></span></div>').join('');
 }
 
@@ -10235,7 +10760,7 @@ const GD = (() => {
   ul(['Xây theo diện tích trống liền nhau và cảnh giới. Mỗi lưu phái chỉ một Đạo Trường. Các nhà 3×3 cùng loại chỉ áp dụng cấp cao nhất.',
   'Mỗi nhà cùng loại đang có làm tăng vật liệu xây mới 25% với Khoáng Mạch và Tiên Nguyên Tuyền, 4% với nhà 2×2 khác. Không tăng chi phí nâng cấp.',
   'Di chuyển không tốn vật liệu. Khi tháo, hoàn theo vốn đã chi.'])+
-  h('Thu hoạch')+ul(['Đạo Trường tự tích Đạo Ngân, không cần chăm sóc. Thu giỏ vàng khi đầy hoặc thu sớm. Linh Điền và Thú Uyển chiếm một ô, Linh Hồ và Khoáng Mạch chiếm bốn ô.'])+
+  h('Thu hoạch')+ul(['Đạo Trường tự tích Đạo Ngân, không cần chăm sóc. Thu giỏ vàng khi đầy hoặc thu sớm. Linh Điền và Thú Uyển chiếm một ô, Khoáng Mạch chiếm bốn ô. Kỳ quan 3×3 hỗ trợ toàn bản đồ, chỉ tính mức cao nhất từng loại.'])+
 
 
 
@@ -10249,7 +10774,7 @@ const GD = (() => {
   '<p>Chọn nhà 2×2 hoặc bấm rương xanh để thu riêng. Bấm Thu tài nguyên để thu mọi nhà 2×2. Số trong ngoặc là số nhà đã có sản lượng. Phần lẻ và phần vượt sức chứa vẫn ở nhà. Phường Thị hiển thị riêng số đang chờ thu.</p>'+
   tb(['Nhà 2×2','Tài nguyên','Cơ bản','Hiện tại'],tkSets[1].map((t,i)=>[TKF.types[t],tkNames[i],i===7?4:24*tkYields[i],+(24*tkRate('',{t,l:1})).toFixed(3)]))+
   '<p>Tiên Nguyên Tuyền chưa có buff cần 48 giờ mỗi viên ở cấp 1 và 12 giờ ở cấp 2. Từ cấp 3, mỗi cấp thêm 0,2 viên/ngày trước buff. Với Thời Quang Đài hiện tại, cấp 1 cần '+tkSpringTime(1)+', cấp 2 cần '+tkSpringTime(2)+', cấp 10 cần '+tkSpringTime(10)+' mỗi viên.</p><p>Nhà 2×2 vẫn sản xuất khi ngoại tuyến. Chỉ phần đã thu mới dùng được để giao dịch.</p>'+h('Buff 3×3 · Cấp 1 đến 10')+
-  tb(['Công trình','Tác dụng','Mức tăng'],tkSets[2].map(t=>[TKF.types[t]+' · '+RN[tkUnlock[t]]+' chuyển',['Sản lượng đạo ngân','Thưởng khi thu đạo ngân','Sản lượng nhà 2×2'][t-5],tkBonus(t,1)+'–'+tkBonus(t,10)+'%']).concat([['Tàng Đạo Các','Trần đạo ngân toàn bản đồ','30–75%']]))],
+  tb(['Công trình','Tác dụng','Mức tăng'],tkSets[2].map(t=>t>=19?[TKF.types[t]+' · '+RN[tkUnlock[t]]+' chuyển',['Giảm thời gian trồng','Giảm thời gian nuôi','Linh lực luyện chế'][t-19]+' toàn bản đồ','8–26%']:[TKF.types[t]+' · '+RN[tkUnlock[t]]+' chuyển',['Sản lượng đạo ngân','Thưởng khi thu đạo ngân','Sản lượng nhà 2×2'][t-5],tkBonus(t,1)+'–'+tkBonus(t,10)+'%']).concat([['Tàng Đạo Các','Trần đạo ngân toàn bản đồ','30–75%']]))],
   ['Lưu phái & đạo ngân',()=>'<p>Thu đạo ngân để tự tăng trình độ của lưu phái đã chọn. Mỗi bậc tăng các hiệu ứng bên dưới.</p>'+
   tb(['Lưu phái','Hiện tại','Tối đa'],TKF.schools.map((name,i)=>[name+' đạo',daoText96(i,S),daoText96(i)]))+
   '<p>Trí đạo hạ ngưỡng đột phá, giữ nguyên tốc độ tích tu vi và hồi chân nguyên. Trụ đạo tăng sản lượng ô 1×1 và giảm thời gian nhận cổ trùng theo trình độ. Ở bậc tối đa: không có Xuân Thu Thiền giảm 20% (25 → 20 phút); có Xuân Thu Thiền giảm 50% (20 → 10 phút). Mức Trụ đạo mới áp dụng khi bắt đầu phiên mới. Không tăng trần cổ trùng hay đổi chu kỳ Tiên Nguyên Tuyền.</p>'+
@@ -11267,7 +11792,7 @@ function dpStatsPaint() {
 /* Các chương mới nối cuối mục lục, giữ chỉ mục tra cứu cũ. */
 GD.push(
  ['Huyền Ngọc và ví',()=>'<p>Huyền Ngọc là tài nguyên đột phá cũ. Số lượng vẫn nằm trong kho, dùng để xây dựng và đổi vật tư. Tiên Nguyên Thạch dùng cho Tiên Cổ.</p><p>Mở Phường Thị lần đầu nhận 48 Nguyên Thạch. Cứ 25 phút nhập định nhận 12 Nguyên Thạch và 1 lượt đổi phiên chợ. Cứ 30 phút nhận 1 Mộng Thạch. Cả ba tích lũy qua nhiều phiên, không tính khi tạm dừng.</p><p>Cổ trùng tính riêng trong từng phiên, theo chu kỳ thực tế sau hiệu ứng Trụ đạo và Xuân Thu Thiền. Phiên tự kết thúc ở 200 phút. Ví dụ, cứ 10 phút nhận 1 con thì đủ 200 phút nhận 20 con.</p>'],
- ['Phiên chợ',()=>'<p>Mỗi ngày mở phiên vào 0, 6, 12 và 18 giờ Việt Nam. Đầu phiên có một viên đá và một lượt vào mộng miễn phí. Đủ danh vọng có thêm lượt Hắc Thị. Dùng lượt miễn phí trước. Lượt do học vẫn được tích lũy.</p><p>So sánh giá và lượng hàng, kéo xuống để đổi 2 lấy 1 hoặc đổi kim loại. Tham gia đấu giá từng lượt và chọn ủy thác. Thương đội vẫn đi khi đóng ứng dụng. Quay lại xử lý sự kiện để nhận hàng.</p>'],
+ ['Phiên chợ',()=>'<p>Mỗi ngày mở phiên vào 0, 6, 12 và 18 giờ Việt Nam. Đầu phiên có một viên đá và một lượt vào mộng miễn phí. Đủ danh vọng có thêm lượt Hắc Thị. Dùng lượt miễn phí trước. Lượt do học vẫn được tích lũy.</p><p>So sánh giá theo phiên. Kim loại dành cho rèn. Tham gia đấu giá từng lượt và chọn ủy thác. Thương đội vẫn đi khi đóng ứng dụng. Quay lại xử lý sự kiện để nhận hàng.</p>'],
  ['Ba nhát cắt',()=>'<p>Nhận đá hoặc mua bằng Nguyên Thạch. Mỗi nhát cắt miễn phí lộ một màu. Bán sau nhát thứ nhất hoặc thứ hai để chốt giá. Cắt lần cuối để nhận vật phẩm và có cơ hội nhận thêm tiền.</p><p>Xám → Trắng → Lục → Lam → Tím → Vàng → Đỏ. Màu trùng quyết định phẩm chất. Nếu ba màu khác nhau, lấy màu đứng giữa theo thứ bậc.</p>'],
  ['Mộng Cảnh',()=>'<p>Lần đầu vào nhận 2 Mộng Thạch. Chọn một trong ba thân phận để bắt đầu. Lượt đầu mỗi phiên miễn phí, các lượt sau tốn 1 viên. Thoát rồi quay lại không mất thêm vé.</p><p>Theo đường trên bản đồ đến Mộng chủ. Đọc ý định địch trước khi tiêu chân nguyên. Dùng giáp chặn đòn lớn, tích độc hoặc chảy máu rồi kích nổ, phối hợp kỹ năng và di vật. Kết thúc lượt để địch hành động. Ghé lửa trại, lò luyện hoặc thương nhân để chuẩn bị.</p><p>Mộng Tệ chỉ dùng trong ván. Khi tỉnh, Mộng Tinh mở thêm nội dung. Xuân Thu Thiền cho một lượt quay lại địa điểm trước. Sau khi dùng, chốt 5 lựa chọn sự kiện hoặc phần thưởng để hồi lại một lượt. Không tính rời đi hay đổi thưởng. Tử vong không trừ tài nguyên nhân vật chính.</p>']
 ,['Tàng Bảo Các',()=>'<p>Lọc kho theo nhóm hoặc tìm vật phẩm. Trang bị ngoại trang tại đây. Đến Vân Y Các trong Thương Hội để mở thêm ngoại trang, đến Tiên Cổ Lâu để kích hoạt Tiên Cổ.</p>']);

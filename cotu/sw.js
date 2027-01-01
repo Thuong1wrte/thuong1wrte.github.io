@@ -1,5 +1,5 @@
 const scope=new URL(self.registration.scope);
-const cacheName='cotu-pwa-v113:world-M1:'+scope.pathname;
+const cacheName='cotu-pwa-v113:world-U6:'+scope.pathname;
 const assets=['./','./index.html','./manifest.json','./cotu192.png','./cotu512.png'].map(p=>new URL(p,scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
